@@ -14,6 +14,7 @@ concurrency:
 
 permissions:
   contents: write
+  issues: write
 
 jobs:
   trade:
@@ -24,6 +25,7 @@ jobs:
       ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
       SUPABASE_URL: https://bmgzywwrysloyanjafks.supabase.co
       SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      GH_TOKEN: ${{ github.token }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -43,6 +45,9 @@ jobs:
       - name: Master bot applies the rules
         if: always()
         run: python master.py --post
+      - name: Journal bot
+        if: always()
+        run: python journal.py
       - name: Save the logs
         if: always()
         run: |
@@ -52,3 +57,9 @@ jobs:
           git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
           git pull --rebase
           git push
+      - name: Raise an alert if the session failed or a bot was paused
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != "success" ] || { grep -q '"status": "paused"' bots/registry.json && git log -1 --name-only | grep -q bots/registry.json; }; then
+            gh issue create --title "Alert $(date -u +%F): paper session needs a look" --body-file state/status.md
+          fi

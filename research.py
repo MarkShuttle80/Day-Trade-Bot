@@ -19,6 +19,7 @@ import pandas as pd
 
 from engine import Config, candidate_trades, load_bars, structure_value, trade_costs
 
+LOCKBOX_START = __import__("datetime").date(2025, 12, 29)  # nothing from this date on is read
 COST = 0.0003  # round-trip cost on the underlying: 3 basis points (spread plus slippage)
 
 
@@ -144,7 +145,10 @@ def main():
     cfg = Config()
     data = {s: load_bars(Path(a.data) / f"{s}.csv") for s in cfg.symbols if (Path(a.data) / f"{s}.csv").exists()}
     all_days = sorted(set().union(*[set(b.index.date) for b in data.values()]))
-    dev_end, val_end = all_days[int(len(all_days) * 0.6)], all_days[int(len(all_days) * 0.8)]
+    # The lock-box start is pinned, so it never drifts into the tested data as weeks pass.
+    val_end = LOCKBOX_START
+    tested = [d for d in all_days if d < val_end]
+    dev_end = tested[int(len(tested) * 0.75)]
     data = {s: b[b.index.date < val_end] for s, b in data.items()}  # lock-box never loaded
 
     under, opts = [], []
