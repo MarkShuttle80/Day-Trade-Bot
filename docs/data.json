@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T20:00:54Z",
+ "updated": "2026-12-30T20:21:35Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -63,7 +63,7 @@
    "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
    "department": "options",
    "elf": "Zip",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -95,12 +95,12 @@
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
    "elf": "Feather",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 1,
    "wins": 0,
-   "net_usd": 0.0,
-   "pot_usd": 3900.0,
-   "drawdown": 0.0,
+   "net_usd": -11.0,
+   "pot_usd": 3889.0,
+   "drawdown": 0.003,
    "decision": "cleared to trade on paper",
    "allowed": true
   },
@@ -159,6 +159,22 @@
    "pnl": 0.0,
    "pot": 3900.0,
    "notes": "credit -0.04 too small"
+  },
+  {
+   "date": "2026-12-30",
+   "bot": "orb-0dte",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-30",
+   "bot": "spread-condor-qqq",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3889.0,
+   "notes": ""
   }
  ],
  "trades": [

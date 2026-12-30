@@ -1,0 +1,14 @@
+already ran today
+already ran today
+15:21 NY | notional pot USD 3,900
+15:21 NY | spread-condor-qqq | notional pot USD 3,889
+15:21 NY | noise-qqq | notional pot USD 3,900 | position 0
+noise-qqq handed over at 15:10 with position 0
+15:21 NY | late-qqq | notional pot USD 3,900 | position 0
+late-qqq handed over at 15:10 with position 0
+Supabase paper_daily: HTTP 409 {"code":"23505","details":null,"hint":null,"message":"duplicate key value violates unique constraint \"paper_daily_pkey\
+spread-condor-qqq done: 0 trades, day pnl USD +0.00, pot USD 3,889
+Supabase paper_daily: HTTP 409 {"code":"23505","details":null,"hint":null,"message":"duplicate key value violates unique constraint \"paper_daily_pkey\
+session done: 0 trades, day pnl USD +0.00, pot USD 3,900
+15:21 NY | noise-tsla | notional pot USD 3,900 | position 0
+noise-tsla handed over at 15:10 with position 0

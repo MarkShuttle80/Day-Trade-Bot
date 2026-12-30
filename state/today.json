@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-30 14:28 UTC",
+ "checked": "2026-12-30 20:21 UTC",
  "allowed": [
   "noise-qqq",
   "late-qqq",
@@ -65,7 +65,7 @@
   {
    "id": "spread-put-spy",
    "status": "plumbing_test",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 0,
    "pot_usd": 3900.0,
    "net_usd": 0.0,
@@ -91,7 +91,7 @@
   {
    "id": "spread-trend-iwm",
    "status": "plumbing_test",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 0,
    "pot_usd": 3900.0,
    "net_usd": 0.0,
