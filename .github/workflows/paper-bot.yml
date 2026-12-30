@@ -7,6 +7,9 @@ on:
     - cron: "25 13 * * 1-5"
     - cron: "25 14 * * 1-5"
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/session-request"
 
 concurrency:
   group: paper-bot
