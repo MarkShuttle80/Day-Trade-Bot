@@ -140,13 +140,27 @@ def late_day_momentum(bars, threshold=0.01, last_bar=77):
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
-def noise_band(bars, lookback=14, last_bar=77):
+def noise_band(bars, lookback=14, last_bar=77, regime=None, fade=False):
     """Published 'noise area' momentum: trade only when price leaves the band that
-    covers its normal move for that time of day. Checked every half hour, flat by the close."""
+    covers its normal move for that time of day. Checked every half hour, flat by the close.
+
+    regime: None trades every day; "high" or "low" trades only when 20-day realised volatility is
+            above or below its own one-year median (known before the day starts).
+    fade:   the mirror image. Sell a break above the band and buy a break below, and leave at VWAP.
+            Reason: in calm markets option dealers hedge against the move, which pulls price back."""
     days = [(d, g) for d, g in bars.groupby(bars.index.date) if len(g) == 78]
     moves = np.array([np.abs(g["close"].values / g["open"].iloc[0] - 1) for _, g in days])
+    day_close = np.array([g["close"].iloc[-1] for _, g in days])
+    day_ret = np.diff(np.log(day_close), prepend=np.nan)
+    rv = pd.Series(day_ret).rolling(20).std().shift(1)            # uses days before today only
+    med = rv.rolling(252, min_periods=60).median().shift(1)
     rows = []
     for i in range(lookback, len(days)):
+        if regime is not None:
+            if np.isnan(rv.iloc[i]) or np.isnan(med.iloc[i]):
+                continue
+            if (rv.iloc[i] > med.iloc[i]) != (regime == "high"):
+                continue
         date, g = days[i]
         sigma = moves[i - lookback:i].mean(axis=0)
         o, pc = g["open"].iloc[0], days[i - 1][1]["close"].iloc[-1]
@@ -160,18 +174,31 @@ def noise_band(bars, lookback=14, last_bar=77):
             if pos != 0:
                 ret += pos * (c / last_px - 1)
             new = pos
-            if pos == 1 and c < max(ub[k], vwap[k]):
-                new = 0
-            if pos == -1 and c > min(lb[k], vwap[k]):
-                new = 0
-            if new == 0:
-                new = 1 if c > ub[k] else -1 if c < lb[k] else 0
+            if fade:
+                if pos == -1 and c <= vwap[k]:
+                    new = 0
+                if pos == 1 and c >= vwap[k]:
+                    new = 0
+                if new == 0:
+                    new = -1 if c > ub[k] else 1 if c < lb[k] else 0
+            else:
+                if pos == 1 and c < max(ub[k], vwap[k]):
+                    new = 0
+                if pos == -1 and c > min(lb[k], vwap[k]):
+                    new = 0
+                if new == 0:
+                    new = 1 if c > ub[k] else -1 if c < lb[k] else 0
             ret -= abs(new - pos) * COST / 2
             pos, last_px = new, c
         if pos != 0:
             ret += pos * (close[last_bar] / last_px - 1) - COST / 2   # default: out at the 16:00 close
         rows.append((date, ret))
     return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def regime_switch(bars):
+    """Momentum on volatile days, fade on calm days."""
+    return pd.concat([noise_band(bars, regime="high"), noise_band(bars, regime="low", fade=True)]).sort_values("date")
 
 
 def overnight(bars, extra_cost=0.0):
@@ -291,6 +318,17 @@ def main():
     if "QQQ" in data and "IWM" in data:
         under.append(dict(strategy="relative momentum, 1 bp cost", symbol="QQQ/IWM", params="stronger vs weaker from 10:00",
                           **by_period(at_cost(0.0001, relative_momentum, data["QQQ"], data["IWM"]), dev_end, val_end)))
+    # Fourth batch, declared 30 December 2026 before running. Why SPY may differ from QQQ: heavy same-day
+    # option trading in the S&P 500 means dealers often hedge against moves in calm markets (pulling price
+    # back) and with them in volatile markets (pushing it on). So split by volatility regime.
+    for sym in ("SPY", "QQQ"):
+        if sym in data:
+            b = data[sym]
+            for label, fn in (("momentum, volatile days only", lambda x: noise_band(x, regime="high")),
+                              ("fade, calm days only", lambda x: noise_band(x, regime="low", fade=True)),
+                              ("regime switch: momentum when volatile, fade when calm", regime_switch)):
+                under.append(dict(strategy="noise band by regime, 1 bp cost", symbol=sym, params=label,
+                                  **by_period(at_cost(0.0001, fn, b), dev_end, val_end)))
     for sym in EXTRA_MARKETS:   # the passing noise band rules, unchanged, on other markets
         f = Path(a.data) / f"{sym}.csv"
         if f.exists():
