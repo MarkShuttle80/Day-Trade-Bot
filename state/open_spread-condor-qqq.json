@@ -1,1 +1,0 @@
-{"bot": "spread-condor-qqq", "symbol": "QQQ", "side": "condor", "strike": 673, "contracts": 1, "entry_time": "10:00:05", "option": null, "legs": [{"symbol": "QQQ261230P00673000", "action": "sell"}, {"symbol": "QQQ261230P00671000", "action": "buy"}, {"symbol": "QQQ261230C00681000", "action": "sell"}, {"symbol": "QQQ261230C00683000", "action": "buy"}], "option_entry": 0.24}

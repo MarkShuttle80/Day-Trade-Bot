@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:00:06Z",
+ "updated": "2026-12-30T15:07:44Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -96,7 +96,7 @@
    "department": "options",
    "elf": "Feather",
    "sessions": 0,
-   "trades": 0,
+   "trades": 1,
    "wins": 0,
    "net_usd": 0.0,
    "pot_usd": 3900.0,
@@ -136,7 +136,7 @@
   }
  },
  "elf_of_day": {
-  "date": null,
+  "date": "2026-12-30",
   "star": null,
   "tally": {}
  },
@@ -151,34 +151,6 @@
    "option": "IWM261230P00265000",
    "legs": null,
    "option_entry": 0.31
-  },
-  {
-   "bot": "spread-condor-qqq",
-   "symbol": "QQQ",
-   "side": "condor",
-   "strike": 673,
-   "contracts": 1,
-   "entry_time": "10:00:05",
-   "option": null,
-   "legs": [
-    {
-     "symbol": "QQQ261230P00673000",
-     "action": "sell"
-    },
-    {
-     "symbol": "QQQ261230P00671000",
-     "action": "buy"
-    },
-    {
-     "symbol": "QQQ261230C00681000",
-     "action": "sell"
-    },
-    {
-     "symbol": "QQQ261230C00683000",
-     "action": "buy"
-    }
-   ],
-   "option_entry": 0.24
   }
  ],
  "daily": [
@@ -199,7 +171,18 @@
    "notes": "credit -0.04 too small"
   }
  ],
- "trades": [],
+ "trades": [
+  {
+   "date": "2026-12-30",
+   "symbol": "QQQ",
+   "side": "condor",
+   "strike": "673",
+   "entry": "10:00:05",
+   "exit": "10:07:10",
+   "reason": "target",
+   "pnl": -11.0
+  }
+ ],
  "research": {
   "attempts": 145,
   "passed": 1,
