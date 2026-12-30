@@ -5,6 +5,7 @@
 
 Statuses in bots/registry.json:
   research       not trading; being tested by the research bot
+  ready          built and tested, waiting for its release condition; the master bot moves it to paper
   plumbing_test  trades on paper for max_sessions only, to prove the connection
   paper          trades on paper; passed the backtest gate
   paused         stopped by the master bot or by hand
@@ -60,7 +61,8 @@ def assess(bot: dict, risk: dict, start_pot: float) -> dict:
         elif bot["status"] == "plumbing_test" and len(rows) >= bot.get("max_sessions", 5):
             stop = f"plumbing test complete after {len(rows)} sessions"
     info["allowed"] = bot["status"] in TRADING and stop is None
-    info["reason"] = stop or ("cleared to trade on paper" if info["allowed"] else f"status is {bot['status']}")
+    waiting = "built, waiting for the first bot to prove the order code" if bot["status"] == "ready" else f"status is {bot['status']}"
+    info["reason"] = stop or ("cleared to trade on paper" if info["allowed"] else waiting)
     info["pause"] = stop is not None and bot["status"] in TRADING and stop != "STOP file present"
     return info
 
@@ -74,12 +76,20 @@ def main():
 
     reg = json.loads(REGISTRY.read_text())
     start_pot = Config().pot_usd
+    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    changed = False
+    # Release bots that were built and are waiting for another bot to prove the machinery.
+    for b in reg["bots"]:
+        rel = b.get("release_after")
+        if b["status"] == "ready" and rel:
+            ref = daily_rows(rel["bot"])
+            if len(ref) >= rel["sessions"] and sum(int(r["trades"]) for r in ref) >= rel["trades"]:
+                b["status"], b["released_at"] = "paper", now
+                changed = True
     results = [assess(b, reg["risk"], start_pot) for b in reg["bots"]]
     STATE.mkdir(exist_ok=True)
-    now = datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
 
     # The master bot pauses a bot itself when a rule trips. Only a person can un-pause it.
-    changed = False
     for b, r in zip(reg["bots"], results):
         if r["pause"]:
             b["status"], b["paused_reason"], b["paused_at"] = "paused", r["reason"], now

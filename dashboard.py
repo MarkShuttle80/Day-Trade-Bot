@@ -62,7 +62,7 @@ def main():
         updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
         bots=bots,
-        open_position=jload("state/open.json", None),
+        open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],
         trades=[dict(date=r["date"], symbol=r["symbol"], side=r["side"], strike=r["strike"],

@@ -17,3 +17,9 @@ These rules bind every bot and every person changing this repo.
    from fewer than 40 trades.
 8. **Promotion to live** needs 60 or more paper trading days, net profit after costs in line with the
    back-test, and Mark's written decision.
+9. **Forward tests.** An idea that needs real option quotes may trade on paper without a back-test pass,
+   because modelled prices would decide the answer. At most three forward tests run at once. Each is
+   declared in advance with its reason, counts as one research attempt, and has a capped loss per trade.
+10. **New markets and new bots** are allowed when rule 3 is met and the instrument trades on the Alpaca
+    paper account with tight spreads. Each new market starts at status `research`.
+

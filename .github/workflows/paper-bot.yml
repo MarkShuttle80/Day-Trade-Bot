@@ -36,9 +36,21 @@ jobs:
       - name: Master bot decides who may trade
         id: master
         run: python master.py --pre
-      - name: Run one paper session
-        if: contains(steps.master.outputs.allowed, 'orb-0dte')
-        run: python paper_bot.py
+      - name: Run the cleared bots side by side
+        if: steps.master.outputs.allowed != ''
+        run: |
+          pids=""
+          for b in $(echo "${{ steps.master.outputs.allowed }}" | tr ',' ' '); do
+            case "$b" in
+              orb-0dte) python paper_bot.py & ;;
+              spread-*) python spread_bot.py --bot "$b" & ;;
+              *) echo "no runner for $b"; continue ;;
+            esac
+            pids="$pids $!"
+          done
+          fail=0
+          for p in $pids; do wait "$p" || fail=1; done
+          exit $fail
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten
@@ -50,7 +62,7 @@ jobs:
         run: python journal.py
       - name: Refresh the factory dashboard
         if: always()
-        run: rm -f state/open.json && python dashboard.py
+        run: rm -f state/open_*.json && python dashboard.py
       - name: Save the logs
         if: always()
         run: |

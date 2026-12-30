@@ -117,14 +117,15 @@ function elf(x,y,tunic,i){
 
 function stationState(s,d){
   // returns {light, l1, l2, body}
-  const bot=d.bots[0]||{}, r=d.research, t=d.trades, wins=d.bots.reduce((a,b)=>a+b.wins,0), n=d.bots.reduce((a,b)=>a+b.trades,0);
+  const r=d.research, t=d.trades, wins=d.bots.reduce((a,b)=>a+b.wins,0), n=d.bots.reduce((a,b)=>a+b.trades,0);
   const cleared=d.bots.filter(b=>b.allowed).length, paused=d.bots.filter(b=>b.status==='paused').length;
   switch(s.id){
    case 'master':return{light:paused?C.orange:C.teal,l1:`${d.bots.length} bot${d.bots.length===1?'':'s'} on the books`,l2:paused?`${paused} paused`:(cleared?`${cleared} cleared today`:'awaiting next bell'),
      body:d.bots.map(b=>`<p><b>${esc(b.id)}</b> <span class="pill ${b.status==='paused'?'warn':b.status==='paper'?'':'wait'}">${esc(b.status.replace('_',' '))}</span><br>${esc(b.decision||b.note)}</p>`).join('')+`<p>Safety limits: pause at ${Math.round((d.risk.max_pot_drawdown||0)*100)}% drawdown or ${d.risk.max_losing_days_in_row} losing days in a row.</p>`};
-   case 'trader':{const o=d.open_position,last=t[t.length-1];
-     return{light:o?C.yellow:(bot.status==='paused'||bot.status==='retired'?C.orange:C.teal),l1:o?`holding ${o.symbol} ${o.side}`:(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),l2:o?`in since ${String(o.entry_time).slice(0,5)}`:(last?usd(last.pnl,1):esc((bot.status||'').replace('_',' '))),
-     body:`<p><b>${esc(bot.name||'')}</b></p><p>${esc(bot.note||'')}</p><p>Sessions ${bot.sessions||0}, trades ${bot.trades||0}, net ${usd(bot.net_usd||0,1)}.</p>`+(o?`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`:'')};}
+   case 'trader':{const open=d.open_positions||[],last=t[t.length-1],tb=d.bots.filter(b=>['paper','plumbing_test'].includes(b.status)),ready=d.bots.filter(b=>b.status==='ready').length;
+     return{light:open.length?C.yellow:(tb.length?C.teal:C.orange),l1:open.length?(open.length===1?`holding ${open[0].symbol} ${open[0].side}`:`${open.length} trades open`):(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),
+     l2:open.length?`in since ${String(open[0].entry_time).slice(0,5)}`:(last?usd(last.pnl,1):`${tb.length} trading, ${ready} waiting`),
+     body:`<p>The Trader runs every trading bot the Foreman has cleared. Each has its own pot.</p>`+d.bots.map(b=>`<p><b>${esc(b.name)}</b> <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
    case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed`,
      body:`<p><b>${r.attempts}</b> strategy variants tested so far. <b>${r.passed}</b> passed.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
    case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;
@@ -188,10 +189,10 @@ function drawScene(d){
 function render(d){
   if(!d)return;
   drawScene(d);
-  const pot=d.bots.reduce((a,b)=>a+b.pot_usd,0)||d.pot_start_usd, net=d.bots.reduce((a,b)=>a+b.net_usd,0);
+  const live=d.bots.filter(b=>!['ready','research'].includes(b.status)), pot=live.reduce((a,b)=>a+b.pot_usd,0)||d.pot_start_usd, net=d.bots.reduce((a,b)=>a+b.net_usd,0);
   const n=d.bots.reduce((a,b)=>a+b.trades,0), wins=d.bots.reduce((a,b)=>a+b.wins,0), sessions=Math.max(0,...d.bots.map(b=>b.sessions));
   document.getElementById('kpis').innerHTML=[
-    ['Paper pot',usd(pot),''],['Made or lost',usd(net,1),net>0?'up':net<0?'down':''],['Sessions',sessions,''],['Trades',n,''],['Win rate',n?Math.round(wins/n*100)+'%':'n/a','']
+    ['Paper pot, bots in play',usd(pot),''],['Made or lost',usd(net,1),net>0?'up':net<0?'down':''],['Sessions',sessions,''],['Trades',n,''],['Win rate',n?Math.round(wins/n*100)+'%':'n/a','']
   ].map(([k,v,c])=>`<div class="kpi"><b class="${c}">${v}</b><span>${k}</span></div>`).join('');
   const st=STATIONS.find(s=>s.id===SEL), state=stationState(st,d);
   document.getElementById('detail').innerHTML=`<h2>${st.name} the elf · ${st.role}</h2><p>${st.what}</p><p><span class="pill" style="background:${state.light}">${esc(state.l1)}</span></p>${state.body}`;
@@ -203,7 +204,7 @@ function render(d){
   else{const lo=Math.min(...pts),hi=Math.max(...pts),W=600,H=120,sp=(hi-lo)||1;
     const path=pts.map((p,i)=>`${i?'L':'M'}${(i/(pts.length-1)*W).toFixed(1)},${(H-8-(p-lo)/sp*(H-16)).toFixed(1)}`).join(' ');
     const base=(H-8-(d.pot_start_usd-lo)/sp*(H-16)).toFixed(1);
-    document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="${pts[pts.length-1]>=d.pot_start_usd?C.teal:C.orange}" stroke-width="3" stroke-linejoin="round"/></svg><p>Started at ${usd(d.pot_start_usd)}. Now ${usd(pts[pts.length-1])}. Dashed line is the start.</p>`}
+    document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="${pts[pts.length-1]>=d.pot_start_usd?C.teal:C.orange}" stroke-width="3" stroke-linejoin="round"/></svg><p>One bot's pot after each session, from a start of ${usd(d.pot_start_usd)}. Dashed line is the start.</p>`}
   document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Date</th><th>Trade</th><th>Exit</th><th>Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.symbol)} ${esc(t.side)} ${esc(t.strike)}</td><td>${esc(t.reason)}</td><td class="${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No trades yet.</p>';
   document.getElementById('research').innerHTML='<table><tr><th>Idea</th><th>Verdict</th></tr>'+d.research.log.slice().reverse().map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>';
   const u=new Date(d.updated);

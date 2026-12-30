@@ -1,7 +1,8 @@
 {
   "risk": {
-    "max_pot_drawdown": 0.20,
-    "max_losing_days_in_row": 5
+    "max_pot_drawdown": 0.2,
+    "max_losing_days_in_row": 5,
+    "max_forward_tests": 3
   },
   "bots": [
     {
@@ -11,6 +12,42 @@
       "max_sessions": 5,
       "evidence": "results/summary.txt",
       "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection."
+    },
+    {
+      "id": "spread-put-spy",
+      "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
+      "status": "ready",
+      "release_after": {
+        "bot": "orb-0dte",
+        "sessions": 3,
+        "trades": 1
+      },
+      "evidence": "forward test, declared 30 December 2026",
+      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
+    },
+    {
+      "id": "spread-condor-qqq",
+      "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
+      "status": "ready",
+      "release_after": {
+        "bot": "orb-0dte",
+        "sessions": 3,
+        "trades": 1
+      },
+      "evidence": "forward test, declared 30 December 2026",
+      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
+    },
+    {
+      "id": "spread-trend-iwm",
+      "name": "Sell the same-day spread behind an opening range breakout on IWM",
+      "status": "ready",
+      "release_after": {
+        "bot": "orb-0dte",
+        "sessions": 3,
+        "trades": 1
+      },
+      "evidence": "forward test, declared 30 December 2026",
+      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
     }
   ]
 }

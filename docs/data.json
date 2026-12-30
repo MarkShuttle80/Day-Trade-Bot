@@ -1,10 +1,11 @@
 {
- "updated": "2026-12-30T09:59:11Z",
+ "updated": "2026-12-30T10:33:00Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
   "max_pot_drawdown": 0.2,
-  "max_losing_days_in_row": 5
+  "max_losing_days_in_row": 5,
+  "max_forward_tests": 3
  },
  "bots": [
   {
@@ -20,18 +21,59 @@
    "drawdown": 0.0,
    "decision": "",
    "allowed": false
+  },
+  {
+   "id": "spread-put-spy",
+   "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
+   "status": "ready",
+   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  },
+  {
+   "id": "spread-condor-qqq",
+   "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
+   "status": "ready",
+   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  },
+  {
+   "id": "spread-trend-iwm",
+   "name": "Sell the same-day spread behind an opening range breakout on IWM",
+   "status": "ready",
+   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
   }
  ],
- "open_position": null,
+ "open_positions": [],
  "daily": [],
  "trades": [],
  "research": {
-  "attempts": 88,
+  "attempts": 91,
   "passed": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
   "queue": [
-   "Selling defined-risk option spreads (for example put credit spreads on SPY)",
    "Stocks in play using the pre-market screener in `isa-price-feed`",
    "Breakout with a market filter (trade only when SPY is on the same side of its session VWAP"
   ],
@@ -77,6 +119,13 @@
     "variants": "6",
     "result": "SPY -1.4 bps develop, 0.0 validate; QQQ -0.8 / +2.7; IWM +0.2 / -2.0. Worse with CFD financing. No t above 0.5. Prices not adjusted for dividends (about 0.5 bps a night on SPY)",
     "decision": "No edge after costs"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Option selling, three forward tests: SPY put spread, QQQ iron condor, IWM breakout-side spread",
+    "variants": "3",
+    "result": "Built and replay-tested. Held until the first bot has three sessions with a real fill",
+    "decision": "In progress"
    }
   ]
  },

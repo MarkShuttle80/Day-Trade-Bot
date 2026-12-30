@@ -158,6 +158,47 @@ class AlpacaBroker:
             filled += got
         return filled, px
 
+    def _mleg(self, legs, qty: int, limit_price: float, opening: bool, wait: int):
+        """One multi-leg order. Alpaca's convention: a negative limit is a credit, a positive one a debit."""
+        from alpaca.trading.enums import OrderClass, OrderSide, OrderStatus, PositionIntent, TimeInForce
+        from alpaca.trading.requests import LimitOrderRequest, OptionLegRequest
+        reqs = []
+        for leg in legs:
+            sell = (leg["action"] == "sell") == opening  # closing reverses every leg
+            intent = (PositionIntent.SELL_TO_OPEN if sell else PositionIntent.BUY_TO_OPEN) if opening else \
+                     (PositionIntent.SELL_TO_CLOSE if sell else PositionIntent.BUY_TO_CLOSE)
+            reqs.append(OptionLegRequest(symbol=leg["symbol"], ratio_qty=1,
+                                         side=OrderSide.SELL if sell else OrderSide.BUY, position_intent=intent))
+        order = self.trading.submit_order(LimitOrderRequest(
+            qty=qty, order_class=OrderClass.MLEG, time_in_force=TimeInForce.DAY,
+            limit_price=round(limit_price, 2), legs=reqs))
+        order = self._wait(order.id, wait)
+        if order.status != OrderStatus.FILLED:
+            try:
+                self.trading.cancel_order_by_id(order.id)
+            except Exception:
+                pass
+            order = self._wait(order.id, 5)
+        return int(float(order.filled_qty or 0)), abs(float(order.filled_avg_price or 0))
+
+    def open_spread(self, legs, qty: int, credit: float):
+        return self._mleg(legs, qty, -abs(credit), True, 45)
+
+    def close_spread(self, legs, qty: int, debit: float, max_debit: float):
+        """Close as one package. If that fails, pay up; if that fails, close everything this account holds."""
+        for limit in (debit, max_debit):
+            try:
+                filled, px = self._mleg(legs, qty, abs(limit), False, 30)
+                if filled >= qty:
+                    return filled, px
+            except Exception as e:
+                print(f"spread close attempt failed: {str(e)[:120]}", flush=True)
+        self.close_all()
+        return qty, max_debit  # assume the worst price so results are never flattered
+
+    def close_all(self):
+        self.trading.close_all_positions(cancel_orders=True)
+
     def option_positions(self):
         out = []
         for p in self.trading.get_all_positions():
@@ -196,27 +237,33 @@ def to_supabase(table: str, row: dict):
         print(f"Supabase {table}: {e}", flush=True)
 
 
-def publish(pos=None):
+def publish(pos=None, bot: str = None):
     """Refresh the factory dashboard. During a GitHub run it also pushes, so the page updates mid-session."""
+    bot = bot or BOT_ID
     try:
+        import fcntl
         import json
         import subprocess
         Path("state").mkdir(exist_ok=True)
-        open_file = Path("state/open.json")
+        open_file = Path(f"state/open_{bot}.json")
         if pos:
-            open_file.write_text(json.dumps(dict(symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
-                                                 strike=pos["strike"], contracts=pos["contracts"],
-                                                 entry_time=pos["entry_time"], option_entry=pos["entry_px"])))
+            side = pos.get("label") or ("call" if pos.get("direction") == 1 else "put")
+            open_file.write_text(json.dumps(dict(bot=bot, symbol=pos["symbol"], side=side, strike=pos["strike"],
+                                                 contracts=pos["contracts"], entry_time=pos["entry_time"],
+                                                 option=pos.get("option"), legs=pos.get("legs"),
+                                                 option_entry=pos["entry_px"])))
         elif open_file.exists():
             open_file.unlink()
-        subprocess.run(["python", "dashboard.py"], check=False, capture_output=True, timeout=60)
-        if os.environ.get("GITHUB_ACTIONS"):
-            for cmd in (["git", "config", "user.name", "day-trade-bot"],
-                        ["git", "config", "user.email", "actions@users.noreply.github.com"],
-                        ["git", "add", "-A", "logs", "state", "docs"],
-                        ["git", "commit", "-q", "-m", "Live update"],
-                        ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
-                subprocess.run(cmd, check=False, capture_output=True, timeout=60)
+        with open("/tmp/daybot.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            subprocess.run(["python", "dashboard.py"], check=False, capture_output=True, timeout=60)
+            if os.environ.get("GITHUB_ACTIONS"):
+                for cmd in (["git", "config", "user.name", "day-trade-bot"],
+                            ["git", "config", "user.email", "actions@users.noreply.github.com"],
+                            ["git", "add", "-A", "logs", "state", "docs"],
+                            ["git", "commit", "-q", "-m", "Live update"],
+                            ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
+                    subprocess.run(cmd, check=False, capture_output=True, timeout=60)
     except Exception as e:  # the dashboard must never stop the bot
         print(f"dashboard update skipped: {e}", flush=True)
 
@@ -225,9 +272,15 @@ def _rows(path: Path):
     return list(csv.DictReader(path.open())) if path.exists() else []
 
 
-def current_pot(cfg: Config) -> float:
-    rows = _rows(TRADES)
+def current_pot(cfg: Config, bot: str = None) -> float:
+    bot = bot or BOT_ID
+    rows = [r for r in _rows(TRADES) if r.get("bot", "orb-0dte") == bot]
     return float(rows[-1]["pot_usd"]) if rows else cfg.pot_usd
+
+
+def ran_today(today: str, bot: str = None) -> bool:
+    bot = bot or BOT_ID
+    return any(r["date"] == today and r.get("bot", "orb-0dte") == bot for r in _rows(DAILY))
 
 
 def commission(cfg: Config, contracts: int) -> float:
@@ -274,9 +327,15 @@ def close_position(broker, cfg, pos, reason, pot, underlying_px=None):
 
 
 def adopt(broker, cfg):
-    """Pick up a position left open by an earlier run (crash or restart)."""
-    held = broker.option_positions()
+    """Pick up this bot's own position if an earlier run left it open (crash or restart)."""
+    import json
+    f = Path(f"state/open_{BOT_ID}.json")
+    if not f.exists():
+        return None
+    mine = json.loads(f.read_text()).get("option")
+    held = [h for h in broker.option_positions() if h[0] == mine]
     if not held:
+        f.unlink()
         return None
     symbol, qty, entry_px = held[0]
     sym, call, strike = parse_occ(symbol)
@@ -294,7 +353,7 @@ def adopt(broker, cfg):
 def run(broker, cfg: Config) -> str:
     t = broker.now()
     today = str(t.date())
-    if any(r["date"] == today for r in _rows(DAILY)):
+    if ran_today(today):
         return "already ran today"
     if STOP_FILE.exists():
         return "STOP file present, not trading"
@@ -398,11 +457,13 @@ def run(broker, cfg: Config) -> str:
 
 
 def flatten(broker):
-    """Safety net: close anything still open. Runs after every session, even a failed one."""
-    for symbol, qty, _ in broker.option_positions():
-        bid, _ = broker.quote(symbol)
-        filled, px = broker.sell(symbol, qty, bid if ok(bid) else 0.01)
-        print(f"FLATTEN {symbol}: sold {filled} of {qty} at {px}. Not in the trade log; check it.", flush=True)
+    """Safety net: close anything still open, long or short. Runs after every session, even a failed one."""
+    held = broker.option_positions()
+    if held:
+        print("FLATTEN: closing " + ", ".join(f"{s} x{q}" for s, q, _ in held) + ". Not in the trade log; check it.", flush=True)
+        broker.close_all()
+    for f in Path("state").glob("open_*.json"):
+        f.unlink()
 
 
 if __name__ == "__main__":
