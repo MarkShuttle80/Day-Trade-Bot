@@ -8,5 +8,17 @@
   "first_day": "2025-12-29",
   "last_day": "2026-12-29",
   "passed": true
+ },
+ "noise band 2bp TSLA": {
+  "n": 252,
+  "mean_bps": 3.46,
+  "win": 0.242,
+  "t": 0.54,
+  "total_pct": 8.7,
+  "first_day": "2025-12-29",
+  "last_day": "2026-12-29",
+  "combined_t": 2.63,
+  "combined_days": 1243,
+  "passed": false
  }
 }
