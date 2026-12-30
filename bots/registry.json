@@ -24,6 +24,15 @@
       "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. Paper sessions are its fresh test."
     },
     {
+      "id": "noise-tsla",
+      "name": "Noise band momentum on TSLA shares",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Volt",
+      "evidence": "results/research.md and results/lockbox.json",
+      "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test."
+    },
+    {
       "id": "orb-0dte",
       "name": "Opening range breakout, same-day calls and puts",
       "status": "plumbing_test",

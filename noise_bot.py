@@ -32,6 +32,9 @@ from engine import Config
 
 VARIANTS = {
     "noise-qqq": dict(symbol="QQQ", kind="noise", lookback=14),
+    # Trial, not a pass: positive in all three periods including the lock-box, but the combined
+    # t-statistic is 2.63 against the 3 that rule 12 requires. Tested at a 2 bp cost.
+    "noise-tsla": dict(symbol="TSLA", kind="noise", lookback=14, cost_bps=2.0),
     # Trial, not a pass: late-day momentum missed the bar (t 2.43 against 2.5). If QQQ is more than 1%
     # up or down on the day by 15:00, follow it to the close. One decision a day.
     "late-qqq": dict(symbol="QQQ", kind="late", threshold=0.01),
@@ -110,7 +113,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         nonlocal pot
         if st["pos"] != 0:
             px = broker.trade_shares(sym, -st["pos"] * st["shares"])
-            cost = COST_BPS / 1e4 * st["entry_px"] * st["shares"]
+            cost = v.get("cost_bps", COST_BPS) / 1e4 * st["entry_px"] * st["shares"]
             pnl = st["pos"] * (px - st["entry_px"]) * st["shares"] - cost
             pot += pnl
             st["day_pnl"] += pnl
