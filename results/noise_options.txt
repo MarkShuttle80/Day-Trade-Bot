@@ -1,0 +1,7 @@
+{"signal_trades": 376, "days": 266, "develop_to": "2025-07-03", "first": "2024-02-05", "last": "2025-12-19", "api_calls": 376, "errors": []}
+spread 0DTE base debit 126.0 all {'n': 260, 'win': 0.323, 'avg_usd': -8.81, 'total_usd': -2290.0, 't': -1.12, 'worst_usd': -260.0, 'max_drawdown_usd': 3119.0} | dev -3.61 -0.4 | val -24.08 | pass False
+spread 0DTE stress debit 126.0 all {'n': 260, 'win': 0.304, 'avg_usd': -14.18, 'total_usd': -3688.0, 't': -1.8, 'worst_usd': -272.0, 'max_drawdown_usd': 3883.0} | dev -8.96 -0.98 | val -29.53 | pass False
+single 0DTE base debit 157.0 all {'n': 260, 'win': 0.312, 'avg_usd': 4.11, 'total_usd': 1069.0, 't': 0.23, 'worst_usd': -349.0, 'max_drawdown_usd': 3364.0} | dev 13.18 0.59 | val -22.55 | pass False
+single 0DTE stress debit 157.0 all {'n': 260, 'win': 0.304, 'avg_usd': 1.41, 'total_usd': 367.0, 't': 0.08, 'worst_usd': -351.0, 'max_drawdown_usd': 3520.0} | dev 10.5 0.47 | val -25.3 | pass False
+spread 1DTE base debit 179.0 all {'n': 263, 'win': 0.357, 'avg_usd': -9.11, 'total_usd': -2397.0, 't': -1.89, 'worst_usd': -166.0, 'max_drawdown_usd': 2312.0} | dev -6.95 -1.28 | val -15.58 | pass False
+spread 1DTE stress debit 179.0 all {'n': 263, 'win': 0.342, 'avg_usd': -14.74, 'total_usd': -3877.0, 't': -3.03, 'worst_usd': -178.0, 'max_drawdown_usd': 3770.0} | dev -12.51 -2.28 | val -21.39 | pass False
