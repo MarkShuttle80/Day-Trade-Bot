@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:24:02Z",
+ "updated": "2026-12-30T14:55:31Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -21,8 +21,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "late-qqq",
@@ -37,8 +37,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "noise-tsla",
@@ -53,8 +53,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "orb-0dte",
@@ -69,8 +69,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "spread-put-spy",
@@ -85,8 +85,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "spread-condor-qqq",
@@ -101,8 +101,8 @@
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   },
   {
    "id": "spread-trend-iwm",
@@ -111,14 +111,14 @@
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
    "elf": "Rusty",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
-   "decision": "",
-   "allowed": false
+   "decision": "cleared to trade on paper",
+   "allowed": true
   }
  ],
  "departments": {
@@ -140,8 +140,29 @@
   "star": null,
   "tally": {}
  },
- "open_positions": [],
- "daily": [],
+ "open_positions": [
+  {
+   "bot": "orb-0dte",
+   "symbol": "IWM",
+   "side": "put",
+   "strike": 265.0,
+   "contracts": 5,
+   "entry_time": "09:55:12",
+   "option": "IWM261230P00265000",
+   "legs": null,
+   "option_entry": 0.31
+  }
+ ],
+ "daily": [
+  {
+   "date": "2026-12-30",
+   "bot": "spread-trend-iwm",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
+   "notes": "credit 0.03 too small"
+  }
+ ],
  "trades": [],
  "research": {
   "attempts": 145,
