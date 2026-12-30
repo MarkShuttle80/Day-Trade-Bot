@@ -42,12 +42,14 @@ jobs:
       - name: Run the cleared bots side by side
         if: steps.master.outputs.allowed != ''
         run: |
+          mkdir -p logs/sessions
+          LOG="logs/sessions/$(date -u +%F).log"
           pids=""
           for b in $(echo "${{ steps.master.outputs.allowed }}" | tr ',' ' '); do
             case "$b" in
-              orb-0dte) python paper_bot.py & ;;
-              spread-*) python spread_bot.py --bot "$b" & ;;
-              noise-*|late-*) python noise_bot.py --bot "$b" --until 15:10 & ;;
+              orb-0dte) python -u paper_bot.py 2>&1 | tee -a "$LOG" & ;;
+              spread-*) python -u spread_bot.py --bot "$b" 2>&1 | tee -a "$LOG" & ;;
+              noise-*|late-*) python -u noise_bot.py --bot "$b" --until 15:10 2>&1 | tee -a "$LOG" & ;;
               *) echo "no runner for $b"; continue ;;
             esac
             pids="$pids $!"
@@ -110,7 +112,8 @@ jobs:
           for f in state/noise_*.json; do
             [ -f "$f" ] || continue
             b=$(basename "$f" .json)
-            python noise_bot.py --bot "${b#noise_}" --resume
+            mkdir -p logs/sessions
+            python -u noise_bot.py --bot "${b#noise_}" --resume 2>&1 | tee -a "logs/sessions/$(date -u +%F).log"
           done
       - name: Close anything still open
         if: always()

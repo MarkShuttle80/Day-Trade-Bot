@@ -1,0 +1,32 @@
+# Day-Trade-Bot: working rules for any Claude session
+
+Paper trading only. Nothing in this repo may trade real money. Research, not financial advice.
+Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamation marks.
+
+## Read first
+- `research/RULES.md` binds every change. Do not edit it, `master.py`, the risk limits in
+  `bots/registry.json`, the workflow safety steps (flatten, master bot, alerts) or any secret.
+- `research/log.md` lists every idea tested and the attempt count. Log every new test, pass or fail,
+  and declare its variants in the log BEFORE running it.
+- `research/queue.md` and `research/plan.md` hold what is next.
+- `bots/registry.json` holds every bot, its department, elf name and status.
+
+## How things run
+- Trading bots: `paper_bot.py` (breakout options), `spread_bot.py` (option selling), `noise_bot.py`
+  (noise band and late-day momentum on shares). The master bot clears them daily.
+- Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
+  a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
+  `sip-request`, `fall-request`, `lockbox-request`, `autopilot-request`, `session-request`. Then `git pull`
+  until the results appear under `results/`.
+- Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
+  data allowance with the live bots.
+- Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
+  `python tests/test_spreads.py`, `python tests/test_noise.py`.
+- After changing logs, state or the registry, run `python dashboard.py` so the workshop page is current.
+
+## Standards
+- Every idea needs an economic reason. Develop, validate, then one lock-box opening. After 100 attempts
+  rule 12 applies: t above 2.5 in develop, positive validate, positive lock-box and combined t above 3.
+- A near miss may run as a clearly labelled trial (rule 14). A trial is not a pass.
+- Never tune a failed strategy's rules until it passes. Never set a status of live.
+- Report fails plainly. A fail is the expected result.
