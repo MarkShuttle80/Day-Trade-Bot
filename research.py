@@ -40,6 +40,16 @@ def by_period(df: pd.DataFrame, dev_end, val_end) -> dict:
                 val=stats(df.loc[(df.date >= dev_end) & (df.date < val_end), "ret"]))
 
 
+def at_cost(cost, fn, *args):
+    """Run a strategy with a different round-trip cost, for instruments cheaper than the 3 bps default."""
+    global COST
+    keep, COST = COST, cost
+    try:
+        return fn(*args)
+    finally:
+        COST = keep
+
+
 # ---------------------------------------------------------------- strategies (underlying)
 
 def orb(sym, bars, cfg):
@@ -192,6 +202,12 @@ def main():
                               **by_period(overnight(bars, extra), dev_end, val_end)))
         under.append(dict(strategy="noise band", symbol=sym, params="14-day band, half-hourly",
                           **by_period(noise_band(bars), dev_end, val_end)))
+        # Low-cost case, declared 30 December 2026: about 1 bp round trip, which index futures or
+        # commission-free ETF shares can deliver. Same rules, cheaper instrument.
+        under.append(dict(strategy="noise band, 1 bp cost", symbol=sym, params="14-day band, half-hourly",
+                          **by_period(at_cost(0.0001, noise_band, bars), dev_end, val_end)))
+        under.append(dict(strategy="breakout, 1 bp cost", symbol=sym, params="range 15m, target 2.0R, hold to 15:15",
+                          **by_period(at_cost(0.0001, orb, sym, bars, cfg), dev_end, val_end)))
 
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):
