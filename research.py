@@ -48,6 +48,24 @@ def orb(sym, bars, cfg):
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
+def orb_filtered(sym, bars, cfg, spy_side):
+    """Breakout taken only when SPY is on the same side of its own session VWAP at the signal bar."""
+    rows = []
+    for c in candidate_trades(sym, bars, cfg):
+        side = spy_side.get(c["entry_ts"] - pd.Timedelta(minutes=5))
+        if side == c["direction"]:
+            rows.append((c["date"], c["direction"] * (c["exit_px"] / c["entry"] - 1) - COST))
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def vwap_side(bars):
+    """+1 where the bar closed above the session VWAP, -1 below."""
+    typical = (bars["high"] + bars["low"] + bars["close"]) / 3
+    day = bars.index.date
+    vwap = (typical * bars["volume"]).groupby(day).cumsum() / bars["volume"].groupby(day).cumsum()
+    return np.sign(bars["close"] - vwap).to_dict()
+
+
 def last_half_hour(bars, threshold=0.0):
     """Published 'intraday momentum': the move from yesterday's close to 10:00 predicts
     the direction of the last half hour. Enter 15:30, exit at the close."""
@@ -152,7 +170,13 @@ def main():
     data = {s: b[b.index.date < val_end] for s, b in data.items()}  # lock-box never loaded
 
     under, opts = [], []
+    spy_side = vwap_side(data["SPY"]) if "SPY" in data else {}
     for sym, bars in data.items():
+        if sym != "SPY" and spy_side:  # SPY's own signal already uses its VWAP, so the filter adds nothing there
+            for orm in (15, 30):
+                c = replace(cfg, or_minutes=orm)
+                under.append(dict(strategy="breakout + SPY filter", symbol=sym, params=f"range {orm}m, target 2.0R",
+                                  **by_period(orb_filtered(sym, bars, c, spy_side), dev_end, val_end)))
         for orm in (15, 30):
             for tr in (1.5, 2.0, 3.0):
                 for hold in (None, 60, 90):
