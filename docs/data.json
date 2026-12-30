@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:07:44Z",
+ "updated": "2026-12-30T15:52:43Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -184,7 +184,7 @@
   }
  ],
  "research": {
-  "attempts": 145,
+  "attempts": 148,
   "passed": 1,
   "trials": 2,
   "candidates": 0,
@@ -194,13 +194,6 @@
    "Stocks in play using the pre-market screener in `isa-price-feed`"
   ],
   "log": [
-   {
-    "date": "30 Dec 2026",
-    "idea": "LOCK-BOX opened once: noise band momentum on QQQ at 1 bp cost",
-    "variants": "0",
-    "result": "+4.3 bps a day after costs (t 1.29), +10.8% over the year, no leverage",
-    "decision": "PASSED. Trading on paper as noise-qqq. Independent audit of the test code still to do before any real money"
-   },
    {
     "date": "30 Dec 2026",
     "idea": "Third batch, declared before running, all at 1 bp cost: gap follow (3), late-day momentum (3), QQQ against IWM relative momentum (1), noise band unchanged on Dow, gold, long Treasuries and financials (4)",
@@ -249,6 +242,13 @@
     "variants": "0",
     "result": "+3.5 bps a day after costs, +8.7% over the year. Combined t across all 1,243 days: 2.63",
     "decision": "FAILED rule 12, which needs a combined t above 3. Positive in all three periods, so it trades on paper as a trial (noise-tsla)"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Calls and puts on Nimble's signal, declared first: express each noise band trade on QQQ as (a) a same-day USD 5 debit spread, (b) a single same-day at-the-money option, (c) the same spread expiring next day. Calls for long, puts for short",
+    "variants": "3",
+    "result": "Per contract a day: same-day spread -USD 8.81 (t -1.1); single option +USD 4.11 (t 0.2, develop +13, validate -23); next-day spread -USD 9.11 (t -1.9)",
+    "decision": "All fail. The share edge of about 5 bps a day is worth roughly USD 17 a contract, which time decay and spreads more than use up"
    }
   ]
  },
