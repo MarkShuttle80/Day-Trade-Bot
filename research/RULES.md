@@ -9,7 +9,10 @@ These rules bind every bot and every person changing this repo.
    side of the trade and why they keep paying.
 4. **Data split.** 60% develop, 20% validate, 20% lock-box. The lock-box is opened once, for a
    system that has already passed on develop and validate. A system that fails the lock-box is retired.
-5. **Every attempt is logged** in `research/log.md`, pass or fail. At most three new ideas a week.
+5. **Every attempt is logged** in `research/log.md`, pass or fail, with its variants declared before it
+   runs. During the testing phase there is no cap on the number of new ideas (Mark's decision,
+   30 December 2026; the earlier limit was three a week). The protection against lucky passes is rule 12
+   and the single lock-box opening, not the pace. The cap is reviewed before any pilot.
 6. **Promotion to paper** needs: positive after costs in develop and validate, a t-statistic above 2
    in develop, at least 100 trades, and a lock-box pass. Otherwise the status stays `research`.
 7. **A paper bot's rules are frozen while it trades.** The learning bot may propose a change, test it

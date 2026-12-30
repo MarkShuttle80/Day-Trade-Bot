@@ -1,7 +1,8 @@
 # Research queue
 
 Ideas waiting to be tested, in order. The research bot takes from the top. During the testing phase
-research runs every weekday evening after the US close, not weekly.
+research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
+the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
 1. **Stocks in play, settled on 1-minute bars.** The two-year test turns on whether stops were hit inside
    the entry bar. Re-run `.github/sip-request` after the close (it was cancelled on 30 December to protect
