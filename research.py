@@ -1,0 +1,188 @@
+"""Research round: which signals have an edge, and which instrument keeps it.
+
+Discipline:
+  * Days are split 60% develop / 20% validate / 20% lock-box.
+  * The lock-box (most recent 20%) is NOT read here. It is opened once, for the
+    final chosen system only.
+  * Every variant tested is listed, so the number of attempts is visible.
+
+    python research.py --data data --out results
+"""
+import argparse
+import json
+import math
+from dataclasses import replace
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from engine import Config, candidate_trades, load_bars, structure_value, trade_costs
+
+COST = 0.0003  # round-trip cost on the underlying: 3 basis points (spread plus slippage)
+
+
+def stats(r: pd.Series) -> dict:
+    r = r.dropna()
+    n = len(r)
+    if n < 5:
+        return dict(n=n, mean_bps=0.0, win=0.0, t=0.0, total_pct=0.0)
+    sd = r.std()
+    return dict(n=n, mean_bps=round(r.mean() * 1e4, 2), win=round((r > 0).mean(), 3),
+                t=round(r.mean() / (sd / math.sqrt(n)), 2) if sd > 0 else 0.0,
+                total_pct=round(r.sum() * 100, 1))
+
+
+def by_period(df: pd.DataFrame, dev_end, val_end) -> dict:
+    """df has columns date, ret."""
+    return dict(dev=stats(df.loc[df.date < dev_end, "ret"]),
+                val=stats(df.loc[(df.date >= dev_end) & (df.date < val_end), "ret"]))
+
+
+# ---------------------------------------------------------------- strategies (underlying)
+
+def orb(sym, bars, cfg):
+    rows = [(c["date"], c["direction"] * (c["exit_px"] / c["entry"] - 1) - COST)
+            for c in candidate_trades(sym, bars, cfg)]
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def last_half_hour(bars, threshold=0.0):
+    """Published 'intraday momentum': the move from yesterday's close to 10:00 predicts
+    the direction of the last half hour. Enter 15:30, exit at the close."""
+    rows, prev_close = [], None
+    for date, day in bars.groupby(bars.index.date):
+        if prev_close is not None and len(day) == 78:
+            first = day["close"].iloc[5] / prev_close - 1
+            if abs(first) > threshold:
+                d = 1 if first > 0 else -1
+                rows.append((date, d * (day["close"].iloc[-1] / day["open"].iloc[72] - 1) - COST))
+        prev_close = day["close"].iloc[-1]
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def noise_band(bars, lookback=14):
+    """Published 'noise area' momentum: trade only when price leaves the band that
+    covers its normal move for that time of day. Checked every half hour, flat by the close."""
+    days = [(d, g) for d, g in bars.groupby(bars.index.date) if len(g) == 78]
+    moves = np.array([np.abs(g["close"].values / g["open"].iloc[0] - 1) for _, g in days])
+    rows = []
+    for i in range(lookback, len(days)):
+        date, g = days[i]
+        sigma = moves[i - lookback:i].mean(axis=0)
+        o, pc = g["open"].iloc[0], days[i - 1][1]["close"].iloc[-1]
+        close = g["close"].values
+        typical = (g["high"] + g["low"] + g["close"]).values / 3
+        vwap = np.cumsum(typical * g["volume"].values) / np.maximum(np.cumsum(g["volume"].values), 1)
+        ub, lb = max(o, pc) * (1 + sigma), min(o, pc) * (1 - sigma)
+        pos, ret, last_px = 0, 0.0, None
+        for k in range(5, 78, 6):  # 10:00, 10:30, ... 15:30
+            c = close[k]
+            if pos != 0:
+                ret += pos * (c / last_px - 1)
+            new = pos
+            if pos == 1 and c < max(ub[k], vwap[k]):
+                new = 0
+            if pos == -1 and c > min(lb[k], vwap[k]):
+                new = 0
+            if new == 0:
+                new = 1 if c > ub[k] else -1 if c < lb[k] else 0
+            ret -= abs(new - pos) * COST / 2
+            pos, last_px = new, c
+        if pos != 0:
+            ret += pos * (close[-1] / last_px - 1) - COST / 2
+        rows.append((date, ret))
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+# ---------------------------------------------------------------- option expression
+
+def option_rows(sym, bars, cfg, dte, itm):
+    """Per-contract result of expressing each breakout trade as one long option."""
+    c2 = replace(cfg, dte=dte)
+    rows = []
+    for c in candidate_trades(sym, bars, cfg):
+        call = c["direction"] == 1
+        strike = round(c["entry"] * (1 - c["direction"] * itm))
+        debit = structure_value(c2, c["entry"], strike, None, c["entry_ts"], c["iv"], call)
+        if debit < 0.05:
+            continue
+        exit_val = structure_value(c2, c["exit_px"], strike, None, c["exit_ts"], c["iv"], call)
+        costs = trade_costs(c2, debit, 1, 1) + trade_costs(c2, exit_val, 1, 1)
+        pnl = (exit_val - debit) * 100 - costs
+        rows.append((c["date"], pnl, debit * 100))
+    return pd.DataFrame(rows, columns=["date", "pnl", "premium"])
+
+
+def opt_stats(df):
+    if len(df) < 5:
+        return dict(n=len(df))
+    return dict(n=len(df), avg_pnl_usd=round(df.pnl.mean(), 2), avg_premium_usd=round(df.premium.mean(), 0),
+                return_on_premium_pct=round(df.pnl.sum() / df.premium.sum() * 100, 2),
+                win=round((df.pnl > 0).mean(), 3))
+
+
+# ---------------------------------------------------------------- run
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--data", default="data")
+    p.add_argument("--out", default="results")
+    a = p.parse_args()
+
+    cfg = Config()
+    data = {s: load_bars(Path(a.data) / f"{s}.csv") for s in cfg.symbols if (Path(a.data) / f"{s}.csv").exists()}
+    all_days = sorted(set().union(*[set(b.index.date) for b in data.values()]))
+    dev_end, val_end = all_days[int(len(all_days) * 0.6)], all_days[int(len(all_days) * 0.8)]
+    data = {s: b[b.index.date < val_end] for s, b in data.items()}  # lock-box never loaded
+
+    under, opts = [], []
+    for sym, bars in data.items():
+        for orm in (15, 30):
+            for tr in (1.5, 2.0, 3.0):
+                for hold in (None, 60, 90):
+                    c = replace(cfg, or_minutes=orm, target_r=tr, max_hold_min=hold)
+                    under.append(dict(strategy="breakout", symbol=sym,
+                                      params=f"range {orm}m, target {tr}R, hold {hold or 'to 15:15'}",
+                                      **by_period(orb(sym, bars, c), dev_end, val_end)))
+        for th in (0.0, 0.002):
+            under.append(dict(strategy="last half hour", symbol=sym, params=f"threshold {th * 100:.1f}%",
+                              **by_period(last_half_hour(bars, th), dev_end, val_end)))
+        under.append(dict(strategy="noise band", symbol=sym, params="14-day band, half-hourly",
+                          **by_period(noise_band(bars), dev_end, val_end)))
+
+    for hold in (None, 60, 90):
+        for dte in (0, 5, 10):
+            for itm in (0.0, 0.02):
+                c = replace(cfg, max_hold_min=hold)
+                df = pd.concat([option_rows(s, b, c, dte, itm) for s, b in data.items()])
+                opts.append(dict(params=f"hold {hold or 'to 15:15'}, {dte} days to expiry, "
+                                        f"{'2% in the money' if itm else 'at the money'}",
+                                 dev=opt_stats(df[df.date < dev_end]),
+                                 val=opt_stats(df[(df.date >= dev_end) & (df.date < val_end)])))
+
+    out = Path(a.out)
+    out.mkdir(exist_ok=True)
+    meta = dict(first_day=str(all_days[0]), develop_to=str(dev_end), validate_to=str(val_end),
+                lockbox_days_unread=len([d for d in all_days if d >= val_end]),
+                variants_tested=len(under) + len(opts), cost_bps_round_trip=COST * 1e4)
+    (out / "research.json").write_text(json.dumps(dict(meta=meta, underlying=under, options=opts), indent=1, default=str))
+
+    lines = [f"# Research round\n\n{json.dumps(meta)}\n", "## Underlying (net of 3 bps)\n",
+             "| strategy | symbol | params | dev n | dev bps | dev t | val n | val bps | val t |", "|---|---|---|---|---|---|---|---|---|"]
+    for r in sorted(under, key=lambda r: -(min(r["dev"]["t"], r["val"]["t"]))):
+        lines.append(f"| {r['strategy']} | {r['symbol']} | {r['params']} | {r['dev']['n']} | {r['dev']['mean_bps']} | "
+                     f"{r['dev']['t']} | {r['val']['n']} | {r['val']['mean_bps']} | {r['val']['t']} |")
+    lines += ["\n## Breakout expressed as one long option (all symbols)\n",
+              "| params | dev n | dev $/contract | dev % of premium | val n | val $/contract | val % of premium | avg premium $ |",
+              "|---|---|---|---|---|---|---|---|"]
+    for r in opts:
+        d, v = r["dev"], r["val"]
+        lines.append(f"| {r['params']} | {d.get('n')} | {d.get('avg_pnl_usd')} | {d.get('return_on_premium_pct')} | "
+                     f"{v.get('n')} | {v.get('avg_pnl_usd')} | {v.get('return_on_premium_pct')} | {d.get('avg_premium_usd')} |")
+    (out / "research.md").write_text("\n".join(lines) + "\n")
+    print("\n".join(lines))
+
+
+if __name__ == "__main__":
+    main()

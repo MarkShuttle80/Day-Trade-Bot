@@ -32,6 +32,7 @@ class Config:
     last_entry: str = "11:30"        # no new trades after this (New York time)
     flat_time: str = "15:15"         # everything closed by this time (Alpaca cuts off same-day options at 15:30)
     target_r: float = 2.0            # profit target as a multiple of risk
+    max_hold_min: int | None = None  # optional time stop: exit this many minutes after entry
     # Option structure
     structure: str = "long_option"   # "long_option" or "debit_spread"
     spread_width_pct: float = 0.005  # short strike distance, as a share of spot
@@ -172,10 +173,13 @@ def walk_exit(day: pd.DataFrame, sig: dict, cfg: Config):
     """Follow the underlying to the stop, target or time exit."""
     flat = pd.Timestamp(f"{day.index[0].date()} {cfg.flat_time}", tz=TZ)
     d = sig["direction"]
+    entry_ts = day.index[sig["entry_i"]]
     for i in range(sig["entry_i"], len(day)):
         ts, bar = day.index[i], day.iloc[i]
         if ts >= flat:  # time exit comes first: no stop or target can be claimed after it
             return ts, bar["open"], "time"
+        if cfg.max_hold_min and ts >= entry_ts + pd.Timedelta(minutes=cfg.max_hold_min):
+            return ts, bar["open"], "timestop"
         hit_stop = bar["low"] <= sig["stop"] if d == 1 else bar["high"] >= sig["stop"]
         hit_target = bar["high"] >= sig["target"] if d == 1 else bar["low"] <= sig["target"]
         if hit_stop:  # if both are hit in one bar, assume the stop came first
