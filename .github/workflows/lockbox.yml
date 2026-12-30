@@ -1,0 +1,36 @@
+name: Lock-box
+
+# Opens the final-exam data for ONE named candidate. research.py refuses to open it twice.
+on:
+  push:
+    paths:
+      - ".github/lockbox-request"
+
+permissions:
+  contents: write
+
+jobs:
+  lockbox:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python fetch_history.py --months 60
+      - name: Open the lock-box
+        run: python research.py --data data --out results --lockbox "$(cat .github/lockbox-request)"
+      - name: Save
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Lock-box opened: $(cat .github/lockbox-request)"
+          git pull --rebase
+          git push

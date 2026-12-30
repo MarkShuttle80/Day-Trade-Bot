@@ -164,12 +164,35 @@ def opt_stats(df):
 
 # ---------------------------------------------------------------- run
 
+def open_lockbox(a):
+    """Final exam for one candidate, on data no test has seen. Run once; the result stands."""
+    out = Path(a.out) / "lockbox.json"
+    done = json.loads(out.read_text()) if out.exists() else {}
+    if a.lockbox in done:
+        raise SystemExit(f"The lock-box has already been opened for '{a.lockbox}'. The result stands.")
+    if a.lockbox != "noise band 1bp QQQ":
+        raise SystemExit("Unknown candidate.")
+    bars = load_bars(Path(a.data) / "QQQ.csv")
+    df = at_cost(0.0001, noise_band, bars)
+    box = df[df.date >= LOCKBOX_START]
+    st = stats(box["ret"])
+    st.update(first_day=str(box.date.min()), last_day=str(box.date.max()),
+              passed=bool(st["n"] >= 100 and st["mean_bps"] > 0))
+    done[a.lockbox] = st
+    Path(a.out).mkdir(exist_ok=True)
+    out.write_text(json.dumps(done, indent=1))
+    print(json.dumps(st))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="results")
+    p.add_argument("--lockbox", help="open the lock-box ONCE for one candidate: 'noise band 1bp QQQ'")
     a = p.parse_args()
 
+    if a.lockbox:
+        return open_lockbox(a)
     cfg = Config()
     data = {s: load_bars(Path(a.data) / f"{s}.csv") for s in cfg.symbols if (Path(a.data) / f"{s}.csv").exists()}
     all_days = sorted(set().union(*[set(b.index.date) for b in data.values()]))
