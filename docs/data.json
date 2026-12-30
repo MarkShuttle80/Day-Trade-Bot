@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T16:25:47Z",
+ "updated": "2026-12-30T20:00:54Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -142,19 +142,7 @@
   "tally": {}
  },
  "heartbeats": [],
- "open_positions": [
-  {
-   "bot": "orb-0dte",
-   "symbol": "IWM",
-   "side": "put",
-   "strike": 265.0,
-   "contracts": 5,
-   "entry_time": "09:55:12",
-   "option": "IWM261230P00265000",
-   "legs": null,
-   "option_entry": 0.31
-  }
- ],
+ "open_positions": [],
  "daily": [
   {
    "date": "2026-12-30",
@@ -193,7 +181,19 @@
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
   "queue": [
-   "Stocks in play using the pre-market screener in `isa-price-feed`"
+   "Luck check on Nimble, Volt and Dusk (rule 17)",
+   "Stocks in play, settled on 1-minute bars",
+   "Earnings-day momentum on individual shares",
+   "Prior-day range breakout with a fixed stop and target (QQQ)",
+   "Turnaround Tuesday, intraday (SPY, QQQ)",
+   "Dip-buy on stacked short RSI (SPY, QQQ), flat by the close",
+   "Flush below the 5-day low (SPY, QQQ, IWM)",
+   "Opening range breakout exactly as published (SPY, QQQ)",
+   "VWAP two-deviation breakout (QQQ)",
+   "ATR channel breakout (QQQ)",
+   "MACD with a 200-bar trend filter (QQQ)",
+   "Semiconductors (SMH) noise band",
+   "Longer-dated option selling"
   ],
   "log": [
    {

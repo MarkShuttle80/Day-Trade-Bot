@@ -1,7 +1,18 @@
 # Master bot status
 
-Updated 2026-12-30 09:58 UTC. Paper trading only.
+Updated 2026-12-30 20:00 UTC. Paper trading only.
 
-| Bot | Status | Sessions | Trades | Net USD | Pot USD | Drawdown | Decision |
-|---|---|---|---|---|---|---|---|
-| orb-0dte | plumbing_test | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| Department | Bots trading | Sessions | Trades | Net USD |
+|---|---|---|---|---|
+| Momentum desk | 3 of 3 | 0 | 0 | +0.00 |
+| Options desk | 4 of 4 | 1 | 0 | +0.00 |
+
+| Bot | Department | Status | Sessions | Trades | Net USD | Pot USD | Drawdown | Decision |
+|---|---|---|---|---|---|---|---|---|
+| noise-qqq | Momentum desk | paper | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| late-qqq | Momentum desk | trial | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| noise-tsla | Momentum desk | trial | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| orb-0dte | Options desk | plumbing_test | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| spread-put-spy | Options desk | plumbing_test | 1 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| spread-condor-qqq | Options desk | plumbing_test | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| spread-trend-iwm | Options desk | plumbing_test | 1 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
