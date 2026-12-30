@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:43:06Z",
+ "updated": "2026-12-30T14:00:20Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -128,7 +128,7 @@
  "daily": [],
  "trades": [],
  "research": {
-  "attempts": 123,
+  "attempts": 133,
   "passed": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
@@ -136,20 +136,6 @@
    "Stocks in play using the pre-market screener in `isa-price-feed`"
   ],
   "log": [
-   {
-    "date": "30 Dec 2026",
-    "idea": "Option selling as built: SPY put spread, QQQ iron condor, IWM breakout-side spread",
-    "variants": "3",
-    "result": "Lose USD 7 to 14 a contract (t of -5.6 to -6.9). Win rate 51% to 60%, but wins are small and costs of USD 8 to 16 a trade take the rest. Before costs: about zero",
-    "decision": "Failed. Kept for five sessions as an order-code test only"
-   },
-   {
-    "date": "30 Dec 2026",
-    "idea": "Breakout with SPY market filter (QQQ and IWM, 15 and 30 minute ranges)",
-    "variants": "4",
-    "result": "Develop -0.5 to -1.9 bps, validate -4.7 to +1.6 bps; no t above 0.5",
-    "decision": "No edge. The desk's 60-session improvement did not hold on four years"
-   },
    {
     "date": "30 Dec 2026",
     "idea": "Option selling, second batch declared before running: hold to 15:15 with no target or stop; strikes 0.25% from the market; both together (per bot)",
@@ -182,8 +168,8 @@
     "date": "30 Dec 2026",
     "idea": "Stocks in play, from the day trade desk: 5-minute opening range breakout on the S&P 500 stocks with the highest relative volume. Shortlisted setting declared first: top 20, stop 0.10 ATR, conservative entry bar, cost 0.06%",
     "variants": "1",
-    "result": "Pending",
-    "decision": "Pending. Today's S&P 500 list is used for past dates, which flatters a long-only test"
+    "result": "Cautious entry rule: -0.69R a day (t -22). Generous entry rule: +0.10R a trade, positive in both halves. The whole answer turns on whether the stop was hit inside the 5-minute entry bar, which 5-minute data cannot show",
+    "decision": "Unresolved, not a pass. Being settled on 1-minute bars"
    },
    {
     "date": "30 Dec 2026",
@@ -191,6 +177,20 @@
     "variants": "1",
     "result": "Median return 24.7% against 19.9% for SPY over the same dates. Median excess +2.1% (develop +4.8%, validate +0.2%); 52% beat SPY. The mean excess of +13.5% comes from a few very large winners and from using today's index list",
     "decision": "No reliable edge over simply holding the index. The high returns are mostly the market recovering after sell-offs. Not taken forward as a department"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Fourth batch, aimed at SPY, declared first: noise band split by volatility regime. Momentum on volatile days only; fade on calm days only; a switch between the two. SPY and QQQ, 1 bp cost",
+    "variants": "6",
+    "result": "SPY: momentum on volatile days +2.0 bps (t 0.6); fade on calm days -7.0 bps (t -3.5); switch -3.7 bps. QQQ similar: fade on calm days -9.7 bps (t -3.7)",
+    "decision": "All fail. The idea was backwards: fading calm days loses heavily, which means momentum did best on calm days in the develop period. Noted, not chased, because choosing it now would be fitting to what we have just seen"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Fifth batch, aimed at IWM, declared first. Momentum lost on IWM in every test, so test its mirror image: fade band breaks back to VWAP every day; plus the three regime versions from the fourth batch. 1 bp cost",
+    "variants": "4",
+    "result": "Fade every day: +1.8 bps develop (t 0.8), -1.5 validate. The three regime versions: -1.4 to -3.4 bps develop, all negative in validate",
+    "decision": "All fail. IWM shows no intraday edge in either direction"
    }
   ]
  },
