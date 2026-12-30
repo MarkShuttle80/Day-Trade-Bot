@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:56:53Z",
+ "updated": "2026-12-30T11:57:12Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -152,8 +152,8 @@
     "date": "30 Dec 2026",
     "idea": "Option selling, second batch declared before running: hold to 15:15 with no target or stop; strikes 0.25% from the market; both together (per bot)",
     "variants": "9",
-    "result": "Pending",
-    "decision": "Pending"
+    "result": "Every design loses USD 6 to 15 a contract (t of -2.3 to -7.4). Bigger credits and fewer exits did not help; holding doubled the worst loss",
+    "decision": "Failed. Same-day option selling at these sizes does not cover its costs"
    },
    {
     "date": "30 Dec 2026",
