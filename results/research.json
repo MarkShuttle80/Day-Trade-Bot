@@ -4,7 +4,7 @@
   "develop_to": "2024-12-26",
   "validate_to": "2025-12-29",
   "lockbox_days_unread": 252,
-  "variants_tested": 81,
+  "variants_tested": 87,
   "cost_bps_round_trip": 2.9999999999999996
  },
  "underlying": [
@@ -386,6 +386,44 @@
     "win": 0.383,
     "t": -2.58,
     "total_pct": -9.2
+   }
+  },
+  {
+   "strategy": "overnight drift",
+   "symbol": "SPY",
+   "params": "3 bps cost",
+   "dev": {
+    "n": 753,
+    "mean_bps": -1.35,
+    "win": 0.505,
+    "t": -0.57,
+    "total_pct": -10.2
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": 0.04,
+    "win": 0.558,
+    "t": 0.01,
+    "total_pct": 0.1
+   }
+  },
+  {
+   "strategy": "overnight drift",
+   "symbol": "SPY",
+   "params": "3 bps cost plus 2 bps financing",
+   "dev": {
+    "n": 753,
+    "mean_bps": -3.35,
+    "win": 0.486,
+    "t": -1.42,
+    "total_pct": -25.2
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": -1.96,
+    "win": 0.546,
+    "t": -0.42,
+    "total_pct": -4.9
    }
   },
   {
@@ -788,6 +826,44 @@
    }
   },
   {
+   "strategy": "overnight drift",
+   "symbol": "QQQ",
+   "params": "3 bps cost",
+   "dev": {
+    "n": 753,
+    "mean_bps": -0.79,
+    "win": 0.497,
+    "t": -0.26,
+    "total_pct": -5.9
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": 2.7,
+    "win": 0.57,
+    "t": 0.46,
+    "total_pct": 6.8
+   }
+  },
+  {
+   "strategy": "overnight drift",
+   "symbol": "QQQ",
+   "params": "3 bps cost plus 2 bps financing",
+   "dev": {
+    "n": 753,
+    "mean_bps": -2.79,
+    "win": 0.487,
+    "t": -0.9,
+    "total_pct": -21.0
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": 0.7,
+    "win": 0.566,
+    "t": 0.12,
+    "total_pct": 1.8
+   }
+  },
+  {
    "strategy": "noise band",
    "symbol": "QQQ",
    "params": "14-day band, half-hourly",
@@ -1184,6 +1260,44 @@
     "win": 0.456,
     "t": -1.87,
     "total_pct": -7.1
+   }
+  },
+  {
+   "strategy": "overnight drift",
+   "symbol": "IWM",
+   "params": "3 bps cost",
+   "dev": {
+    "n": 753,
+    "mean_bps": 0.22,
+    "win": 0.507,
+    "t": 0.07,
+    "total_pct": 1.6
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": -1.99,
+    "win": 0.546,
+    "t": -0.33,
+    "total_pct": -5.0
+   }
+  },
+  {
+   "strategy": "overnight drift",
+   "symbol": "IWM",
+   "params": "3 bps cost plus 2 bps financing",
+   "dev": {
+    "n": 753,
+    "mean_bps": -1.78,
+    "win": 0.501,
+    "t": -0.57,
+    "total_pct": -13.4
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": -3.99,
+    "win": 0.526,
+    "t": -0.67,
+    "total_pct": -10.0
    }
   },
   {
