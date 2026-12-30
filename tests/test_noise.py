@@ -65,6 +65,28 @@ def main():
         assert abs(gross - exp) < tol, f"{d}: bot {gross:.5f} vs research {exp:.5f} ({n} trades)"
         pot = r["pot_usd"]
     assert active >= 8, f"too few active days to test ({active})"
+
+    # The trial bot: late-day momentum
+    expected = research.at_cost(0.0001, research.late_day_momentum, bars["QQQ"], 0.01, 75).set_index("date")["ret"]
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        for i, day in enumerate(days):
+            if i % 2:
+                nb.run(ShareBroker(bars, day, cfg), cfg, "late-qqq", until="15:10")
+                nb.run(ShareBroker(bars, day, cfg, start="15:12"), cfg, "late-qqq", resume=True)
+            else:
+                nb.run(ShareBroker(bars, day, cfg), cfg, "late-qqq")
+        daily2 = pd.read_csv(pb.DAILY)
+    pot, traded = cfg.pot_usd, 0
+    for _, r in daily2.iterrows():
+        d = pd.Timestamp(r["date"]).date()
+        exp = float(expected.get(d, 0.0))
+        assert (int(r["trades"]) == 1) == (d in expected.index), f"{d}: traded {r['trades']} but research says {d in expected.index}"
+        assert abs(r["day_pnl_usd"] / pot - exp) < 0.0008 + 0.08 * abs(exp), f"{d}: late bot {r['day_pnl_usd'] / pot:.5f} vs {exp:.5f}"
+        traded += int(r["trades"])
+        pot = r["pot_usd"]
+    assert traded >= 5, f"too few late-day trades to test ({traded})"
+    print(f"OK: late-day trial bot matches research.py on {traded} trades over {len(days)} days.")
     print(f"OK: {len(days)} days, {active} with trades, {len(trades)} trades. Bot matches research.py "
           f"(largest daily gap {worst * 1e4:.1f} bps), including hand-overs at 15:10.")
 

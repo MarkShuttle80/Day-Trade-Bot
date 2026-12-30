@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:16:16Z",
+ "updated": "2026-12-30T12:43:01Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -15,6 +15,22 @@
    "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Nimble",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  },
+  {
+   "id": "late-qqq",
+   "name": "Late-day momentum on QQQ shares",
+   "status": "trial",
+   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. Paper sessions are its fresh test.",
+   "department": "momentum",
+   "elf": "Dusk",
    "sessions": 0,
    "trades": 0,
    "wins": 0,

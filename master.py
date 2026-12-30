@@ -8,6 +8,7 @@ Statuses in bots/registry.json:
   ready          built and tested, waiting for its release condition; the master bot moves it to paper
   plumbing_test  trades on paper for max_sessions only, to prove the connection
   paper          trades on paper; passed the backtest gate
+  trial          trades on paper as a near miss; its paper sessions are its fresh test
   paused         stopped by the master bot or by hand
   retired        failed and closed
 Nothing in this repo can trade real money. A status of "live" is refused.
@@ -24,7 +25,7 @@ from engine import Config
 REGISTRY = Path("bots/registry.json")
 DAILY = Path("logs/daily.csv")
 STATE = Path("state")
-TRADING = ("plumbing_test", "paper")
+TRADING = ("plumbing_test", "paper", "trial")
 
 
 def daily_rows(bot_id: str):

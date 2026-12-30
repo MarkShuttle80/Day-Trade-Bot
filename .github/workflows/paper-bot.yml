@@ -44,7 +44,7 @@ jobs:
             case "$b" in
               orb-0dte) python paper_bot.py & ;;
               spread-*) python spread_bot.py --bot "$b" & ;;
-              noise-*) python noise_bot.py --bot "$b" --until 15:10 & ;;
+              noise-*|late-*) python noise_bot.py --bot "$b" --until 15:10 & ;;
               *) echo "no runner for $b"; continue ;;
             esac
             pids="$pids $!"

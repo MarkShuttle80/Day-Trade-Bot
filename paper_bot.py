@@ -496,7 +496,7 @@ def flatten(broker, options_only: bool = False):
     else:
         broker.close_all()
     for f in Path("state").glob("open_*.json"):
-        if not (options_only and f.name.startswith("open_noise-")):
+        if not (options_only and f.name.startswith(("open_noise-", "open_late-"))):
             f.unlink()
 
 

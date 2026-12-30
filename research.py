@@ -125,7 +125,7 @@ def gap_follow(bars, threshold=0.005):
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
-def late_day_momentum(bars, threshold=0.01):
+def late_day_momentum(bars, threshold=0.01, last_bar=77):
     """When the index is up or down more than 1% by 15:00, follow it into the close.
     Reason: leveraged and inverse funds must rebalance in the direction of the day's move near
     the close, and option dealers hedge the same way."""
@@ -135,7 +135,7 @@ def late_day_momentum(bars, threshold=0.01):
             c = g["close"].values
             move = c[65] / prev_close - 1   # bar 65 closes at 15:00
             if abs(move) > threshold:
-                rows.append((d, (1 if move > 0 else -1) * (c[-1] / c[65] - 1) - COST))
+                rows.append((d, (1 if move > 0 else -1) * (c[last_bar] / c[65] - 1) - COST))
         prev_close = g["close"].iloc[-1]
     return pd.DataFrame(rows, columns=["date", "ret"])
 

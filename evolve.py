@@ -50,7 +50,7 @@ def main():
         mine = [r for r in rows if r.get("bot", "orb-0dte") == b["id"]]
         net = sum(float(r["day_pnl_usd"]) for r in mine)
         traded = sum(1 for r in mine if int(r["trades"]) > 0)
-        if b["status"] == "paper" and len(mine) >= EARLY_SESSIONS and net <= -EARLY_LOSS * START_POT:
+        if b["status"] in ("paper", "trial") and len(mine) >= EARLY_SESSIONS and net <= -EARLY_LOSS * START_POT:
             b["status"], b["retired_reason"] = "retired", (f"early read: {len(mine)} sessions, net USD {net:+.2f}, "
                                                          f"worse than -{EARLY_LOSS:.0%} of the pot ({date.today()})")
             changed = True
@@ -60,7 +60,7 @@ def main():
                                                          f"so it cannot be judged ({date.today()})")
             changed = True
             lines.append(f"\n**Retired {b['id']}**: {b['retired_reason']}")
-        elif b["status"] == "paper" and len(mine) >= RETIRE_SESSIONS and net < 0:
+        elif b["status"] in ("paper", "trial") and len(mine) >= RETIRE_SESSIONS and net < 0:
             b["status"], b["retired_reason"] = "retired", f"{len(mine)} paper sessions, net USD {net:+.2f} ({date.today()})"
             changed = True
             lines.append(f"\n**Retired {b['id']}**: {b['retired_reason']}")

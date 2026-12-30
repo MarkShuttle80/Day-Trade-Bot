@@ -30,7 +30,13 @@ import pandas as pd
 import paper_bot as pb
 from engine import Config
 
-VARIANTS = {"noise-qqq": dict(symbol="QQQ", lookback=14)}
+VARIANTS = {
+    "noise-qqq": dict(symbol="QQQ", kind="noise", lookback=14),
+    # Trial, not a pass: late-day momentum missed the bar (t 2.43 against 2.5). If QQQ is more than 1%
+    # up or down on the day by 15:00, follow it to the close. One decision a day.
+    "late-qqq": dict(symbol="QQQ", kind="late", threshold=0.01),
+}
+LATE_DECISION = "15:00"
 DECISIONS = [f"{h:02d}:{m:02d}" for h in range(10, 16) for m in (0, 30)]   # 10:00 ... 15:30
 CLOSE_AT = "15:50"
 COST_BPS = 1.0   # round trip, the cost the strategy was tested at
@@ -130,7 +136,8 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
 
     stop_at = pb.at(broker, until) if until else None
     handed_over = False
-    for hhmm in DECISIONS + [CLOSE_AT]:
+    times = DECISIONS if v["kind"] == "noise" else [LATE_DECISION]
+    for hhmm in times + [CLOSE_AT]:
         when = pb.at(broker, hhmm)
         if hhmm in st["done"]:
             continue
@@ -149,6 +156,18 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
             break
         bars = broker.completed_bars(sym)
         bars = bars[bars.index < pd.Timestamp(when)]
+        if v["kind"] == "late":
+            prior = [g for _, g in history.groupby(history.index.date) if len(g) == 78 and g.index[0].date() < t.date()]
+            if not prior or bars.empty:
+                st["notes"].append("no prior close")
+                continue
+            close = float(bars["close"].iloc[-1])
+            move = close / float(prior[-1]["close"].iloc[-1]) - 1
+            if abs(move) > v["threshold"]:
+                change(1 if move > 0 else -1, close, broker.now())
+            else:
+                st["notes"].append(f"day move {move:+.2%}, no trade")
+            continue
         lv = bands(history, bars, v["lookback"])
         if lv is None:
             st["notes"].append(f"{hhmm} no band")

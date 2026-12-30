@@ -15,6 +15,15 @@
       "elf": "Nimble"
     },
     {
+      "id": "late-qqq",
+      "name": "Late-day momentum on QQQ shares",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Dusk",
+      "evidence": "results/research.md",
+      "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. Paper sessions are its fresh test."
+    },
+    {
       "id": "orb-0dte",
       "name": "Opening range breakout, same-day calls and puts",
       "status": "plumbing_test",

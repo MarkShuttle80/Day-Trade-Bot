@@ -31,4 +31,7 @@ These rules bind every bot and every person changing this repo.
     lock-box that is positive with a combined t-statistic above 3 across all three periods.
 13. **Departments.** Each trading bot belongs to one department with its own pots, so one department's
     losses cannot be hidden by another's gains. Results are reported per department.
+14. **Trials.** A near miss may trade on paper as a trial, clearly labelled. It is not a pass. Its paper
+    sessions are its fresh test: early read at 20 sessions, full gate at 60, and no real money unless it
+    then meets rule 12 on data it has not seen.
 
