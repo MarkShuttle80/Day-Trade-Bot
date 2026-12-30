@@ -1,2 +1,3 @@
 bot,date,started,trades,day_pnl_usd,pot_usd,notes
 spread-trend-iwm,2026-12-30,09:28,0,0.0,3900.0,credit 0.03 too small
+spread-put-spy,2026-12-30,09:28,0,0.0,3900.0,credit -0.04 too small
