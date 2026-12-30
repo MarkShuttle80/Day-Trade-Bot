@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T09:57:45Z",
+ "updated": "2026-12-30T09:59:11Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -80,6 +80,10 @@
    }
   ]
  },
- "health": [],
+ "health": [
+  "Alpaca paper account reachable, status ACTIVE.",
+  "Open positions: 0.",
+  "Sessions logged in total: 0."
+ ],
  "go_live_sessions": 60
 }
