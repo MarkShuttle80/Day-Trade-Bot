@@ -243,20 +243,28 @@ def opt_stats(df):
 
 # ---------------------------------------------------------------- run
 
+LOCKBOX_CANDIDATES = {"noise band 1bp QQQ": ("QQQ", 0.0001, False), "noise band 2bp TSLA": ("TSLA", 0.0002, True)}
+
+
 def open_lockbox(a):
     """Final exam for one candidate, on data no test has seen. Run once; the result stands."""
     out = Path(a.out) / "lockbox.json"
     done = json.loads(out.read_text()) if out.exists() else {}
     if a.lockbox in done:
         raise SystemExit(f"The lock-box has already been opened for '{a.lockbox}'. The result stands.")
-    if a.lockbox != "noise band 1bp QQQ":
+    if a.lockbox not in LOCKBOX_CANDIDATES:
         raise SystemExit("Unknown candidate.")
-    bars = load_bars(Path(a.data) / "QQQ.csv")
-    df = at_cost(0.0001, noise_band, bars)
+    sym, cost, rule12 = LOCKBOX_CANDIDATES[a.lockbox]
+    bars = load_bars(Path(a.data) / f"{sym}.csv")
+    df = at_cost(cost, noise_band, bars)
     box = df[df.date >= LOCKBOX_START]
     st = stats(box["ret"])
-    st.update(first_day=str(box.date.min()), last_day=str(box.date.max()),
-              passed=bool(st["n"] >= 100 and st["mean_bps"] > 0))
+    combined = stats(df["ret"])
+    st.update(first_day=str(box.date.min()), last_day=str(box.date.max()), combined_t=combined["t"], combined_days=combined["n"])
+    ok = st["n"] >= 100 and st["mean_bps"] > 0
+    if rule12:   # after 100 attempts: the lock-box must be positive AND the combined t above 3
+        ok = ok and combined["t"] > 3
+    st["passed"] = bool(ok)
     done[a.lockbox] = st
     Path(a.out).mkdir(exist_ok=True)
     out.write_text(json.dumps(done, indent=1))
