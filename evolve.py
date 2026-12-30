@@ -13,7 +13,7 @@ from pathlib import Path
 from engine import Config
 
 REG, RES, OUT = Path("bots/registry.json"), Path("results/research.json"), Path("state/evolution.md")
-T_MIN, N_MIN, RETIRE_SESSIONS = 2.0, 100, 60
+T_MIN, N_MIN, RETIRE_SESSIONS = 2.5, 100, 60   # t raised from 2.0 after 100 attempts (rule 12)
 EARLY_SESSIONS, EARLY_LOSS, EARLY_FILL = 20, 0.10, 0.30   # early read: drop clear losers and bots that rarely trade
 
 START_POT = Config().pot_usd

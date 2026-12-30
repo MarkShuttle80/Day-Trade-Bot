@@ -15,5 +15,6 @@ Every test, pass or fail. Costs are included in every result.
 | 30 Dec 2026 | Option selling, second batch declared before running: hold to 15:15 with no target or stop; strikes 0.25% from the market; both together (per bot) | 9 | Same replay | Pending | Pending |
 | 30 Dec 2026 | Low-cost instrument case (1 bp round trip, as on index futures or commission-free ETF shares): noise band momentum and base breakout, three ETFs | 6 | Dec 2021 to Dec 2025 | Noise band on QQQ: +5.5 bps a day develop (t 2.69, 735 days), +3.5 bps validate (t 0.79, 250 days). SPY: develop t 2.32 but validate flat. IWM negative. Breakout: positive but no t above 1.2 | QQQ noise band passes the first two tests. Lock-box to be opened once; pass means a positive average after costs over 100 or more days |
 | 30 Dec 2026 | LOCK-BOX opened once: noise band momentum on QQQ at 1 bp cost | 0 | 29 Dec 2025 to 29 Dec 2026, 252 unseen days | +4.3 bps a day after costs (t 1.29), +10.8% over the year, no leverage | PASSED. Trading on paper as noise-qqq. Independent audit of the test code still to do before any real money |
+| 30 Dec 2026 | Third batch, declared before running, all at 1 bp cost: gap follow (3), late-day momentum (3), QQQ against IWM relative momentum (1), noise band unchanged on Dow, gold, long Treasuries and financials (4) | 11 | Dec 2021 to Dec 2025 | Pending | Pending. Rule 12 applies: t above 2.5 needed |
 
-Attempts to date: 110. Lock-box opened once (QQQ noise band, passed).
+Attempts to date: 121. Lock-box opened once (QQQ noise band, passed).

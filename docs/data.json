@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:42:02Z",
+ "updated": "2026-12-30T11:47:54Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -13,6 +13,7 @@
    "name": "Noise band momentum on QQQ shares",
    "status": "paper",
    "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -27,6 +28,7 @@
    "name": "Opening range breakout, same-day calls and puts",
    "status": "plumbing_test",
    "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
+   "department": "options",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -41,6 +43,7 @@
    "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "department": "options",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -55,6 +58,7 @@
    "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "department": "options",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -69,6 +73,7 @@
    "name": "Sell the same-day spread behind an opening range breakout on IWM",
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "department": "options",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -79,11 +84,25 @@
    "allowed": false
   }
  ],
+ "departments": {
+  "momentum": {
+   "name": "Momentum desk",
+   "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
+  },
+  "options": {
+   "name": "Options desk",
+   "what": "Buys and sells same-day options. Nothing here has passed yet."
+  },
+  "lab": {
+   "name": "Research lab",
+   "what": "Tests ideas. Nothing trades from here."
+  }
+ },
  "open_positions": [],
  "daily": [],
  "trades": [],
  "research": {
-  "attempts": 110,
+  "attempts": 121,
   "passed": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
@@ -91,13 +110,6 @@
    "Stocks in play using the pre-market screener in `isa-price-feed`"
   ],
   "log": [
-   {
-    "date": "30 Dec 2026",
-    "idea": "Noise band momentum",
-    "variants": "3",
-    "result": "QQQ +3.7 bps develop (t 1.8), +1.8 validate (t 0.4); SPY mixed; IWM negative",
-    "decision": "Not distinguishable from chance"
-   },
    {
     "date": "30 Dec 2026",
     "idea": "Breakout as one long option: 0/5/10 days to expiry, at or in the money, three holds",
@@ -146,6 +158,13 @@
     "variants": "0",
     "result": "+4.3 bps a day after costs (t 1.29), +10.8% over the year, no leverage",
     "decision": "PASSED. Trading on paper as noise-qqq. Independent audit of the test code still to do before any real money"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Third batch, declared before running, all at 1 bp cost: gap follow (3), late-day momentum (3), QQQ against IWM relative momentum (1), noise band unchanged on Dow, gold, long Treasuries and financials (4)",
+    "variants": "11",
+    "result": "Pending",
+    "decision": "Pending. Rule 12 applies: t above 2.5 needed"
    }
   ]
  },

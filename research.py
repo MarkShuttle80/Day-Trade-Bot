@@ -20,6 +20,7 @@ import pandas as pd
 from engine import Config, candidate_trades, load_bars, structure_value, trade_costs
 
 LOCKBOX_START = __import__("datetime").date(2025, 12, 29)  # nothing from this date on is read
+EXTRA_MARKETS = ("DIA", "GLD", "TLT", "XLF")   # Dow, gold, long Treasuries, financials
 COST = 0.0003  # round-trip cost on the underlying: 3 basis points (spread plus slippage)
 
 
@@ -87,6 +88,55 @@ def last_half_hour(bars, threshold=0.0):
                 d = 1 if first > 0 else -1
                 rows.append((date, d * (day["close"].iloc[-1] / day["open"].iloc[72] - 1) - COST))
         prev_close = day["close"].iloc[-1]
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def full_days(bars):
+    return {d: g for d, g in bars.groupby(bars.index.date) if len(g) == 78}
+
+
+def relative_momentum(bars_a, bars_b):
+    """At 10:00, buy whichever of two indices is stronger since yesterday's close and short the weaker,
+    half the capital each, out at the close. Reason: intraday sector rotation tends to persist as
+    large orders are worked through the day. Market-neutral."""
+    da, db = full_days(bars_a), full_days(bars_b)
+    rows, prev = [], None
+    for d in sorted(set(da) & set(db)):
+        if prev is not None:
+            a, b = da[d]["close"].values, db[d]["close"].values
+            ra, rb = a[5] / prev[0] - 1, b[5] / prev[1] - 1
+            la, lb = a[-1] / a[5] - 1, b[-1] / b[5] - 1
+            rows.append((d, (0.5 if ra > rb else -0.5) * (la - lb) - COST))
+        prev = (da[d]["close"].iloc[-1], db[d]["close"].iloc[-1])
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def gap_follow(bars, threshold=0.005):
+    """After an overnight gap of more than 0.5%, trade in the gap's direction from 09:35 to the close.
+    Reason: big overnight news is not fully priced at the open."""
+    rows, prev_close = [], None
+    for d, g in sorted(full_days(bars).items()):
+        if prev_close is not None:
+            gap = g["open"].iloc[0] / prev_close - 1
+            if abs(gap) > threshold:
+                c = g["close"].values
+                rows.append((d, (1 if gap > 0 else -1) * (c[-1] / c[0] - 1) - COST))
+        prev_close = g["close"].iloc[-1]
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
+def late_day_momentum(bars, threshold=0.01):
+    """When the index is up or down more than 1% by 15:00, follow it into the close.
+    Reason: leveraged and inverse funds must rebalance in the direction of the day's move near
+    the close, and option dealers hedge the same way."""
+    rows, prev_close = [], None
+    for d, g in sorted(full_days(bars).items()):
+        if prev_close is not None:
+            c = g["close"].values
+            move = c[65] / prev_close - 1   # bar 65 closes at 15:00
+            if abs(move) > threshold:
+                rows.append((d, (1 if move > 0 else -1) * (c[-1] / c[65] - 1) - COST))
+        prev_close = g["close"].iloc[-1]
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
@@ -231,6 +281,23 @@ def main():
                           **by_period(at_cost(0.0001, noise_band, bars), dev_end, val_end)))
         under.append(dict(strategy="breakout, 1 bp cost", symbol=sym, params="range 15m, target 2.0R, hold to 15:15",
                           **by_period(at_cost(0.0001, orb, sym, bars, cfg), dev_end, val_end)))
+
+    # Third batch, declared 30 December 2026 before running. All at the 1 bp cost of a cheap instrument.
+    for sym, bars in data.items():
+        under.append(dict(strategy="gap follow, 1 bp cost", symbol=sym, params="gap over 0.5%, 09:35 to close",
+                          **by_period(at_cost(0.0001, gap_follow, bars), dev_end, val_end)))
+        under.append(dict(strategy="late-day momentum, 1 bp cost", symbol=sym, params="move over 1% by 15:00, to close",
+                          **by_period(at_cost(0.0001, late_day_momentum, bars), dev_end, val_end)))
+    if "QQQ" in data and "IWM" in data:
+        under.append(dict(strategy="relative momentum, 1 bp cost", symbol="QQQ/IWM", params="stronger vs weaker from 10:00",
+                          **by_period(at_cost(0.0001, relative_momentum, data["QQQ"], data["IWM"]), dev_end, val_end)))
+    for sym in EXTRA_MARKETS:   # the passing noise band rules, unchanged, on other markets
+        f = Path(a.data) / f"{sym}.csv"
+        if f.exists():
+            xb = load_bars(f)
+            xb = xb[xb.index.date < val_end]
+            under.append(dict(strategy="noise band, 1 bp cost", symbol=sym, params="14-day band, half-hourly",
+                              **by_period(at_cost(0.0001, noise_band, xb), dev_end, val_end)))
 
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):

@@ -66,6 +66,7 @@ th{color:#56727a;font-weight:500}
   <div class="scene"><svg id="scene" viewBox="0 0 800 560" role="img" aria-label="Cartoon workshop with seven elf bots at their desks"></svg></div>
   <div class="kpis" id="kpis"></div>
   <div class="card" id="detail"><h2>Tap an elf</h2><p>Each elf is one bot. Tap one to see what it does and what it last reported.</p></div>
+  <div class="card"><h2>Departments</h2><div id="depts"></div></div>
   <div class="card"><h2>Road to real money</h2><div id="gate"></div></div>
   <div class="card"><h2>Pot so far</h2><div id="equity"></div></div>
   <div class="card"><h2>Latest parcels (trades)</h2><div id="trades"></div></div>
@@ -196,6 +197,10 @@ function render(d){
   ].map(([k,v,c])=>`<div class="kpi"><b class="${c}">${v}</b><span>${k}</span></div>`).join('');
   const st=STATIONS.find(s=>s.id===SEL), state=stationState(st,d);
   document.getElementById('detail').innerHTML=`<h2>${st.name} the elf · ${st.role}</h2><p>${st.what}</p><p><span class="pill" style="background:${state.light}">${esc(state.l1)}</span></p>${state.body}`;
+  document.getElementById('depts').innerHTML=Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);
+    const net=bs.reduce((a,b)=>a+b.net_usd,0);
+    return `<p><b>${esc(dep.name)}</b> ${bs.length?`<span class="${net>0?'up':net<0?'down':''}"><b>${usd(net,1)}</b></span>`:''}<br>${esc(dep.what)}</p>`+
+      (bs.length?'<table>'+bs.map(b=>`<tr><td>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
   const g=d.go_live_sessions, pct=Math.min(100,Math.round(sessions/g*100));
   document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried.</p>`;
   // equity line

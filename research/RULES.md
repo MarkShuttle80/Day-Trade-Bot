@@ -26,3 +26,9 @@ These rules bind every bot and every person changing this repo.
     pot, or traded on fewer than 30% of sessions, is retired and its slot freed for the next idea. Full
     gate at 60 sessions. A real-money pilot is not considered until a bot is profitable on paper, and
     then only on Mark's decision.
+12. **A higher bar after 100 attempts.** The more ideas are tried, the more will pass by luck. From attempt
+    101, a candidate needs a t-statistic above 2.5 in develop, a positive validate period, and then a
+    lock-box that is positive with a combined t-statistic above 3 across all three periods.
+13. **Departments.** Each trading bot belongs to one department with its own pots, so one department's
+    losses cannot be hidden by another's gains. Results are reported per department.
+

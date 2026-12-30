@@ -107,12 +107,19 @@ def main():
             with open(out, "a") as f:
                 f.write(f"allowed={','.join(allowed)}\n")
     else:
+        deps = reg.get("departments", {})
         lines = [f"# Master bot status\n\nUpdated {now}. Paper trading only.\n",
-                 "| Bot | Status | Sessions | Trades | Net USD | Pot USD | Drawdown | Decision |",
-                 "|---|---|---|---|---|---|---|---|"]
+                 "| Department | Bots trading | Sessions | Trades | Net USD |", "|---|---|---|---|---|"]
+        for key, dep in deps.items():
+            mine = [r for b, r in zip(reg["bots"], results) if b.get("department") == key]
+            if mine:
+                lines.append(f"| {dep['name']} | {sum(1 for r in mine if r['allowed'])} of {len(mine)} | "
+                             f"{max(r['sessions'] for r in mine)} | {sum(r['trades'] for r in mine)} | {sum(r['net_usd'] for r in mine):+.2f} |")
+        lines += ["", "| Bot | Department | Status | Sessions | Trades | Net USD | Pot USD | Drawdown | Decision |",
+                  "|---|---|---|---|---|---|---|---|---|"]
         for b, r in zip(reg["bots"], results):
-            lines.append(f"| {r['id']} | {b['status']} | {r['sessions']} | {r['trades']} | {r['net_usd']:+.2f} | "
-                         f"{r['pot_usd']:,.2f} | {r['drawdown']:.0%} | {r['reason']} |")
+            lines.append(f"| {r['id']} | {deps.get(b.get('department'), {}).get('name', '')} | {b['status']} | {r['sessions']} | "
+                         f"{r['trades']} | {r['net_usd']:+.2f} | {r['pot_usd']:,.2f} | {r['drawdown']:.0%} | {r['reason']} |")
         (STATE / "status.md").write_text("\n".join(lines) + "\n")
         print("\n".join(lines))
 

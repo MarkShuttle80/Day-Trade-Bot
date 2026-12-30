@@ -43,6 +43,7 @@ def main():
         pots = [cfg.pot_usd] + [float(r["pot_usd"]) for r in d]
         wins = sum(1 for r in t if float(r["pnl_usd"]) > 0)
         bots.append(dict(id=b["id"], name=b["name"], status=b["status"], note=b.get("note", ""),
+                         department=b.get("department", "lab"),
                          sessions=len(d), trades=len(t), wins=wins,
                          net_usd=round(pots[-1] - cfg.pot_usd, 2), pot_usd=round(pots[-1], 2),
                          drawdown=round(1 - pots[-1] / max(pots), 3),
@@ -62,6 +63,7 @@ def main():
         updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
         bots=bots,
+        departments=reg.get("departments", {}),
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],

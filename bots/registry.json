@@ -10,7 +10,8 @@
       "name": "Noise band momentum on QQQ shares",
       "status": "paper",
       "evidence": "results/research.md and results/lockbox.json",
-      "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60."
+      "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
+      "department": "momentum"
     },
     {
       "id": "orb-0dte",
@@ -18,7 +19,8 @@
       "status": "plumbing_test",
       "max_sessions": 5,
       "evidence": "results/summary.txt",
-      "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection."
+      "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
+      "department": "options"
     },
     {
       "id": "spread-put-spy",
@@ -26,7 +28,8 @@
       "status": "plumbing_test",
       "evidence": "results/spread_replay.md",
       "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5
+      "max_sessions": 5,
+      "department": "options"
     },
     {
       "id": "spread-condor-qqq",
@@ -34,7 +37,8 @@
       "status": "plumbing_test",
       "evidence": "results/spread_replay.md",
       "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5
+      "max_sessions": 5,
+      "department": "options"
     },
     {
       "id": "spread-trend-iwm",
@@ -42,7 +46,22 @@
       "status": "plumbing_test",
       "evidence": "results/spread_replay.md",
       "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5
+      "max_sessions": 5,
+      "department": "options"
     }
-  ]
+  ],
+  "departments": {
+    "momentum": {
+      "name": "Momentum desk",
+      "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
+    },
+    "options": {
+      "name": "Options desk",
+      "what": "Buys and sells same-day options. Nothing here has passed yet."
+    },
+    "lab": {
+      "name": "Research lab",
+      "what": "Tests ideas. Nothing trades from here."
+    }
+  }
 }

@@ -22,6 +22,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--months", type=int, default=24)
     p.add_argument("--out", default="data")
+    p.add_argument("--symbols", default=",".join(SYMBOLS), help="comma-separated tickers")
     a = p.parse_args()
 
     if not os.environ.get("ALPACA_API_KEY") or not os.environ.get("ALPACA_SECRET_KEY"):
@@ -30,7 +31,7 @@ def main():
     end = datetime.now(timezone.utc) - timedelta(minutes=20)
     start = end - timedelta(days=30.5 * a.months)
     Path(a.out).mkdir(exist_ok=True)
-    for sym in SYMBOLS:
+    for sym in a.symbols.split(","):
         req = StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
                                start=start, end=end, feed=DataFeed.SIP, adjustment=Adjustment.SPLIT)
         df = client.get_stock_bars(req).df.droplevel(0).reset_index()
