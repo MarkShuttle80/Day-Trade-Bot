@@ -101,8 +101,8 @@ def run(broker, cfg: Config, bot: str) -> str:
             reason = None
             if t >= pb.at(broker, cfg.flat_time):
                 reason = "time"
-            elif q and q[1] <= pos["entry_px"] * (1 - TAKE_PROFIT):
-                reason = "target"
+            elif q and q[2] <= pos["entry_px"] * (1 - TAKE_PROFIT):
+                reason = "target"   # judged on what it costs to buy back, not on the mid price (fault found 30 Dec 2026)
             elif q and q[1] >= pos["entry_px"] * STOP_MULT:
                 reason = "stop"
             if reason is None:
