@@ -1,0 +1,10 @@
+Stocks in play resolved on 1-minute bars: top 20 by relative volume, stop 0.10 ATR, cost 0.06%
+7546 trades replayed, 0 without 1-minute data, of 7546 from the 5-minute test
+cautious  all          483 days, mean -0.416R a day, t -10.45
+cautious  first half   241 days, mean -0.479R a day, t -9.28
+cautious  second half  242 days, mean -0.353R a day, t -5.85
+cautious  win rate 12%, average -0.385R a trade
+generous  all          483 days, mean -0.089R a day, t -1.79
+generous  first half   241 days, mean -0.097R a day, t -1.46
+generous  second half  242 days, mean -0.081R a day, t -1.09
+generous  win rate 16%, average -0.061R a trade
