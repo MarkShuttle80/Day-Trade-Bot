@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:33:14Z",
+ "updated": "2026-12-30T10:49:30Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -69,13 +69,12 @@
  "daily": [],
  "trades": [],
  "research": {
-  "attempts": 91,
+  "attempts": 95,
   "passed": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
   "queue": [
-   "Stocks in play using the pre-market screener in `isa-price-feed`",
-   "Breakout with a market filter (trade only when SPY is on the same side of its session VWAP"
+   "Stocks in play using the pre-market screener in `isa-price-feed`"
   ],
   "log": [
    {
@@ -126,6 +125,13 @@
     "variants": "3",
     "result": "Built and replay-tested. Held until the first bot has three sessions with a real fill",
     "decision": "In progress"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Breakout with SPY market filter (QQQ and IWM, 15 and 30 minute ranges)",
+    "variants": "4",
+    "result": "Develop -0.5 to -1.9 bps, validate -4.7 to +1.6 bps; no t above 0.5",
+    "decision": "No edge. The desk's 60-session improvement did not hold on four years"
    }
   ]
  },
