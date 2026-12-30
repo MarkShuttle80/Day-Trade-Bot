@@ -16,23 +16,26 @@
     {
       "id": "spread-put-spy",
       "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
-      "status": "paper",
-      "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5
     },
     {
       "id": "spread-condor-qqq",
       "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
-      "status": "paper",
-      "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5
     },
     {
       "id": "spread-trend-iwm",
       "name": "Sell the same-day spread behind an opening range breakout on IWM",
-      "status": "paper",
-      "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5
     }
   ]
 }

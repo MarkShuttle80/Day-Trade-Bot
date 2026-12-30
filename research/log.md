@@ -10,7 +10,8 @@ Every test, pass or fail. Costs are included in every result.
 | 30 Dec 2026 | Noise band momentum | 3 | Same | QQQ +3.7 bps develop (t 1.8), +1.8 validate (t 0.4); SPY mixed; IWM negative | Not distinguishable from chance |
 | 30 Dec 2026 | Breakout as one long option: 0/5/10 days to expiry, at or in the money, three holds | 18 | Same, modelled prices | Loses USD 9 to 27 a contract in every version | Buying options on this signal fails |
 | 30 Dec 2026 | Overnight drift: buy the close, sell the next open | 6 | Same | SPY -1.4 bps develop, 0.0 validate; QQQ -0.8 / +2.7; IWM +0.2 / -2.0. Worse with CFD financing. No t above 0.5. Prices not adjusted for dividends (about 0.5 bps a night on SPY) | No edge after costs |
-| 30 Dec 2026 | Option selling, three forward tests: SPY put spread, QQQ iron condor, IWM breakout-side spread | 3 | Forward on paper, 60 sessions each | Built and replay-tested. Held until the first bot has three sessions with a real fill | In progress |
+| 30 Dec 2026 | Option selling as built: SPY put spread, QQQ iron condor, IWM breakout-side spread | 3 | Replay on real option prices, Feb 2024 to Dec 2025, 476 days | Lose USD 7 to 14 a contract (t of -5.6 to -6.9). Win rate 51% to 60%, but wins are small and costs of USD 8 to 16 a trade take the rest. Before costs: about zero | Failed. Kept for five sessions as an order-code test only |
 | 30 Dec 2026 | Breakout with SPY market filter (QQQ and IWM, 15 and 30 minute ranges) | 4 | Dec 2021 to Dec 2025 | Develop -0.5 to -1.9 bps, validate -4.7 to +1.6 bps; no t above 0.5 | No edge. The desk's 60-session improvement did not hold on four years |
+| 30 Dec 2026 | Option selling, second batch declared before running: hold to 15:15 with no target or stop; strikes 0.25% from the market; both together (per bot) | 9 | Same replay | Pending | Pending |
 
-Attempts to date: 95. Lock-box (29 Dec 2025 onwards): unopened.
+Attempts to date: 104. Lock-box (29 Dec 2025 onwards): unopened.

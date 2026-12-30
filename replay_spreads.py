@@ -27,6 +27,13 @@ START = date(2024, 2, 5)
 LOCKBOX_START = date(2025, 12, 29)
 SLIPPAGE = {"base": 0.01, "stress": 0.02}   # USD per share, per leg, each way
 STALE_MIN = 30                              # a leg with no trade in this many minutes cannot be priced
+# Second batch, declared on 30 December 2026 before it was run. Each line is one attempt per bot.
+DESIGNS = {
+    "as built": {},
+    "hold to 15:15": {"tp": None, "stop": None},          # reason: targets and stops trade on noise and pay to exit early
+    "closer 0.25%": {"otm": 0.0025},                      # reason: a bigger credit makes fixed costs a smaller share
+    "closer and hold": {"otm": 0.0025, "tp": None, "stop": None},
+}
 
 
 class OptionData:
@@ -81,7 +88,7 @@ def spread_value(bars, legs, ts):
     return v
 
 
-def replay_day(bot, v, cfg, day, day_bars, data):
+def replay_day(bot, v, cfg, day, day_bars, data, tp=sb.TAKE_PROFIT, stop=sb.STOP_MULT):
     """One day for one bot. Returns a dict (a trade), or a string reason for no trade."""
     if len(day_bars) < 70:
         return "short session"
@@ -119,10 +126,10 @@ def replay_day(bot, v, cfg, day, day_bars, data):
             if val is None:
                 continue
             value = val
-            if val <= credit * (1 - sb.TAKE_PROFIT):
+            if tp is not None and val <= credit * (1 - tp):
                 reason = "target"
                 break
-            if val >= credit * sb.STOP_MULT:
+            if stop is not None and val >= credit * stop:
                 reason = "stop"
                 break
         if value is None:
@@ -155,37 +162,39 @@ def main():
     a = p.parse_args()
     cfg, data = Config(), OptionData()
     results = {}
-    for bot, v in sb.VARIANTS.items():
-        bars = load_bars(Path(a.data) / f"{v['symbol']}.csv")
+    for bot, base in sb.VARIANTS.items():
+        bars = load_bars(Path(a.data) / f"{base['symbol']}.csv")
         days = [d for d in sorted(set(bars.index.date)) if START <= d < LOCKBOX_START]
         if a.max_days:
             days = days[-a.max_days:]
         split = days[int(len(days) * 0.75)]
-        trades, skips = [], {}
         by_day = {d: g for d, g in bars.groupby(bars.index.date)}
-        for d in days:
-            r = replay_day(bot, v, cfg, d, by_day[d], data)
-            if isinstance(r, str):
-                skips[r] = skips.get(r, 0) + 1
-                if r == "data error" and skips[r] >= 10 and not trades:
-                    break  # the data feed is refusing us; stop and report
-            else:
-                trades.append(r)
-        res = dict(days=len(days), develop_to=str(split), priced_days=len(trades), skipped=skips, cases={})
-        for case in SLIPPAGE:
-            t = [(x["date"], x[case]) for x in trades if x.get(case)]
-            dev = [c["pnl"] for d, c in t if d < str(split)]
-            val = [c["pnl"] for d, c in t if d >= str(split)]
-            reasons = {}
-            for _, c in t:
-                reasons[c["reason"]] = reasons.get(c["reason"], 0) + 1
-            passed = bool(len(dev) >= 75 and stats(dev).get("t", 0) > 2 and stats(val).get("avg_usd", -1) > 0)
-            res["cases"][case] = dict(all=stats(dev + val), develop=stats(dev), validate=stats(val), exits=reasons,
-                                      small_credit_days=len(trades) - len(t), passes_first_two_tests=passed)
-        res["avg_mid_credit"] = round(float(np.mean([x["mid_credit"] for x in trades])), 3) if trades else None
-        res["sample"] = trades[-5:]
-        results[bot] = res
-        print(bot, json.dumps({k: res[k] for k in ("days", "priced_days", "skipped")}), flush=True)
+        for design, change in DESIGNS.items():
+            v = dict(base, otm=change.get("otm", base["otm"]))
+            tp, stop = change.get("tp", sb.TAKE_PROFIT), change.get("stop", sb.STOP_MULT)
+            trades, skips = [], {}
+            for d in days:
+                r = replay_day(bot, v, cfg, d, by_day[d], data, tp, stop)
+                if isinstance(r, str):
+                    skips[r] = skips.get(r, 0) + 1
+                    if r == "data error" and skips[r] >= 10 and not trades:
+                        break  # the data feed is refusing us; stop and report
+                else:
+                    trades.append(r)
+            res = dict(days=len(days), develop_to=str(split), priced_days=len(trades), skipped=skips, cases={})
+            for case in SLIPPAGE:
+                t = [(x["date"], x[case]) for x in trades if x.get(case)]
+                dev = [c["pnl"] for d, c in t if d < str(split)]
+                val = [c["pnl"] for d, c in t if d >= str(split)]
+                reasons = {}
+                for _, c in t:
+                    reasons[c["reason"]] = reasons.get(c["reason"], 0) + 1
+                passed = bool(len(dev) >= 75 and stats(dev).get("t", 0) > 2 and stats(val).get("avg_usd", -1) > 0)
+                res["cases"][case] = dict(all=stats(dev + val), develop=stats(dev), validate=stats(val), exits=reasons,
+                                          small_credit_days=len(trades) - len(t), passes_first_two_tests=passed)
+            res["avg_mid_credit"] = round(float(np.mean([x["mid_credit"] for x in trades])), 3) if trades else None
+            results[f"{bot} | {design}"] = res
+            print(bot, design, json.dumps({k: res[k] for k in ("days", "priced_days", "skipped")}), flush=True)
 
     out = Path(a.out)
     out.mkdir(exist_ok=True)
@@ -194,7 +203,7 @@ def main():
     (out / "spread_replay.json").write_text(json.dumps(dict(meta=meta, bots=results), indent=1))
     lines = ["# Option-selling bots replayed on real option prices\n", json.dumps(meta) + "\n",
              "Per contract, after commission. Base case assumes 1 cent of slippage per leg each way, stress case 2 cents.\n",
-             "| Bot | Case | Trades | Win rate | Avg USD | Total USD | t | Worst USD | Max drawdown USD | Develop avg | Validate avg | Pass |",
+             "| Bot and design | Case | Trades | Win rate | Avg USD | Total USD | t | Worst USD | Max drawdown USD | Develop avg | Validate avg | Pass |",
              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
     for bot, r in results.items():
         for case, c in r["cases"].items():
@@ -202,7 +211,6 @@ def main():
             lines.append(f"| {bot} | {case} | {s.get('n')} | {s.get('win')} | {s.get('avg_usd')} | {s.get('total_usd')} | {s.get('t')} | "
                          f"{s.get('worst_usd')} | {s.get('max_drawdown_usd')} | {c['develop'].get('avg_usd')} | {c['validate'].get('avg_usd')} | "
                          f"{'yes' if c['passes_first_two_tests'] else 'no'} |")
-        lines.append(f"| {bot} | days {r['days']}, priced {r['priced_days']}, skipped {r['skipped']} | | | | | | | | | | |")
     (out / "spread_replay.md").write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
