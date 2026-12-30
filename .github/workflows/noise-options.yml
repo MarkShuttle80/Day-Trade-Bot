@@ -1,0 +1,37 @@
+name: Noise band with options
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/noise-options-request"
+
+permissions:
+  contents: write
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python fetch_history.py --months 37 --symbols QQQ
+      - name: Replay Nimble's trades with calls and puts
+        run: python replay_noise_options.py --data data --out results | tee results/noise_options.txt
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/noise_options.json results/noise_options.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Noise band with options replay $(date -u +%F)"
+          git pull --rebase
+          git push
