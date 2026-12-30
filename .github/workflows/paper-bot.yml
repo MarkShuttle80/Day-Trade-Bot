@@ -47,9 +47,9 @@ jobs:
           pids=""
           for b in $(echo "${{ steps.master.outputs.allowed }}" | tr ',' ' '); do
             case "$b" in
-              orb-0dte) python -u paper_bot.py 2>&1 | tee -a "$LOG" & ;;
-              spread-*) python -u spread_bot.py --bot "$b" 2>&1 | tee -a "$LOG" & ;;
-              noise-*|late-*) python -u noise_bot.py --bot "$b" --until 15:10 2>&1 | tee -a "$LOG" & ;;
+              orb-0dte) ( set -o pipefail; python -u paper_bot.py 2>&1 | tee -a "$LOG" ) & ;;
+              spread-*) ( set -o pipefail; python -u spread_bot.py --bot "$b" 2>&1 | tee -a "$LOG" ) & ;;
+              noise-*|late-*) ( set -o pipefail; python -u noise_bot.py --bot "$b" --until 15:10 2>&1 | tee -a "$LOG" ) & ;;
               *) echo "no runner for $b"; continue ;;
             esac
             pids="$pids $!"
