@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T15:52:43Z",
+ "updated": "2026-12-30T16:25:47Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -138,8 +138,10 @@
  "elf_of_day": {
   "date": "2026-12-30",
   "star": null,
+  "final": false,
   "tally": {}
  },
+ "heartbeats": [],
  "open_positions": [
   {
    "bot": "orb-0dte",

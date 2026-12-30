@@ -73,13 +73,19 @@ def main():
             tally[elf_names.get(best[1], best[1])] = tally.get(elf_names.get(best[1], best[1]), 0) + 1
     last_day = max((k[0] for k in by_day), default=None)
     star = next((s for s in stars if s["date"] == last_day), None)
+    # The award is only final once every bot cleared for that day has logged its session.
+    cleared = today.get("allowed", []) if str(today.get("checked", ""))[:10] == str(last_day) else []
+    logged = {r.get("bot", "orb-0dte") for r in daily if r["date"] == last_day}
+    final = all(b in logged for b in cleared)
+    beats = [jload(p, {}) for p in sorted(Path("state").glob("beat_*.json"))] if Path("state").exists() else []
 
     data = dict(
         updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
         bots=bots,
         departments=reg.get("departments", {}),
-        elf_of_day=dict(date=last_day, star=star, tally=tally),
+        elf_of_day=dict(date=last_day, star=star if final else None, final=final, tally=tally),
+        heartbeats=[dict(b, elf=elf_names.get(b.get('bot'), b.get('bot'))) for b in beats if b],
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],

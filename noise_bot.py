@@ -170,6 +170,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
                 change(1 if move > 0 else -1, close, broker.now())
             else:
                 st["notes"].append(f"day move {move:+.2%}, no trade")
+                pb.heartbeat(bot, f"{sym} is {move:+.2%} on the day, inside 1%. No trade.")
             continue
         lv = bands(history, bars, v["lookback"])
         if lv is None:
@@ -179,6 +180,10 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         new = decide(st["pos"], close, upper, lower, vwap)
         if new != st["pos"]:
             change(new, close, broker.now())
+        else:
+            where = "above its band" if close > upper else "below its band" if close < lower else "inside its band"
+            pb.heartbeat(bot, f"{hhmm} check: {sym} {close:.2f} is {where} ({lower:.2f} to {upper:.2f}). "
+                              + ("Holding." if st["pos"] else "No trade."))
 
     if handed_over:
         Path("state").mkdir(exist_ok=True)

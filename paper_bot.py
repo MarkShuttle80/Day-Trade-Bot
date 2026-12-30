@@ -267,7 +267,7 @@ def to_supabase(table: str, row: dict):
         print(f"Supabase {table}: {e}", flush=True)
 
 
-def publish(pos=None, bot: str = None):
+def publish(pos=None, bot: str = None, keep_open_file: bool = False):
     """Refresh the factory dashboard. During a GitHub run it also pushes, so the page updates mid-session."""
     bot = bot or BOT_ID
     try:
@@ -276,7 +276,9 @@ def publish(pos=None, bot: str = None):
         import subprocess
         Path("state").mkdir(exist_ok=True)
         open_file = Path(f"state/open_{bot}.json")
-        if pos:
+        if keep_open_file:
+            pass
+        elif pos:
             side = pos.get("label") or ("call" if pos.get("direction") == 1 else "put")
             open_file.write_text(json.dumps(dict(bot=bot, symbol=pos["symbol"], side=side, strike=pos["strike"],
                                                  contracts=pos["contracts"], entry_time=pos["entry_time"],
@@ -296,6 +298,18 @@ def publish(pos=None, bot: str = None):
                     subprocess.run(cmd, check=False, capture_output=True, timeout=60)
     except Exception as e:  # the dashboard must never stop the bot
         print(f"dashboard update skipped: {e}", flush=True)
+
+
+def heartbeat(bot: str, text: str):
+    """Tell the dashboard what a bot just checked, even when it did not trade."""
+    try:
+        import json
+        Path("state").mkdir(exist_ok=True)
+        Path(f"state/beat_{bot}.json").write_text(json.dumps(dict(bot=bot, time=f"{datetime.now(NY):%H:%M}", text=text)))
+        f = Path(f"state/open_{bot}.json")
+        publish(json.loads(f.read_text()) if f.exists() else None, bot, keep_open_file=True)
+    except Exception as e:
+        print(f"heartbeat skipped: {e}", flush=True)
 
 
 def _rows(path: Path):

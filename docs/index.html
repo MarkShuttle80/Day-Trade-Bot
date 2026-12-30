@@ -68,6 +68,7 @@ th{color:#56727a;font-weight:500}
   <div class="card" id="star" style="border-color:var(--yellow)"></div>
   <div class="kpis" id="kpis"></div>
   <div class="card" id="detail"><h2>Tap an elf</h2><p>Each elf is one bot. Tap one to see what it does and what it last reported.</p></div>
+  <div class="card"><h2>Latest from the floor</h2><div id="beats"></div></div>
   <div class="card"><h2>Departments</h2><div id="depts"></div></div>
   <div class="card"><h2>Road to real money</h2><div id="gate"></div></div>
   <div class="card"><h2>Pot so far</h2><div id="equity"></div></div>
@@ -202,8 +203,12 @@ function render(d){
   const e=d.elf_of_day||{}, tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]);
   document.getElementById('star').innerHTML=`<h2 style="color:#8a5a00">&#9733; Elf of the day</h2>`+
     (e.star?`<p><b style="font-size:1.25rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the trading elves.</p>`
-      :`<p>${e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. The award goes to the trading elf that makes the most in a session, and only if it made money.'}</p>`)+
+      :`<p>${e.date&&e.final===false?'Today\'s session is still running. The star is chosen at the close, about 21:00 UK time.':e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. The award goes to the trading elf that makes the most in a session, and only if it made money.'}</p>`)+
     (tally.length?`<p>Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'');
+  const op=d.open_positions||[], hb=d.heartbeats||[];
+  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(String(o.entry_time).slice(0,5))} New York time.</p>`).join(''):'<p>No open trades.</p>')+
+    (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(b.time)}: ${esc(b.text)}</p>`).join(''):'')+
+    `<p style="color:#56727a;font-size:.82rem">New York time is five hours behind the UK. The page refreshes by itself when a bot trades or checks in.</p>`;
   document.getElementById('depts').innerHTML=Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);
     const net=bs.reduce((a,b)=>a+b.net_usd,0);
     return `<p><b>${esc(dep.name)}</b> ${bs.length?`<span class="${net>0?'up':net<0?'down':''}"><b>${usd(net,1)}</b></span>`:''}<br>${esc(dep.what)}</p>`+

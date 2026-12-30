@@ -123,7 +123,7 @@ jobs:
         run: python journal.py
       - name: Refresh the factory dashboard
         if: always()
-        run: rm -f state/open_*.json && python dashboard.py
+        run: rm -f state/open_*.json state/beat_*.json && python dashboard.py
       - name: Save the logs
         if: always()
         run: |
