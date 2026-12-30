@@ -1,9 +1,9 @@
 {
  "meta": {
-  "run": "2026-12-30 11:12 UTC",
+  "run": "2026-12-30 11:54 UTC",
   "first_day": "2024-02-05",
   "lockbox_from": "2025-12-29",
-  "api_calls": 1404,
+  "api_calls": 5616,
   "errors": [],
   "slippage_per_leg": {
    "base": 0.01,
@@ -11,7 +11,7 @@
   }
  },
  "bots": {
-  "spread-put-spy": {
+  "spread-put-spy | as built": {
    "days": 476,
    "develop_to": "2025-07-10",
    "priced_days": 474,
@@ -92,61 +92,250 @@
      "passes_first_two_tests": false
     }
    },
-   "avg_mid_credit": 0.224,
-   "sample": [
-    {
-     "date": "2025-12-19",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.19,
-     "base": {
-      "credit": 0.17,
-      "debit": 0.1,
-      "reason": "target",
-      "pnl": 3.0
-     },
-     "stress": {
-      "credit": 0.15,
-      "debit": 0.09,
-      "reason": "target",
-      "pnl": 2.0
-     }
-    },
-    {
-     "date": "2025-12-22",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.1,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-23",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.06,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-24",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.01,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-26",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.08,
-     "base": null,
-     "stress": null
-    }
-   ]
+   "avg_mid_credit": 0.224
   },
-  "spread-condor-qqq": {
+  "spread-put-spy | hold to 15:15": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 474,
+   "skipped": {
+    "no option prices": 2
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 323,
+      "win": 0.728,
+      "avg_usd": -8.49,
+      "total_usd": -2742.0,
+      "t": -2.85,
+      "worst_usd": -199.0,
+      "max_drawdown_usd": 2794.0
+     },
+     "develop": {
+      "n": 264,
+      "win": 0.731,
+      "avg_usd": -7.81,
+      "total_usd": -2063.0,
+      "t": -2.39,
+      "worst_usd": -199.0,
+      "max_drawdown_usd": 2437.0
+     },
+     "validate": {
+      "n": 59,
+      "win": 0.712,
+      "avg_usd": -11.51,
+      "total_usd": -679.0,
+      "t": -1.59,
+      "worst_usd": -173.0,
+      "max_drawdown_usd": 713.0
+     },
+     "exits": {
+      "time": 323
+     },
+     "small_credit_days": 151,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 299,
+      "win": 0.686,
+      "avg_usd": -12.56,
+      "total_usd": -3756.0,
+      "t": -3.95,
+      "worst_usd": -201.0,
+      "max_drawdown_usd": 3783.0
+     },
+     "develop": {
+      "n": 244,
+      "win": 0.68,
+      "avg_usd": -11.83,
+      "total_usd": -2887.0,
+      "t": -3.39,
+      "worst_usd": -201.0,
+      "max_drawdown_usd": 3074.0
+     },
+     "validate": {
+      "n": 55,
+      "win": 0.709,
+      "avg_usd": -15.8,
+      "total_usd": -869.0,
+      "t": -2.04,
+      "worst_usd": -175.0,
+      "max_drawdown_usd": 891.0
+     },
+     "exits": {
+      "time": 299
+     },
+     "small_credit_days": 175,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.224
+  },
+  "spread-put-spy | closer 0.25%": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 473,
+   "skipped": {
+    "no option prices": 3
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 452,
+      "win": 0.626,
+      "avg_usd": -8.96,
+      "total_usd": -4048.0,
+      "t": -5.81,
+      "worst_usd": -116.0,
+      "max_drawdown_usd": 4171.0
+     },
+     "develop": {
+      "n": 344,
+      "win": 0.637,
+      "avg_usd": -8.26,
+      "total_usd": -2842.0,
+      "t": -4.55,
+      "worst_usd": -116.0,
+      "max_drawdown_usd": 2917.0
+     },
+     "validate": {
+      "n": 108,
+      "win": 0.593,
+      "avg_usd": -11.17,
+      "total_usd": -1206.0,
+      "t": -3.91,
+      "worst_usd": -94.0,
+      "max_drawdown_usd": 1268.0
+     },
+     "exits": {
+      "target": 290,
+      "stop": 152,
+      "time": 10
+     },
+     "small_credit_days": 21,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 438,
+      "win": 0.527,
+      "avg_usd": -13.01,
+      "total_usd": -5697.0,
+      "t": -8.37,
+      "worst_usd": -105.0,
+      "max_drawdown_usd": 5689.0
+     },
+     "develop": {
+      "n": 333,
+      "win": 0.553,
+      "avg_usd": -12.1,
+      "total_usd": -4028.0,
+      "t": -6.59,
+      "worst_usd": -105.0,
+      "max_drawdown_usd": 3990.0
+     },
+     "validate": {
+      "n": 105,
+      "win": 0.448,
+      "avg_usd": -15.9,
+      "total_usd": -1669.0,
+      "t": -5.57,
+      "worst_usd": -98.0,
+      "max_drawdown_usd": 1706.0
+     },
+     "exits": {
+      "stop": 168,
+      "target": 263,
+      "time": 7
+     },
+     "small_credit_days": 35,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.359
+  },
+  "spread-put-spy | closer and hold": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 473,
+   "skipped": {
+    "no option prices": 3
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 452,
+      "win": 0.708,
+      "avg_usd": -5.92,
+      "total_usd": -2677.0,
+      "t": -2.25,
+      "worst_usd": -194.0,
+      "max_drawdown_usd": 2935.0
+     },
+     "develop": {
+      "n": 344,
+      "win": 0.701,
+      "avg_usd": -5.31,
+      "total_usd": -1828.0,
+      "t": -1.75,
+      "worst_usd": -188.0,
+      "max_drawdown_usd": 2177.0
+     },
+     "validate": {
+      "n": 108,
+      "win": 0.731,
+      "avg_usd": -7.86,
+      "total_usd": -849.0,
+      "t": -1.48,
+      "worst_usd": -194.0,
+      "max_drawdown_usd": 1025.0
+     },
+     "exits": {
+      "time": 452
+     },
+     "small_credit_days": 21,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 438,
+      "win": 0.674,
+      "avg_usd": -9.87,
+      "total_usd": -4325.0,
+      "t": -3.65,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 4486.0
+     },
+     "develop": {
+      "n": 333,
+      "win": 0.661,
+      "avg_usd": -9.15,
+      "total_usd": -3046.0,
+      "t": -2.93,
+      "worst_usd": -191.0,
+      "max_drawdown_usd": 3165.0
+     },
+     "validate": {
+      "n": 105,
+      "win": 0.714,
+      "avg_usd": -12.18,
+      "total_usd": -1279.0,
+      "t": -2.23,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 1391.0
+     },
+     "exits": {
+      "time": 438
+     },
+     "small_credit_days": 35,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.359
+  },
+  "spread-condor-qqq | as built": {
    "days": 476,
    "develop_to": "2025-07-10",
    "priced_days": 469,
@@ -227,86 +416,250 @@
      "passes_first_two_tests": false
     }
    },
-   "avg_mid_credit": 0.605,
-   "sample": [
-    {
-     "date": "2025-12-19",
-     "entry_time": "10:00",
-     "legs": 4,
-     "mid_credit": 0.4,
-     "base": {
-      "credit": 0.36,
-      "debit": 0.21,
-      "reason": "target",
-      "pnl": 7.0
-     },
-     "stress": {
-      "credit": 0.32,
-      "debit": 0.23,
-      "reason": "target",
-      "pnl": 1.0
-     }
-    },
-    {
-     "date": "2025-12-22",
-     "entry_time": "10:00",
-     "legs": 4,
-     "mid_credit": 0.26,
-     "base": {
-      "credit": 0.22,
-      "debit": 0.13,
-      "reason": "target",
-      "pnl": 1.0
-     },
-     "stress": {
-      "credit": 0.18,
-      "debit": 0.46,
-      "reason": "stop",
-      "pnl": -36.0
-     }
-    },
-    {
-     "date": "2025-12-23",
-     "entry_time": "10:00",
-     "legs": 4,
-     "mid_credit": 0.22,
-     "base": {
-      "credit": 0.18,
-      "debit": 0.12,
-      "reason": "target",
-      "pnl": -2.0
-     },
-     "stress": {
-      "credit": 0.14,
-      "debit": 0.14,
-      "reason": "target",
-      "pnl": -8.0
-     }
-    },
-    {
-     "date": "2025-12-24",
-     "entry_time": "10:00",
-     "legs": 4,
-     "mid_credit": 0.04,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-26",
-     "entry_time": "10:00",
-     "legs": 4,
-     "mid_credit": 0.17,
-     "base": {
-      "credit": 0.13,
-      "debit": 0.09,
-      "reason": "target",
-      "pnl": -4.0
-     },
-     "stress": null
-    }
-   ]
+   "avg_mid_credit": 0.605
   },
-  "spread-trend-iwm": {
+  "spread-condor-qqq | hold to 15:15": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 469,
+   "skipped": {
+    "no option prices": 7
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 460,
+      "win": 0.565,
+      "avg_usd": -13.78,
+      "total_usd": -6339.0,
+      "t": -5.01,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 6542.0
+     },
+     "develop": {
+      "n": 351,
+      "win": 0.581,
+      "avg_usd": -11.17,
+      "total_usd": -3920.0,
+      "t": -3.6,
+      "worst_usd": -192.0,
+      "max_drawdown_usd": 4071.0
+     },
+     "validate": {
+      "n": 109,
+      "win": 0.514,
+      "avg_usd": -22.19,
+      "total_usd": -2419.0,
+      "t": -3.78,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 2532.0
+     },
+     "exits": {
+      "time": 460
+     },
+     "small_credit_days": 9,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 445,
+      "win": 0.474,
+      "avg_usd": -21.67,
+      "total_usd": -9644.0,
+      "t": -7.67,
+      "worst_usd": -204.0,
+      "max_drawdown_usd": 9733.0
+     },
+     "develop": {
+      "n": 344,
+      "win": 0.485,
+      "avg_usd": -18.88,
+      "total_usd": -6494.0,
+      "t": -6.01,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 6548.0
+     },
+     "validate": {
+      "n": 101,
+      "win": 0.436,
+      "avg_usd": -31.19,
+      "total_usd": -3150.0,
+      "t": -4.96,
+      "worst_usd": -204.0,
+      "max_drawdown_usd": 3204.0
+     },
+     "exits": {
+      "time": 445
+     },
+     "small_credit_days": 24,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.605
+  },
+  "spread-condor-qqq | closer 0.25%": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 472,
+   "skipped": {
+    "no option prices": 4
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 472,
+      "win": 0.54,
+      "avg_usd": -14.83,
+      "total_usd": -7001.0,
+      "t": -6.05,
+      "worst_usd": -122.0,
+      "max_drawdown_usd": 7157.0
+     },
+     "develop": {
+      "n": 353,
+      "win": 0.541,
+      "avg_usd": -14.31,
+      "total_usd": -5052.0,
+      "t": -4.96,
+      "worst_usd": -122.0,
+      "max_drawdown_usd": 5199.0
+     },
+     "validate": {
+      "n": 119,
+      "win": 0.538,
+      "avg_usd": -16.38,
+      "total_usd": -1949.0,
+      "t": -3.54,
+      "worst_usd": -121.0,
+      "max_drawdown_usd": 2005.0
+     },
+     "exits": {
+      "target": 216,
+      "time": 162,
+      "stop": 94
+     },
+     "small_credit_days": 0,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 471,
+      "win": 0.49,
+      "avg_usd": -22.81,
+      "total_usd": -10745.0,
+      "t": -9.38,
+      "worst_usd": -128.0,
+      "max_drawdown_usd": 10793.0
+     },
+     "develop": {
+      "n": 353,
+      "win": 0.499,
+      "avg_usd": -21.99,
+      "total_usd": -7763.0,
+      "t": -7.71,
+      "worst_usd": -128.0,
+      "max_drawdown_usd": 7810.0
+     },
+     "validate": {
+      "n": 118,
+      "win": 0.466,
+      "avg_usd": -25.27,
+      "total_usd": -2982.0,
+      "t": -5.45,
+      "worst_usd": -120.0,
+      "max_drawdown_usd": 3010.0
+     },
+     "exits": {
+      "target": 202,
+      "time": 163,
+      "stop": 106
+     },
+     "small_credit_days": 1,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.927
+  },
+  "spread-condor-qqq | closer and hold": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 472,
+   "skipped": {
+    "no option prices": 4
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 472,
+      "win": 0.496,
+      "avg_usd": -13.95,
+      "total_usd": -6586.0,
+      "t": -4.85,
+      "worst_usd": -189.0,
+      "max_drawdown_usd": 6937.0
+     },
+     "develop": {
+      "n": 353,
+      "win": 0.507,
+      "avg_usd": -12.01,
+      "total_usd": -4240.0,
+      "t": -3.67,
+      "worst_usd": -163.0,
+      "max_drawdown_usd": 4564.0
+     },
+     "validate": {
+      "n": 119,
+      "win": 0.462,
+      "avg_usd": -19.71,
+      "total_usd": -2346.0,
+      "t": -3.28,
+      "worst_usd": -189.0,
+      "max_drawdown_usd": 2505.0
+     },
+     "exits": {
+      "time": 472
+     },
+     "small_credit_days": 0,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 471,
+      "win": 0.465,
+      "avg_usd": -21.82,
+      "total_usd": -10279.0,
+      "t": -7.6,
+      "worst_usd": -193.0,
+      "max_drawdown_usd": 10456.0
+     },
+     "develop": {
+      "n": 353,
+      "win": 0.473,
+      "avg_usd": -19.85,
+      "total_usd": -7007.0,
+      "t": -6.1,
+      "worst_usd": -168.0,
+      "max_drawdown_usd": 7176.0
+     },
+     "validate": {
+      "n": 118,
+      "win": 0.441,
+      "avg_usd": -27.73,
+      "total_usd": -3272.0,
+      "t": -4.59,
+      "worst_usd": -193.0,
+      "max_drawdown_usd": 3377.0
+     },
+     "exits": {
+      "time": 471
+     },
+     "small_credit_days": 1,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.927
+  },
+  "spread-trend-iwm | as built": {
    "days": 476,
    "develop_to": "2025-07-10",
    "priced_days": 430,
@@ -388,59 +741,254 @@
      "passes_first_two_tests": false
     }
    },
-   "avg_mid_credit": 0.139,
-   "sample": [
-    {
-     "date": "2025-12-18",
-     "entry_time": "09:50",
-     "legs": 2,
-     "mid_credit": 0.32,
-     "base": {
-      "credit": 0.3,
-      "debit": 0.15,
-      "reason": "target",
-      "pnl": 11.0
+   "avg_mid_credit": 0.139
+  },
+  "spread-trend-iwm | hold to 15:15": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 430,
+   "skipped": {
+    "no option prices": 22,
+    "no breakout": 22,
+    "short session": 2
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 202,
+      "win": 0.653,
+      "avg_usd": -7.53,
+      "total_usd": -1522.0,
+      "t": -3.4,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 1517.0
      },
-     "stress": {
-      "credit": 0.28,
-      "debit": 0.17,
-      "reason": "target",
-      "pnl": 7.0
-     }
+     "develop": {
+      "n": 165,
+      "win": 0.661,
+      "avg_usd": -6.78,
+      "total_usd": -1118.0,
+      "t": -2.83,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 1102.0
+     },
+     "validate": {
+      "n": 37,
+      "win": 0.622,
+      "avg_usd": -10.92,
+      "total_usd": -404.0,
+      "t": -1.91,
+      "worst_usd": -89.0,
+      "max_drawdown_usd": 448.0
+     },
+     "exits": {
+      "time": 202
+     },
+     "small_credit_days": 228,
+     "passes_first_two_tests": false
     },
-    {
-     "date": "2025-12-19",
-     "entry_time": "10:05",
-     "legs": 2,
-     "mid_credit": 0.12,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-22",
-     "entry_time": "10:00",
-     "legs": 2,
-     "mid_credit": 0.05,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-23",
-     "entry_time": "10:05",
-     "legs": 2,
-     "mid_credit": 0.04,
-     "base": null,
-     "stress": null
-    },
-    {
-     "date": "2025-12-26",
-     "entry_time": "10:05",
-     "legs": 2,
-     "mid_credit": 0.09,
-     "base": null,
-     "stress": null
+    "stress": {
+     "all": {
+      "n": 170,
+      "win": 0.618,
+      "avg_usd": -11.3,
+      "total_usd": -1921.0,
+      "t": -4.53,
+      "worst_usd": -104.0,
+      "max_drawdown_usd": 1868.0
+     },
+     "develop": {
+      "n": 138,
+      "win": 0.616,
+      "avg_usd": -10.26,
+      "total_usd": -1416.0,
+      "t": -3.83,
+      "worst_usd": -104.0,
+      "max_drawdown_usd": 1351.0
+     },
+     "validate": {
+      "n": 32,
+      "win": 0.625,
+      "avg_usd": -15.78,
+      "total_usd": -505.0,
+      "t": -2.41,
+      "worst_usd": -93.0,
+      "max_drawdown_usd": 546.0
+     },
+     "exits": {
+      "time": 170
+     },
+     "small_credit_days": 260,
+     "passes_first_two_tests": false
     }
-   ]
+   },
+   "avg_mid_credit": 0.139
+  },
+  "spread-trend-iwm | closer 0.25%": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 431,
+   "skipped": {
+    "no option prices": 21,
+    "no breakout": 22,
+    "short session": 2
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 337,
+      "win": 0.564,
+      "avg_usd": -7.79,
+      "total_usd": -2625.0,
+      "t": -7.42,
+      "worst_usd": -67.0,
+      "max_drawdown_usd": 2653.0
+     },
+     "develop": {
+      "n": 255,
+      "win": 0.565,
+      "avg_usd": -7.84,
+      "total_usd": -2000.0,
+      "t": -6.45,
+      "worst_usd": -67.0,
+      "max_drawdown_usd": 1995.0
+     },
+     "validate": {
+      "n": 82,
+      "win": 0.561,
+      "avg_usd": -7.62,
+      "total_usd": -625.0,
+      "t": -3.65,
+      "worst_usd": -47.0,
+      "max_drawdown_usd": 682.0
+     },
+     "exits": {
+      "stop": 120,
+      "target": 207,
+      "time": 10
+     },
+     "small_credit_days": 94,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 304,
+      "win": 0.382,
+      "avg_usd": -12.17,
+      "total_usd": -3699.0,
+      "t": -11.11,
+      "worst_usd": -55.0,
+      "max_drawdown_usd": 3714.0
+     },
+     "develop": {
+      "n": 227,
+      "win": 0.361,
+      "avg_usd": -12.63,
+      "total_usd": -2867.0,
+      "t": -9.87,
+      "worst_usd": -55.0,
+      "max_drawdown_usd": 2874.0
+     },
+     "validate": {
+      "n": 77,
+      "win": 0.442,
+      "avg_usd": -10.81,
+      "total_usd": -832.0,
+      "t": -5.11,
+      "worst_usd": -49.0,
+      "max_drawdown_usd": 859.0
+     },
+     "exits": {
+      "target": 169,
+      "stop": 132,
+      "time": 3
+     },
+     "small_credit_days": 127,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.204
+  },
+  "spread-trend-iwm | closer and hold": {
+   "days": 476,
+   "develop_to": "2025-07-10",
+   "priced_days": 431,
+   "skipped": {
+    "no option prices": 21,
+    "no breakout": 22,
+    "short session": 2
+   },
+   "cases": {
+    "base": {
+     "all": {
+      "n": 337,
+      "win": 0.635,
+      "avg_usd": -6.85,
+      "total_usd": -2310.0,
+      "t": -3.86,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 2364.0
+     },
+     "develop": {
+      "n": 255,
+      "win": 0.639,
+      "avg_usd": -6.41,
+      "total_usd": -1634.0,
+      "t": -3.19,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 1691.0
+     },
+     "validate": {
+      "n": 82,
+      "win": 0.622,
+      "avg_usd": -8.24,
+      "total_usd": -676.0,
+      "t": -2.16,
+      "worst_usd": -84.0,
+      "max_drawdown_usd": 788.0
+     },
+     "exits": {
+      "time": 337
+     },
+     "small_credit_days": 94,
+     "passes_first_two_tests": false
+    },
+    "stress": {
+     "all": {
+      "n": 304,
+      "win": 0.595,
+      "avg_usd": -10.68,
+      "total_usd": -3248.0,
+      "t": -5.59,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 3316.0
+     },
+     "develop": {
+      "n": 227,
+      "win": 0.595,
+      "avg_usd": -10.11,
+      "total_usd": -2296.0,
+      "t": -4.67,
+      "worst_usd": -102.0,
+      "max_drawdown_usd": 2354.0
+     },
+     "validate": {
+      "n": 77,
+      "win": 0.597,
+      "avg_usd": -12.36,
+      "total_usd": -952.0,
+      "t": -3.06,
+      "worst_usd": -88.0,
+      "max_drawdown_usd": 1056.0
+     },
+     "exits": {
+      "time": 304
+     },
+     "small_credit_days": 127,
+     "passes_first_two_tests": false
+    }
+   },
+   "avg_mid_credit": 0.204
   }
  }
 }
