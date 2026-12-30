@@ -1,0 +1,57 @@
+name: Stocks in play
+
+# Runs the day trade desk's own stocks-in-play back-test on two years of S&P 500 bars from Alpaca.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/sip-request"
+
+permissions:
+  contents: write
+
+jobs:
+  sip:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download two years of 5-minute bars for the S&P 500
+        run: python sip/fetch_universe.py --out data_sip
+      - name: Run the desk's back-test
+        run: |
+          mkdir -p results
+          python sip/dt_sip_backtest.py --bars data_sip --cost 0.0006 --entry-bar conservative | tee results/sip_conservative.txt
+          python sip/dt_sip_backtest.py --bars data_sip --cost 0.0006 --entry-bar optimistic | tee results/sip_optimistic.txt
+          python sip/dt_sip_backtest.py --bars data_sip --cost 0.0003 --entry-bar conservative | tee results/sip_conservative_low_cost.txt
+          python sip/dt_sip_backtest.py --bars data_sip --cost 0.0006 --entry-bar conservative --tops 20 --stops 0.10 --trades results/sip_trades_top20.csv > /dev/null
+          python - <<'PY'
+          import pandas as pd, math
+          t = pd.read_csv("results/sip_trades_top20.csv", parse_dates=["day"])
+          d = t.groupby("day")["r"].mean()
+          mid = d.index[len(d) // 2]
+          def line(name, s):
+              return f"{name}: {len(s)} days, mean {s.mean():+.3f}R a day, t {s.mean() / (s.std() / math.sqrt(len(s))):.2f}"
+          out = "\n".join(["Shortlisted setting: top 20 by relative volume, stop 0.10 ATR, conservative entry bar, cost 0.06%",
+                           line("All", d), line("First half", d[d.index < mid]), line("Second half", d[d.index >= mid]),
+                           f"Average per trade: {t['pct'].mean():+.3%} ({len(t)} trades)"])
+          open("results/sip_shortlist.txt", "w").write(out + "\n")
+          print(out)
+          PY
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/sip_*.txt 2>/dev/null || true
+          git diff --cached --quiet || git commit -m "Stocks-in-play back-test $(date -u +%F)"
+          git pull --rebase
+          git push
