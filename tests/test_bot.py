@@ -82,6 +82,7 @@ def main():
         for c in candidate_trades(s, b, cfg):
             expected.setdefault(c["date"], []).append(c)
 
+    pb.publish = lambda pos=None: None  # no dashboard writes during the replay
     with tempfile.TemporaryDirectory() as tmp:
         os.chdir(tmp)
         days = sorted(d for d in expected)[:35]

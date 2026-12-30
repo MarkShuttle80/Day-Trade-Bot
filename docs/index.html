@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bot Workshop</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#0D7D8A;--purple:#821457;--yellow:#FAA329;--orange:#DE471A;--ink:#17323a;--snow:#F3F9FB;--card:#fff;--line:#d9e8ec}
+*{box-sizing:border-box}
+body{margin:0;font-family:Fredoka,Arial,sans-serif;background:var(--snow);color:var(--ink)}
+header{padding:18px 16px 6px;text-align:center}
+h1{margin:0;font-size:1.7rem;color:var(--teal);letter-spacing:.3px}
+.sub{font-size:.92rem;color:#4b6870;margin-top:2px}
+.badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:var(--yellow);color:#3b2600;font-weight:600;font-size:.8rem}
+main{max-width:900px;margin:0 auto;padding:0 12px 40px}
+.scene{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:10px}
+.kpi:last-child{grid-column:1/-1}
+@media(min-width:640px){.kpi:last-child{grid-column:auto}}
+svg{display:block;width:100%;height:auto}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
+@media(min-width:640px){.kpis{grid-template-columns:repeat(5,1fr)}}
+.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
+.kpi b{display:block;font-size:1.35rem;font-weight:700}
+.kpi span{font-size:.78rem;color:#56727a}
+.up{color:var(--teal)}.down{color:var(--orange)}
+.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
+.card h2{margin:0 0 8px;font-size:1.08rem;color:var(--purple)}
+.card p{margin:6px 0;font-size:.93rem;line-height:1.4}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:600;color:#fff;background:var(--teal)}
+.pill.idle{background:#8aa3aa}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:#56727a;font-weight:500}
+.bar{height:14px;border-radius:99px;background:#e4eff2;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+.station{cursor:pointer}
+.station:focus{outline:none}
+.station:focus .desk,.station.sel .desk{stroke:var(--purple);stroke-width:4}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.bob.b2{animation-delay:.5s}.bob.b3{animation-delay:1s}.bob.b4{animation-delay:1.5s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+.blink{animation:blink 1.6s steps(2) infinite}
+@keyframes blink{50%{opacity:.35}}
+.belt{animation:belt 1.2s linear infinite}
+@keyframes belt{to{stroke-dashoffset:-24}}
+.parcel{animation:ride 14s linear infinite}
+@keyframes ride{from{transform:translateX(-80px)}to{transform:translateX(860px)}}
+.smoke{animation:smoke 5s ease-out infinite;opacity:0}
+.smoke.s2{animation-delay:1.7s}.smoke.s3{animation-delay:3.3s}
+@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(18px,-60px) scale(1.6);opacity:0}}
+.flake{animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(560px)}}
+.foot{font-size:.78rem;color:#56727a;text-align:center;margin-top:18px;line-height:1.5}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1>The Bot Workshop</h1>
+  <div class="sub">SPY, QQQ and IWM trading bots, hard at work in the snow</div>
+  <div class="badge" id="mode">Paper trading only. No real money.</div>
+</header>
+<main>
+  <div class="scene"><svg id="scene" viewBox="0 0 800 560" role="img" aria-label="Cartoon workshop with seven elf bots at their desks"></svg></div>
+  <div class="kpis" id="kpis"></div>
+  <div class="card" id="detail"><h2>Tap an elf</h2><p>Each elf is one bot. Tap one to see what it does and what it last reported.</p></div>
+  <div class="card"><h2>Road to real money</h2><div id="gate"></div></div>
+  <div class="card"><h2>Pot so far</h2><div id="equity"></div></div>
+  <div class="card"><h2>Latest parcels (trades)</h2><div id="trades"></div></div>
+  <div class="card"><h2>Research lab notebook</h2><div id="research"></div></div>
+  <div class="foot" id="foot"></div>
+</main>
+<script>
+const C={teal:'#0D7D8A',purple:'#821457',yellow:'#FAA329',orange:'#DE471A',ink:'#17323a'};
+const NS='http://www.w3.org/2000/svg';
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const usd=(n,sign)=>(sign&&n>0?'+':'')+(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
+let DATA=null,SEL='master';
+
+// Seven elves, one per bot. x,y is the desk position in the scene.
+const STATIONS=[
+ {id:'master',name:'Foreman',role:'Master bot',x:400,y:150,tunic:C.purple,
+  what:'Runs the workshop. Each morning it decides which trading elves may work, and it sends home any elf whose pot falls 20% from its peak or who has five losing days in a row. Only Mark can let a paused elf back in.'},
+ {id:'trader',name:'Trader',role:'Trading bot',x:150,y:290,tunic:C.teal,
+  what:'Watches the first 15 minutes of the US session, then buys a call or a put if the price breaks out. One position at a time, never more than 5% of the pot at risk, and everything closed by 15:15 New York time.'},
+ {id:'research',name:'Boffin',role:'Research bot',x:400,y:290,tunic:C.yellow,
+  what:'Tests new strategy ideas on five years of prices every Sunday. Every idea needs a reason to work, every test is written in the notebook, and the most recent year stays locked away for a final exam.'},
+ {id:'evolve',name:'Sorter',role:'Evolution bot',x:650,y:290,tunic:C.orange,
+  what:'Sorts strategies. Anything that passes the tests goes forward for a final check. Any paper bot that has lost money after 60 sessions is retired. It cannot loosen a safety limit.'},
+ {id:'journal',name:'Scribe',role:'Journal bot',x:150,y:420,tunic:C.purple,
+  what:'Keeps the ledger. After every session it scores each trade: win rate, average win and loss, and what each trade is worth after costs. Under 40 trades it says the numbers are noise.'},
+ {id:'health',name:'Fixer',role:'Health bot',x:400,y:420,tunic:C.teal,
+  what:'Checks the machinery, not the strategy: that the broker answers, that no position is left open after the close, and that no trading day was missed. A problem raises an alert.'},
+ {id:'learning',name:'Scholar',role:'Learning bot',x:650,y:420,tunic:C.yellow,
+  what:'Reviews the week every Saturday, fixes faults in the code and may suggest one change per bot once there are 40 trades. Suggestions go to the Boffin for testing first.'}
+];
+
+function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>e.appendChild(k));return e}
+function txt(x,y,s,size,fill,weight,anchor){const t=el('text',{x,y,'font-size':size,fill:fill||C.ink,'font-weight':weight||500,'text-anchor':anchor||'middle','font-family':'Fredoka,Arial,sans-serif'});t.textContent=s;return t}
+
+function elf(x,y,tunic,i){
+  const g=el('g',{class:'bob b'+(i%4+1)});
+  g.appendChild(el('path',{d:`M${x-17},${y+34} Q${x},${y+2} ${x+17},${y+34} Z`,fill:tunic}));           // body
+  g.appendChild(el('path',{d:`M${x-15},${y-2} L${x-25},${y-8} L${x-14},${y+5} Z`,fill:'#f2c9a5'}));       // ears
+  g.appendChild(el('path',{d:`M${x+15},${y-2} L${x+25},${y-8} L${x+14},${y+5} Z`,fill:'#f2c9a5'}));
+  g.appendChild(el('circle',{cx:x,cy:y,r:15,fill:'#f7d7b8'}));                                           // head
+  g.appendChild(el('path',{d:`M${x-16},${y-8} Q${x},${y-20} ${x+16},${y-8} L${x+6},${y-38} Z`,fill:tunic})); // hat
+  g.appendChild(el('circle',{cx:x+6,cy:y-39,r:5,fill:'#fff',stroke:'#d9e8ec'}));
+  g.appendChild(el('rect',{x:x-16,y:y-11,width:32,height:5,rx:2.5,fill:'#fff'}));
+  g.appendChild(el('circle',{cx:x-5,cy:y,r:2,fill:C.ink}));g.appendChild(el('circle',{cx:x+5,cy:y,r:2,fill:C.ink}));
+  g.appendChild(el('path',{d:`M${x-5},${y+6} Q${x},${y+10} ${x+5},${y+6}`,stroke:C.ink,'stroke-width':1.6,fill:'none','stroke-linecap':'round'}));
+  g.appendChild(el('circle',{cx:x-9,cy:y+4,r:2.6,fill:'#f4a9a0',opacity:.7}));g.appendChild(el('circle',{cx:x+9,cy:y+4,r:2.6,fill:'#f4a9a0',opacity:.7}));
+  return g;
+}
+
+function stationState(s,d){
+  // returns {light, l1, l2, body}
+  const bot=d.bots[0]||{}, r=d.research, t=d.trades, wins=d.bots.reduce((a,b)=>a+b.wins,0), n=d.bots.reduce((a,b)=>a+b.trades,0);
+  const cleared=d.bots.filter(b=>b.allowed).length, paused=d.bots.filter(b=>b.status==='paused').length;
+  switch(s.id){
+   case 'master':return{light:paused?C.orange:C.teal,l1:`${d.bots.length} bot${d.bots.length===1?'':'s'} on the books`,l2:paused?`${paused} paused`:(cleared?`${cleared} cleared today`:'awaiting next bell'),
+     body:d.bots.map(b=>`<p><b>${esc(b.id)}</b> <span class="pill ${b.status==='paused'?'warn':b.status==='paper'?'':'wait'}">${esc(b.status.replace('_',' '))}</span><br>${esc(b.decision||b.note)}</p>`).join('')+`<p>Safety limits: pause at ${Math.round((d.risk.max_pot_drawdown||0)*100)}% drawdown or ${d.risk.max_losing_days_in_row} losing days in a row.</p>`};
+   case 'trader':{const o=d.open_position,last=t[t.length-1];
+     return{light:o?C.yellow:(bot.status==='paused'||bot.status==='retired'?C.orange:C.teal),l1:o?`holding ${o.symbol} ${o.side}`:(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),l2:o?`in since ${String(o.entry_time).slice(0,5)}`:(last?usd(last.pnl,1):esc((bot.status||'').replace('_',' '))),
+     body:`<p><b>${esc(bot.name||'')}</b></p><p>${esc(bot.note||'')}</p><p>Sessions ${bot.sessions||0}, trades ${bot.trades||0}, net ${usd(bot.net_usd||0,1)}.</p>`+(o?`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`:'')};}
+   case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed`,
+     body:`<p><b>${r.attempts}</b> strategy variants tested so far. <b>${r.passed}</b> passed.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
+   case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;
+     return{light:r.passed?C.yellow:C.teal,l1:`${r.passed} to promote`,l2:`${ret} retired`,
+     body:`<p>${r.passed?`<b>${r.passed}</b> strategy has passed the first two tests and is waiting for its final exam.`:'Nothing has earned promotion yet. That is the honest answer, not a fault.'}</p><p>Retired bots: ${ret}.</p>`};}
+   case 'journal':return{light:C.teal,l1:n?`${n} trades scored`:'ledger is empty',l2:n?`win rate ${Math.round(wins/n*100)}%`:'waiting for parcels',
+     body:n?`<p>${n} trades, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 trades, so these figures are noise. No conclusions yet.':'Enough trades to start reading the figures.'}</p>`:'<p>No trades logged yet.</p>'};
+   case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM'));
+     return{light:bad.length?C.orange:C.teal,l1:bad.length?`${bad.length} problem${bad.length>1?'s':''}`:'all machines fine',l2:d.health.length?'checked weekly':'first check pending',
+     body:d.health.length?'<p>'+d.health.map(esc).join('<br>')+'</p>':'<p>First check runs with the weekly report.</p>'};}
+   case 'learning':return{light:C.teal,l1:'reviews on Saturdays',l2:n<40?`${n}/40 trades to learn`:'ready to suggest',
+     body:`<p>${n<40?`Needs 40 trades before it may suggest a change. So far: ${n}.`:'Enough trades to suggest one change per bot.'}</p>`};
+  }
+}
+
+function layout(){
+  // Portrait scene on phones so the screens stay readable; landscape on wider displays.
+  if(window.innerWidth<640)return{W:420,H:850,m:14,dw:92,pos:{master:[210,175],trader:[108,335],research:[312,335],evolve:[108,490],journal:[312,490],health:[108,645],learning:[312,645]},belt:800,fs:1.12};
+  return{W:800,H:610,m:50,dw:95,pos:{master:[400,155],trader:[150,305],research:[400,305],evolve:[650,305],journal:[150,455],health:[400,455],learning:[650,455]},belt:562,fs:1};
+}
+function drawScene(d){
+  const L=layout(),W=L.W,H=L.H,s=document.getElementById('scene');s.innerHTML='';s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const defs=el('defs',{});defs.innerHTML='<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff1f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>';s.appendChild(defs);
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'url(#sky)'}));
+  s.appendChild(el('path',{d:`M0,120 Q${W*.15},60 ${W*.33},110 T${W*.65},95 T${W},115 L${W},${H} L0,${H} Z`,fill:'#ffffff'}));
+  [[W*.05,92],[W*.95,92]].forEach(([x,y])=>{s.appendChild(el('path',{d:`M${x},${y} l-14,30 h28 Z M${x},${y+16} l-18,34 h36 Z`,fill:'#2f8f7a'}))});
+  const cx=W/2;
+  s.appendChild(el('rect',{x:cx-100,y:26,width:24,height:50,fill:'#b9553f'}));
+  [1,2,3].forEach(i=>s.appendChild(el('circle',{cx:cx-88,cy:22,r:10,fill:'#cfdfe4',class:'smoke s'+i})));
+  s.appendChild(el('path',{d:`M${L.m-16},112 L${cx},40 L${W-L.m+16},112 Z`,fill:'#b9553f'}));
+  s.appendChild(el('path',{d:`M${L.m-16},112 L${cx},40 L${W-L.m+16},112 L${W-L.m+16},101 L${cx},29 L${L.m-16},101 Z`,fill:'#fff',stroke:'#d9e8ec'}));
+  s.appendChild(el('rect',{x:L.m,y:108,width:W-2*L.m,height:L.belt-116,rx:10,fill:'#fdf6ea',stroke:'#e6d6bd','stroke-width':3}));
+  const nl=Math.floor((W-2*L.m-30)/40);
+  for(let i=0;i<=nl;i++){s.appendChild(el('circle',{cx:L.m+18+i*((W-2*L.m-36)/nl),cy:122+(i%2?5:0),r:5,fill:[C.teal,C.yellow,C.orange,C.purple][i%4],class:i%2?'blink':''}))}
+  for(let i=0;i<12;i++){const f=el('circle',{cx:(i*61+23)%W,cy:-10,r:2+(i%3),fill:'#fff',class:'flake',opacity:.9});f.style.animationDuration=(9+i%6)+'s';f.style.animationDelay=(-i*1.1)+'s';s.appendChild(f)}
+  STATIONS.forEach((st,i)=>{
+    const [x,y]=L.pos[st.id],state=stationState(st,d),dw=L.dw,f=L.fs;
+    const g=el('g',{class:'station'+(SEL===st.id?' sel':''),tabindex:0,role:'button','aria-label':st.role});
+    g.appendChild(elf(x,y-20,st.tunic,i));
+    g.appendChild(el('rect',{class:'desk',x:x-dw,y:y+12,width:dw*2,height:70,rx:10,fill:'#c89a62',stroke:'#a57a47','stroke-width':2}));
+    g.appendChild(el('rect',{x:x-dw+9,y:y+19,width:dw*2-18,height:42,rx:6,fill:'#12343c'}));
+    g.appendChild(txt(x,y+37,state.l1,13*f,'#9ff0d8',600));
+    g.appendChild(txt(x,y+54,state.l2,12*f,'#ffe2ad',500));
+    g.appendChild(el('circle',{cx:x+dw-9,cy:y+19,r:6,fill:state.light,stroke:'#fff','stroke-width':2,class:'blink'}));
+    g.appendChild(txt(x,y+76,st.name+' · '+st.role,11.5*f,'#4a3319',600));
+    const pick=()=>{SEL=st.id;render(DATA);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
+    g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
+    s.appendChild(g);
+  });
+  const by=L.belt;
+  s.appendChild(el('rect',{x:L.m,y:by,width:W-2*L.m,height:16,rx:8,fill:'#5c6f75'}));
+  s.appendChild(el('line',{x1:L.m+8,y1:by+8,x2:W-L.m-8,y2:by+8,stroke:'#8ea1a7','stroke-width':4,'stroke-dasharray':'12 12',class:'belt'}));
+  const recent=d.trades.slice(-(W<500?4:6));
+  recent.forEach((t,i)=>{const g=el('g',{class:'parcel'});g.style.animationDelay=(-i*14/Math.max(recent.length,1))+'s';
+    g.appendChild(el('rect',{x:0,y:by-28,width:34,height:28,rx:4,fill:t.pnl>0?C.teal:C.orange}));
+    g.appendChild(el('rect',{x:14,y:by-28,width:6,height:28,fill:'#fff',opacity:.8}));
+    g.appendChild(txt(17,by-33,t.symbol,11,C.ink,600));s.appendChild(g)});
+  if(!recent.length)s.appendChild(txt(W/2,by+34,'Conveyor is empty. Parcels appear as trades close.',12.5*L.fs,'#5c6f75',500));
+}
+
+function render(d){
+  if(!d)return;
+  drawScene(d);
+  const pot=d.bots.reduce((a,b)=>a+b.pot_usd,0)||d.pot_start_usd, net=d.bots.reduce((a,b)=>a+b.net_usd,0);
+  const n=d.bots.reduce((a,b)=>a+b.trades,0), wins=d.bots.reduce((a,b)=>a+b.wins,0), sessions=Math.max(0,...d.bots.map(b=>b.sessions));
+  document.getElementById('kpis').innerHTML=[
+    ['Paper pot',usd(pot),''],['Made or lost',usd(net,1),net>0?'up':net<0?'down':''],['Sessions',sessions,''],['Trades',n,''],['Win rate',n?Math.round(wins/n*100)+'%':'n/a','']
+  ].map(([k,v,c])=>`<div class="kpi"><b class="${c}">${v}</b><span>${k}</span></div>`).join('');
+  const st=STATIONS.find(s=>s.id===SEL), state=stationState(st,d);
+  document.getElementById('detail').innerHTML=`<h2>${st.name} the elf · ${st.role}</h2><p>${st.what}</p><p><span class="pill" style="background:${state.light}">${esc(state.l1)}</span></p>${state.body}`;
+  const g=d.go_live_sessions, pct=Math.min(100,Math.round(sessions/g*100));
+  document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried.</p>`;
+  // equity line
+  const pts=[d.pot_start_usd].concat(d.daily.map(x=>x.pot));
+  if(pts.length<2){document.getElementById('equity').innerHTML='<p>The line starts after the first session.</p>'}
+  else{const lo=Math.min(...pts),hi=Math.max(...pts),W=600,H=120,sp=(hi-lo)||1;
+    const path=pts.map((p,i)=>`${i?'L':'M'}${(i/(pts.length-1)*W).toFixed(1)},${(H-8-(p-lo)/sp*(H-16)).toFixed(1)}`).join(' ');
+    const base=(H-8-(d.pot_start_usd-lo)/sp*(H-16)).toFixed(1);
+    document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="${pts[pts.length-1]>=d.pot_start_usd?C.teal:C.orange}" stroke-width="3" stroke-linejoin="round"/></svg><p>Started at ${usd(d.pot_start_usd)}. Now ${usd(pts[pts.length-1])}. Dashed line is the start.</p>`}
+  document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Date</th><th>Trade</th><th>Exit</th><th>Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.symbol)} ${esc(t.side)} ${esc(t.strike)}</td><td>${esc(t.reason)}</td><td class="${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No trades yet.</p>';
+  document.getElementById('research').innerHTML='<table><tr><th>Idea</th><th>Verdict</th></tr>'+d.research.log.slice().reverse().map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>';
+  const u=new Date(d.updated);
+  document.getElementById('foot').innerHTML=`Last update from the workshop: ${u.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}. Figures refresh by themselves.<br>Paper trading on a notional pot of £${d.pot_gbp.toLocaleString('en-GB')}. Research project, not financial advice.`;
+}
+
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){DATA=await r.json();render(DATA)}}
+  catch(e){if(!DATA)document.getElementById('detail').innerHTML='<h2>Workshop is closed</h2><p>The data file could not be loaded. Try again in a minute.</p>'}
+}
+load();setInterval(load,60000);
+let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(DATA),150)});
+</script>
+</body>
+</html>

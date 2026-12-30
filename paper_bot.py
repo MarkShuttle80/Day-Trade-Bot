@@ -196,6 +196,31 @@ def to_supabase(table: str, row: dict):
         print(f"Supabase {table}: {e}", flush=True)
 
 
+def publish(pos=None):
+    """Refresh the factory dashboard. During a GitHub run it also pushes, so the page updates mid-session."""
+    try:
+        import json
+        import subprocess
+        Path("state").mkdir(exist_ok=True)
+        open_file = Path("state/open.json")
+        if pos:
+            open_file.write_text(json.dumps(dict(symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
+                                                 strike=pos["strike"], contracts=pos["contracts"],
+                                                 entry_time=pos["entry_time"], option_entry=pos["entry_px"])))
+        elif open_file.exists():
+            open_file.unlink()
+        subprocess.run(["python", "dashboard.py"], check=False, capture_output=True, timeout=60)
+        if os.environ.get("GITHUB_ACTIONS"):
+            for cmd in (["git", "config", "user.name", "day-trade-bot"],
+                        ["git", "config", "user.email", "actions@users.noreply.github.com"],
+                        ["git", "add", "-A", "logs", "state", "docs"],
+                        ["git", "commit", "-q", "-m", "Live update"],
+                        ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
+                subprocess.run(cmd, check=False, capture_output=True, timeout=60)
+    except Exception as e:  # the dashboard must never stop the bot
+        print(f"dashboard update skipped: {e}", flush=True)
+
+
 def _rows(path: Path):
     return list(csv.DictReader(path.open())) if path.exists() else []
 
@@ -311,6 +336,7 @@ def run(broker, cfg: Config) -> str:
             day_pnl += pnl
             n_trades += 1
             pos = None
+            publish()
 
         if t > at(broker, cfg.last_entry):
             break
@@ -358,6 +384,7 @@ def run(broker, cfg: Config) -> str:
                        entry_px=entry_px, entry_time=f"{t:%H:%M:%S}")
             print(f"{t:%H:%M} ENTRY {option} x{filled} at {entry_px} | stop {sig['stop']:.2f} "
                   f"target {sig['target']:.2f}", flush=True)
+            publish(pos)
             break  # one position at a time
 
         if pos is None:

@@ -1,0 +1,86 @@
+"""Builds docs/data.json for the factory dashboard from the logs and state files.
+
+    python dashboard.py
+"""
+import csv
+import json
+import re
+from datetime import datetime, timezone
+from pathlib import Path
+
+from engine import Config
+
+
+def rows(path):
+    p = Path(path)
+    return list(csv.DictReader(p.open())) if p.exists() else []
+
+
+def text(path):
+    p = Path(path)
+    return p.read_text() if p.exists() else ""
+
+
+def jload(path, default):
+    p = Path(path)
+    try:
+        return json.loads(p.read_text()) if p.exists() else default
+    except Exception:
+        return default
+
+
+def main():
+    cfg = Config()
+    reg = jload("bots/registry.json", {"bots": [], "risk": {}})
+    daily, trades = rows("logs/daily.csv"), rows("logs/paper_trades.csv")
+    today = jload("state/today.json", {})
+    decisions = {d["id"]: d for d in today.get("decisions", [])}
+
+    bots = []
+    for b in reg["bots"]:
+        d = [r for r in daily if r.get("bot", "orb-0dte") == b["id"]]
+        t = [r for r in trades if r.get("bot", "orb-0dte") == b["id"]]
+        pots = [cfg.pot_usd] + [float(r["pot_usd"]) for r in d]
+        wins = sum(1 for r in t if float(r["pnl_usd"]) > 0)
+        bots.append(dict(id=b["id"], name=b["name"], status=b["status"], note=b.get("note", ""),
+                         sessions=len(d), trades=len(t), wins=wins,
+                         net_usd=round(pots[-1] - cfg.pot_usd, 2), pot_usd=round(pots[-1], 2),
+                         drawdown=round(1 - pots[-1] / max(pots), 3),
+                         decision=decisions.get(b["id"], {}).get("reason", ""),
+                         allowed=decisions.get(b["id"], {}).get("allowed", False)))
+
+    log = text("research/log.md")
+    m = re.search(r"Attempts to date: (\d+)", log)
+    log_rows = [[c.strip() for c in line.strip().strip("|").split("|")]
+                for line in log.splitlines() if line.startswith("| ") and not line.startswith("| Date") and "---" not in line]
+    queue = [re.sub(r"\*\*", "", re.match(r"\d+\.\s+(.*?)(\.|$)", l).group(1))[:90]
+             for l in text("research/queue.md").splitlines() if re.match(r"\d+\.\s", l)]
+    res = jload("results/research.json", {}).get("meta", {})
+    health = [l[2:] for l in text("state/health.md").splitlines() if l.startswith("- ")]
+
+    data = dict(
+        updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+        pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
+        bots=bots,
+        open_position=jload("state/open.json", None),
+        daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
+                    pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],
+        trades=[dict(date=r["date"], symbol=r["symbol"], side=r["side"], strike=r["strike"],
+                     entry=r["entry_time"], exit=r["exit_time"], reason=r["reason"], pnl=float(r["pnl_usd"]))
+                for r in trades][-40:],
+        research=dict(attempts=int(m.group(1)) if m else 0,
+                      passed=len(jload("state/candidates.json", [])),
+                      lockbox_days=res.get("lockbox_days_unread"), tested_to=res.get("validate_to"),
+                      queue=queue,
+                      log=[dict(date=r[0], idea=r[1], variants=r[2], result=r[4], decision=r[5])
+                           for r in log_rows if len(r) >= 6][-8:]),
+        health=health,
+        go_live_sessions=60,
+    )
+    Path("docs").mkdir(exist_ok=True)
+    Path("docs/data.json").write_text(json.dumps(data, indent=1))
+    print(f"dashboard data written: {len(bots)} bots, {len(trades)} trades, {data['research']['attempts']} research attempts")
+
+
+if __name__ == "__main__":
+    main()

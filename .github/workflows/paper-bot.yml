@@ -48,12 +48,15 @@ jobs:
       - name: Journal bot
         if: always()
         run: python journal.py
+      - name: Refresh the factory dashboard
+        if: always()
+        run: rm -f state/open.json && python dashboard.py
       - name: Save the logs
         if: always()
         run: |
           git config user.name "day-trade-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add logs state bots
+          git add -A logs state bots docs
           git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
           git pull --rebase
           git push

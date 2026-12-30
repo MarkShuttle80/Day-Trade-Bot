@@ -3,6 +3,10 @@
 Automated day trading test for SPY, QQQ and IWM same-day calls and puts.
 **Paper trading only. No real money can be traded from this repo.**
 
+## Dashboard
+
+The Bot Workshop: https://markshuttle80.github.io/Day-Trade-Bot/ (GitHub Pages, served from `docs/`).
+
 ## How it works
 
 - **Signal:** opening range breakout (first 15 minutes), confirmed by VWAP. An up-break buys a call, a down-break buys a put.

@@ -1,0 +1,85 @@
+{
+ "updated": "2026-12-30T09:54:40Z",
+ "pot_start_usd": 3900.0,
+ "pot_gbp": 3000.0,
+ "risk": {
+  "max_pot_drawdown": 0.2,
+  "max_losing_days_in_row": 5
+ },
+ "bots": [
+  {
+   "id": "orb-0dte",
+   "name": "Opening range breakout, same-day calls and puts",
+   "status": "plumbing_test",
+   "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  }
+ ],
+ "open_position": null,
+ "daily": [],
+ "trades": [],
+ "research": {
+  "attempts": 88,
+  "passed": 0,
+  "lockbox_days": 252,
+  "tested_to": "2025-12-29",
+  "queue": [
+   "Selling defined-risk option spreads (for example put credit spreads on SPY)",
+   "Stocks in play using the pre-market screener in `isa-price-feed`",
+   "Breakout with a market filter (trade only when SPY is on the same side of its session VWAP"
+  ],
+  "log": [
+   {
+    "date": "30 Dec 2026",
+    "idea": "Opening range breakout with same-day options (first build)",
+    "variants": "1",
+    "result": "Lost 92% of a GBP 3,000 pot; profit factor 0.59",
+    "decision": "Failed gate. Runs five paper sessions as a connection test only"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Opening range breakout on the underlying: range 15/30 min, target 1.5/2/3R, hold to 15:15/60/90 min",
+    "variants": "54",
+    "result": "Close to zero; none with t above 2 in both periods",
+    "decision": "No edge"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Last half hour momentum",
+    "variants": "6",
+    "result": "Loses 3 to 5 bps a trade, t of -2 to -4",
+    "decision": "Fails. Reversal does not cover costs"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Noise band momentum",
+    "variants": "3",
+    "result": "QQQ +3.7 bps develop (t 1.8), +1.8 validate (t 0.4); SPY mixed; IWM negative",
+    "decision": "Not distinguishable from chance"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Breakout as one long option: 0/5/10 days to expiry, at or in the money, three holds",
+    "variants": "18",
+    "result": "Loses USD 9 to 27 a contract in every version",
+    "decision": "Buying options on this signal fails"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Overnight drift: buy the close, sell the next open",
+    "variants": "6",
+    "result": "SPY -1.4 bps develop, 0.0 validate; QQQ -0.8 / +2.7; IWM +0.2 / -2.0. Worse with CFD financing. No t above 0.5. Prices not adjusted for dividends (about 0.5 bps a night on SPY)",
+    "decision": "No edge after costs"
+   }
+  ]
+ },
+ "health": [],
+ "go_live_sessions": 60
+}
