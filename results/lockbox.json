@@ -1,0 +1,12 @@
+{
+ "noise band 1bp QQQ": {
+  "n": 252,
+  "mean_bps": 4.3,
+  "win": 0.27,
+  "t": 1.29,
+  "total_pct": 10.8,
+  "first_day": "2025-12-29",
+  "last_day": "2026-12-29",
+  "passed": true
+ }
+}
