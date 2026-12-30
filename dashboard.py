@@ -43,7 +43,7 @@ def main():
         pots = [cfg.pot_usd] + [float(r["pot_usd"]) for r in d]
         wins = sum(1 for r in t if float(r["pnl_usd"]) > 0)
         bots.append(dict(id=b["id"], name=b["name"], status=b["status"], note=b.get("note", ""),
-                         department=b.get("department", "lab"),
+                         department=b.get("department", "lab"), elf=b.get("elf", b["id"]),
                          sessions=len(d), trades=len(t), wins=wins,
                          net_usd=round(pots[-1] - cfg.pot_usd, 2), pot_usd=round(pots[-1], 2),
                          drawdown=round(1 - pots[-1] / max(pots), 3),
@@ -59,11 +59,27 @@ def main():
     res = jload("results/research.json", {}).get("meta", {})
     health = [l[2:] for l in text("state/health.md").splitlines() if l.startswith("- ")]
 
+    # Elf of the day: the trading bot that made the most on the latest session, if any made money.
+    elf_names = {b["id"]: b.get("elf", b["id"]) for b in reg["bots"]}
+    by_day = {}
+    for r in trades:
+        key = (r["date"], r.get("bot", "orb-0dte"))
+        by_day[key] = by_day.get(key, 0.0) + float(r["pnl_usd"])
+    stars, tally = [], {}
+    for day in sorted({k[0] for k in by_day}):
+        best = max(((v, k[1]) for k, v in by_day.items() if k[0] == day), default=None)
+        if best and best[0] > 0:
+            stars.append(dict(date=day, bot=best[1], elf=elf_names.get(best[1], best[1]), pnl=round(best[0], 2)))
+            tally[elf_names.get(best[1], best[1])] = tally.get(elf_names.get(best[1], best[1]), 0) + 1
+    last_day = max((k[0] for k in by_day), default=None)
+    star = next((s for s in stars if s["date"] == last_day), None)
+
     data = dict(
         updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
         bots=bots,
         departments=reg.get("departments", {}),
+        elf_of_day=dict(date=last_day, star=star, tally=tally),
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],

@@ -64,6 +64,7 @@ th{color:#56727a;font-weight:500}
 </header>
 <main>
   <div class="scene"><svg id="scene" viewBox="0 0 800 560" role="img" aria-label="Cartoon workshop with seven elf bots at their desks"></svg></div>
+  <div class="card" id="star" style="border-color:var(--yellow)"></div>
   <div class="kpis" id="kpis"></div>
   <div class="card" id="detail"><h2>Tap an elf</h2><p>Each elf is one bot. Tap one to see what it does and what it last reported.</p></div>
   <div class="card"><h2>Departments</h2><div id="depts"></div></div>
@@ -82,20 +83,20 @@ let DATA=null,SEL='master';
 
 // Seven elves, one per bot. x,y is the desk position in the scene.
 const STATIONS=[
- {id:'master',name:'Foreman',role:'Master bot',x:400,y:150,tunic:C.purple,
+ {id:'master',name:'Frost',role:'Master bot',x:400,y:150,tunic:C.purple,
   what:'Runs the workshop. Each morning it decides which trading elves may work, and it sends home any elf whose pot falls 20% from its peak or who has five losing days in a row. Only Mark can let a paused elf back in.'},
- {id:'trader',name:'Trader',role:'Trading bot',x:150,y:290,tunic:C.teal,
+ {id:'trader',name:'Pip',role:'Trading bot',x:150,y:290,tunic:C.teal,
   what:'Watches the first 15 minutes of the US session, then buys a call or a put if the price breaks out. One position at a time, never more than 5% of the pot at risk, and everything closed by 15:15 New York time.'},
- {id:'research',name:'Boffin',role:'Research bot',x:400,y:290,tunic:C.yellow,
+ {id:'research',name:'Tinker',role:'Research bot',x:400,y:290,tunic:C.yellow,
   what:'Tests new strategy ideas on five years of prices every Sunday. Every idea needs a reason to work, every test is written in the notebook, and the most recent year stays locked away for a final exam.'},
- {id:'evolve',name:'Sorter',role:'Evolution bot',x:650,y:290,tunic:C.orange,
+ {id:'evolve',name:'Juniper',role:'Evolution bot',x:650,y:290,tunic:C.orange,
   what:'Sorts strategies. Anything that passes the tests goes forward for a final check. Any paper bot that has lost money after 60 sessions is retired. It cannot loosen a safety limit.'},
- {id:'journal',name:'Scribe',role:'Journal bot',x:150,y:420,tunic:C.purple,
+ {id:'journal',name:'Quill',role:'Journal bot',x:150,y:420,tunic:C.purple,
   what:'Keeps the ledger. After every session it scores each trade: win rate, average win and loss, and what each trade is worth after costs. Under 40 trades it says the numbers are noise.'},
- {id:'health',name:'Fixer',role:'Health bot',x:400,y:420,tunic:C.teal,
+ {id:'health',name:'Sprocket',role:'Health bot',x:400,y:420,tunic:C.teal,
   what:'Checks the machinery, not the strategy: that the broker answers, that no position is left open after the close, and that no trading day was missed. A problem raises an alert.'},
- {id:'learning',name:'Scholar',role:'Learning bot',x:650,y:420,tunic:C.yellow,
-  what:'Reviews the week every Saturday, fixes faults in the code and may suggest one change per bot once there are 40 trades. Suggestions go to the Boffin for testing first.'}
+ {id:'learning',name:'Sage',role:'Learning bot',x:650,y:420,tunic:C.yellow,
+  what:'Reviews the week every Saturday, fixes faults in the code and may suggest one change per bot once there are 40 trades. Suggestions go to Tinker for testing first.'}
 ];
 
 function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>e.appendChild(k));return e}
@@ -126,7 +127,7 @@ function stationState(s,d){
    case 'trader':{const open=d.open_positions||[],last=t[t.length-1],tb=d.bots.filter(b=>['paper','plumbing_test'].includes(b.status)),ready=d.bots.filter(b=>b.status==='ready').length;
      return{light:open.length?C.yellow:(tb.length?C.teal:C.orange),l1:open.length?(open.length===1?`holding ${open[0].symbol} ${open[0].side}`:`${open.length} trades open`):(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),
      l2:open.length?`in since ${String(open[0].entry_time).slice(0,5)}`:(last?usd(last.pnl,1):`${tb.length} trading, ${ready} waiting`),
-     body:`<p>The Trader runs every trading bot the Foreman has cleared. Each has its own pot.</p>`+d.bots.map(b=>`<p><b>${esc(b.name)}</b> <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
+     body:`<p>Pip runs the trading floor. Each trading elf below runs one bot with its own pot, once Frost has cleared it.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b>: ${esc(b.name)} <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
    case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed`,
      body:`<p><b>${r.attempts}</b> strategy variants tested so far. <b>${r.passed}</b> passed.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
    case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;
@@ -197,10 +198,15 @@ function render(d){
   ].map(([k,v,c])=>`<div class="kpi"><b class="${c}">${v}</b><span>${k}</span></div>`).join('');
   const st=STATIONS.find(s=>s.id===SEL), state=stationState(st,d);
   document.getElementById('detail').innerHTML=`<h2>${st.name} the elf · ${st.role}</h2><p>${st.what}</p><p><span class="pill" style="background:${state.light}">${esc(state.l1)}</span></p>${state.body}`;
+  const e=d.elf_of_day||{}, tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]);
+  document.getElementById('star').innerHTML=`<h2 style="color:#8a5a00">&#9733; Elf of the day</h2>`+
+    (e.star?`<p><b style="font-size:1.25rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the trading elves.</p>`
+      :`<p>${e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. The award goes to the trading elf that makes the most in a session, and only if it made money.'}</p>`)+
+    (tally.length?`<p>Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'');
   document.getElementById('depts').innerHTML=Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);
     const net=bs.reduce((a,b)=>a+b.net_usd,0);
     return `<p><b>${esc(dep.name)}</b> ${bs.length?`<span class="${net>0?'up':net<0?'down':''}"><b>${usd(net,1)}</b></span>`:''}<br>${esc(dep.what)}</p>`+
-      (bs.length?'<table>'+bs.map(b=>`<tr><td>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
+      (bs.length?'<table>'+bs.map(b=>`<tr><td><b>${esc(b.elf)}</b><br>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
   const g=d.go_live_sessions, pct=Math.min(100,Math.round(sessions/g*100));
   document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried.</p>`;
   // equity line

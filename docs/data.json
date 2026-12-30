@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:47:54Z",
+ "updated": "2026-12-30T11:56:53Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -14,6 +14,7 @@
    "status": "paper",
    "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
+   "elf": "Nimble",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -29,6 +30,7 @@
    "status": "plumbing_test",
    "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
    "department": "options",
+   "elf": "Zip",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -44,6 +46,7 @@
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
+   "elf": "Penny",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -59,6 +62,7 @@
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
+   "elf": "Feather",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -74,6 +78,7 @@
    "status": "plumbing_test",
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
+   "elf": "Rusty",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -97,6 +102,11 @@
    "name": "Research lab",
    "what": "Tests ideas. Nothing trades from here."
   }
+ },
+ "elf_of_day": {
+  "date": null,
+  "star": null,
+  "tally": {}
  },
  "open_positions": [],
  "daily": [],
@@ -163,8 +173,8 @@
     "date": "30 Dec 2026",
     "idea": "Third batch, declared before running, all at 1 bp cost: gap follow (3), late-day momentum (3), QQQ against IWM relative momentum (1), noise band unchanged on Dow, gold, long Treasuries and financials (4)",
     "variants": "11",
-    "result": "Pending",
-    "decision": "Pending. Rule 12 applies: t above 2.5 needed"
+    "result": "Late-day momentum on QQQ: +7.7 bps develop (t 2.43, 311 trades), +1.6 validate. Everything else between -4.4 and +2.0 bps develop with no t above 1.1. Noise band did not carry to the Dow, Treasuries or financials; gold slightly positive",
+    "decision": "No pass. QQQ late-day momentum is a near miss under rule 12 (needs t above 2.5). The noise band edge looks specific to the Nasdaq"
    }
   ]
  },
