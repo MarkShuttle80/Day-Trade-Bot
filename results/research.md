@@ -1,6 +1,6 @@
 # Research round
 
-{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 252, "variants_tested": 87, "cost_bps_round_trip": 2.9999999999999996}
+{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 252, "variants_tested": 91, "cost_bps_round_trip": 2.9999999999999996}
 
 ## Underlying (net of 3 bps)
 
@@ -12,14 +12,17 @@
 | breakout | SPY | range 15m, target 3.0R, hold to 15:15 | 721 | -0.49 | -0.3 | 252 | -0.35 | -0.12 |
 | breakout | QQQ | range 15m, target 1.5R, hold to 15:15 | 721 | -0.57 | -0.31 | 249 | 1.12 | 0.4 |
 | overnight drift | IWM | 3 bps cost | 752 | 0.18 | 0.06 | 252 | -1.88 | -0.31 |
+| breakout + SPY filter | QQQ | range 15m, target 2.0R | 699 | -0.85 | -0.4 | 245 | 1.56 | 0.48 |
 | breakout | QQQ | range 15m, target 3.0R, hold 90 | 721 | -0.84 | -0.45 | 249 | 0.5 | 0.16 |
 | breakout | QQQ | range 15m, target 2.0R, hold to 15:15 | 721 | -0.96 | -0.46 | 249 | 1.66 | 0.52 |
 | breakout | IWM | range 15m, target 3.0R, hold to 15:15 | 687 | -1.18 | -0.47 | 247 | -0.11 | -0.03 |
 | breakout | IWM | range 15m, target 2.0R, hold to 15:15 | 687 | -1.19 | -0.52 | 247 | 0.05 | 0.02 |
 | overnight drift | SPY | 3 bps cost | 752 | -1.38 | -0.58 | 252 | 0.11 | 0.02 |
 | breakout | IWM | range 30m, target 2.0R, hold to 15:15 | 629 | -1.5 | -0.59 | 225 | -2.13 | -0.5 |
+| breakout + SPY filter | IWM | range 30m, target 2.0R | 580 | -0.49 | -0.18 | 190 | -2.91 | -0.6 |
 | overnight drift | IWM | 3 bps cost plus 2 bps financing | 752 | -1.82 | -0.58 | 252 | -3.88 | -0.65 |
 | noise band | SPY | 14-day band, half-hourly | 734 | 1.83 | 1.12 | 251 | -1.84 | -0.68 |
+| breakout + SPY filter | IWM | range 15m, target 2.0R | 604 | -1.88 | -0.76 | 220 | 0.52 | 0.14 |
 | breakout | IWM | range 30m, target 3.0R, hold to 15:15 | 629 | -2.03 | -0.75 | 225 | -3.4 | -0.78 |
 | breakout | QQQ | range 15m, target 3.0R, hold 60 | 721 | -1.46 | -0.89 | 249 | 1.1 | 0.35 |
 | breakout | QQQ | range 15m, target 2.0R, hold 90 | 721 | -1.62 | -0.91 | 249 | 0.85 | 0.31 |
@@ -28,6 +31,7 @@
 | breakout | IWM | range 15m, target 1.5R, hold to 15:15 | 687 | -2.05 | -0.99 | 247 | -1.81 | -0.59 |
 | breakout | QQQ | range 15m, target 1.5R, hold 90 | 721 | -1.87 | -1.12 | 249 | 0.18 | 0.07 |
 | breakout | SPY | range 15m, target 2.0R, hold to 15:15 | 721 | -1.79 | -1.24 | 252 | 0.47 | 0.2 |
+| breakout + SPY filter | QQQ | range 30m, target 2.0R | 657 | -0.55 | -0.23 | 229 | -4.67 | -1.32 |
 | breakout | QQQ | range 30m, target 2.0R, hold to 15:15 | 665 | -0.57 | -0.24 | 229 | -4.67 | -1.32 |
 | breakout | QQQ | range 15m, target 2.0R, hold 60 | 721 | -2.12 | -1.35 | 249 | 0.51 | 0.19 |
 | breakout | IWM | range 15m, target 2.0R, hold 90 | 687 | -2.68 | -1.35 | 247 | 0.57 | 0.19 |
