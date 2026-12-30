@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T14:19:54Z",
+ "updated": "2026-12-30T14:24:02Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -145,7 +145,9 @@
  "trades": [],
  "research": {
   "attempts": 145,
-  "passed": 0,
+  "passed": 1,
+  "trials": 2,
+  "candidates": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
   "queue": [

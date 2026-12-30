@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Paper trading bots and their results. No real money.">
 <title>The Bot Workshop</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -29,7 +30,7 @@ svg{display:block;width:100%;height:auto}
 .card h2{margin:0 0 8px;font-size:1.08rem;color:var(--purple)}
 .card p{margin:6px 0;font-size:.93rem;line-height:1.4}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:600;color:#fff;background:var(--teal)}
-.pill.idle{background:#8aa3aa}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}
+.pill.idle{background:#8aa3aa}.pill.trial{background:var(--purple)}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}
 table{width:100%;border-collapse:collapse;font-size:.85rem}
 th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:#56727a;font-weight:500}
@@ -59,7 +60,7 @@ th{color:#56727a;font-weight:500}
 <body>
 <header>
   <h1>The Bot Workshop</h1>
-  <div class="sub">SPY, QQQ and IWM trading bots, hard at work in the snow</div>
+  <div class="sub">Trading bots hard at work in the snow, and every result reported as it is</div>
   <div class="badge" id="mode">Paper trading only. No real money.</div>
 </header>
 <main>
@@ -127,12 +128,12 @@ function stationState(s,d){
    case 'trader':{const open=d.open_positions||[],last=t[t.length-1],tb=d.bots.filter(b=>['paper','plumbing_test','trial'].includes(b.status)),ready=d.bots.filter(b=>b.status==='ready').length;
      return{light:open.length?C.yellow:(tb.length?C.teal:C.orange),l1:open.length?(open.length===1?`holding ${open[0].symbol} ${open[0].side}`:`${open.length} trades open`):(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),
      l2:open.length?`in since ${String(open[0].entry_time).slice(0,5)}`:(last?usd(last.pnl,1):`${tb.length} trading, ${ready} waiting`),
-     body:`<p>Pip runs the trading floor. Each trading elf below runs one bot with its own pot, once Frost has cleared it.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b>: ${esc(b.name)} <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
-   case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed`,
-     body:`<p><b>${r.attempts}</b> strategy variants tested so far. <b>${r.passed}</b> passed.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
+     body:`<p>Pip runs the trading floor. Each trading elf below runs one bot with its own pot, once Frost has cleared it.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b>: ${esc(b.name)} <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':b.status==='trial'?'trial':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
+   case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed, ${r.trials||0} on trial`,
+     body:`<p><b>${r.attempts}</b> strategy ideas tested so far. <b>${r.passed}</b> passed every test, including the final exam on unseen data. <b>${r.trials||0}</b> came close and are on trial.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
    case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;
-     return{light:r.passed?C.yellow:C.teal,l1:`${r.passed} to promote`,l2:`${ret} retired`,
-     body:`<p>${r.passed?`<b>${r.passed}</b> strategy has passed the first two tests and is waiting for its final exam.`:'Nothing has earned promotion yet. That is the honest answer, not a fault.'}</p><p>Retired bots: ${ret}.</p>`};}
+     return{light:C.teal,l1:`${r.passed} promoted, ${r.trials||0} on trial`,l2:`${ret} retired`,
+     body:`<p><b>${r.passed}</b> strategy has passed every test and trades on paper. <b>${r.trials||0}</b> near misses trade on paper as trials. A trial is not a pass.</p><p>Each paper bot gets an early read at 20 sessions and a full review at 60. Retired bots: ${ret}.</p>`};}
    case 'journal':return{light:C.teal,l1:n?`${n} trades scored`:'ledger is empty',l2:n?`win rate ${Math.round(wins/n*100)}%`:'waiting for parcels',
      body:n?`<p>${n} trades, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 trades, so these figures are noise. No conclusions yet.':'Enough trades to start reading the figures.'}</p>`:'<p>No trades logged yet.</p>'};
    case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM'));
@@ -206,9 +207,9 @@ function render(d){
   document.getElementById('depts').innerHTML=Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);
     const net=bs.reduce((a,b)=>a+b.net_usd,0);
     return `<p><b>${esc(dep.name)}</b> ${bs.length?`<span class="${net>0?'up':net<0?'down':''}"><b>${usd(net,1)}</b></span>`:''}<br>${esc(dep.what)}</p>`+
-      (bs.length?'<table>'+bs.map(b=>`<tr><td><b>${esc(b.elf)}</b><br>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
+      (bs.length?'<table>'+bs.map(b=>`<tr><td><b>${esc(b.elf)}</b><br>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':b.status==='trial'?'trial':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
   const g=d.go_live_sessions, pct=Math.min(100,Math.round(sessions/g*100));
-  document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried.</p>`;
+  document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried, with ${d.research.trials||0} more on trial.</p>`;
   // equity line
   const pts=[d.pot_start_usd].concat(d.daily.map(x=>x.pot));
   if(pts.length<2){document.getElementById('equity').innerHTML='<p>The line starts after the first session.</p>'}

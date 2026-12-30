@@ -87,7 +87,9 @@ def main():
                      entry=r["entry_time"], exit=r["exit_time"], reason=r["reason"], pnl=float(r["pnl_usd"]))
                 for r in trades][-40:],
         research=dict(attempts=int(m.group(1)) if m else 0,
-                      passed=len(jload("state/candidates.json", [])),
+                      passed=sum(1 for v in jload("results/lockbox.json", {}).values() if v.get("passed")),
+                      trials=sum(1 for b in reg["bots"] if b["status"] == "trial"),
+                      candidates=len(jload("state/candidates.json", [])),
                       lockbox_days=res.get("lockbox_days_unread"), tested_to=res.get("validate_to"),
                       queue=queue,
                       log=[dict(date=r[0], idea=r[1], variants=r[2], result=r[4], decision=r[5])
