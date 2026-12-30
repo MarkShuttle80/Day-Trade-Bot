@@ -321,9 +321,12 @@ def main():
     # Fourth batch, declared 30 December 2026 before running. Why SPY may differ from QQQ: heavy same-day
     # option trading in the S&P 500 means dealers often hedge against moves in calm markets (pulling price
     # back) and with them in volatile markets (pushing it on). So split by volatility regime.
-    for sym in ("SPY", "QQQ"):
+    for sym in ("SPY", "QQQ", "IWM"):
         if sym in data:
             b = data[sym]
+            if sym == "IWM":   # IWM lost on momentum in every test, which points at the mirror image: fade it
+                under.append(dict(strategy="noise band by regime, 1 bp cost", symbol=sym, params="fade, every day",
+                                  **by_period(at_cost(0.0001, lambda x: noise_band(x, fade=True), b), dev_end, val_end)))
             for label, fn in (("momentum, volatile days only", lambda x: noise_band(x, regime="high")),
                               ("fade, calm days only", lambda x: noise_band(x, regime="low", fade=True)),
                               ("regime switch: momentum when volatile, fade when calm", regime_switch)):
