@@ -1,0 +1,41 @@
+name: Replay option sellers
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/replay-request"
+
+permissions:
+  contents: write
+
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Download 5-minute bars since 2024
+        run: python fetch_history.py --months 36
+      - name: Quick check on the last 10 days
+        run: python replay_spreads.py --data data --out results_quick --max-days 10
+      - name: Full replay
+        run: python replay_spreads.py --data data --out results > /dev/null
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          mkdir -p results && cp results_quick/spread_replay.md results/spread_replay_quick.md 2>/dev/null || true
+          git add results
+          git diff --cached --quiet || git commit -m "Option-selling replay $(date -u +%F)"
+          git pull --rebase
+          git push

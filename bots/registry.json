@@ -16,38 +16,23 @@
     {
       "id": "spread-put-spy",
       "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
-      "status": "ready",
-      "release_after": {
-        "bot": "orb-0dte",
-        "sessions": 3,
-        "trades": 1
-      },
+      "status": "paper",
       "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
+      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
     },
     {
       "id": "spread-condor-qqq",
       "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
-      "status": "ready",
-      "release_after": {
-        "bot": "orb-0dte",
-        "sessions": 3,
-        "trades": 1
-      },
+      "status": "paper",
       "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
+      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
     },
     {
       "id": "spread-trend-iwm",
       "name": "Sell the same-day spread behind an opening range breakout on IWM",
-      "status": "ready",
-      "release_after": {
-        "bot": "orb-0dte",
-        "sessions": 3,
-        "trades": 1
-      },
+      "status": "paper",
       "evidence": "forward test, declared 30 December 2026",
-      "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions."
+      "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60."
     }
   ]
 }

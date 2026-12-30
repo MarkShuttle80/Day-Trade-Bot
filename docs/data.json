@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T10:49:30Z",
+ "updated": "2026-12-30T11:01:40Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -25,8 +25,8 @@
   {
    "id": "spread-put-spy",
    "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
-   "status": "ready",
-   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "status": "paper",
+   "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60.",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -39,8 +39,8 @@
   {
    "id": "spread-condor-qqq",
    "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
-   "status": "ready",
-   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "status": "paper",
+   "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60.",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
@@ -53,8 +53,8 @@
   {
    "id": "spread-trend-iwm",
    "name": "Sell the same-day spread behind an opening range breakout on IWM",
-   "status": "ready",
-   "note": "Option-selling forward test. Held until the first bot has proved the Alpaca order code, then trades on paper for 60 sessions.",
+   "status": "paper",
+   "note": "Option-selling forward test on paper. Released on 30 December 2026 at Mark's request, before the order code was proven, so early faults are expected. Early read at 20 sessions, full gate at 60.",
    "sessions": 0,
    "trades": 0,
    "wins": 0,
