@@ -4,7 +4,7 @@
   "develop_to": "2024-12-24",
   "validate_to": "2025-12-29",
   "lockbox_days_unread": 252,
-  "variants_tested": 91,
+  "variants_tested": 97,
   "cost_bps_round_trip": 2.9999999999999996
  },
  "underlying": [
@@ -443,6 +443,44 @@
     "win": 0.219,
     "t": -0.68,
     "total_pct": -4.6
+   }
+  },
+  {
+   "strategy": "noise band, 1 bp cost",
+   "symbol": "SPY",
+   "params": "14-day band, half-hourly",
+   "dev": {
+    "n": 734,
+    "mean_bps": 3.75,
+    "win": 0.29,
+    "t": 2.32,
+    "total_pct": 27.5
+   },
+   "val": {
+    "n": 251,
+    "mean_bps": -0.02,
+    "win": 0.247,
+    "t": -0.01,
+    "total_pct": -0.0
+   }
+  },
+  {
+   "strategy": "breakout, 1 bp cost",
+   "symbol": "SPY",
+   "params": "range 15m, target 2.0R, hold to 15:15",
+   "dev": {
+    "n": 721,
+    "mean_bps": 0.21,
+    "win": 0.358,
+    "t": 0.15,
+    "total_pct": 1.5
+   },
+   "val": {
+    "n": 252,
+    "mean_bps": 2.47,
+    "win": 0.385,
+    "t": 1.03,
+    "total_pct": 6.2
    }
   },
   {
@@ -921,6 +959,44 @@
    }
   },
   {
+   "strategy": "noise band, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "14-day band, half-hourly",
+   "dev": {
+    "n": 735,
+    "mean_bps": 5.52,
+    "win": 0.29,
+    "t": 2.69,
+    "total_pct": 40.6
+   },
+   "val": {
+    "n": 250,
+    "mean_bps": 3.46,
+    "win": 0.228,
+    "t": 0.79,
+    "total_pct": 8.6
+   }
+  },
+  {
+   "strategy": "breakout, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "range 15m, target 2.0R, hold to 15:15",
+   "dev": {
+    "n": 721,
+    "mean_bps": 1.04,
+    "win": 0.37,
+    "t": 0.5,
+    "total_pct": 7.5
+   },
+   "val": {
+    "n": 249,
+    "mean_bps": 3.66,
+    "win": 0.402,
+    "t": 1.14,
+    "total_pct": 9.1
+   }
+  },
+  {
    "strategy": "breakout + SPY filter",
    "symbol": "IWM",
    "params": "range 15m, target 2.0R",
@@ -1393,6 +1469,44 @@
     "win": 0.229,
     "t": -1.17,
     "total_pct": -10.7
+   }
+  },
+  {
+   "strategy": "noise band, 1 bp cost",
+   "symbol": "IWM",
+   "params": "14-day band, half-hourly",
+   "dev": {
+    "n": 734,
+    "mean_bps": -1.75,
+    "win": 0.274,
+    "t": -0.85,
+    "total_pct": -12.8
+   },
+   "val": {
+    "n": 249,
+    "mean_bps": -2.38,
+    "win": 0.233,
+    "t": -0.65,
+    "total_pct": -5.9
+   }
+  },
+  {
+   "strategy": "breakout, 1 bp cost",
+   "symbol": "IWM",
+   "params": "range 15m, target 2.0R, hold to 15:15",
+   "dev": {
+    "n": 687,
+    "mean_bps": 0.81,
+    "win": 0.405,
+    "t": 0.35,
+    "total_pct": 5.5
+   },
+   "val": {
+    "n": 247,
+    "mean_bps": 2.05,
+    "win": 0.405,
+    "t": 0.59,
+    "total_pct": 5.1
    }
   }
  ],

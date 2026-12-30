@@ -1,13 +1,18 @@
 # Research round
 
-{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 252, "variants_tested": 91, "cost_bps_round_trip": 2.9999999999999996}
+{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 252, "variants_tested": 97, "cost_bps_round_trip": 2.9999999999999996}
 
 ## Underlying (net of 3 bps)
 
 | strategy | symbol | params | dev n | dev bps | dev t | val n | val bps | val t |
 |---|---|---|---|---|---|---|---|---|
+| noise band, 1 bp cost | QQQ | 14-day band, half-hourly | 735 | 5.52 | 2.69 | 250 | 3.46 | 0.79 |
+| breakout, 1 bp cost | QQQ | range 15m, target 2.0R, hold to 15:15 | 721 | 1.04 | 0.5 | 249 | 3.66 | 1.14 |
 | noise band | QQQ | 14-day band, half-hourly | 735 | 3.69 | 1.79 | 250 | 1.79 | 0.41 |
+| breakout, 1 bp cost | IWM | range 15m, target 2.0R, hold to 15:15 | 687 | 0.81 | 0.35 | 247 | 2.05 | 0.59 |
 | breakout | QQQ | range 15m, target 3.0R, hold to 15:15 | 721 | 1.82 | 0.75 | 249 | 0.63 | 0.17 |
+| breakout, 1 bp cost | SPY | range 15m, target 2.0R, hold to 15:15 | 721 | 0.21 | 0.15 | 252 | 2.47 | 1.03 |
+| noise band, 1 bp cost | SPY | 14-day band, half-hourly | 734 | 3.75 | 2.32 | 251 | -0.02 | -0.01 |
 | overnight drift | QQQ | 3 bps cost | 752 | -0.84 | -0.27 | 252 | 2.82 | 0.48 |
 | breakout | SPY | range 15m, target 3.0R, hold to 15:15 | 721 | -0.49 | -0.3 | 252 | -0.35 | -0.12 |
 | breakout | QQQ | range 15m, target 1.5R, hold to 15:15 | 721 | -0.57 | -0.31 | 249 | 1.12 | 0.4 |
@@ -24,6 +29,7 @@
 | noise band | SPY | 14-day band, half-hourly | 734 | 1.83 | 1.12 | 251 | -1.84 | -0.68 |
 | breakout + SPY filter | IWM | range 15m, target 2.0R | 604 | -1.88 | -0.76 | 220 | 0.52 | 0.14 |
 | breakout | IWM | range 30m, target 3.0R, hold to 15:15 | 629 | -2.03 | -0.75 | 225 | -3.4 | -0.78 |
+| noise band, 1 bp cost | IWM | 14-day band, half-hourly | 734 | -1.75 | -0.85 | 249 | -2.38 | -0.65 |
 | breakout | QQQ | range 15m, target 3.0R, hold 60 | 721 | -1.46 | -0.89 | 249 | 1.1 | 0.35 |
 | breakout | QQQ | range 15m, target 2.0R, hold 90 | 721 | -1.62 | -0.91 | 249 | 0.85 | 0.31 |
 | overnight drift | QQQ | 3 bps cost plus 2 bps financing | 752 | -2.84 | -0.92 | 252 | 0.82 | 0.14 |
