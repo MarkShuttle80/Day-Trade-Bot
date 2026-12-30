@@ -1,5 +1,17 @@
 # Journal bot
 
+## late-qqq (trial)
+
+1 sessions, no trades yet.
+
+## noise-qqq (paper)
+
+1 sessions, no trades yet.
+
+## noise-tsla (trial)
+
+1 sessions, no trades yet.
+
 ## orb-0dte (plumbing_test)
 
 1 sessions, no trades yet.
