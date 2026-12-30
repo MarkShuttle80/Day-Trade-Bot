@@ -21,6 +21,8 @@ from engine import Config, candidate_trades, load_bars, structure_value, trade_c
 
 LOCKBOX_START = __import__("datetime").date(2025, 12, 29)  # nothing from this date on is read
 EXTRA_MARKETS = ("DIA", "GLD", "TLT", "XLF")   # Dow, gold, long Treasuries, financials
+SIXTH_BATCH = {"NVDA": 0.0002, "TSLA": 0.0002, "AAPL": 0.0002, "MSFT": 0.0002, "AMZN": 0.0002, "META": 0.0002,
+               "SMH": 0.0001, "XLE": 0.0001, "USO": 0.0001, "SLV": 0.0001, "EEM": 0.0001, "HYG": 0.0001}
 COST = 0.0003  # round-trip cost on the underlying: 3 basis points (spread plus slippage)
 
 
@@ -339,6 +341,17 @@ def main():
             xb = xb[xb.index.date < val_end]
             under.append(dict(strategy="noise band, 1 bp cost", symbol=sym, params="14-day band, half-hourly",
                               **by_period(at_cost(0.0001, noise_band, xb), dev_end, val_end)))
+
+    # Sixth batch, declared 30 December 2026 before running: the passing noise band rules, unchanged, where
+    # the same forces should be strongest or are quite different. Mega-cap shares (heavy option and retail
+    # flow) at a 2 bp cost; other asset classes at 1 bp.
+    for sym, cost in SIXTH_BATCH.items():
+        f = Path(a.data) / f"{sym}.csv"
+        if f.exists():
+            xb = load_bars(f)
+            xb = xb[xb.index.date < val_end]
+            under.append(dict(strategy=f"noise band, {cost * 1e4:.0f} bp cost", symbol=sym, params="14-day band, half-hourly",
+                              **by_period(at_cost(cost, noise_band, xb), dev_end, val_end)))
 
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):
