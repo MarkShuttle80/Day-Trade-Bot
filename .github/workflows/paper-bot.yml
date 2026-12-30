@@ -1,0 +1,45 @@
+name: Paper bot
+
+# Two start times cover UK/US clock changes. The bot exits at once if it is too
+# early, and the concurrency group stops two sessions running together.
+on:
+  schedule:
+    - cron: "25 13 * * 1-5"
+    - cron: "25 14 * * 1-5"
+  workflow_dispatch:
+
+concurrency:
+  group: paper-bot
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  trade:
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Run one paper session
+        run: python paper_bot.py
+      - name: Close anything still open
+        if: always()
+        run: python paper_bot.py --flatten
+      - name: Save the logs
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add logs
+          git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
+          git pull --rebase
+          git push

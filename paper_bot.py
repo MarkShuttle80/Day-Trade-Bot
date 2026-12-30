@@ -1,0 +1,369 @@
+"""Paper trading bot: SPY, QQQ and IWM same-day calls and puts on Alpaca.
+
+PAPER ONLY. The Alpaca client is fixed to the paper endpoint, so live keys fail.
+It trades the same rules as the backtest in engine.py, one position at a time,
+against a notional pot that it tracks itself in logs/.
+
+    python paper_bot.py             # run one trading session, then exit
+    python paper_bot.py --flatten   # close every open option position and exit
+
+Keys come from the environment: ALPACA_API_KEY and ALPACA_SECRET_KEY.
+To pause the bot, add an empty file called STOP to the repo.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import math
+import os
+import re
+import time
+from datetime import datetime, timedelta
+from pathlib import Path
+from zoneinfo import ZoneInfo
+
+import pandas as pd
+
+from engine import Config, find_signal
+
+NY = ZoneInfo("America/New_York")
+TRADES = Path("logs/paper_trades.csv")
+DAILY = Path("logs/daily.csv")
+STOP_FILE = Path("STOP")
+TRADE_FIELDS = ["date", "symbol", "side", "strike", "contracts", "entry_time", "exit_time",
+                "underlying_entry", "underlying_exit", "option_entry", "option_exit",
+                "reason", "costs_usd", "pnl_usd", "pot_usd"]
+DAILY_FIELDS = ["date", "started", "trades", "day_pnl_usd", "pot_usd", "notes"]
+
+
+def ok(x) -> bool:
+    return x is not None and not math.isnan(float(x)) and float(x) > 0
+
+
+def occ_symbol(sym: str, day, strike: float, call: bool) -> str:
+    return f"{sym}{day:%y%m%d}{'C' if call else 'P'}{int(round(strike * 1000)):08d}"
+
+
+def parse_occ(symbol: str):
+    m = re.fullmatch(r"([A-Z]+)(\d{6})([CP])(\d{8})", symbol)
+    return (m.group(1), m.group(3) == "C", int(m.group(4)) / 1000) if m else None
+
+
+# ------------------------------------------------------------ broker
+
+class AlpacaBroker:
+    """Thin wrapper so the trading logic can be tested against a fake broker."""
+
+    def __init__(self):
+        from alpaca.data.historical import OptionHistoricalDataClient, StockHistoricalDataClient
+        from alpaca.trading.client import TradingClient
+        key, secret = os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"]
+        self.trading = TradingClient(key, secret, paper=True)  # paper endpoint only
+        self.stocks = StockHistoricalDataClient(key, secret)
+        self.options = OptionHistoricalDataClient(key, secret)
+
+    def now(self) -> datetime:
+        return datetime.now(NY)
+
+    def sleep(self, seconds: float):
+        time.sleep(seconds)
+
+    def session(self):
+        """(open, close) in New York time if the market trades today, else None."""
+        clock = self.trading.get_clock()
+        today = self.now().date()
+        if clock.is_open:
+            return None, clock.next_close.astimezone(NY)
+        if clock.next_open.astimezone(NY).date() == today:
+            return clock.next_open.astimezone(NY), clock.next_close.astimezone(NY)
+        return None
+
+    def completed_bars(self, sym: str) -> pd.DataFrame:
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+        t = self.now()
+        start = t.replace(hour=9, minute=30, second=0, microsecond=0)
+        req = StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                               start=start, feed=DataFeed.IEX)
+        df = self.stocks.get_stock_bars(req).df
+        if df.empty:
+            return df
+        df = df.droplevel(0)[["open", "high", "low", "close", "volume"]].astype(float)
+        df.index = df.index.tz_convert("America/New_York")
+        return df[df.index + pd.Timedelta(minutes=5) <= pd.Timestamp(t)]
+
+    def last_price(self, sym: str) -> float:
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockLatestTradeRequest
+        req = StockLatestTradeRequest(symbol_or_symbols=sym, feed=DataFeed.IEX)
+        return float(self.stocks.get_stock_latest_trade(req)[sym].price)
+
+    def tradable(self, option_symbol: str) -> bool:
+        try:
+            return bool(self.trading.get_option_contract(option_symbol).tradable)
+        except Exception:
+            return False
+
+    def quote(self, option_symbol: str):
+        from alpaca.data.enums import OptionsFeed
+        from alpaca.data.requests import OptionLatestQuoteRequest
+        req = OptionLatestQuoteRequest(symbol_or_symbols=option_symbol, feed=OptionsFeed.INDICATIVE)
+        q = self.options.get_option_latest_quote(req)[option_symbol]
+        return float(q.bid_price or 0), float(q.ask_price or 0)
+
+    def _wait(self, order_id, seconds: int):
+        from alpaca.trading.enums import OrderStatus
+        final = (OrderStatus.FILLED, OrderStatus.CANCELED, OrderStatus.EXPIRED, OrderStatus.REJECTED)
+        order = self.trading.get_order_by_id(order_id)
+        for _ in range(seconds):
+            if order.status in final:
+                break
+            time.sleep(1)
+            order = self.trading.get_order_by_id(order_id)
+        return order
+
+    def _limit(self, option_symbol, qty, side, limit, wait):
+        from alpaca.trading.enums import OrderStatus, TimeInForce
+        from alpaca.trading.requests import LimitOrderRequest
+        order = self.trading.submit_order(LimitOrderRequest(
+            symbol=option_symbol, qty=qty, side=side, time_in_force=TimeInForce.DAY,
+            limit_price=round(limit, 2)))
+        order = self._wait(order.id, wait)
+        if order.status != OrderStatus.FILLED:
+            try:
+                self.trading.cancel_order_by_id(order.id)
+            except Exception:
+                pass
+            order = self._wait(order.id, 5)
+        return int(float(order.filled_qty or 0)), float(order.filled_avg_price or 0)
+
+    def buy(self, option_symbol: str, qty: int, limit: float):
+        from alpaca.trading.enums import OrderSide
+        return self._limit(option_symbol, qty, OrderSide.BUY, limit, 30)
+
+    def sell(self, option_symbol: str, qty: int, limit: float):
+        """Limit first. Anything left goes to market, because an exit must complete."""
+        from alpaca.trading.enums import OrderSide, TimeInForce
+        from alpaca.trading.requests import MarketOrderRequest
+        filled, px = self._limit(option_symbol, qty, OrderSide.SELL, max(limit, 0.01), 20)
+        left = qty - filled
+        if left > 0:
+            order = self.trading.submit_order(MarketOrderRequest(
+                symbol=option_symbol, qty=left, side=OrderSide.SELL, time_in_force=TimeInForce.DAY))
+            order = self._wait(order.id, 60)
+            got, mpx = int(float(order.filled_qty or 0)), float(order.filled_avg_price or 0)
+            px = (px * filled + mpx * got) / max(filled + got, 1)
+            filled += got
+        return filled, px
+
+    def option_positions(self):
+        out = []
+        for p in self.trading.get_all_positions():
+            if parse_occ(p.symbol):
+                out.append((p.symbol, int(float(p.qty)), float(p.avg_entry_price)))
+        return out
+
+
+# ------------------------------------------------------------ logs
+
+def _append(path: Path, fields, row: dict):
+    path.parent.mkdir(exist_ok=True)
+    new = not path.exists()
+    with path.open("a", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=fields)
+        if new:
+            w.writeheader()
+        w.writerow(row)
+
+
+def _rows(path: Path):
+    return list(csv.DictReader(path.open())) if path.exists() else []
+
+
+def current_pot(cfg: Config) -> float:
+    rows = _rows(TRADES)
+    return float(rows[-1]["pot_usd"]) if rows else cfg.pot_usd
+
+
+def commission(cfg: Config, contracts: int) -> float:
+    """Alpaca paper charges nothing. This applies IBKR-style costs so results stay realistic."""
+    return max(cfg.commission_min, cfg.commission_per_contract * contracts)
+
+
+# ------------------------------------------------------------ trading logic
+
+def at(broker, hhmm: str) -> datetime:
+    h, m = map(int, hhmm.split(":"))
+    return broker.now().replace(hour=h, minute=m, second=0, microsecond=0)
+
+
+def live_frame(broker, sym: str) -> pd.DataFrame:
+    """Completed bars plus one row for the bar now forming, opened at the latest price."""
+    df = broker.completed_bars(sym)
+    if df.empty:
+        return df
+    px = broker.last_price(sym)
+    nxt = df.index[-1] + pd.Timedelta(minutes=5)
+    df.loc[nxt] = [px, px, px, px, 0.0]
+    return df
+
+
+def close_position(broker, cfg, pos, reason, pot, underlying_px=None):
+    bid, _ = broker.quote(pos["option"])
+    filled, exit_px = broker.sell(pos["option"], pos["contracts"], bid if ok(bid) else 0.01)
+    costs = 2 * commission(cfg, pos["contracts"])
+    pnl = (exit_px - pos["entry_px"]) * 100 * filled - costs
+    pot += pnl
+    t = broker.now()
+    _append(TRADES, TRADE_FIELDS, dict(
+        date=t.date(), symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
+        strike=pos["strike"], contracts=pos["contracts"], entry_time=pos["entry_time"],
+        exit_time=f"{t:%H:%M:%S}", underlying_entry=round(pos["entry"], 2),
+        underlying_exit=round(underlying_px, 2) if ok(underlying_px) else "",
+        option_entry=pos["entry_px"], option_exit=exit_px, reason=reason,
+        costs_usd=round(costs, 2), pnl_usd=round(pnl, 2), pot_usd=round(pot, 2)))
+    print(f"{t:%H:%M} EXIT {pos['symbol']} {reason} pnl USD {pnl:+.2f} | pot USD {pot:,.0f}", flush=True)
+    return pnl, pot
+
+
+def adopt(broker, cfg):
+    """Pick up a position left open by an earlier run (crash or restart)."""
+    held = broker.option_positions()
+    if not held:
+        return None
+    symbol, qty, entry_px = held[0]
+    sym, call, strike = parse_occ(symbol)
+    df = broker.completed_bars(sym)
+    sig = find_signal(df, cfg) if len(df) else None
+    d = 1 if call else -1
+    if sig is None or sig["direction"] != d:
+        sig = dict(entry=strike, stop=strike, target=strike)  # unknown: close on next check
+    print(f"{broker.now():%H:%M} adopted open position {symbol} x{qty}", flush=True)
+    return dict(symbol=sym, direction=d, option=symbol, strike=strike, contracts=qty,
+                entry=sig["entry"], stop=sig["stop"], target=sig["target"],
+                entry_px=entry_px, entry_time="adopted")
+
+
+def run(broker, cfg: Config) -> str:
+    t = broker.now()
+    today = str(t.date())
+    if any(r["date"] == today for r in _rows(DAILY)):
+        return "already ran today"
+    if STOP_FILE.exists():
+        return "STOP file present, not trading"
+    if t < at(broker, "09:00"):
+        return "too early, a later scheduled run will trade"
+    session = broker.session()
+    if session is None:
+        return "market closed today"
+    if session[1].hour < 16:
+        return "early close day, not trading"
+
+    started = f"{t:%H:%M}"
+    pot = current_pot(cfg)
+    day_start, day_pnl, n_trades, notes = pot, 0.0, 0, []
+    done = set()
+    pos = adopt(broker, cfg)
+    print(f"{t:%H:%M} NY | notional pot USD {pot:,.0f}", flush=True)
+
+    wait = (at(broker, "09:45") - broker.now()).total_seconds()
+    if wait > 0:
+        broker.sleep(wait + 5)
+
+    while True:
+        t = broker.now()
+        if pos is not None:
+            px = broker.last_price(pos["symbol"])
+            d = pos["direction"]
+            reason = None
+            if t >= at(broker, cfg.flat_time):
+                reason = "time"
+            elif (d == 1 and px <= pos["stop"]) or (d == -1 and px >= pos["stop"]):
+                reason = "stop"
+            elif (d == 1 and px >= pos["target"]) or (d == -1 and px <= pos["target"]):
+                reason = "target"
+            if reason is None:
+                broker.sleep(5)  # a slower poll can miss a brief touch of the stop or target
+                continue
+            pnl, pot = close_position(broker, cfg, pos, reason, pot, px)
+            day_pnl += pnl
+            n_trades += 1
+            pos = None
+
+        if t > at(broker, cfg.last_entry):
+            break
+        if day_pnl <= -cfg.daily_loss_limit_pct * day_start:
+            notes.append("daily loss limit hit")
+            break
+
+        for sym in cfg.symbols:
+            if sym in done:
+                continue
+            df = live_frame(broker, sym)
+            sig = find_signal(df, cfg) if len(df) else None
+            if sig is None:
+                continue
+            done.add(sym)  # first breakout only, taken or not
+            if sig["entry_i"] != len(df) - 1:
+                notes.append(f"{sym} breakout missed")
+                continue
+            d = sig["direction"]
+            atm = round(sig["entry"] / cfg.strike_step) * cfg.strike_step
+            budget = cfg.risk_per_trade_pct * pot
+            contracts, why = 0, "no same-day contract"
+            for k in range(cfg.max_otm_steps + 1):  # nearest strike to the money that fits the budget
+                strike = atm + d * k * cfg.strike_step
+                option = occ_symbol(sym, t.date(), strike, d == 1)
+                if not broker.tradable(option):
+                    continue
+                bid, ask = broker.quote(option)
+                if not (ok(bid) and ok(ask)):
+                    why = "no quote"
+                    continue
+                contracts = int(budget // (ask * 100 + 2 * commission(cfg, 1)))
+                if contracts >= 1:
+                    break
+                why = f"option USD {ask * 100:.0f} over budget USD {budget:.0f}"
+            if contracts < 1:
+                notes.append(f"{sym} {why}")
+                continue
+            filled, entry_px = broker.buy(option, contracts, ask)
+            if filled < 1:
+                notes.append(f"{sym} entry not filled")
+                continue
+            pos = dict(symbol=sym, direction=d, option=option, strike=strike, contracts=filled,
+                       entry=sig["entry"], stop=sig["stop"], target=sig["target"],
+                       entry_px=entry_px, entry_time=f"{t:%H:%M:%S}")
+            print(f"{t:%H:%M} ENTRY {option} x{filled} at {entry_px} | stop {sig['stop']:.2f} "
+                  f"target {sig['target']:.2f}", flush=True)
+            break  # one position at a time
+
+        if pos is None:
+            broker.sleep(20)
+
+    _append(DAILY, DAILY_FIELDS, dict(date=today, started=started, trades=n_trades,
+                                      day_pnl_usd=round(day_pnl, 2), pot_usd=round(pot, 2),
+                                      notes="; ".join(notes)))
+    return f"session done: {n_trades} trades, day pnl USD {day_pnl:+.2f}, pot USD {pot:,.0f}"
+
+
+def flatten(broker):
+    """Safety net: close anything still open. Runs after every session, even a failed one."""
+    for symbol, qty, _ in broker.option_positions():
+        bid, _ = broker.quote(symbol)
+        filled, px = broker.sell(symbol, qty, bid if ok(bid) else 0.01)
+        print(f"FLATTEN {symbol}: sold {filled} of {qty} at {px}. Not in the trade log; check it.", flush=True)
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser()
+    p.add_argument("--flatten", action="store_true")
+    a = p.parse_args()
+    if not os.environ.get("ALPACA_API_KEY") or not os.environ.get("ALPACA_SECRET_KEY"):
+        raise SystemExit("Alpaca keys are not set. Add ALPACA_API_KEY and ALPACA_SECRET_KEY as repository secrets.")
+    b = AlpacaBroker()
+    if a.flatten:
+        flatten(b)
+    else:
+        print(run(b, Config()), flush=True)

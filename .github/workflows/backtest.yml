@@ -1,0 +1,40 @@
+name: Backtest
+
+# Runs when started by hand, or when .github/backtest-request changes.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/backtest-request"
+
+permissions:
+  contents: write
+
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Check the bot logic
+        run: python tests/test_bot.py
+      - name: Download two years of 5-minute bars
+        run: python fetch_history.py --months 24
+      - name: Run the backtest
+        run: python run_backtest.py --data data --out results | tee results.txt && mv results.txt results/summary.txt
+      - name: Save the results
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git diff --cached --quiet || git commit -m "Backtest results $(date -u +%F)"
+          git pull --rebase
+          git push
