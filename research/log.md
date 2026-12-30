@@ -9,5 +9,6 @@ Every test, pass or fail. Costs are included in every result.
 | 30 Dec 2026 | Last half hour momentum | 6 | Same | Loses 3 to 5 bps a trade, t of -2 to -4 | Fails. Reversal does not cover costs |
 | 30 Dec 2026 | Noise band momentum | 3 | Same | QQQ +3.7 bps develop (t 1.8), +1.8 validate (t 0.4); SPY mixed; IWM negative | Not distinguishable from chance |
 | 30 Dec 2026 | Breakout as one long option: 0/5/10 days to expiry, at or in the money, three holds | 18 | Same, modelled prices | Loses USD 9 to 27 a contract in every version | Buying options on this signal fails |
+| 30 Dec 2026 | Overnight drift: buy the close, sell the next open | 6 | Same | SPY -1.4 bps develop, 0.0 validate; QQQ -0.8 / +2.7; IWM +0.2 / -2.0. Worse with CFD financing. No t above 0.5. Prices not adjusted for dividends (about 0.5 bps a night on SPY) | No edge after costs |
 
-Attempts to date: 82. Lock-box (29 Dec 2025 onwards): unopened.
+Attempts to date: 88. Lock-box (29 Dec 2025 onwards): unopened.
