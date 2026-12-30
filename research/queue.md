@@ -43,3 +43,15 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    rules on the same data. Revisit only with new data or as a trial if Mark asks.
 9. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
+
+## Engineering queue (not research attempts)
+
+A. **Daily audit step** (`audit.py`, run in the close job after flatten; read-only on the paper account):
+   1. Reconcile: every Alpaca paper order and fill today against `logs/paper_trades.csv`, and confirm the
+      account is flat. Any mismatch raises the alert issue.
+   2. Fill quality: for share bots, fill price against the 5-minute close the signal used, in basis points.
+      Nimble's pass depends on a 1 bp round trip, so this is the number that matters most.
+   3. Drift: re-run each share bot's rule on the day's final SIP bars and compare with what the bot did.
+   Write `state/audit.md` and show the three figures on the workshop page.
+B. **Scheduled-news days.** Tag Fed decision, CPI and jobs-report days and report Nimble's results on and off
+   them. Diagnostic first; a filter would be a new declared idea, not a tweak to Nimble.
