@@ -22,4 +22,7 @@ These rules bind every bot and every person changing this repo.
    declared in advance with its reason, counts as one research attempt, and has a capped loss per trade.
 10. **New markets and new bots** are allowed when rule 3 is met and the instrument trades on the Alpaca
     paper account with tight spreads. Each new market starts at status `research`.
-
+11. **Checkpoints for paper bots.** Early read at 20 sessions: a bot that has lost more than 10% of its
+    pot, or traded on fewer than 30% of sessions, is retired and its slot freed for the next idea. Full
+    gate at 60 sessions. A real-money pilot is not considered until a bot is profitable on paper, and
+    then only on Mark's decision.

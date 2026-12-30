@@ -10,8 +10,13 @@ import json
 from datetime import date
 from pathlib import Path
 
+from engine import Config
+
 REG, RES, OUT = Path("bots/registry.json"), Path("results/research.json"), Path("state/evolution.md")
 T_MIN, N_MIN, RETIRE_SESSIONS = 2.0, 100, 60
+EARLY_SESSIONS, EARLY_LOSS, EARLY_FILL = 20, 0.10, 0.30   # early read: drop clear losers and bots that rarely trade
+
+START_POT = Config().pot_usd
 
 
 def main():
@@ -44,7 +49,18 @@ def main():
     for b in reg["bots"]:
         mine = [r for r in rows if r.get("bot", "orb-0dte") == b["id"]]
         net = sum(float(r["day_pnl_usd"]) for r in mine)
-        if b["status"] == "paper" and len(mine) >= RETIRE_SESSIONS and net < 0:
+        traded = sum(1 for r in mine if int(r["trades"]) > 0)
+        if b["status"] == "paper" and len(mine) >= EARLY_SESSIONS and net <= -EARLY_LOSS * START_POT:
+            b["status"], b["retired_reason"] = "retired", (f"early read: {len(mine)} sessions, net USD {net:+.2f}, "
+                                                         f"worse than -{EARLY_LOSS:.0%} of the pot ({date.today()})")
+            changed = True
+            lines.append(f"\n**Retired {b['id']}**: {b['retired_reason']}")
+        elif b["status"] == "paper" and len(mine) >= EARLY_SESSIONS and traded < EARLY_FILL * len(mine):
+            b["status"], b["retired_reason"] = "retired", (f"early read: traded on only {traded} of {len(mine)} sessions, "
+                                                         f"so it cannot be judged ({date.today()})")
+            changed = True
+            lines.append(f"\n**Retired {b['id']}**: {b['retired_reason']}")
+        elif b["status"] == "paper" and len(mine) >= RETIRE_SESSIONS and net < 0:
             b["status"], b["retired_reason"] = "retired", f"{len(mine)} paper sessions, net USD {net:+.2f} ({date.today()})"
             changed = True
             lines.append(f"\n**Retired {b['id']}**: {b['retired_reason']}")
@@ -55,8 +71,11 @@ def main():
     if changed:
         REG.write_text(json.dumps(reg, indent=2) + "\n")
 
-    lines.append("\n| Bot | Status |\n|---|---|")
-    lines += [f"| {b['id']} | {b['status']} |" for b in reg["bots"]]
+    lines.append("\n| Bot | Status | Sessions | Next checkpoint |\n|---|---|---|---|")
+    for b in reg["bots"]:
+        n = len([r for r in rows if r.get("bot", "orb-0dte") == b["id"]])
+        nxt = "" if b["status"] != "paper" else (f"early read at {EARLY_SESSIONS}" if n < EARLY_SESSIONS else f"full gate at {RETIRE_SESSIONS}")
+        lines.append(f"| {b['id']} | {b['status']} | {n} | {nxt} |")
     OUT.write_text("\n".join(lines) + "\n")
     print("\n".join(lines))
 
