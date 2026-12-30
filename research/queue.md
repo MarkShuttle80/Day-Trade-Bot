@@ -39,9 +39,20 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    breakout variants failed, so this is a check of the claim, one attempt per symbol: 09:30 to 09:45 range;
    first 15-minute close fully outside it on volume at least 1.5 times the opening bar; enter next open;
    stop at the range midpoint; target 2.4R or exit 15:55.
-8. **Semiconductors (SMH) noise band.** Near miss on 30 December (develop t 2.07). Do not re-test the same
+8. **VWAP two-deviation breakout (QQQ).** From a social post Mark sent (proplensapp, 50 strategies on Nasdaq
+   futures, unverified): fading a move two deviations from VWAP was its worst loser, and our own fade tests
+   lost heavily. Reason: same intraday momentum as the noise band, measured from VWAP instead of the open.
+   Declare: on 5-minute bars after 10:00, go with a close beyond session VWAP plus or minus two standard
+   deviations of price around VWAP; exit on a close back through VWAP or at 15:50; one position at a time;
+   1 bp cost. Same family as Nimble, so a pass here is confirmation, not a second independent strategy.
+9. **ATR channel breakout (QQQ).** Same source, a top-five result there. Declare: channel = prior close plus
+   or minus one 14-day ATR; go with the first 30-minute close outside it; hold to 15:50; 1 bp cost.
+10. **MACD with a 200-bar trend filter (QQQ).** Same source, third best there. Reason is weak (a trend filter
+   on a trend signal), so one attempt only. Declare: 5-minute bars; long when MACD(12,26,9) crosses above
+   its signal with price above the 200-bar EMA, short on the mirror; exit on the opposite cross or 15:50.
+11. **Semiconductors (SMH) noise band.** Near miss on 30 December (develop t 2.07). Do not re-test the same
    rules on the same data. Revisit only with new data or as a trial if Mark asks.
-9. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
+12. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
 
 ## Engineering queue (not research attempts)
