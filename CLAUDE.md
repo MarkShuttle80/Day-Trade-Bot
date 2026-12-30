@@ -16,12 +16,12 @@ Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamati
   (noise band and late-day momentum on shares). The master bot clears them daily.
 - Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
-  `sip-request`, `fall-request`, `lockbox-request`, `autopilot-request`, `session-request`. Then `git pull`
+  `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `autopilot-request`, `session-request`. Then `git pull`
   until the results appear under `results/`.
 - Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
   data allowance with the live bots.
 - Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
-  `python tests/test_spreads.py`, `python tests/test_noise.py`.
+  `python tests/test_spreads.py`, `python tests/test_noise.py`. For `luck_check.py`: `python tests/test_luck.py`.
 - After changing logs, state or the registry, run `python dashboard.py` so the workshop page is current.
 
 ## Standards

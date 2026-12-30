@@ -4,6 +4,8 @@ Ideas waiting to be tested, in order. The research bot takes from the top. Durin
 research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
+0. **Luck check on Nimble, Volt and Dusk** (rule 17). Not an attempt. Write a timestamp to
+   `.github/luck-request` after the close; results land in `results/luck.md`.
 1. **Stocks in play, settled on 1-minute bars.** The two-year test turns on whether stops were hit inside
    the entry bar. Re-run `.github/sip-request` after the close (it was cancelled on 30 December to protect
    the live session). No new attempt: it resolves attempt 122.

@@ -43,4 +43,9 @@ These rules bind every bot and every person changing this repo.
     Mark's decision.
 16. **The Options desk stays open.** Its current strategies failed their tests and run only as five-session
     order-code tests. The desk keeps its pots and takes on a new strategy when one passes.
-
+17. **Luck check before any pilot** (Mark's request, 30 December 2026). Every bot that came out of research
+    is put through `luck_check.py`: selection against the number of attempts, the unseen year alone, a
+    coin-toss placebo market, nearby settings, spread across years, and a bootstrap range. A bot needs
+    "Luck unlikely" (five of six, placebo included) before real money. It is a diagnostic on the result we
+    have: it reads the already-opened lock-box, never one that is still shut, and nothing it shows may be
+    used to change a bot's rules. Re-run it monthly as the unseen period grows.
