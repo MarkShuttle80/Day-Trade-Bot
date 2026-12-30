@@ -1,0 +1,5 @@
+Shortlisted setting: top 20 by relative volume, stop 0.10 ATR, conservative entry bar, cost 0.06%
+All: 483 days, mean -0.688R a day, t -22.30
+First half: 241 days, mean -0.727R a day, t -18.27
+Second half: 242 days, mean -0.648R a day, t -13.78
+Average per trade: -0.175% (7546 trades)
