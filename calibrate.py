@@ -45,6 +45,8 @@ def main():
         if f.exists():
             rv[sym] = daily_iv(load_bars(f), cfg) / cfg.iv_mult  # realised volatility known before each day
     for t in trades:
+        if t["side"] not in ("call", "put"):
+            continue  # spreads and share trades are not single-option fills
         sym, call = t["symbol"], t["side"] == "call"
         day = pd.Timestamp(t["date"]).date()
         base = rv.get(sym, {}).get(day) if sym in rv else None

@@ -44,6 +44,7 @@ jobs:
             case "$b" in
               orb-0dte) python paper_bot.py & ;;
               spread-*) python spread_bot.py --bot "$b" & ;;
+              noise-*) python noise_bot.py --bot "$b" --until 15:10 & ;;
               *) echo "no runner for $b"; continue ;;
             esac
             pids="$pids $!"
@@ -51,6 +52,63 @@ jobs:
           fail=0
           for p in $pids; do wait "$p" || fail=1; done
           exit $fail
+      - name: Close any option position still open
+        if: always()
+        run: python paper_bot.py --flatten-options
+      - name: Master bot applies the rules
+        if: always()
+        run: python master.py --post
+      - name: Journal bot
+        if: always()
+        run: python journal.py
+      - name: Refresh the factory dashboard
+        if: always()
+        run: python dashboard.py
+      - name: Save the logs
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add -A logs state bots docs
+          git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
+          git pull --rebase
+          git push
+      - name: Raise an alert if the session failed or a bot was paused
+        if: always()
+        run: |
+          if [ "${{ job.status }}" != "success" ] || { grep -q '"status": "paused"' bots/registry.json && git log -1 --name-only | grep -q bots/registry.json; }; then
+            gh issue create --title "Alert $(date -u +%F): paper session needs a look" --body-file state/status.md
+          fi
+
+  # The noise band bot holds to 15:50 New York time, which is past the first job's time limit,
+  # so a second job picks it up from the saved state and then closes everything.
+  close:
+    needs: trade
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SUPABASE_URL: https://bmgzywwrysloyanjafks.supabase.co
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Noise band bot finishes its session
+        run: |
+          for f in state/noise_*.json; do
+            [ -f "$f" ] || continue
+            b=$(basename "$f" .json)
+            python noise_bot.py --bot "${b#noise_}" --resume
+          done
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten
@@ -69,12 +127,10 @@ jobs:
           git config user.name "day-trade-bot"
           git config user.email "actions@users.noreply.github.com"
           git add -A logs state bots docs
-          git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
+          git diff --cached --quiet || git commit -m "Paper session close $(date -u +%F)"
           git pull --rebase
           git push
-      - name: Raise an alert if the session failed or a bot was paused
-        if: always()
+      - name: Raise an alert if the close failed
+        if: failure()
         run: |
-          if [ "${{ job.status }}" != "success" ] || { grep -q '"status": "paused"' bots/registry.json && git log -1 --name-only | grep -q bots/registry.json; }; then
-            gh issue create --title "Alert $(date -u +%F): paper session needs a look" --body-file state/status.md
-          fi
+          gh issue create --title "Alert $(date -u +%F) session close needs a look" --body-file state/status.md

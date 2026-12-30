@@ -6,6 +6,13 @@
   },
   "bots": [
     {
+      "id": "noise-qqq",
+      "name": "Noise band momentum on QQQ shares",
+      "status": "paper",
+      "evidence": "results/research.md and results/lockbox.json",
+      "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60."
+    },
+    {
       "id": "orb-0dte",
       "name": "Opening range breakout, same-day calls and puts",
       "status": "plumbing_test",

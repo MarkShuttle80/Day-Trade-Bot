@@ -48,6 +48,7 @@ The Bot Workshop: https://markshuttle80.github.io/Day-Trade-Bot/ (GitHub Pages, 
 3. The bot reads free IEX prices live and full-market prices in the backtest. They differ slightly.
 4. Alpaca paper charges no commission. The logs deduct USD 0.65 a contract (USD 1.00 minimum) each way,
    to match Interactive Brokers, the intended live broker.
-5. GitHub can start scheduled jobs late. Acceptable for a test, not for real money.
+5. The noise band bot was tested with an exit at the 16:00 close and with full-market prices. Live, it exits at 15:50 and reads free IEX prices for the current day.
+6. GitHub can start scheduled jobs late. Acceptable for a test, not for real money.
 
 Research software, not financial advice.

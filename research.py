@@ -90,7 +90,7 @@ def last_half_hour(bars, threshold=0.0):
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
-def noise_band(bars, lookback=14):
+def noise_band(bars, lookback=14, last_bar=77):
     """Published 'noise area' momentum: trade only when price leaves the band that
     covers its normal move for that time of day. Checked every half hour, flat by the close."""
     days = [(d, g) for d, g in bars.groupby(bars.index.date) if len(g) == 78]
@@ -105,7 +105,7 @@ def noise_band(bars, lookback=14):
         vwap = np.cumsum(typical * g["volume"].values) / np.maximum(np.cumsum(g["volume"].values), 1)
         ub, lb = max(o, pc) * (1 + sigma), min(o, pc) * (1 - sigma)
         pos, ret, last_px = 0, 0.0, None
-        for k in range(5, 78, 6):  # 10:00, 10:30, ... 15:30
+        for k in range(5, min(78, last_bar + 1), 6):  # 10:00, 10:30, ... 15:30 (and, by default, a no-gain check at the close)
             c = close[k]
             if pos != 0:
                 ret += pos * (c / last_px - 1)
@@ -119,7 +119,7 @@ def noise_band(bars, lookback=14):
             ret -= abs(new - pos) * COST / 2
             pos, last_px = new, c
         if pos != 0:
-            ret += pos * (close[-1] / last_px - 1) - COST / 2
+            ret += pos * (close[last_bar] / last_px - 1) - COST / 2   # default: out at the 16:00 close
         rows.append((date, ret))
     return pd.DataFrame(rows, columns=["date", "ret"])
 

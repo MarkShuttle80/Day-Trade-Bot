@@ -34,7 +34,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Check the bot logic
-        run: python tests/test_bot.py && python tests/test_spreads.py
+        run: python tests/test_bot.py && python tests/test_spreads.py && python tests/test_noise.py
       - name: Download five years of 5-minute bars
         run: python fetch_history.py --months 60
       - name: Research bot

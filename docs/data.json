@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T11:13:40Z",
+ "updated": "2026-12-30T11:42:01Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -8,6 +8,20 @@
   "max_forward_tests": 3
  },
  "bots": [
+  {
+   "id": "noise-qqq",
+   "name": "Noise band momentum on QQQ shares",
+   "status": "paper",
+   "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  },
   {
    "id": "orb-0dte",
    "name": "Opening range breakout, same-day calls and puts",
@@ -69,7 +83,7 @@
  "daily": [],
  "trades": [],
  "research": {
-  "attempts": 104,
+  "attempts": 110,
   "passed": 0,
   "lockbox_days": 252,
   "tested_to": "2025-12-29",
@@ -77,20 +91,6 @@
    "Stocks in play using the pre-market screener in `isa-price-feed`"
   ],
   "log": [
-   {
-    "date": "30 Dec 2026",
-    "idea": "Opening range breakout on the underlying: range 15/30 min, target 1.5/2/3R, hold to 15:15/60/90 min",
-    "variants": "54",
-    "result": "Close to zero; none with t above 2 in both periods",
-    "decision": "No edge"
-   },
-   {
-    "date": "30 Dec 2026",
-    "idea": "Last half hour momentum",
-    "variants": "6",
-    "result": "Loses 3 to 5 bps a trade, t of -2 to -4",
-    "decision": "Fails. Reversal does not cover costs"
-   },
    {
     "date": "30 Dec 2026",
     "idea": "Noise band momentum",
@@ -132,6 +132,20 @@
     "variants": "9",
     "result": "Pending",
     "decision": "Pending"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "Low-cost instrument case (1 bp round trip, as on index futures or commission-free ETF shares): noise band momentum and base breakout, three ETFs",
+    "variants": "6",
+    "result": "Noise band on QQQ: +5.5 bps a day develop (t 2.69, 735 days), +3.5 bps validate (t 0.79, 250 days). SPY: develop t 2.32 but validate flat. IWM negative. Breakout: positive but no t above 1.2",
+    "decision": "QQQ noise band passes the first two tests. Lock-box to be opened once; pass means a positive average after costs over 100 or more days"
+   },
+   {
+    "date": "30 Dec 2026",
+    "idea": "LOCK-BOX opened once: noise band momentum on QQQ at 1 bp cost",
+    "variants": "0",
+    "result": "+4.3 bps a day after costs (t 1.29), +10.8% over the year, no leverage",
+    "decision": "PASSED. Trading on paper as noise-qqq. Independent audit of the test code still to do before any real money"
    }
   ]
  },

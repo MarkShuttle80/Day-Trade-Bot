@@ -199,6 +199,36 @@ class AlpacaBroker:
     def close_all(self):
         self.trading.close_all_positions(cancel_orders=True)
 
+    def close_options(self):
+        """Close option positions only, leaving any share position alone."""
+        for symbol, _, _ in self.option_positions():
+            try:
+                self.trading.close_position(symbol)
+            except Exception as e:
+                print(f"could not close {symbol}: {str(e)[:120]}", flush=True)
+
+    def history_bars(self, sym: str, days: int) -> pd.DataFrame:
+        """Full-market 5-minute bars for recent sessions (the free plan allows these once 15 minutes old)."""
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+        end = datetime.now(ZoneInfo("UTC")) - timedelta(minutes=16)
+        req = StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                               start=end - timedelta(days=days), end=end, feed=DataFeed.SIP)
+        df = self.stocks.get_stock_bars(req).df.droplevel(0)[["open", "high", "low", "close", "volume"]].astype(float)
+        df.index = df.index.tz_convert("America/New_York")
+        return df.between_time("09:30", "15:55")
+
+    def trade_shares(self, sym: str, qty: int) -> float:
+        """Market order for shares (negative qty sells or shorts). Returns the fill price."""
+        from alpaca.trading.enums import OrderSide, TimeInForce
+        from alpaca.trading.requests import MarketOrderRequest
+        order = self.trading.submit_order(MarketOrderRequest(
+            symbol=sym, qty=abs(qty), side=OrderSide.BUY if qty > 0 else OrderSide.SELL, time_in_force=TimeInForce.DAY))
+        order = self._wait(order.id, 60)
+        px = float(order.filled_avg_price or 0)
+        return px if px > 0 else self.last_price(sym)
+
     def option_positions(self):
         out = []
         for p in self.trading.get_all_positions():
@@ -456,24 +486,31 @@ def run(broker, cfg: Config) -> str:
     return f"session done: {n_trades} trades, day pnl USD {day_pnl:+.2f}, pot USD {pot:,.0f}"
 
 
-def flatten(broker):
+def flatten(broker, options_only: bool = False):
     """Safety net: close anything still open, long or short. Runs after every session, even a failed one."""
     held = broker.option_positions()
     if held:
         print("FLATTEN: closing " + ", ".join(f"{s} x{q}" for s, q, _ in held) + ". Not in the trade log; check it.", flush=True)
+    if options_only:
+        broker.close_options()
+    else:
         broker.close_all()
     for f in Path("state").glob("open_*.json"):
-        f.unlink()
+        if not (options_only and f.name.startswith("open_noise-")):
+            f.unlink()
 
 
 if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--flatten", action="store_true")
+    p.add_argument("--flatten-options", action="store_true")
     a = p.parse_args()
     if not os.environ.get("ALPACA_API_KEY") or not os.environ.get("ALPACA_SECRET_KEY"):
         raise SystemExit("Alpaca keys are not set. Add ALPACA_API_KEY and ALPACA_SECRET_KEY as repository secrets.")
     b = AlpacaBroker()
-    if a.flatten:
+    if a.flatten_options:
+        flatten(b, options_only=True)
+    elif a.flatten:
         flatten(b)
     else:
         print(run(b, Config()), flush=True)
