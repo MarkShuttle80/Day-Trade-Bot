@@ -46,6 +46,8 @@ jobs:
           open("results/sip_shortlist.txt", "w").write(out + "\n")
           print(out)
           PY
+      - name: Settle the result on 1-minute bars
+        run: python sip/resolve.py --trades results/sip_trades_top20.csv --out results/sip_resolved.txt
       - name: Save the results
         if: always()
         run: |
