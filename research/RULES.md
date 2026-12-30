@@ -1,0 +1,19 @@
+# Research and learning rules
+
+These rules bind every bot and every person changing this repo.
+
+1. **Paper only.** Nothing here may trade real money. Going live is a separate decision for Mark.
+2. **The master bot's limits are not edited by the research or learning bots.** That covers
+   `bots/registry.json` risk limits, `master.py`, the daily loss limit and the 5% risk per trade.
+3. **Every idea needs an economic reason** written down before it is tested: who is on the other
+   side of the trade and why they keep paying.
+4. **Data split.** 60% develop, 20% validate, 20% lock-box. The lock-box is opened once, for a
+   system that has already passed on develop and validate. A system that fails the lock-box is retired.
+5. **Every attempt is logged** in `research/log.md`, pass or fail. At most three new ideas a week.
+6. **Promotion to paper** needs: positive after costs in develop and validate, a t-statistic above 2
+   in develop, at least 100 trades, and a lock-box pass. Otherwise the status stays `research`.
+7. **A paper bot's rules are frozen while it trades.** The learning bot may propose a change, test it
+   as a new version through rules 3 to 6, and switch versions only on a pass. No tuning on paper results
+   from fewer than 40 trades.
+8. **Promotion to live** needs 60 or more paper trading days, net profit after costs in line with the
+   back-test, and Mark's written decision.

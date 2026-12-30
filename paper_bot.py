@@ -30,10 +30,11 @@ NY = ZoneInfo("America/New_York")
 TRADES = Path("logs/paper_trades.csv")
 DAILY = Path("logs/daily.csv")
 STOP_FILE = Path("STOP")
-TRADE_FIELDS = ["date", "symbol", "side", "strike", "contracts", "entry_time", "exit_time",
+BOT_ID = os.environ.get("BOT_ID", "orb-0dte")
+TRADE_FIELDS = ["bot", "date", "symbol", "side", "strike", "contracts", "entry_time", "exit_time",
                 "underlying_entry", "underlying_exit", "option_entry", "option_exit",
                 "reason", "costs_usd", "pnl_usd", "pot_usd"]
-DAILY_FIELDS = ["date", "started", "trades", "day_pnl_usd", "pot_usd", "notes"]
+DAILY_FIELDS = ["bot", "date", "started", "trades", "day_pnl_usd", "pot_usd", "notes"]
 
 
 def ok(x) -> bool:
@@ -235,7 +236,7 @@ def close_position(broker, cfg, pos, reason, pot, underlying_px=None):
     pot += pnl
     t = broker.now()
     row = dict(
-        date=t.date(), symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
+        bot=BOT_ID, date=t.date(), symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
         strike=pos["strike"], contracts=pos["contracts"], entry_time=pos["entry_time"],
         exit_time=f"{t:%H:%M:%S}", underlying_entry=round(pos["entry"], 2),
         underlying_exit=round(underlying_px, 2) if ok(underlying_px) else "",
@@ -362,7 +363,7 @@ def run(broker, cfg: Config) -> str:
         if pos is None:
             broker.sleep(20)
 
-    row = dict(date=today, started=started, trades=n_trades, day_pnl_usd=round(day_pnl, 2),
+    row = dict(bot=BOT_ID, date=today, started=started, trades=n_trades, day_pnl_usd=round(day_pnl, 2),
                pot_usd=round(pot, 2), notes="; ".join(notes))
     _append(DAILY, DAILY_FIELDS, row)
     to_supabase("paper_daily", row)

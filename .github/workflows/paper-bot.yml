@@ -31,17 +31,24 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
+      - name: Master bot decides who may trade
+        id: master
+        run: python master.py --pre
       - name: Run one paper session
+        if: contains(steps.master.outputs.allowed, 'orb-0dte')
         run: python paper_bot.py
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten
+      - name: Master bot applies the rules
+        if: always()
+        run: python master.py --post
       - name: Save the logs
         if: always()
         run: |
           git config user.name "day-trade-bot"
           git config user.email "actions@users.noreply.github.com"
-          git add logs
+          git add logs state bots
           git diff --cached --quiet || git commit -m "Paper session log $(date -u +%F)"
           git pull --rebase
           git push

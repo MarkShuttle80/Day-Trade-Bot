@@ -1,0 +1,16 @@
+{
+  "risk": {
+    "max_pot_drawdown": 0.20,
+    "max_losing_days_in_row": 5
+  },
+  "bots": [
+    {
+      "id": "orb-0dte",
+      "name": "Opening range breakout, same-day calls and puts",
+      "status": "plumbing_test",
+      "max_sessions": 5,
+      "evidence": "results/summary.txt",
+      "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection."
+    }
+  ]
+}

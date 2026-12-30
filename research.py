@@ -95,6 +95,17 @@ def noise_band(bars, lookback=14):
     return pd.DataFrame(rows, columns=["date", "ret"])
 
 
+def overnight(bars, extra_cost=0.0):
+    """Overnight drift: buy at the close, sell at the next open. Not day trading, but a
+    well-documented pattern. extra_cost covers a night of CFD financing."""
+    rows, prev_close = [], None
+    for date, day in bars.groupby(bars.index.date):
+        if prev_close is not None:
+            rows.append((date, day["open"].iloc[0] / prev_close - 1 - COST - extra_cost))
+        prev_close = day["close"].iloc[-1]
+    return pd.DataFrame(rows, columns=["date", "ret"])
+
+
 # ---------------------------------------------------------------- option expression
 
 def option_rows(sym, bars, cfg, dte, itm):
@@ -148,6 +159,9 @@ def main():
         for th in (0.0, 0.002):
             under.append(dict(strategy="last half hour", symbol=sym, params=f"threshold {th * 100:.1f}%",
                               **by_period(last_half_hour(bars, th), dev_end, val_end)))
+        for extra, label in ((0.0, "3 bps cost"), (0.0002, "3 bps cost plus 2 bps financing")):
+            under.append(dict(strategy="overnight drift", symbol=sym, params=label,
+                              **by_period(overnight(bars, extra), dev_end, val_end)))
         under.append(dict(strategy="noise band", symbol=sym, params="14-day band, half-hourly",
                           **by_period(noise_band(bars), dev_end, val_end)))
 
