@@ -17,13 +17,13 @@ Automated day trading test for SPY, QQQ and IWM same-day calls and puts.
 | `paper_bot.py` | GitHub Actions, "Paper bot" | Every US trading day, from just before the open |
 | `run_backtest.py` | GitHub Actions, "Backtest" | On demand |
 | Orders and prices | Alpaca paper account | |
-| Results | `logs/` and `results/` in this repo | |
+| Results | `logs/` and `results/` in this repo, copied to Supabase | |
 
 ## Set-up (once)
 
 1. Create a paper-only account at alpaca.markets and generate paper API keys.
 2. In this repo: Settings > Secrets and variables > Actions > New repository secret. Add
-   `ALPACA_API_KEY` and `ALPACA_SECRET_KEY`.
+   `ALPACA_API_KEY`, `ALPACA_SECRET_KEY` and `SUPABASE_KEY`.
 3. Actions > Backtest > Run workflow.
 
 ## Controls

@@ -177,6 +177,24 @@ def _append(path: Path, fields, row: dict):
         w.writerow(row)
 
 
+def to_supabase(table: str, row: dict):
+    """Copy a log row to Supabase. Best effort: the CSV in logs/ stays the master record."""
+    url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_KEY")
+    if not url or not key:
+        return
+    try:
+        import requests
+        r = requests.post(f"{url}/rest/v1/{table}", timeout=10,
+                          headers={"apikey": key, "Authorization": f"Bearer {key}",
+                                   "Content-Type": "application/json", "Prefer": "return=minimal"},
+                          json={k: (None if v == "" else str(v) if not isinstance(v, (int, float)) else v)
+                                for k, v in row.items()})
+        if r.status_code >= 300:
+            print(f"Supabase {table}: HTTP {r.status_code} {r.text[:120]}", flush=True)
+    except Exception as e:  # never let logging stop the bot
+        print(f"Supabase {table}: {e}", flush=True)
+
+
 def _rows(path: Path):
     return list(csv.DictReader(path.open())) if path.exists() else []
 
@@ -216,13 +234,15 @@ def close_position(broker, cfg, pos, reason, pot, underlying_px=None):
     pnl = (exit_px - pos["entry_px"]) * 100 * filled - costs
     pot += pnl
     t = broker.now()
-    _append(TRADES, TRADE_FIELDS, dict(
+    row = dict(
         date=t.date(), symbol=pos["symbol"], side="call" if pos["direction"] == 1 else "put",
         strike=pos["strike"], contracts=pos["contracts"], entry_time=pos["entry_time"],
         exit_time=f"{t:%H:%M:%S}", underlying_entry=round(pos["entry"], 2),
         underlying_exit=round(underlying_px, 2) if ok(underlying_px) else "",
         option_entry=pos["entry_px"], option_exit=exit_px, reason=reason,
-        costs_usd=round(costs, 2), pnl_usd=round(pnl, 2), pot_usd=round(pot, 2)))
+        costs_usd=round(costs, 2), pnl_usd=round(pnl, 2), pot_usd=round(pot, 2))
+    _append(TRADES, TRADE_FIELDS, row)
+    to_supabase("paper_trades", row)
     print(f"{t:%H:%M} EXIT {pos['symbol']} {reason} pnl USD {pnl:+.2f} | pot USD {pot:,.0f}", flush=True)
     return pnl, pot
 
@@ -342,9 +362,10 @@ def run(broker, cfg: Config) -> str:
         if pos is None:
             broker.sleep(20)
 
-    _append(DAILY, DAILY_FIELDS, dict(date=today, started=started, trades=n_trades,
-                                      day_pnl_usd=round(day_pnl, 2), pot_usd=round(pot, 2),
-                                      notes="; ".join(notes)))
+    row = dict(date=today, started=started, trades=n_trades, day_pnl_usd=round(day_pnl, 2),
+               pot_usd=round(pot, 2), notes="; ".join(notes))
+    _append(DAILY, DAILY_FIELDS, row)
+    to_supabase("paper_daily", row)
     return f"session done: {n_trades} trades, day pnl USD {day_pnl:+.2f}, pot USD {pot:,.0f}"
 
 
