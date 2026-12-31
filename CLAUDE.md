@@ -25,9 +25,11 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
   write a timestamp to `.github/session-request` and push. Nothing may start after 11:00 New York time.
 - Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
   data allowance with the live bots.
-- While a session is running (14:15 to 21:15 UK on a trading day) do not commit anything under `logs/`,
-  `state/` or `docs/`, and do not run `dashboard.py`. The running bots own those files. On 30 December a
-  clash there stopped the session saving its log. Code, research and queue files are safe to push.
+- While a session is running (14:15 to 21:15 UK on a trading day) do not commit anything under `logs/` or
+  `state/`, or `docs/data.json`, and do not run `dashboard.py`. The running bots own those files. On
+  30 December a clash there stopped the session saving its log. Code, research and queue files are safe to
+  push, and so is `docs/index.html` on its own (the bots never write it).
+- Show Mark UK time everywhere. The bots keep New York time internally; convert on the way out.
 - Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
   Supabase has what the bots wrote at the time.
 - Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
