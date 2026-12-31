@@ -26,7 +26,8 @@ from research import LOCKBOX_START, stats
 
 NY, UTC = ZoneInfo("America/New_York"), ZoneInfo("UTC")
 START, GAP, COST = "2022-01-03", 0.02, 0.0006
-AGENT = {"User-Agent": "Day-Trade-Bot research actions@users.noreply.github.com"}
+# The SEC asks automated users to name a contact. It is a repository secret, because this repo is public.
+AGENT = {"User-Agent": f"Day-Trade-Bot {os.environ.get('SEC_CONTACT', '')}".strip()}
 
 
 def reaction_day(accepted, sessions):
@@ -100,6 +101,8 @@ def main():
     p.add_argument("--out", default="results")
     p.add_argument("--limit", type=int, default=0)
     a = p.parse_args()
+    if "@" not in os.environ.get("SEC_CONTACT", ""):
+        raise SystemExit("SEC_CONTACT is not set. Add it as a repository secret. Test not run.")
     client = StockHistoricalDataClient(os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"])
 
     def bars(symbols, frame, start, end):

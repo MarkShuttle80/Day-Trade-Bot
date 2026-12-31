@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:42:28Z",
+ "updated": "2026-12-31T05:47:35Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -28,7 +28,7 @@
    "id": "late-qqq",
    "name": "Late-day momentum on QQQ shares",
    "status": "trial",
-   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. Paper sessions are its fresh test.",
+   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60.",
    "department": "momentum",
    "elf": "Dusk",
    "sessions": 1,

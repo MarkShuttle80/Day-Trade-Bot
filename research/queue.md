@@ -5,8 +5,9 @@ research runs every weekday evening after the US close, not weekly. There is no 
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
 1. **Earnings-day momentum on individual shares.** Built and declared (`earnings_day.py`), not yet run. The SEC
-   refused the job on 31 December (HTTP 403). Its policy asks automated users to name a contact address. Needs
-   Mark's yes to a contact email, kept as a repository secret because this repo is public. Reason: earnings
+   refused the job on 31 December (HTTP 403). Its policy asks automated users to name a contact address. Mark
+   agreed to give one on 31 December. It goes in the repository secret `SEC_CONTACT`, never in this public repo.
+   Once it is added, write a timestamp to `.github/earnings-request`. The job stops cleanly without it. Reason: earnings
    are the largest scheduled news a share gets, and big orders can take all day to fill. Caution: published work
    finds most of the move is over within seconds in after-hours trading, so expect a fail.
 2. **Month-end rebalancing, S&P 500 against long Treasuries.** Reason: pension and target-date funds with fixed

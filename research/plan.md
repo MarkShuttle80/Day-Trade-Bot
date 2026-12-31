@@ -14,7 +14,7 @@ Updated 31 December 2026 after attempt 162. One screen. Research, not financial 
 ## Next, in order (rules in queue.md)
 | Idea | Who is on the other side, and why they keep paying | Blocker |
 |---|---|---|
-| Earnings day | Holders taking profit before large orders are filled | SEC contact email |
+| Earnings day | Holders taking profit before large orders are filled | `SEC_CONTACT` secret to be added |
 | Month-end rebalancing | Pension and target-date funds that must return to fixed weights | None |
 | Noise band basket | Option hedgers and retail chasers in busy shares | None |
 | Closing-pressure reversal | Hedgers who must trade before the close at any price | None |
