@@ -23,3 +23,4 @@ spread-trend-iwm done: 0 trades, day pnl USD +0.00, pot USD 3,900
 15:50 EXIT range-spy short 3 at 722.01 (close) pnl USD +3.11 | pot USD 3,903
 15:50 EXIT range-qqq short 3 at 661.13 (close) pnl USD +0.35 | pot USD 3,900
 15:50 EXIT range-spy short 2 at 722.01 (close) pnl USD +2.08 | pot USD 3,905
+15:50 EXIT range-qqq short 2 at 661.13 (close) pnl USD +0.24 | pot USD 3,901

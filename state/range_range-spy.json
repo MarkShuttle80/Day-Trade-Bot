@@ -1,1 +1,0 @@
-{"date": "2026-12-31", "started": "10:40", "day_pnl": 0.0, "trades": 0, "notes": [], "phase": "in", "side": -1, "stop": 727.21, "entry_px": 723.12, "entry_time": "10:45:21", "legs": [{"shares": 3, "target": 716.9849999999999, "open": true}, {"shares": 2, "target": 712.895, "open": true}], "done": ["10:00", "10:15", "10:30", "10:45"]}
