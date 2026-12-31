@@ -26,7 +26,7 @@ jobs:
       - name: Check the luck check itself
         run: python tests/test_luck.py
       - name: Download five years of 5-minute bars
-        run: python fetch_history.py --months 60 --symbols QQQ,TSLA
+        run: python fetch_history.py --months 60 --symbols SPY,QQQ,TSLA
       - name: Run the luck check on every bot that came out of research
         run: python luck_check.py --data data --out results
       - name: Save the results

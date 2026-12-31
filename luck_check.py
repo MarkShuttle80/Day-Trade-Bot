@@ -33,10 +33,21 @@ CANDIDATES = {
     "late-qqq": dict(elf="Dusk", symbol="QQQ", cost=0.0001, kind="late", setting=0.01,
                      neighbours=(0.005, 0.0075, 0.0125, 0.015)),
 }
+# Added 31 December 2026 after both had their lock-box opened (and passed) that morning.
+CANDIDATES.update({
+    "orb-vwap-spy": dict(elf="(unnamed) opening range SPY", symbol="SPY", cost=0.0001, kind="orb", setting=1.25,
+                         neighbours=(1.0, 1.1, 1.5, 2.0)),
+    "orb-vwap-qqq": dict(elf="(unnamed) opening range QQQ", symbol="QQQ", cost=0.0001, kind="orb", setting=1.25,
+                         neighbours=(1.0, 1.1, 1.5, 2.0)),
+})
 COSTS = (0.0001, 0.0002, 0.0003)
 
 
 def run(bars, kind, setting, cost):
+    if kind == "orb":   # one row per day traded; the setting is the volume multiple
+        import batch9
+        from batch7 import after_costs
+        return after_costs(batch9.orb_vwap(bars, volume_mult=setting), cost)
     fn = research.noise_band if kind == "noise" else research.late_day_momentum
     return research.at_cost(cost, fn, bars, setting)
 
