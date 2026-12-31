@@ -4,7 +4,7 @@
   "develop_to": "2024-12-24",
   "validate_to": "2025-12-29",
   "lockbox_days_unread": 253,
-  "variants_tested": 144,
+  "variants_tested": 182,
   "cost_bps_round_trip": 2.9999999999999996
  },
  "underlying": [
@@ -2428,6 +2428,804 @@
     "t": -1.15,
     "total_pct": -8.8,
     "trades": 559
+   }
+  },
+  {
+   "strategy": "VWAP band fade, 1 bp cost",
+   "symbol": "SPY",
+   "params": "2 dev tag then reclaim, target VWAP",
+   "dev": {
+    "n": 695,
+    "mean_bps": -5.41,
+    "win": 0.328,
+    "t": -5.21,
+    "total_pct": -37.6,
+    "trades": 1679
+   },
+   "val": {
+    "n": 220,
+    "mean_bps": -3.82,
+    "win": 0.364,
+    "t": -1.61,
+    "total_pct": -8.4,
+    "trades": 517
+   }
+  },
+  {
+   "strategy": "VWAP band fade, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "2 dev tag then reclaim, target VWAP",
+   "dev": {
+    "n": 695,
+    "mean_bps": -5.17,
+    "win": 0.335,
+    "t": -4.96,
+    "total_pct": -35.9,
+    "trades": 1679
+   },
+   "val": {
+    "n": 220,
+    "mean_bps": -3.07,
+    "win": 0.368,
+    "t": -1.39,
+    "total_pct": -6.7,
+    "trades": 517
+   }
+  },
+  {
+   "strategy": "VWAP band fade, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "2 dev tag then reclaim, target VWAP",
+   "dev": {
+    "n": 650,
+    "mean_bps": -2.37,
+    "win": 0.418,
+    "t": -1.47,
+    "total_pct": -15.4,
+    "trades": 1508
+   },
+   "val": {
+    "n": 212,
+    "mean_bps": 1.95,
+    "win": 0.453,
+    "t": 0.65,
+    "total_pct": 4.1,
+    "trades": 477
+   }
+  },
+  {
+   "strategy": "VWAP band fade, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "2 dev tag then reclaim, target VWAP",
+   "dev": {
+    "n": 650,
+    "mean_bps": -1.99,
+    "win": 0.423,
+    "t": -1.23,
+    "total_pct": -12.9,
+    "trades": 1508
+   },
+   "val": {
+    "n": 212,
+    "mean_bps": 2.72,
+    "win": 0.453,
+    "t": 0.97,
+    "total_pct": 5.8,
+    "trades": 477
+   }
+  },
+  {
+   "strategy": "VWAP band fade, range days only, 1 bp cost",
+   "symbol": "SPY",
+   "params": "as above, inside the noise band",
+   "dev": {
+    "n": 549,
+    "mean_bps": -4.8,
+    "win": 0.361,
+    "t": -4.37,
+    "total_pct": -26.4,
+    "trades": 1241
+   },
+   "val": {
+    "n": 183,
+    "mean_bps": -4.44,
+    "win": 0.366,
+    "t": -2.64,
+    "total_pct": -8.1,
+    "trades": 400
+   }
+  },
+  {
+   "strategy": "VWAP band fade, range days only, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "as above, inside the noise band",
+   "dev": {
+    "n": 549,
+    "mean_bps": -4.5,
+    "win": 0.368,
+    "t": -4.09,
+    "total_pct": -24.7,
+    "trades": 1241
+   },
+   "val": {
+    "n": 183,
+    "mean_bps": -3.54,
+    "win": 0.377,
+    "t": -1.96,
+    "total_pct": -6.5,
+    "trades": 400
+   }
+  },
+  {
+   "strategy": "VWAP band fade, range days only, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "as above, inside the noise band",
+   "dev": {
+    "n": 516,
+    "mean_bps": -1.57,
+    "win": 0.461,
+    "t": -0.95,
+    "total_pct": -8.1,
+    "trades": 1101
+   },
+   "val": {
+    "n": 168,
+    "mean_bps": -0.29,
+    "win": 0.452,
+    "t": -0.13,
+    "total_pct": -0.5,
+    "trades": 368
+   }
+  },
+  {
+   "strategy": "VWAP band fade, range days only, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "as above, inside the noise band",
+   "dev": {
+    "n": 516,
+    "mean_bps": -1.08,
+    "win": 0.469,
+    "t": -0.66,
+    "total_pct": -5.6,
+    "trades": 1101
+   },
+   "val": {
+    "n": 168,
+    "mean_bps": -0.29,
+    "win": 0.452,
+    "t": -0.13,
+    "total_pct": -0.5,
+    "trades": 368
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, 1 bp cost",
+   "symbol": "SPY",
+   "params": "9/20 EMA, 2R target",
+   "dev": {
+    "n": 731,
+    "mean_bps": 0.69,
+    "win": 0.494,
+    "t": 0.44,
+    "total_pct": 5.0,
+    "trades": 1338
+   },
+   "val": {
+    "n": 250,
+    "mean_bps": 0.99,
+    "win": 0.52,
+    "t": 0.38,
+    "total_pct": 2.5,
+    "trades": 463
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "9/20 EMA, 2R target",
+   "dev": {
+    "n": 731,
+    "mean_bps": 0.75,
+    "win": 0.494,
+    "t": 0.48,
+    "total_pct": 5.5,
+    "trades": 1338
+   },
+   "val": {
+    "n": 250,
+    "mean_bps": 0.99,
+    "win": 0.52,
+    "t": 0.38,
+    "total_pct": 2.5,
+    "trades": 463
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "9/20 EMA, 2R target",
+   "dev": {
+    "n": 727,
+    "mean_bps": 0.39,
+    "win": 0.503,
+    "t": 0.19,
+    "total_pct": 2.9,
+    "trades": 1329
+   },
+   "val": {
+    "n": 250,
+    "mean_bps": -3.86,
+    "win": 0.5,
+    "t": -1.21,
+    "total_pct": -9.6,
+    "trades": 452
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "9/20 EMA, 2R target",
+   "dev": {
+    "n": 727,
+    "mean_bps": 0.46,
+    "win": 0.505,
+    "t": 0.22,
+    "total_pct": 3.3,
+    "trades": 1329
+   },
+   "val": {
+    "n": 250,
+    "mean_bps": -3.86,
+    "win": 0.5,
+    "t": -1.21,
+    "total_pct": -9.6,
+    "trades": 452
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, trend days only, 1 bp cost",
+   "symbol": "SPY",
+   "params": "as above, outside the noise band",
+   "dev": {
+    "n": 390,
+    "mean_bps": 1.13,
+    "win": 0.479,
+    "t": 0.54,
+    "total_pct": 4.4,
+    "trades": 590
+   },
+   "val": {
+    "n": 125,
+    "mean_bps": 8.0,
+    "win": 0.448,
+    "t": 1.55,
+    "total_pct": 10.0,
+    "trades": 184
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, trend days only, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "as above, outside the noise band",
+   "dev": {
+    "n": 390,
+    "mean_bps": 1.13,
+    "win": 0.479,
+    "t": 0.54,
+    "total_pct": 4.4,
+    "trades": 590
+   },
+   "val": {
+    "n": 125,
+    "mean_bps": 8.0,
+    "win": 0.448,
+    "t": 1.55,
+    "total_pct": 10.0,
+    "trades": 184
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, trend days only, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "as above, outside the noise band",
+   "dev": {
+    "n": 382,
+    "mean_bps": 3.96,
+    "win": 0.51,
+    "t": 1.45,
+    "total_pct": 15.1,
+    "trades": 586
+   },
+   "val": {
+    "n": 115,
+    "mean_bps": -0.49,
+    "win": 0.435,
+    "t": -0.11,
+    "total_pct": -0.6,
+    "trades": 174
+   }
+  },
+  {
+   "strategy": "EMA pullback continuation, trend days only, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "as above, outside the noise band",
+   "dev": {
+    "n": 382,
+    "mean_bps": 3.96,
+    "win": 0.51,
+    "t": 1.45,
+    "total_pct": 15.1,
+    "trades": 586
+   },
+   "val": {
+    "n": 115,
+    "mean_bps": -0.49,
+    "win": 0.435,
+    "t": -0.11,
+    "total_pct": -0.6,
+    "trades": 174
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost",
+   "symbol": "SPY",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 346,
+    "mean_bps": -2.3,
+    "win": 0.246,
+    "t": -1.41,
+    "total_pct": -8.0,
+    "trades": 368
+   },
+   "val": {
+    "n": 116,
+    "mean_bps": -1.65,
+    "win": 0.302,
+    "t": -0.54,
+    "total_pct": -1.9,
+    "trades": 133
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 346,
+    "mean_bps": -2.3,
+    "win": 0.246,
+    "t": -1.41,
+    "total_pct": -8.0,
+    "trades": 368
+   },
+   "val": {
+    "n": 116,
+    "mean_bps": -1.65,
+    "win": 0.302,
+    "t": -0.54,
+    "total_pct": -1.9,
+    "trades": 133
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 366,
+    "mean_bps": -0.92,
+    "win": 0.29,
+    "t": -0.4,
+    "total_pct": -3.4,
+    "trades": 402
+   },
+   "val": {
+    "n": 115,
+    "mean_bps": 0.43,
+    "win": 0.365,
+    "t": 0.14,
+    "total_pct": 0.5,
+    "trades": 129
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 366,
+    "mean_bps": -0.76,
+    "win": 0.29,
+    "t": -0.33,
+    "total_pct": -2.8,
+    "trades": 402
+   },
+   "val": {
+    "n": 115,
+    "mean_bps": 0.43,
+    "win": 0.365,
+    "t": 0.14,
+    "total_pct": 0.5,
+    "trades": 129
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost",
+   "symbol": "IWM",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 389,
+    "mean_bps": -0.5,
+    "win": 0.316,
+    "t": -0.19,
+    "total_pct": -1.9,
+    "trades": 430
+   },
+   "val": {
+    "n": 114,
+    "mean_bps": -0.15,
+    "win": 0.325,
+    "t": -0.04,
+    "total_pct": -0.2,
+    "trades": 124
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade, 1 bp cost (generous fills, bound only)",
+   "symbol": "IWM",
+   "params": "reclaim within 3 bars, target mid-range",
+   "dev": {
+    "n": 389,
+    "mean_bps": -0.5,
+    "win": 0.316,
+    "t": -0.19,
+    "total_pct": -1.9,
+    "trades": 430
+   },
+   "val": {
+    "n": 114,
+    "mean_bps": -0.15,
+    "win": 0.325,
+    "t": -0.04,
+    "total_pct": -0.2,
+    "trades": 124
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade to VWAP, 1 bp cost",
+   "symbol": "SPY",
+   "params": "reclaim within 3 bars, target VWAP",
+   "dev": {
+    "n": 254,
+    "mean_bps": -0.68,
+    "win": 0.319,
+    "t": -0.59,
+    "total_pct": -1.7,
+    "trades": 261
+   },
+   "val": {
+    "n": 79,
+    "mean_bps": -5.05,
+    "win": 0.316,
+    "t": -1.69,
+    "total_pct": -4.0,
+    "trades": 86
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade to VWAP, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "reclaim within 3 bars, target VWAP",
+   "dev": {
+    "n": 254,
+    "mean_bps": -0.09,
+    "win": 0.343,
+    "t": -0.08,
+    "total_pct": -0.2,
+    "trades": 261
+   },
+   "val": {
+    "n": 79,
+    "mean_bps": -4.9,
+    "win": 0.329,
+    "t": -1.64,
+    "total_pct": -3.9,
+    "trades": 86
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade to VWAP, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "reclaim within 3 bars, target VWAP",
+   "dev": {
+    "n": 226,
+    "mean_bps": -2.14,
+    "win": 0.314,
+    "t": -1.37,
+    "total_pct": -4.8,
+    "trades": 237
+   },
+   "val": {
+    "n": 69,
+    "mean_bps": 4.04,
+    "win": 0.377,
+    "t": 0.71,
+    "total_pct": 2.8,
+    "trades": 75
+   }
+  },
+  {
+   "strategy": "prior-day sweep fade to VWAP, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "reclaim within 3 bars, target VWAP",
+   "dev": {
+    "n": 226,
+    "mean_bps": -1.56,
+    "win": 0.327,
+    "t": -1.0,
+    "total_pct": -3.5,
+    "trades": 237
+   },
+   "val": {
+    "n": 69,
+    "mean_bps": 4.04,
+    "win": 0.377,
+    "t": 0.71,
+    "total_pct": 2.8,
+    "trades": 75
+   }
+  },
+  {
+   "strategy": "EMA pullback, mid-morning only, 1 bp cost",
+   "symbol": "SPY",
+   "params": "triggers 10:30 to 12:00",
+   "dev": {
+    "n": 570,
+    "mean_bps": -2.1,
+    "win": 0.377,
+    "t": -1.46,
+    "total_pct": -12.0,
+    "trades": 669
+   },
+   "val": {
+    "n": 192,
+    "mean_bps": 0.29,
+    "win": 0.422,
+    "t": 0.11,
+    "total_pct": 0.6,
+    "trades": 232
+   }
+  },
+  {
+   "strategy": "EMA pullback, mid-morning only, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "triggers 10:30 to 12:00",
+   "dev": {
+    "n": 570,
+    "mean_bps": -2.1,
+    "win": 0.377,
+    "t": -1.46,
+    "total_pct": -12.0,
+    "trades": 669
+   },
+   "val": {
+    "n": 192,
+    "mean_bps": 0.29,
+    "win": 0.422,
+    "t": 0.11,
+    "total_pct": 0.6,
+    "trades": 232
+   }
+  },
+  {
+   "strategy": "EMA pullback, mid-morning only, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "triggers 10:30 to 12:00",
+   "dev": {
+    "n": 574,
+    "mean_bps": -1.57,
+    "win": 0.395,
+    "t": -0.79,
+    "total_pct": -9.0,
+    "trades": 679
+   },
+   "val": {
+    "n": 201,
+    "mean_bps": -1.66,
+    "win": 0.423,
+    "t": -0.48,
+    "total_pct": -3.3,
+    "trades": 247
+   }
+  },
+  {
+   "strategy": "EMA pullback, mid-morning only, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "triggers 10:30 to 12:00",
+   "dev": {
+    "n": 574,
+    "mean_bps": -1.57,
+    "win": 0.395,
+    "t": -0.79,
+    "total_pct": -9.0,
+    "trades": 679
+   },
+   "val": {
+    "n": 201,
+    "mean_bps": -1.66,
+    "win": 0.423,
+    "t": -0.48,
+    "total_pct": -3.3,
+    "trades": 247
+   }
+  },
+  {
+   "strategy": "15-minute opening range with VWAP and volume, 1 bp cost",
+   "symbol": "SPY",
+   "params": "mid stop, half at 1.5R, half at 2.5R",
+   "dev": {
+    "n": 530,
+    "mean_bps": 5.91,
+    "win": 0.496,
+    "t": 2.91,
+    "total_pct": 31.3,
+    "trades": 530
+   },
+   "val": {
+    "n": 199,
+    "mean_bps": 2.94,
+    "win": 0.437,
+    "t": 0.7,
+    "total_pct": 5.9,
+    "trades": 199
+   }
+  },
+  {
+   "strategy": "15-minute opening range with VWAP and volume, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "mid stop, half at 1.5R, half at 2.5R",
+   "dev": {
+    "n": 530,
+    "mean_bps": 5.95,
+    "win": 0.498,
+    "t": 2.93,
+    "total_pct": 31.5,
+    "trades": 530
+   },
+   "val": {
+    "n": 199,
+    "mean_bps": 2.94,
+    "win": 0.437,
+    "t": 0.7,
+    "total_pct": 5.9,
+    "trades": 199
+   }
+  },
+  {
+   "strategy": "15-minute opening range with VWAP and volume, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "mid stop, half at 1.5R, half at 2.5R",
+   "dev": {
+    "n": 619,
+    "mean_bps": 7.16,
+    "win": 0.494,
+    "t": 2.76,
+    "total_pct": 44.3,
+    "trades": 619
+   },
+   "val": {
+    "n": 206,
+    "mean_bps": 4.88,
+    "win": 0.451,
+    "t": 1.03,
+    "total_pct": 10.1,
+    "trades": 206
+   }
+  },
+  {
+   "strategy": "15-minute opening range with VWAP and volume, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "mid stop, half at 1.5R, half at 2.5R",
+   "dev": {
+    "n": 619,
+    "mean_bps": 7.16,
+    "win": 0.494,
+    "t": 2.76,
+    "total_pct": 44.3,
+    "trades": 619
+   },
+   "val": {
+    "n": 206,
+    "mean_bps": 4.88,
+    "win": 0.451,
+    "t": 1.03,
+    "total_pct": 10.1,
+    "trades": 206
+   }
+  },
+  {
+   "strategy": "VWAP pullback on trend days, 1 bp cost",
+   "symbol": "SPY",
+   "params": "9/21 EMA, RSI 50, 2R target",
+   "dev": {
+    "n": 459,
+    "mean_bps": -2.43,
+    "win": 0.359,
+    "t": -1.95,
+    "total_pct": -11.2,
+    "trades": 621
+   },
+   "val": {
+    "n": 137,
+    "mean_bps": 3.36,
+    "win": 0.482,
+    "t": 0.84,
+    "total_pct": 4.6,
+    "trades": 189
+   }
+  },
+  {
+   "strategy": "VWAP pullback on trend days, 1 bp cost (generous fills, bound only)",
+   "symbol": "SPY",
+   "params": "9/21 EMA, RSI 50, 2R target",
+   "dev": {
+    "n": 459,
+    "mean_bps": -2.25,
+    "win": 0.368,
+    "t": -1.79,
+    "total_pct": -10.3,
+    "trades": 621
+   },
+   "val": {
+    "n": 137,
+    "mean_bps": 3.46,
+    "win": 0.489,
+    "t": 0.86,
+    "total_pct": 4.7,
+    "trades": 189
+   }
+  },
+  {
+   "strategy": "VWAP pullback on trend days, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "9/21 EMA, RSI 50, 2R target",
+   "dev": {
+    "n": 422,
+    "mean_bps": -0.03,
+    "win": 0.396,
+    "t": -0.02,
+    "total_pct": -0.1,
+    "trades": 572
+   },
+   "val": {
+    "n": 144,
+    "mean_bps": -4.42,
+    "win": 0.417,
+    "t": -1.11,
+    "total_pct": -6.4,
+    "trades": 184
+   }
+  },
+  {
+   "strategy": "VWAP pullback on trend days, 1 bp cost (generous fills, bound only)",
+   "symbol": "QQQ",
+   "params": "9/21 EMA, RSI 50, 2R target",
+   "dev": {
+    "n": 422,
+    "mean_bps": 0.12,
+    "win": 0.4,
+    "t": 0.06,
+    "total_pct": 0.5,
+    "trades": 572
+   },
+   "val": {
+    "n": 144,
+    "mean_bps": -4.39,
+    "win": 0.417,
+    "t": -1.1,
+    "total_pct": -6.3,
+    "trades": 184
    }
   }
  ],
