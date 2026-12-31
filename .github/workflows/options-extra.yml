@@ -1,0 +1,58 @@
+name: Options desk, extra session
+
+# A one-off extra run for the clock-based option sellers (Penny and Feather), beside the main session.
+# Used on 31 December 2026 after a late start made them miss their window. It writes NOTHING to the
+# repository (the main session owns the logs while it runs): trades go to Supabase and the phone alert, and
+# are merged into the ledger after the close. It is flat by 15:00 New York, before the main session's own
+# option close-out at 15:10.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/options-extra-request"
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  extra:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SUPABASE_URL: https://bmgzywwrysloyanjafks.supabase.co
+      SUPABASE_KEY: ${{ secrets.SUPABASE_KEY }}
+      GH_TOKEN: ${{ github.token }}
+      NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+      NO_PUBLISH: "1"
+      OPTIONS_RERUN: "1"
+      OPTIONS_ENTRY_TO: "14:00"
+      OPTIONS_FLAT: "15:00"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Too late to start?
+        run: |
+          if [ "$(TZ=America/New_York date +%H%M)" -gt 1400 ]; then echo "after 14:00 New York, not starting"; exit 1; fi
+      - name: Run Penny and Feather
+        run: |
+          pids=""
+          for b in spread-put-spy spread-condor-qqq; do
+            python -u spread_bot.py --bot "$b" &
+            pids="$pids $!"
+          done
+          fail=0
+          for p in $pids; do wait "$p" || fail=1; done
+          echo "--- trades logged by this run ---"
+          grep "$(TZ=America/New_York date +%F)" logs/paper_trades.csv | grep spread- || echo "none"
+          echo "--- daily rows ---"
+          grep "$(TZ=America/New_York date +%F)" logs/daily.csv | grep spread- || true
+          exit $fail

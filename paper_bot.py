@@ -202,7 +202,8 @@ class AlpacaBroker:
         return self._mleg(legs, qty, -abs(credit), True, 45)
 
     def close_spread(self, legs, qty: int, debit: float, max_debit: float):
-        """Close as one package. If that fails, pay up; if that fails, close everything this account holds."""
+        """Close as one package. If that fails, pay up; if that fails, close each leg of THIS spread on its own.
+        It used to close everything in the account, which would also have closed other elves' shares."""
         for limit in (debit, max_debit):
             try:
                 filled, px = self._mleg(legs, qty, abs(limit), False, 30)
@@ -210,7 +211,11 @@ class AlpacaBroker:
                     return filled, px
             except Exception as e:
                 print(f"spread close attempt failed: {str(e)[:120]}", flush=True)
-        self.close_all()
+        for leg in sorted(legs, key=lambda x: x["action"] != "sell"):   # buy back the short legs first
+            try:
+                self.trading.close_position(leg["symbol"])
+            except Exception as e:
+                print(f"could not close {leg['symbol']}: {str(e)[:120]}", flush=True)
         return qty, max_debit  # assume the worst price so results are never flattered
 
     def close_all(self):
@@ -418,6 +423,13 @@ def to_supabase(table: str, row: dict):
 def publish(pos=None, bot: str = None, keep_open_file: bool = False):
     """Refresh the factory dashboard. During a GitHub run it also pushes, so the page updates mid-session."""
     bot = bot or BOT_ID
+    if os.environ.get("NO_PUBLISH") == "1":     # an extra run beside the main session: alert only, write nothing
+        if pos and not keep_open_file:
+            side = pos.get("label") or ("call" if pos.get("direction") == 1 else "put")
+            strike = f" {pos['strike']}" if str(pos.get("strike", "0")) not in ("0", "0.0", "") else ""
+            notify(f"New trade: **{elf_name(bot)}** is in: {pos['contracts']} {pos['symbol']} {side}{strike} at "
+                   f"{pos['entry_px']}, {uk_time(pos['entry_time'])} UK time.")
+        return
     try:
         import fcntl
         import json

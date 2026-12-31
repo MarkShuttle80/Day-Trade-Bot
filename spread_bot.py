@@ -13,6 +13,7 @@ that, in exchange for occasional larger losses. The long leg caps every loss.
 from __future__ import annotations
 
 import argparse
+import os
 import math
 
 import paper_bot as pb
@@ -27,7 +28,9 @@ VARIANTS = {
     # Sell the spread behind an opening range breakout on IWM: profits unless the move fully reverses.
     "spread-trend-iwm": dict(symbol="IWM", kind="trend", width=1.0, otm=0.005, entry="breakout"),
 }
-ENTRY_FROM, ENTRY_TO = "10:00", "10:30"   # New York time, for the clock-based versions
+# New York time, for the clock-based versions. They enter at 10:00 on a normal day. The window runs to 12:00
+# (it was 10:30) so a late start still gets its one attempt; version 1.1, 31 December 2026.
+ENTRY_FROM, ENTRY_TO = "10:00", os.environ.get("OPTIONS_ENTRY_TO", "12:00")
 TAKE_PROFIT = 0.5     # close when half the credit has been earned
 STOP_MULT = 2.0       # close when the spread costs twice the credit to buy back
 MIN_CREDIT = 0.10     # below this, costs eat the trade
@@ -73,7 +76,7 @@ def run(broker, cfg: Config, bot: str) -> str:
     sym, width = v["symbol"], v["width"]
     t = broker.now()
     today = str(t.date())
-    if pb.ran_today(today, bot):
+    if pb.ran_today(today, bot) and os.environ.get("OPTIONS_RERUN") != "1":
         return "already ran today"
     if pb.STOP_FILE.exists():
         return "STOP file present, not trading"
@@ -184,7 +187,9 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser()
     p.add_argument("--bot", required=True, choices=sorted(VARIANTS))
     a = p.parse_args()
-    import os
     if not os.environ.get("ALPACA_API_KEY") or not os.environ.get("ALPACA_SECRET_KEY"):
         raise SystemExit("Alpaca keys are not set.")
-    print(run(pb.AlpacaBroker(), Config(), a.bot), flush=True)
+    cfg = Config()
+    if os.environ.get("OPTIONS_FLAT"):          # an extra run must be flat before the main session's own close-out
+        cfg.flat_time = os.environ["OPTIONS_FLAT"]
+    print(run(pb.AlpacaBroker(), cfg, a.bot), flush=True)
