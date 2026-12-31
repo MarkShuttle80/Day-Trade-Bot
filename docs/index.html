@@ -14,12 +14,15 @@
   --display:"Grandstander","Trebuchet MS",sans-serif;--body:"Nunito Sans",Arial,sans-serif}
 *{box-sizing:border-box}
 body{margin:0;font-family:var(--body);background:var(--page);color:var(--ink);font-size:16px;line-height:1.45}
-header{max-width:960px;margin:0 auto;padding:20px 16px 4px}
+header{max-width:960px;margin:0 auto;padding:38px 16px 4px}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2rem,8vw,3.1rem);line-height:1;color:var(--teal-deep);letter-spacing:-.5px}
+h1 .m{position:relative;display:inline-block}
+h1 .hat{position:absolute;width:.92em;height:auto;left:-.3em;top:-.46em;transform:rotate(-20deg);display:block}
 h1 .cash{color:var(--yellow);-webkit-text-stroke:.085em var(--teal-deep);paint-order:stroke fill;font-size:1.12em;line-height:.8;margin-left:.02em;display:inline-block;transform:rotate(8deg) translateY(.02em)}
 .sub{margin:6px 0 0;color:var(--soft);font-size:.98rem;max-width:34em}
-.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
-.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.82rem;background:#fff;border:2px solid var(--line)}
+.strip{display:flex;flex-wrap:nowrap;gap:8px;margin-top:12px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.82rem;background:#fff;border:2px solid var(--line);white-space:nowrap}
+@media(max-width:360px){.tag{font-size:.74rem;padding:4px 9px}}
 .tag.paper{background:var(--yellow);border-color:var(--yellow);color:#3b2600}
 .dot{width:9px;height:9px;border-radius:50%;background:#9bb0b3}
 .dot.on{background:#1aa35f;box-shadow:0 0 0 0 rgba(26,163,95,.5);animation:pulse 1.8s infinite}
@@ -119,11 +122,11 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </head>
 <body>
 <header>
-  <h1 aria-label="The Money Elves">The Money Elve<span class="cash" aria-hidden="true">$</span></h1>
+  <h1 aria-label="The Money Elves">The <span class="m">M<svg class="hat" viewBox="-20 -44 50 44" aria-hidden="true"><path d="M-16,-9 C-12,-30 2,-40 16,-39 C22,-38 24,-33 21,-28 C14,-30 12,-20 16,-9 Z" fill="#DE471A" stroke="#7a2409" stroke-width="1.6" stroke-linejoin="round"/><path d="M-16,-9 C-13,-24 -6,-33 2,-37 C-4,-30 -8,-20 -8,-9 Z" fill="#b23511" opacity=".6"/><rect x="-18" y="-13" width="36" height="8.5" rx="4.25" fill="#fff" stroke="#9fb3b0" stroke-width="1.2"/><circle cx="22" cy="-27" r="5" fill="#fff" stroke="#9fb3b0" stroke-width="1.2"/></svg></span>oney Elve<span class="cash" aria-hidden="true">$</span></h1>
   <p class="sub">Mark's little trading elves at their desks. Whoever is awake is working right now. Tap any elf for its card.</p>
   <div class="strip">
     <span class="tag paper">Paper money only</span>
-    <span class="tag" id="ago">Waiting for the workshop</span>
+    <span class="tag" id="ago">Waiting for news</span>
   </div>
 </header>
 <main>
@@ -520,7 +523,7 @@ function tick(){
   const a=document.getElementById('bstate'),b=document.getElementById('bsub');if(a){a.textContent=mk.board;a.setAttribute('fill',mk.open?'#8ff0b8':'#ffe2ad')}if(b)b.textContent=mk.sub;
   document.querySelectorAll('.hh,.mh').forEach(h=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:h.dataset.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
     const deg=h.classList.contains('hh')?((+p.hour%12)+(+p.minute)/60)*30:(+p.minute)*6;h.setAttribute('transform',`rotate(${deg} ${h.dataset.x} 62)`)});
-  if(DATA){const m=Math.max(0,Math.round((now-new Date(DATA.updated))/60000));document.getElementById('ago').textContent=m<1?'News from the workshop just now':m<60?`News from the workshop ${m} min ago`:m<1440?`News from the workshop ${Math.floor(m/60)}h ${m%60}m ago`:`News from the workshop ${Math.floor(m/1440)} days ago`}
+  if(DATA){const m=Math.max(0,Math.round((now-new Date(DATA.updated))/60000));document.getElementById('ago').textContent=m<1?'Updated just now':m<60?`Updated ${m} min ago`:m<1440?`Updated ${Math.floor(m/60)}h ${m%60}m ago`:`Updated ${Math.floor(m/1440)} days ago`}
   const key=awakeKey(now,mk);if(DATA&&window.__awake!==key){const first=window.__awake===undefined;window.__awake=key;if(!first)render(DATA)}   // wake or rest elves as their hours start and end
 }
 async function load(){
