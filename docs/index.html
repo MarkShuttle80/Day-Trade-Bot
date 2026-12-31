@@ -16,8 +16,7 @@
 body{margin:0;font-family:var(--body);background:var(--page);color:var(--ink);font-size:16px;line-height:1.45}
 header{max-width:960px;margin:0 auto;padding:20px 16px 4px}
 h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2rem,8vw,3.1rem);line-height:1;color:var(--teal-deep);letter-spacing:-.5px}
-h1 .coin{display:inline-block;width:.78em;height:.78em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--yellow) 60%,#c97a00);
-  box-shadow:inset 0 0 0 .07em #c97a00;vertical-align:-.04em;margin:0 .02em}
+h1 .cash{color:var(--yellow);-webkit-text-stroke:.085em var(--teal-deep);paint-order:stroke fill;font-size:1.12em;line-height:.8;margin-left:.02em;display:inline-block;transform:rotate(8deg) translateY(.02em)}
 .sub{margin:6px 0 0;color:var(--soft);font-size:.98rem;max-width:34em}
 .strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
 .tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.82rem;background:#fff;border:2px solid var(--line)}
@@ -120,7 +119,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </head>
 <body>
 <header>
-  <h1>The M<span class="coin" aria-hidden="true"></span>ney Elves</h1>
+  <h1 aria-label="The Money Elves">The Money Elve<span class="cash" aria-hidden="true">$</span></h1>
   <p class="sub">Mark's little trading elves at their desks. Whoever is awake is working right now. Tap any elf for its card.</p>
   <div class="strip">
     <span class="tag paper">Paper money only</span>
