@@ -35,7 +35,7 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
 8. **Noise band with a trailing exit (QQQ).** Mark's steer on 31 December: accept more losing trades for
    larger winners. Declare as a NEW idea, not a change to Nimble: same entry; exit only at the close or when
    price crosses back through VWAP (no exit at the band). One variant.
-10. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
+9. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but
