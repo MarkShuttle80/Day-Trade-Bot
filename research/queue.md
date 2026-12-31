@@ -25,6 +25,19 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    Still to do, as a new version with its own record: stop and targets as broker-side orders so fills sit at
    the level; compare the live-feed volume test with full-market volume on the same days (the drift check);
    whole-share halves are uneven on a small pot.
+4a. **Options desk: a second entry each day (Penny on SPY, Feather on QQQ).** Agreed by Mark on 31 December 2026,
+    to run first tonight. Today's rule is one sale at 15:00 UK (10:00 New York). Test a second sale at 17:00 UK
+    (12:00 New York), same strikes rule, same exits, on option bars since February 2024, after USD 0.65 a contract.
+    Reason: same-day premium decays fastest late in the day, so a midday sale may earn a different share of the
+    credit for the same width; and two trades a day doubles what each session teaches us. Declare the variants in
+    the log before running: (1) 15:00 only, the baseline; (2) 17:00 only; (3) both. Report each plainly. Do not
+    change the live elves until a variant passes; a near miss may run as a labelled trial (rule 14).
+4b. **Options desk: a second breakout (Rusty on IWM, Zip on SPY, QQQ and IWM).** Agreed by Mark on 31 December 2026.
+    Today both act on the first opening-range breakout only and stand down if they miss it. Test re-arming once:
+    after the first break fails or is missed, take the next close beyond the opening range before 17:00 UK.
+    Reason: a late start (31 December) or a failed first break leaves the desk idle all day. Declare the variants
+    first. Same standards as every other idea.
+
 5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
    influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
    data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
