@@ -1,2 +1,3 @@
 date,time,bot,symbol,qty,kind,ref_px,fill_px,slip_bps
 2026-12-31,10:40:43,noise-qqq,QQQ,-5,entry,664.42,661.59,42.59
+2026-12-31,10:45:21,range-spy,SPY,-5,entry,723.11,723.12,-0.14

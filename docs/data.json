@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:40:48Z",
+ "updated": "2026-12-31T15:45:22Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -159,7 +159,7 @@
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
    "elf": "Rusty",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -201,14 +201,20 @@
   "result": "",
   "ok": false,
   "fills_date": "2026-12-31",
-  "fills": 1,
-  "avg_bps": 42.59,
+  "fills": 2,
+  "avg_bps": 21.23,
   "by_elf": [
    {
     "elf": "Nimble",
     "fills": 1,
     "avg_bps": 42.59,
     "worst_bps": 42.59
+   },
+   {
+    "elf": "Bell",
+    "fills": 1,
+    "avg_bps": -0.14,
+    "worst_bps": -0.14
    }
   ]
  },
@@ -237,6 +243,17 @@
    "option": null,
    "legs": null,
    "option_entry": 661.59
+  },
+  {
+   "bot": "range-spy",
+   "symbol": "SPY",
+   "side": "short",
+   "strike": 0,
+   "contracts": 5,
+   "entry_time": "10:45:21",
+   "option": null,
+   "legs": null,
+   "option_entry": 723.12
   }
  ],
  "daily": [
@@ -311,6 +328,14 @@
    "pnl": 0.0,
    "pot": 3889.0,
    "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "spread-trend-iwm",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
+   "notes": "breakout missed"
   }
  ],
  "trades": [
