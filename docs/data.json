@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T11:19:13Z",
+ "updated": "2026-12-31T15:40:43Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -127,7 +127,7 @@
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
    "elf": "Penny",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -143,7 +143,7 @@
    "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
    "department": "options",
    "elf": "Feather",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 1,
    "wins": 0,
    "net_usd": -11.0,
@@ -205,7 +205,20 @@
   "avg_bps": null,
   "by_elf": []
  },
- "heartbeats": [],
+ "heartbeats": [
+  {
+   "bot": "noise-smh",
+   "time": "10:40",
+   "text": "10:30 check: SMH 433.63 is inside its band (430.40 to 441.52). No trade.",
+   "elf": "Chip"
+  },
+  {
+   "bot": "noise-tsla",
+   "time": "10:40",
+   "text": "10:30 check: TSLA 386.24 is inside its band (381.88 to 392.73). No trade.",
+   "elf": "Volt"
+  }
+ ],
  "open_positions": [],
  "daily": [
   {
@@ -263,6 +276,22 @@
    "pnl": 0.0,
    "pot": 3900.0,
    "notes": "no band break; no orders at the broker"
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "spread-put-spy",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "spread-condor-qqq",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3889.0,
+   "notes": ""
   }
  ],
  "trades": [

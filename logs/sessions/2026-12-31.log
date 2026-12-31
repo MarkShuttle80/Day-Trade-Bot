@@ -1,0 +1,12 @@
+10:40 NY | spread-put-spy | notional pot USD 3,900
+10:40 NY | range-spy | notional pot USD 3,900 | watch
+10:40 NY | spread-trend-iwm | notional pot USD 3,900
+10:40 NY | notional pot USD 4,444
+10:40 NY | spread-condor-qqq | notional pot USD 3,889
+10:40 NY | range-qqq | notional pot USD 3,900 | watch
+spread-put-spy done: 0 trades, day pnl USD +0.00, pot USD 3,900
+10:40 NY | noise-smh | notional pot USD 3,900 | position 0
+10:40 NY | noise-qqq | notional pot USD 3,905 | position 0
+spread-condor-qqq done: 0 trades, day pnl USD +0.00, pot USD 3,889
+10:40 NY | late-qqq | notional pot USD 3,902 | position 0
+10:40 NY | noise-tsla | notional pot USD 3,900 | position 0
