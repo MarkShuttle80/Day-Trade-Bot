@@ -372,13 +372,24 @@ def notify(text: str):
         print(f"alert skipped: {e}", flush=True)
 
 
+def uk_time(hhmm) -> str:
+    """A New York clock time today (10:45 or 10:45:21) as UK time, for anything Mark reads."""
+    try:
+        from zoneinfo import ZoneInfo
+        h, m = int(str(hhmm)[:2]), int(str(hhmm)[3:5])
+        t = datetime.now(NY).replace(hour=h, minute=m, second=0, microsecond=0)
+        return f"{t.astimezone(ZoneInfo('Europe/London')):%H:%M}"
+    except Exception:
+        return str(hhmm)[:5]
+
+
 def notify_trade(row: dict):
     try:
         strike = f" {row['strike']}" if str(row.get("strike", "0")) not in ("0", "0.0", "") else ""
         pnl = float(row["pnl_usd"])
         notify(f"{'Win' if pnl > 0 else 'Loss'}: **{elf_name(row['bot'])}** closed {row['contracts']} {row['symbol']} {row['side']}{strike}: "
-               f"**{'+' if pnl > 0 else '-'}${abs(pnl):,.2f}** ({row['reason']}). In {str(row['entry_time'])[:5]}, out "
-               f"{str(row['exit_time'])[:5]} New York. Pot ${float(row['pot_usd']):,.2f}.")
+               f"**{'+' if pnl > 0 else '-'}${abs(pnl):,.2f}** ({row['reason']}). In {uk_time(row['entry_time'])}, out "
+               f"{uk_time(row['exit_time'])} UK time. Pot ${float(row['pot_usd']):,.2f}.")
     except Exception as e:
         print(f"alert skipped: {e}", flush=True)
 
@@ -420,7 +431,7 @@ def publish(pos=None, bot: str = None, keep_open_file: bool = False):
             if not open_file.exists():      # a new position, not an update to one already open
                 strike = f" {pos['strike']}" if str(pos.get("strike", "0")) not in ("0", "0.0", "") else ""
                 notify(f"New trade: **{elf_name(bot)}** is in: {pos['contracts']} {pos['symbol']} {side}{strike} at "
-                       f"{pos['entry_px']}, {str(pos['entry_time'])[:5]} New York.")
+                       f"{pos['entry_px']}, {uk_time(pos['entry_time'])} UK time.")
             open_file.write_text(json.dumps(dict(bot=bot, symbol=pos["symbol"], side=side, strike=pos["strike"],
                                                  contracts=pos["contracts"], entry_time=pos["entry_time"],
                                                  option=pos.get("option"), legs=pos.get("legs"),
