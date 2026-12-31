@@ -124,6 +124,13 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
    trials: many of our attempts are close cousins, so the true number of independent tries is below the raw
    count and the selection bar may be set too high. Diagnostic only, same guard rails as rule 17.
 
+- **F. Remove the two old session timers** (`cron` lines at 13:25 and 14:25 UTC in `paper-bot.yml`). Agreed by
+  Mark on 31 December 2026, on condition that the waker rehearsal on 1 January starts a session on time. They
+  arrived seven hours late on 30 and 31 December; the gate stopped them trading but each ran a close-out and
+  raised a duplicate alert. Leave the waker, `workflow_dispatch` and the `session-request` trigger in place.
+- **G. IWM trial elf** (tenth batch near misses). Waiting for Mark's choice of variant and trial slot. Variant 2
+  needs the leader's bars in `range_bot.py`; mirror `batch10.confirmed` and extend `tests/test_range.py`.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if
