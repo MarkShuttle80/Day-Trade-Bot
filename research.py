@@ -250,7 +250,9 @@ def opt_stats(df):
 LOCKBOX_CANDIDATES = {"noise band 1bp QQQ": ("QQQ", 0.0001, False), "noise band 2bp TSLA": ("TSLA", 0.0002, True),
                       # ninth batch, 31 December 2026: cleared develop (t above 2.5) and validate on both funds
                       "opening range with VWAP and volume SPY": ("SPY", 0.0001, True, "orb_vwap"),
-                      "opening range with VWAP and volume QQQ": ("QQQ", 0.0001, True, "orb_vwap")}
+                      "opening range with VWAP and volume QQQ": ("QQQ", 0.0001, True, "orb_vwap"),
+                      # eleventh batch: cleared develop and validate, held up in 2016 to 2021, independent check clean
+                      "noise band with a VWAP exit QQQ": ("QQQ", 0.0001, True, "noise_vwap_exit", "batch11")}
 
 
 def open_lockbox(a):
@@ -264,9 +266,9 @@ def open_lockbox(a):
     sym, cost, rule12, *rule = LOCKBOX_CANDIDATES[a.lockbox]
     bars = load_bars(Path(a.data) / f"{sym}.csv")
     if rule:
-        import batch9
+        from importlib import import_module
         from batch7 import after_costs
-        df = after_costs(getattr(batch9, rule[0])(bars), cost)
+        df = after_costs(getattr(import_module(rule[1] if len(rule) > 1 else "batch9"), rule[0])(bars), cost)
     else:
         df = at_cost(cost, noise_band, bars)
     box = df[df.date >= LOCKBOX_START]
