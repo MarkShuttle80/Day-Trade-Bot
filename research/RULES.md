@@ -37,6 +37,9 @@ These rules bind every bot and every person changing this repo.
 14. **Trials.** A near miss may trade on paper as a trial, clearly labelled. It is not a pass. Its paper
     sessions are its fresh test: early read at 20 sessions, full gate at 60, and no real money unless it
     then meets rule 12 on data it has not seen.
+    During the testing phase there is no cap on the number of trials running at once (Mark's decision,
+    31 December 2026; the registry limit was three). Every other limit stays: paper money only, the risk
+    per trade, the daily loss limit and the pot drawdown stop. The cap is reviewed before any pilot.
 15. **Capital plan (Mark's decision, 30 December 2026).** Paper pots stay at GBP 3,000 a bot and the risk
     limits stay as they are. If a strategy earns a real-money pilot: start at GBP 3,000, then up to
     GBP 10,000 for a period, then up to GBP 50,000 plus profits if it keeps working. Each step is

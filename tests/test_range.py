@@ -45,8 +45,9 @@ class ShareBroker(FakeBroker):
         return self.last_price(sym)
 
 
-def research_by_day(bars):
+def research_by_day(bars, rule=None):
     """{date: (side, first bar, cautious return, generous return)} after the 1 bp cost."""
+    rule = rule or b9.orb_vwap
     seen, orig, out = [], b9.exit_at, {}
 
     def spy(g, first, direction, stop, target, flat=b9.FLAT):
@@ -55,7 +56,7 @@ def research_by_day(bars):
     for cautious in (True, False):
         b9.CAUTIOUS = cautious
         b9.exit_at = spy
-        df = b9.orb_vwap(bars)
+        df = rule(bars)
         b9.exit_at = orig
         for d, r in zip(df["date"], df["ret"]):
             out.setdefault(d, {})[cautious] = float(r) - 0.0001
@@ -113,6 +114,47 @@ def main():
     assert all(reasons.get(k, 0) > 0 for k in ("stop", "target", "close")), reasons
     print(f"OK: {len(days)} days, {traded} trades. Bot matches batch9.orb_vwap on every day (largest gap "
           f"{worst * 1e4:.1f} bps), {handovers} positions carried across the 15:10 hand-over. Exits: {reasons}")
+
+    # The IWM trial that waits for SPY (batch10.confirmed): same days, same way round, same candle, same result.
+    import batch10 as b10
+    lead = walk
+    iwm = fine_walk_bars(days=70, seed=31)
+    iwm[["open", "high", "low", "close"]] *= 250 / iwm["open"].iloc[0]
+    iwm["volume"] = (iwm["volume"] * shape).astype(int)
+    iwm.index = lead.index
+    both = {"IWM": iwm, "SPY": lead}
+    exp2 = research_by_day(iwm, lambda b: b10.confirmed(b, lead))
+    plain = research_by_day(iwm, b10.unchanged)
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        for i, day in enumerate(days):
+            if i % 2:
+                rb.run(ShareBroker(both, day, cfg), cfg, "range-iwm-spy", until="15:10")
+                rb.run(ShareBroker(both, day, cfg, start="15:12"), cfg, "range-iwm-spy", resume=True)
+            else:
+                rb.run(ShareBroker(both, day, cfg), cfg, "range-iwm-spy")
+        tr = pd.read_csv(pb.TRADES) if pb.TRADES.exists() else pd.DataFrame(columns=["date"])
+    n2, waited, skipped = 0, 0, 0
+    for day in days:
+        mine, exp = tr[tr.date == str(day)], exp2.get(day)
+        assert (len(mine) > 0) == (exp is not None), f"{day}: waiting bot traded {len(mine)} legs, research says {exp}"
+        skipped += exp is None and day in plain
+        if exp is None:
+            continue
+        side, first, cautious, generous = exp
+        assert set(mine.side) == {"long" if side == 1 else "short"}, f"{day}: wrong way round"
+        want_entry = (pd.Timestamp(f"{day} 09:30") + pd.Timedelta(minutes=5 * first)).strftime("%H:%M")
+        assert mine.entry_time.iloc[0][:5] == want_entry, f"{day}: entered {mine.entry_time.iloc[0]}, research {want_entry}"
+        got = (mine.pnl_usd / (mine.contracts * mine.underlying_entry)).mean() if len(mine) == 2 else None
+        want = cautious if side == 1 else generous
+        if got is not None:
+            assert abs(got - want) < 0.0006 + 0.06 * abs(want), f"{day}: waiting bot {got:.5f} vs research {want:.5f}"
+        waited += day in plain and plain[day][1] != first
+        n2 += 1
+    assert n2 >= 10, f"too few trades to test the waiting bot ({n2})"
+    assert skipped >= 3, f"too few days where it rightly stood aside ({skipped})"
+    print(f"OK: waiting bot matches batch10.confirmed on {n2} trades; stood aside on {skipped} days the plain rule "
+          f"traded; entered later than the plain rule on {waited}.")
 
 
 if __name__ == "__main__":

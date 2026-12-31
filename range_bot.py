@@ -29,7 +29,14 @@ import pandas as pd
 import paper_bot as pb
 from engine import Config
 
-VARIANTS = {"range-spy": dict(symbol="SPY"), "range-qqq": dict(symbol="QQQ")}
+VARIANTS = {
+    "range-spy": dict(symbol="SPY"),
+    "range-qqq": dict(symbol="QQQ"),
+    # Trials, not passes (tenth batch, 31 December 2026). The rule unchanged on IWM, and the same rule counted
+    # only once SPY has given its first signal of the day the same way (batch10.confirmed).
+    "range-iwm": dict(symbol="IWM"),
+    "range-iwm-spy": dict(symbol="IWM", leader="SPY"),
+}
 CHECKS = [f"{h:02d}:{m:02d}" for h in range(10, 15) for m in (0, 15, 30, 45)] + ["15:00"]
 CLOSE_AT = "15:50"
 VOLUME_MULT = 1.25
@@ -154,6 +161,22 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
             except Exception as e:                 # a data fault skips this candle, it does not stop the bot
                 side, stop, note = 0, 0.0, f"bars unavailable ({type(e).__name__})"
                 print(f"{hhmm} {bot} data fault: {e}", flush=True)
+            leader = VARIANTS[bot].get("leader")
+            if side != 0 and leader:
+                # The leader's FIRST signal of the day sets the only direction this bot may trade.
+                try:
+                    lead_bars = broker.recent_bars(leader, 7)
+                    first = next((x for x in (signal(lead_bars, pb.at(broker, c))[0] for c in CHECKS
+                                              if pb.at(broker, c) <= when) if x), 0)
+                except Exception as e:
+                    first = None
+                    print(f"{hhmm} {bot} leader data fault: {e}", flush=True)
+                if first != side:
+                    way = "up" if side == 1 else "down"
+                    note = (f"break {way} but {leader} bars unavailable" if first is None else
+                            f"break {way}, {leader} has not signalled yet" if first == 0 else
+                            f"break {way}, but {leader} signalled the other way first")
+                    side = 0
             if side == 0:
                 if hhmm.endswith(("00", "30")):
                     pb.heartbeat(bot, f"{hhmm} check: {sym} {note}. No trade.")

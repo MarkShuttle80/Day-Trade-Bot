@@ -1,11 +1,11 @@
 {
- "updated": "2026-12-31T21:40:37Z",
+ "updated": "2026-12-31T21:48:02Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
   "max_pot_drawdown": 0.2,
   "max_losing_days_in_row": 5,
-  "max_forward_tests": 3
+  "max_forward_tests": null
  },
  "bots": [
   {
@@ -103,6 +103,38 @@
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
+  },
+  {
+   "id": "range-iwm",
+   "name": "Opening range with VWAP and volume on IWM shares",
+   "status": "trial",
+   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Bell's rule unchanged on the small-company fund: +4.4 bps a trade in develop (t 1.61 against 2.5 needed, 569 trades) and +6.5 in validate (t 1.27), at a 1 bp cost. The first IWM rule to make money in both periods. Its unseen year has not been read. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Acorn",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
+  },
+  {
+   "id": "range-iwm-spy",
+   "name": "Opening range on IWM shares, only after SPY has signalled the same way",
+   "status": "trial",
+   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Acorn's rule, but an IWM signal only counts once SPY has given its first signal of the day the same way. Reason: small companies react to the same news more slowly than large ones. +6.5 bps a trade in develop (t 1.63 against 2.5 needed, 322 trades) and +11.1 in validate (t 1.53), at a 1 bp cost. Its unseen year has not been read. Expect it to trade on a subset of Acorn's days. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Echo",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
   },
   {
    "id": "orb-0dte",
@@ -554,7 +586,7 @@
  "research": {
   "attempts": 185,
   "passed": 3,
-  "trials": 3,
+  "trials": 5,
   "candidates": 0,
   "lockbox_days": 254,
   "tested_to": "2025-12-29",

@@ -2,7 +2,7 @@
  "risk": {
   "max_pot_drawdown": 0.2,
   "max_losing_days_in_row": 5,
-  "max_forward_tests": 3
+  "max_forward_tests": null
  },
  "bots": [
   {
@@ -65,6 +65,28 @@
    "elf": "Chip",
    "evidence": "research/log.md (sixth batch, 30 December 2026)",
    "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60.",
+   "gender": "she"
+  },
+  {
+   "id": "range-iwm",
+   "name": "Opening range with VWAP and volume on IWM shares",
+   "status": "trial",
+   "department": "momentum",
+   "elf": "Acorn",
+   "version": "1.0",
+   "evidence": "research/log.md (tenth batch, 31 December 2026)",
+   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Bell's rule unchanged on the small-company fund: +4.4 bps a trade in develop (t 1.61 against 2.5 needed, 569 trades) and +6.5 in validate (t 1.27), at a 1 bp cost. The first IWM rule to make money in both periods. Its unseen year has not been read. Early read at 20 sessions, full gate at 60.",
+   "gender": "he"
+  },
+  {
+   "id": "range-iwm-spy",
+   "name": "Opening range on IWM shares, only after SPY has signalled the same way",
+   "status": "trial",
+   "department": "momentum",
+   "elf": "Echo",
+   "version": "1.0",
+   "evidence": "research/log.md (tenth batch, 31 December 2026)",
+   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Acorn's rule, but an IWM signal only counts once SPY has given its first signal of the day the same way. Reason: small companies react to the same news more slowly than large ones. +6.5 bps a trade in develop (t 1.63 against 2.5 needed, 322 trades) and +11.1 in validate (t 1.53), at a 1 bp cost. Its unseen year has not been read. Expect it to trade on a subset of Acorn's days. Early read at 20 sessions, full gate at 60.",
    "gender": "she"
   },
   {
@@ -134,5 +156,6 @@
   "Juniper": "she",
   "Quill": "she",
   "Sage": "she"
- }
+ },
+ "risk_note": "max_forward_tests is null: no cap on trials during the testing phase (Mark's decision, 31 December 2026, RULES.md rule 14). Reviewed before any pilot. The other limits are unchanged."
 }
