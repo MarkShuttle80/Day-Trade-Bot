@@ -3,8 +3,8 @@
   "first_day": "2021-12-27",
   "develop_to": "2024-12-24",
   "validate_to": "2025-12-29",
-  "lockbox_days_unread": 252,
-  "variants_tested": 130,
+  "lockbox_days_unread": 253,
+  "variants_tested": 144,
   "cost_bps_round_trip": 2.9999999999999996
  },
  "underlying": [
@@ -2134,6 +2134,300 @@
     "win": 0.177,
     "t": 0.06,
     "total_pct": 0.1
+   }
+  },
+  {
+   "strategy": "prior-day range breakout, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "30m close, mid-bar stop, 2.5R",
+   "dev": {
+    "n": 562,
+    "mean_bps": -0.32,
+    "win": 0.285,
+    "t": -0.17,
+    "total_pct": -1.8,
+    "trades": 562
+   },
+   "val": {
+    "n": 190,
+    "mean_bps": -1.86,
+    "win": 0.326,
+    "t": -0.54,
+    "total_pct": -3.5,
+    "trades": 190
+   }
+  },
+  {
+   "strategy": "noise band breakout with fixed stop, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "30m close, mid-bar stop, 2.5R",
+   "dev": {
+    "n": 435,
+    "mean_bps": 6.68,
+    "win": 0.384,
+    "t": 2.6,
+    "total_pct": 29.1,
+    "trades": 435
+   },
+   "val": {
+    "n": 134,
+    "mean_bps": -4.28,
+    "win": 0.336,
+    "t": -1.2,
+    "total_pct": -5.7,
+    "trades": 134
+   }
+  },
+  {
+   "strategy": "turnaround Tuesday, 1 bp cost",
+   "symbol": "SPY",
+   "params": "weak Monday, reclaim of its low",
+   "dev": {
+    "n": 13,
+    "mean_bps": -2.68,
+    "win": 0.692,
+    "t": -0.2,
+    "total_pct": -0.3,
+    "trades": 13
+   },
+   "val": {
+    "n": 2,
+    "mean_bps": 0.0,
+    "win": 0.0,
+    "t": 0.0,
+    "total_pct": 0.0,
+    "trades": 2
+   }
+  },
+  {
+   "strategy": "turnaround Tuesday, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "weak Monday, reclaim of its low",
+   "dev": {
+    "n": 18,
+    "mean_bps": 18.98,
+    "win": 0.833,
+    "t": 1.32,
+    "total_pct": 3.4,
+    "trades": 18
+   },
+   "val": {
+    "n": 2,
+    "mean_bps": 0.0,
+    "win": 0.0,
+    "t": 0.0,
+    "total_pct": 0.0,
+    "trades": 2
+   }
+  },
+  {
+   "strategy": "short RSI dip-buy, 1 bp cost",
+   "symbol": "SPY",
+   "params": "RSI 2/3/5 below 10/20/30",
+   "dev": {
+    "n": 703,
+    "mean_bps": -3.47,
+    "win": 0.552,
+    "t": -2.94,
+    "total_pct": -24.4,
+    "trades": 1962
+   },
+   "val": {
+    "n": 236,
+    "mean_bps": -3.61,
+    "win": 0.589,
+    "t": -1.49,
+    "total_pct": -8.5,
+    "trades": 644
+   }
+  },
+  {
+   "strategy": "short RSI dip-buy, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "RSI 2/3/5 below 10/20/30",
+   "dev": {
+    "n": 700,
+    "mean_bps": -5.54,
+    "win": 0.536,
+    "t": -3.62,
+    "total_pct": -38.8,
+    "trades": 1920
+   },
+   "val": {
+    "n": 237,
+    "mean_bps": -3.9,
+    "win": 0.578,
+    "t": -1.36,
+    "total_pct": -9.2,
+    "trades": 617
+   }
+  },
+  {
+   "strategy": "flush below 5-day low, 1 bp cost",
+   "symbol": "SPY",
+   "params": "3x volume, top-half close",
+   "dev": {
+    "n": 47,
+    "mean_bps": 0.76,
+    "win": 0.234,
+    "t": 0.12,
+    "total_pct": 0.4,
+    "trades": 47
+   },
+   "val": {
+    "n": 25,
+    "mean_bps": -15.71,
+    "win": 0.08,
+    "t": -2.5,
+    "total_pct": -3.9,
+    "trades": 25
+   }
+  },
+  {
+   "strategy": "flush below 5-day low, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "3x volume, top-half close",
+   "dev": {
+    "n": 45,
+    "mean_bps": -0.87,
+    "win": 0.267,
+    "t": -0.08,
+    "total_pct": -0.4,
+    "trades": 45
+   },
+   "val": {
+    "n": 23,
+    "mean_bps": -6.94,
+    "win": 0.261,
+    "t": -0.64,
+    "total_pct": -1.6,
+    "trades": 23
+   }
+  },
+  {
+   "strategy": "flush below 5-day low, 1 bp cost",
+   "symbol": "IWM",
+   "params": "3x volume, top-half close",
+   "dev": {
+    "n": 74,
+    "mean_bps": -8.05,
+    "win": 0.149,
+    "t": -1.58,
+    "total_pct": -6.0,
+    "trades": 74
+   },
+   "val": {
+    "n": 23,
+    "mean_bps": 5.87,
+    "win": 0.217,
+    "t": 0.34,
+    "total_pct": 1.4,
+    "trades": 23
+   }
+  },
+  {
+   "strategy": "opening range breakout as published, 1 bp cost",
+   "symbol": "SPY",
+   "params": "15m, 1.5x volume, 2.4R",
+   "dev": {
+    "n": 83,
+    "mean_bps": 13.39,
+    "win": 0.578,
+    "t": 2.07,
+    "total_pct": 11.1,
+    "trades": 83
+   },
+   "val": {
+    "n": 36,
+    "mean_bps": 14.81,
+    "win": 0.444,
+    "t": 1.1,
+    "total_pct": 5.3,
+    "trades": 36
+   }
+  },
+  {
+   "strategy": "opening range breakout as published, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "15m, 1.5x volume, 2.4R",
+   "dev": {
+    "n": 55,
+    "mean_bps": -0.74,
+    "win": 0.418,
+    "t": -0.07,
+    "total_pct": -0.4,
+    "trades": 55
+   },
+   "val": {
+    "n": 24,
+    "mean_bps": 33.28,
+    "win": 0.458,
+    "t": 1.23,
+    "total_pct": 8.0,
+    "trades": 24
+   }
+  },
+  {
+   "strategy": "VWAP two-deviation breakout, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "out through VWAP",
+   "dev": {
+    "n": 666,
+    "mean_bps": 0.7,
+    "win": 0.426,
+    "t": 0.22,
+    "total_pct": 4.7,
+    "trades": 1088
+   },
+   "val": {
+    "n": 212,
+    "mean_bps": 0.15,
+    "win": 0.41,
+    "t": 0.02,
+    "total_pct": 0.3,
+    "trades": 335
+   }
+  },
+  {
+   "strategy": "ATR channel breakout, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "14-day ATR from prior close",
+   "dev": {
+    "n": 154,
+    "mean_bps": 12.61,
+    "win": 0.61,
+    "t": 2.03,
+    "total_pct": 19.4,
+    "trades": 154
+   },
+   "val": {
+    "n": 53,
+    "mean_bps": -8.8,
+    "win": 0.585,
+    "t": -0.43,
+    "total_pct": -4.7,
+    "trades": 53
+   }
+  },
+  {
+   "strategy": "MACD with 200-bar trend, 1 bp cost",
+   "symbol": "QQQ",
+   "params": "12/26/9 on 5m bars",
+   "dev": {
+    "n": 707,
+    "mean_bps": 2.25,
+    "win": 0.465,
+    "t": 1.06,
+    "total_pct": 15.9,
+    "trades": 1695
+   },
+   "val": {
+    "n": 231,
+    "mean_bps": -3.81,
+    "win": 0.437,
+    "t": -1.15,
+    "total_pct": -8.8,
+    "trades": 559
    }
   }
  ],

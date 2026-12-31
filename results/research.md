@@ -1,11 +1,12 @@
 # Research round
 
-{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 252, "variants_tested": 130, "cost_bps_round_trip": 2.9999999999999996}
+{"first_day": "2021-12-27", "develop_to": "2024-12-24", "validate_to": "2025-12-29", "lockbox_days_unread": 253, "variants_tested": 144, "cost_bps_round_trip": 2.9999999999999996}
 
 ## Underlying (net of 3 bps)
 
 | strategy | symbol | params | dev n | dev bps | dev t | val n | val bps | val t |
 |---|---|---|---|---|---|---|---|---|
+| opening range breakout as published, 1 bp cost | SPY | 15m, 1.5x volume, 2.4R | 83 | 13.39 | 2.07 | 36 | 14.81 | 1.1 |
 | noise band, 1 bp cost | QQQ | 14-day band, half-hourly | 735 | 5.52 | 2.69 | 250 | 3.46 | 0.79 |
 | noise band, 1 bp cost | SMH | 14-day band, half-hourly | 734 | 6.31 | 2.07 | 248 | 4.07 | 0.67 |
 | noise band, 2 bp cost | TSLA | 14-day band, half-hourly | 739 | 13.91 | 2.69 | 252 | 5.65 | 0.6 |
@@ -18,9 +19,13 @@
 | breakout | QQQ | range 15m, target 3.0R, hold to 15:15 | 721 | 1.82 | 0.75 | 249 | 0.63 | 0.17 |
 | breakout, 1 bp cost | SPY | range 15m, target 2.0R, hold to 15:15 | 721 | 0.21 | 0.15 | 252 | 2.47 | 1.03 |
 | noise band by regime, 1 bp cost | SPY | momentum, volatile days only | 244 | 1.96 | 0.64 | 136 | 0.55 | 0.13 |
+| VWAP two-deviation breakout, 1 bp cost | QQQ | out through VWAP | 666 | 0.7 | 0.22 | 212 | 0.15 | 0.02 |
 | noise band, 1 bp cost | HYG | 14-day band, half-hourly | 734 | 0.01 | 0.01 | 248 | 0.04 | 0.06 |
+| turnaround Tuesday, 1 bp cost | QQQ | weak Monday, reclaim of its low | 18 | 18.98 | 1.32 | 2 | 0.0 | 0.0 |
 | noise band, 1 bp cost | SPY | 14-day band, half-hourly | 734 | 3.75 | 2.32 | 251 | -0.02 | -0.01 |
+| opening range breakout as published, 1 bp cost | QQQ | 15m, 1.5x volume, 2.4R | 55 | -0.74 | -0.07 | 24 | 33.28 | 1.23 |
 | late-day momentum, 1 bp cost | IWM | move over 1% by 15:00, to close | 337 | 0.0 | 0.0 | 88 | -0.66 | -0.16 |
+| turnaround Tuesday, 1 bp cost | SPY | weak Monday, reclaim of its low | 13 | -2.68 | -0.2 | 2 | 0.0 | 0.0 |
 | noise band, 1 bp cost | SLV | 14-day band, half-hourly | 734 | -0.51 | -0.25 | 251 | 2.99 | 0.72 |
 | noise band, 1 bp cost | EEM | 14-day band, half-hourly | 734 | -0.29 | -0.25 | 248 | 1.64 | 0.71 |
 | overnight drift | QQQ | 3 bps cost | 752 | -0.84 | -0.27 | 252 | 2.82 | 0.48 |
@@ -31,16 +36,19 @@
 | breakout + SPY filter | QQQ | range 15m, target 2.0R | 699 | -0.85 | -0.4 | 245 | 1.56 | 0.48 |
 | noise band by regime, 1 bp cost | IWM | fade, every day | 734 | 1.8 | 0.79 | 249 | -1.54 | -0.4 |
 | noise band, 2 bp cost | MSFT | 14-day band, half-hourly | 734 | -0.9 | -0.37 | 248 | -1.65 | -0.41 |
+| ATR channel breakout, 1 bp cost | QQQ | 14-day ATR from prior close | 154 | 12.61 | 2.03 | 53 | -8.8 | -0.43 |
 | breakout | QQQ | range 15m, target 3.0R, hold 90 | 721 | -0.84 | -0.45 | 249 | 0.5 | 0.16 |
 | breakout | QQQ | range 15m, target 2.0R, hold to 15:15 | 721 | -0.96 | -0.46 | 249 | 1.66 | 0.52 |
 | breakout | IWM | range 15m, target 3.0R, hold to 15:15 | 687 | -1.18 | -0.47 | 247 | -0.11 | -0.03 |
 | relative momentum, 1 bp cost | QQQ/IWM | stronger vs weaker from 10:00 | 747 | -0.54 | -0.47 | 249 | 1.12 | 0.57 |
 | breakout | IWM | range 15m, target 2.0R, hold to 15:15 | 687 | -1.19 | -0.52 | 247 | 0.05 | 0.02 |
+| prior-day range breakout, 1 bp cost | QQQ | 30m close, mid-bar stop, 2.5R | 562 | -0.32 | -0.17 | 190 | -1.86 | -0.54 |
 | overnight drift | SPY | 3 bps cost | 752 | -1.38 | -0.58 | 252 | 0.11 | 0.02 |
 | breakout | IWM | range 30m, target 2.0R, hold to 15:15 | 629 | -1.5 | -0.59 | 225 | -2.13 | -0.5 |
 | breakout + SPY filter | IWM | range 30m, target 2.0R | 580 | -0.49 | -0.18 | 190 | -2.91 | -0.6 |
 | noise band by regime, 1 bp cost | IWM | fade, calm days only | 395 | -1.41 | -0.49 | 120 | -3.32 | -0.6 |
 | noise band, 1 bp cost | DIA | 14-day band, half-hourly | 734 | -0.96 | -0.63 | 248 | -1.07 | -0.43 |
+| flush below 5-day low, 1 bp cost | QQQ | 3x volume, top-half close | 45 | -0.87 | -0.08 | 23 | -6.94 | -0.64 |
 | overnight drift | IWM | 3 bps cost plus 2 bps financing | 752 | -1.82 | -0.58 | 252 | -3.88 | -0.65 |
 | noise band, 2 bp cost | AAPL | 14-day band, half-hourly | 736 | -1.7 | -0.65 | 249 | 4.05 | 0.66 |
 | noise band | SPY | 14-day band, half-hourly | 734 | 1.83 | 1.12 | 251 | -1.84 | -0.68 |
@@ -58,6 +66,8 @@
 | noise band, 1 bp cost | XLF | 14-day band, half-hourly | 734 | -1.86 | -1.11 | 248 | -1.94 | -0.61 |
 | noise band, 2 bp cost | NVDA | 14-day band, half-hourly | 737 | 4.64 | 0.95 | 252 | -8.09 | -1.11 |
 | breakout | QQQ | range 15m, target 1.5R, hold 90 | 721 | -1.87 | -1.12 | 249 | 0.18 | 0.07 |
+| MACD with 200-bar trend, 1 bp cost | QQQ | 12/26/9 on 5m bars | 707 | 2.25 | 1.06 | 231 | -3.81 | -1.15 |
+| noise band breakout with fixed stop, 1 bp cost | QQQ | 30m close, mid-bar stop, 2.5R | 435 | 6.68 | 2.6 | 134 | -4.28 | -1.2 |
 | gap follow, 1 bp cost | SPY | gap over 0.5%, 09:35 to close | 253 | -3.14 | -0.47 | 74 | -22.43 | -1.21 |
 | noise band, 1 bp cost | XLE | 14-day band, half-hourly | 734 | -1.64 | -0.75 | 248 | -4.5 | -1.22 |
 | breakout | SPY | range 15m, target 2.0R, hold to 15:15 | 721 | -1.79 | -1.24 | 252 | 0.47 | 0.2 |
@@ -71,6 +81,7 @@
 | breakout | QQQ | range 30m, target 3.0R, hold 60 | 665 | -2.39 | -1.46 | 229 | -3.95 | -1.36 |
 | breakout | SPY | range 30m, target 1.5R, hold to 15:15 | 677 | -2.18 | -1.47 | 243 | -3.59 | -1.45 |
 | breakout | QQQ | range 15m, target 1.5R, hold 60 | 721 | -2.25 | -1.49 | 249 | 0.01 | 0.0 |
+| flush below 5-day low, 1 bp cost | IWM | 3x volume, top-half close | 74 | -8.05 | -1.58 | 23 | 5.87 | 0.34 |
 | gap follow, 1 bp cost | QQQ | gap over 0.5%, 09:35 to close | 334 | 2.02 | 0.28 | 103 | -19.44 | -1.6 |
 | breakout | QQQ | range 30m, target 1.5R, hold 90 | 665 | -2.83 | -1.62 | 229 | -4.11 | -1.54 |
 | breakout | QQQ | range 30m, target 2.0R, hold 90 | 665 | -2.96 | -1.65 | 229 | -4.42 | -1.63 |
@@ -98,6 +109,7 @@
 | breakout | SPY | range 30m, target 2.0R, hold 60 | 677 | -2.63 | -2.36 | 243 | -2.09 | -0.9 |
 | breakout | IWM | range 15m, target 3.0R, hold 60 | 687 | -4.31 | -2.39 | 247 | -2.2 | -0.78 |
 | breakout | IWM | range 15m, target 1.5R, hold 60 | 687 | -4.24 | -2.48 | 247 | -1.56 | -0.61 |
+| flush below 5-day low, 1 bp cost | SPY | 3x volume, top-half close | 47 | 0.76 | 0.12 | 25 | -15.71 | -2.5 |
 | breakout | SPY | range 15m, target 3.0R, hold 90 | 721 | -3.22 | -2.52 | 252 | 0.24 | 0.1 |
 | breakout | IWM | range 30m, target 2.0R, hold 60 | 629 | -4.82 | -2.66 | 225 | -1.53 | -0.43 |
 | breakout | SPY | range 30m, target 1.5R, hold 60 | 677 | -2.92 | -2.67 | 243 | -2.36 | -1.05 |
@@ -105,6 +117,7 @@
 | breakout | IWM | range 30m, target 1.5R, hold 60 | 629 | -4.89 | -2.75 | 225 | -1.39 | -0.4 |
 | noise band by regime, 1 bp cost | QQQ | regime switch: momentum when volatile, fade when calm | 668 | -6.07 | -2.78 | 250 | 4.99 | 1.13 |
 | last half hour | QQQ | threshold 0.2% | 580 | -3.96 | -2.87 | 193 | -5.42 | -2.34 |
+| short RSI dip-buy, 1 bp cost | SPY | RSI 2/3/5 below 10/20/30 | 703 | -3.47 | -2.94 | 236 | -3.61 | -1.49 |
 | breakout | SPY | range 30m, target 1.5R, hold 90 | 677 | -3.46 | -2.95 | 243 | -2.98 | -1.46 |
 | last half hour | SPY | threshold 0.0% | 747 | -3.07 | -2.99 | 250 | -3.23 | -2.04 |
 | breakout | SPY | range 15m, target 3.0R, hold 60 | 721 | -3.52 | -3.07 | 252 | 0.22 | 0.09 |
@@ -112,6 +125,7 @@
 | breakout | SPY | range 15m, target 2.0R, hold 90 | 721 | -3.74 | -3.16 | 252 | 0.55 | 0.26 |
 | noise band by regime, 1 bp cost | SPY | fade, calm days only | 423 | -7.01 | -3.45 | 115 | -1.24 | -0.36 |
 | breakout | SPY | range 15m, target 1.5R, hold 90 | 721 | -3.97 | -3.6 | 252 | -0.33 | -0.17 |
+| short RSI dip-buy, 1 bp cost | QQQ | RSI 2/3/5 below 10/20/30 | 700 | -5.54 | -3.62 | 237 | -3.9 | -1.36 |
 | breakout | SPY | range 15m, target 2.0R, hold 60 | 721 | -3.98 | -3.68 | 252 | 0.16 | 0.08 |
 | noise band by regime, 1 bp cost | QQQ | fade, calm days only | 439 | -9.68 | -3.71 | 125 | 0.56 | 0.13 |
 | last half hour | QQQ | threshold 0.0% | 747 | -4.51 | -3.77 | 250 | -4.45 | -2.34 |
