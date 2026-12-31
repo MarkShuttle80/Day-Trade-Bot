@@ -44,5 +44,17 @@
   "combined_t": 3.23,
   "combined_days": 918,
   "passed": true
+ },
+ "noise band with a VWAP exit QQQ": {
+  "n": 254,
+  "mean_bps": 2.92,
+  "win": 0.276,
+  "t": 0.91,
+  "total_pct": 7.4,
+  "first_day": "2025-12-29",
+  "last_day": "2026-12-31",
+  "combined_t": 2.82,
+  "combined_days": 1238,
+  "passed": false
  }
 }
