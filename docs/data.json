@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:00:22Z",
+ "updated": "2026-12-31T20:00:24Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -201,14 +201,26 @@
   "result": "",
   "ok": false,
   "fills_date": "2026-12-31",
-  "fills": 2,
-  "avg_bps": 21.23,
+  "fills": 4,
+  "avg_bps": 9.77,
   "by_elf": [
+   {
+    "elf": "Dusk",
+    "fills": 1,
+    "avg_bps": -1.33,
+    "worst_bps": -1.33
+   },
    {
     "elf": "Nimble",
     "fills": 1,
     "avg_bps": 42.59,
     "worst_bps": 42.59
+   },
+   {
+    "elf": "Dash",
+    "fills": 1,
+    "avg_bps": -2.03,
+    "worst_bps": -2.03
    },
    {
     "elf": "Bell",
