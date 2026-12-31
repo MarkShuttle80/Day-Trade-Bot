@@ -373,6 +373,20 @@ def main():
                 under.append(dict(strategy=f"{name}, 1 bp cost", symbol=sym, params=params,
                                   **by_period(after_costs(fn(data[sym]), 0.0001), dev_end, val_end)))
 
+    # Ninth batch, declared in research/log.md on 31 December 2026 before running. Rules are in batch9.py.
+    # The verdict uses cautious fills (stop first when a bar touches both). The generous rows are an upper
+    # bound only and are not attempts.
+    import batch9
+    for name, params, symbols, fn in batch9.VARIANTS:
+        for sym in symbols:
+            if sym in data:
+                for cautious in (True, False):
+                    batch9.CAUTIOUS = cautious
+                    label = f"{name}, 1 bp cost" + ("" if cautious else " (generous fills, bound only)")
+                    under.append(dict(strategy=label, symbol=sym, params=params,
+                                      **by_period(after_costs(fn(data[sym]), 0.0001), dev_end, val_end)))
+    batch9.CAUTIOUS = True
+
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):
             for itm in (0.0, 0.02):
