@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:00:25Z",
+ "updated": "2026-12-31T16:30:20Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -111,7 +111,7 @@
    "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
    "department": "options",
    "elf": "Zip",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 1,
    "wins": 1,
    "net_usd": 543.5,
@@ -221,26 +221,26 @@
  "heartbeats": [
   {
    "bot": "noise-qqq",
-   "time": "11:00",
-   "text": "11:00 check: QQQ 662.00 is below its band (663.77 to 674.04). Holding.",
+   "time": "11:30",
+   "text": "11:30 check: QQQ 659.27 is below its band (663.07 to 674.74). Holding.",
    "elf": "Nimble"
   },
   {
    "bot": "noise-smh",
-   "time": "11:00",
-   "text": "11:00 check: SMH 432.44 is inside its band (429.93 to 441.99). No trade.",
+   "time": "11:30",
+   "text": "11:30 check: SMH 430.29 is inside its band (429.25 to 442.67). No trade.",
    "elf": "Chip"
   },
   {
    "bot": "noise-tsla",
-   "time": "11:00",
-   "text": "11:00 check: TSLA 385.07 is inside its band (382.32 to 392.28). No trade.",
+   "time": "11:30",
+   "text": "11:30 check: TSLA 383.80 is inside its band (381.86 to 392.75). No trade.",
    "elf": "Volt"
   },
   {
    "bot": "range-qqq",
-   "time": "11:00",
-   "text": "11:00 check: QQQ break down on thin volume (0.54 of usual). No trade.",
+   "time": "11:30",
+   "text": "11:30 check: QQQ break down on thin volume (0.42 of usual). No trade.",
    "elf": "Dash"
   }
  ],
@@ -348,6 +348,14 @@
    "pnl": 0.0,
    "pot": 3900.0,
    "notes": "breakout missed"
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "orb-0dte",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 4443.5,
+   "notes": "SPY breakout missed; QQQ breakout missed; IWM breakout missed"
   }
  ],
  "trades": [
