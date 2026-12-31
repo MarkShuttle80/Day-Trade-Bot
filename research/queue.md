@@ -35,7 +35,14 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
 8. **Noise band with a trailing exit (QQQ).** Mark's steer on 31 December: accept more losing trades for
    larger winners. Declare as a NEW idea, not a change to Nimble: same entry; exit only at the close or when
    price crosses back through VWAP (no exit at the band). One variant.
-9. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
+9. **Intraday pairs (relative value), flat by the close.** From a social post Mark sent on quant projects.
+   Reason: when two closely linked funds drift apart within a day, arbitrage and index flows pull them back;
+   the bet is on the gap, not the market, so it is a different source from Nimble. Our single-share fades all
+   failed, and a pair pays costs on two legs, so expect a fail. Declare: SPY against QQQ and XLF against SPY;
+   on 5-minute bars after 10:00, when the day's return gap is more than two of its 14-day standard deviations
+   for that time, buy the laggard and short the leader in equal value; exit when the gap halves or at 15:50;
+   1 bp a leg. Two variants. The multi-day version in the post holds overnight and needs Mark's agreement.
+10. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but
@@ -59,3 +66,8 @@ C. **Trade tags for the critic (Quill).** Tag every paper trade with the conditi
    never a reason to filter a running bot's trades (rule 7).
 D. **Version labels.** Give each bot a version in the registry (all start at 1.0). Any rule change is a new
    version with its own record from zero, so results before and after a change are never blended.
+E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the selection test, which also
+   adjusts for lopsided and fat-tailed returns. (2) Walk-forward folds: score a pass over four or five
+   successive unseen blocks instead of one validate block, with a gap between blocks. (3) Count effective
+   trials: many of our attempts are close cousins, so the true number of independent tries is below the raw
+   count and the selection bar may be set too high. Diagnostic only, same guard rails as rule 17.
