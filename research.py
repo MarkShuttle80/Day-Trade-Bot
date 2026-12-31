@@ -39,8 +39,12 @@ def stats(r: pd.Series) -> dict:
 
 def by_period(df: pd.DataFrame, dev_end, val_end) -> dict:
     """df has columns date, ret."""
-    return dict(dev=stats(df.loc[df.date < dev_end, "ret"]),
-                val=stats(df.loc[(df.date >= dev_end) & (df.date < val_end), "ret"]))
+    out = {}
+    for name, part in (("dev", df[df.date < dev_end]), ("val", df[(df.date >= dev_end) & (df.date < val_end)])):
+        out[name] = stats(part["ret"])
+        if "trades" in part:   # n counts days; some strategies trade more than once a day
+            out[name]["trades"] = int(part["trades"].sum())
+    return out
 
 
 def at_cost(cost, fn, *args):
@@ -360,6 +364,14 @@ def main():
             xb = xb[xb.index.date < val_end]
             under.append(dict(strategy=f"noise band, {cost * 1e4:.0f} bp cost", symbol=sym, params="14-day band, half-hourly",
                               **by_period(at_cost(cost, noise_band, xb), dev_end, val_end)))
+
+    # Seventh batch, declared in research/log.md on 31 December 2026 before running. Rules are in batch7.py.
+    from batch7 import VARIANTS as SEVENTH, after_costs
+    for name, params, symbols, fn in SEVENTH:
+        for sym in symbols:
+            if sym in data:
+                under.append(dict(strategy=f"{name}, 1 bp cost", symbol=sym, params=params,
+                                  **by_period(after_costs(fn(data[sym]), 0.0001), dev_end, val_end)))
 
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):
