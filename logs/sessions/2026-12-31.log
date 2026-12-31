@@ -19,3 +19,4 @@ spread-trend-iwm done: 0 trades, day pnl USD +0.00, pot USD 3,900
 15:10 NY | late-qqq | notional pot USD 3,902 | position -1
 15:10 NY | noise-tsla | notional pot USD 3,900 | position 0
 15:10 NY | noise-qqq | notional pot USD 3,905 | position -1
+15:30 EXIT noise-qqq short pnl USD -4.53 | pot USD 3,900

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:30:22Z",
+ "updated": "2026-12-31T20:30:33Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -16,7 +16,7 @@
    "department": "momentum",
    "elf": "Nimble",
    "sessions": 1,
-   "trades": 1,
+   "trades": 2,
    "wins": 1,
    "net_usd": 4.65,
    "pot_usd": 3904.65,
@@ -184,14 +184,9 @@
   }
  },
  "elf_of_day": {
-  "date": "2026-12-30",
-  "star": {
-   "date": "2026-12-30",
-   "bot": "orb-0dte",
-   "elf": "Zip",
-   "pnl": 543.5
-  },
-  "final": true,
+  "date": "2026-12-31",
+  "star": null,
+  "final": false,
   "tally": {
    "Zip": 1
   }
@@ -201,8 +196,8 @@
   "result": "",
   "ok": false,
   "fills_date": "2026-12-31",
-  "fills": 4,
-  "avg_bps": 9.77,
+  "fills": 5,
+  "avg_bps": 6.79,
   "by_elf": [
    {
     "elf": "Dusk",
@@ -212,8 +207,8 @@
    },
    {
     "elf": "Nimble",
-    "fills": 1,
-    "avg_bps": 42.59,
+    "fills": 2,
+    "avg_bps": 18.73,
     "worst_bps": 42.59
    },
    {
@@ -315,17 +310,6 @@
    "option": null,
    "legs": null,
    "option_entry": 661.32
-  },
-  {
-   "bot": "noise-qqq",
-   "symbol": "QQQ",
-   "side": "short",
-   "strike": 0,
-   "contracts": 5,
-   "entry_time": "10:40:43",
-   "option": null,
-   "legs": null,
-   "option_entry": 661.59
   },
   {
    "bot": "range-qqq",
@@ -488,6 +472,18 @@
    "exit": "15:00:53",
    "reason": "flatten",
    "pnl": 1.6
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "noise-qqq",
+   "elf": "Nimble",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "10:40:43",
+   "exit": "15:30:20",
+   "reason": "band",
+   "pnl": -4.53
   }
  ],
  "research": {
