@@ -55,6 +55,15 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
     Not taken forward: the 175-bar hourly channel break on gold. It holds for days, and the reel's own figures
     show a 10.5% drawdown for 33.9% over ten years.
 
+4e. **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if
+    it can (31 December 2026). An ISA cannot short, borrow or hold options, so re-run the three passes long
+    only: Nimble (QQQ noise band), Bell (SPY opening range), Dash (QQQ opening range). These are not new ideas
+    and not tuning: report the long side of the existing develop, validate and lock-box results, already
+    recorded trade by trade. Then report each at three round-trip costs: 1 bp (as tested), 6 bp (a broker
+    charging 0.03% currency conversion each way) and 30 bp (0.15% each way). Also list which ISA-eligible
+    instruments could carry it: US single shares, or London-listed funds that only overlap the US session
+    from 14:30 to 16:30 UK. Report plainly whether any version survives ISA costs.
+
 5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
    influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
    data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
