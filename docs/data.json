@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:45:22Z",
+ "updated": "2026-12-31T16:00:20Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -220,16 +220,28 @@
  },
  "heartbeats": [
   {
+   "bot": "noise-qqq",
+   "time": "11:00",
+   "text": "11:00 check: QQQ 662.00 is below its band (663.77 to 674.04). Holding.",
+   "elf": "Nimble"
+  },
+  {
    "bot": "noise-smh",
-   "time": "10:40",
-   "text": "10:30 check: SMH 433.63 is inside its band (430.40 to 441.52). No trade.",
+   "time": "11:00",
+   "text": "11:00 check: SMH 432.44 is inside its band (429.93 to 441.99). No trade.",
    "elf": "Chip"
   },
   {
    "bot": "noise-tsla",
-   "time": "10:40",
-   "text": "10:30 check: TSLA 386.24 is inside its band (381.88 to 392.73). No trade.",
+   "time": "11:00",
+   "text": "11:00 check: TSLA 385.07 is inside its band (382.32 to 392.28). No trade.",
    "elf": "Volt"
+  },
+  {
+   "bot": "range-qqq",
+   "time": "11:00",
+   "text": "11:00 check: QQQ break down on thin volume (0.54 of usual). No trade.",
+   "elf": "Dash"
   }
  ],
  "open_positions": [
