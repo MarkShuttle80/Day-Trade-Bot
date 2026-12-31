@@ -43,8 +43,28 @@ section p{margin:6px 0;font-size:.95rem;max-width:62ch}
 #star{border-color:var(--yellow);background:linear-gradient(180deg,#fff8e8,#fff 70%);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
 #star svg{width:86px;height:86px}
 #star h2{color:#8a5a00}
-#detail{border-color:var(--teal);scroll-margin-top:12px}
-#detail .who{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+.now{position:sticky;top:8px;z-index:5;display:flex;align-items:center;gap:8px;margin-top:14px;padding:9px 14px;border-radius:99px;background:#fff;border:2px solid var(--line);font-weight:700;font-size:.9rem;box-shadow:0 4px 0 -1px rgba(8,83,92,.14)}
+.now b{margin-left:auto;font-family:var(--display);font-size:1.05rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.fold{background:var(--card);border:2px solid var(--line);border-radius:18px;margin-top:14px}
+.fold summary{list-style:none;cursor:pointer;padding:14px 44px 14px 16px;position:relative;border-radius:16px}
+.fold summary::-webkit-details-marker{display:none}
+.fold summary::after{content:"";position:absolute;right:18px;top:22px;width:10px;height:10px;border-right:3px solid var(--purple);border-bottom:3px solid var(--purple);transform:rotate(45deg);transition:transform .2s}
+.fold[open] summary::after{transform:rotate(225deg);top:26px}
+.fold summary:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+.fold summary h2{margin:0;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--purple);line-height:1.15}
+.fold summary span{display:block;font-size:.88rem;color:var(--soft);margin-top:2px}
+.fold>div{padding:0 16px 16px}
+.fold p{margin:6px 0;font-size:.95rem;max-width:62ch}
+.veil{position:fixed;inset:0;background:rgba(8,83,92,.28);opacity:0;pointer-events:none;transition:opacity .25s;z-index:20}
+.veil.on{opacity:1;pointer-events:auto}
+.sheet{position:fixed;left:0;right:0;bottom:0;z-index:21;max-width:640px;margin:0 auto;max-height:78vh;overflow:auto;background:#fff;border:3px solid var(--teal);border-bottom:0;border-radius:22px 22px 0 0;padding:16px 16px 28px;transform:translateY(105%);transition:transform .28s ease;visibility:hidden}
+.sheet.on{transform:none;visibility:visible}
+.sheet:focus{outline:none}
+.sheet h2{margin:0 0 4px;font-family:var(--display);font-weight:700;font-size:1.4rem;color:var(--purple);line-height:1.1}
+.sheet p{margin:7px 0;font-size:.95rem}
+.shut{float:right;font:inherit;font-weight:700;color:var(--teal-deep);background:var(--page);border:2px solid var(--line);border-radius:99px;padding:5px 14px;cursor:pointer;margin:0 0 6px 10px}
+.shut:focus-visible{outline:3px solid var(--purple);outline-offset:2px}
+#detail .who{clear:none;display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
 #detail .who svg{width:74px;height:74px}
 .pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.76rem;font-weight:700;color:#fff;background:var(--teal);white-space:nowrap}
 .pill.trial{background:var(--purple)}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}.pill.idle{background:#8ea3a6}
@@ -101,27 +121,31 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <body>
 <header>
   <h1>The M<span class="coin" aria-hidden="true"></span>ney Elves</h1>
-  <p class="sub">Mark's little trading elves at their desks. Whoever is awake is working right now. Tap any elf to see what it is up to.</p>
+  <p class="sub">Mark's little trading elves at their desks. Whoever is awake is working right now. Tap any elf for its card.</p>
   <div class="strip">
     <span class="tag paper">Paper money only</span>
-    <span class="tag"><span class="dot" id="mdot"></span><span id="market">New York floor</span></span>
     <span class="tag" id="ago">Waiting for the workshop</span>
   </div>
 </header>
 <main>
+  <div class="now" id="now"><span class="dot" id="mdot"></span><span id="market">New York floor</span><b id="sday"></b></div>
   <div class="scene"><svg id="scene" viewBox="0 0 420 900" role="img" aria-label="Cartoon trading workshop with the money elves at their desks"></svg></div>
   <p class="story" id="story" aria-live="polite"></p>
   <div class="kpis" id="kpis"></div>
-  <section id="detail"><h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p></section>
   <section id="star"></section>
   <section><h2>Latest from the floor</h2><div id="beats"></div></section>
   <section><h2>Who has made the most</h2><div id="ranks"></div></section>
-  <section><h2>Road to real money</h2><div id="gate"></div></section>
+  <details class="fold"><summary><h2>Road to real money</h2><span id="gate-line"></span></summary><div id="gate"></div></details>
   <section><h2>Takings so far</h2><div id="equity"></div></section>
   <section><h2>Latest parcels</h2><div id="trades"></div></section>
-  <section><h2>Tinker's notebook</h2><div id="research"></div></section>
+  <details class="fold"><summary><h2>Tinker's notebook</h2><span id="research-line"></span></summary><div id="research"></div></details>
   <div class="foot" id="foot"></div>
 </main>
+<div class="veil" id="veil"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="About this elf" tabindex="-1">
+  <button class="shut" id="shut" aria-label="Close">Close</button>
+  <div id="detail"></div>
+</div>
 <script>
 const C={teal:'#0D7D8A',tealDeep:'#08535c',purple:'#821457',yellow:'#FAA329',orange:'#DE471A',ink:'#1d2b2e',wood:'#c9955a',woodDark:'#9c6b3a'};
 const NS='http://www.w3.org/2000/svg';
@@ -151,7 +175,9 @@ const SKIN=['#f8d9bd','#eec39a','#d9a074','#b27a52'];
 const LOOKS=[[C.teal,C.orange,0,'#7a4a21'],[C.orange,C.teal,2,'#2b2118'],[C.purple,C.yellow,1,'#d9682b'],[C.yellow,C.purple,3,'#2b2118'],
  ['#2f8f5b',C.orange,0,'#b98a3a'],[C.teal,C.purple,2,'#3b2a1a'],[C.orange,C.yellow,1,'#f1f1ee'],[C.purple,C.teal,0,'#7a4a21'],
  [C.yellow,'#2f8f5b',3,'#3b2a1a'],['#2f8f5b',C.purple,1,'#d9682b'],[C.teal,C.yellow,2,'#b98a3a'],[C.orange,C.purple,0,'#2b2118']];
-const lookFor=i=>{const l=LOOKS[i%LOOKS.length];return{tunic:l[0],hat:l[1],skin:l[2],hair:l[3],acc:'headset'}};
+const lookFor=i=>{const l=LOOKS[Math.max(i,0)%LOOKS.length];return{tunic:l[0],hat:l[1],skin:l[2],hair:l[3],acc:'headset'}};
+const floorElves=d=>d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
+const lookOf=(d,id)=>lookFor(floorElves(d).findIndex(b=>b.id===id));
 
 function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>k&&e.appendChild(k));return e}
 function txt(x,y,s,size,fill,weight,anchor,font){const t=el('text',{x,y,'font-size':size,fill:fill||C.ink,'font-weight':weight||600,'text-anchor':anchor||'middle','font-family':font||'"Nunito Sans",Arial,sans-serif'});t.textContent=s;return t}
@@ -257,7 +283,10 @@ function staffState(s,d){
    case 'research':return{l1:`${r.attempts} ideas tested`,body:`<p><b>${r.attempts}</b> ideas tested so far. <b>${r.passed}</b> passed every test, including the final exam on prices nobody had looked at. <b>${r.trials||0}</b> came close and are on trial.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.slice(0,6).map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>The bench is clear.</p>')};
    case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;return{l1:`${r.passed} hired, ${r.trials||0} on trial`,body:`<p><b>${r.passed}</b> ideas have passed every test and have a desk. <b>${r.trials||0}</b> near misses are on trial, which is not a pass. Every elf gets an early review at 20 sessions and a full one at 60. Retired so far: ${ret}.</p>`};}
    case 'journal':return{l1:n?`${n} parcels scored`:'ledger is empty',body:n?`<p>${n} parcels, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 parcels, so these figures are noise. No conclusions yet.':'Enough parcels to start reading the figures.'}</p>`:'<p>No parcels yet.</p>'};
-   case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM'));return{l1:bad.length?`${bad.length} problem${bad.length>1?'s':''}`:'all machines fine',bad:!!bad.length,body:d.health.length?'<p>'+d.health.map(esc).join('<br>')+'</p>':'<p>First check runs with the weekly report.</p>'};}
+   case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM')),au=d.audit||{},auBad=!!au.result&&!au.ok;
+     const check=au.result?`<p><b>Close-out check, ${esc(au.date)}:</b> ${esc(au.result)}.</p>`:'<p><b>Close-out check:</b> the first one runs after today\'s close. It matches every order at the broker against the ledger.</p>';
+     const fills=au.fills?`<p><b>What orders really cost, ${esc(au.fills_date)}:</b> ${au.avg_bps>0?'+':''}${au.avg_bps} bps a fill over ${au.fills} share orders, so about ${(2*au.avg_bps).toFixed(2)} bps a round trip. The rules were tested at 1 bp. Above zero means a worse price than expected.</p><table><tr><th>Elf</th><th class="num">Orders</th><th class="num">Average</th><th class="num">Worst</th></tr>`+au.by_elf.map(f=>`<tr><td><b>${esc(f.elf)}</b></td><td class="num">${f.fills}</td><td class="num">${f.avg_bps>0?'+':''}${f.avg_bps}</td><td class="num">${f.worst_bps>0?'+':''}${f.worst_bps}</td></tr>`).join('')+'</table>':'<p><b>What orders really cost:</b> measured from today. Each share order records the price the elf expected and the price it paid.</p>';
+     return{l1:bad.length||auBad?'needs a look':'all machines fine',bad:!!bad.length||auBad,body:check+fills+(d.health.length?'<p class="small">'+d.health.map(esc).join('<br>')+'</p>':'')};}
    case 'learning':return{l1:n<40?`${n} of 40 parcels`:'ready to suggest',body:`<p>${n<40?`Needs 40 parcels from an elf before suggesting anything. So far across the floor: ${n}.`:'Enough parcels to suggest one new idea per elf.'}</p>`};
   }
 }
@@ -266,9 +295,13 @@ const pill=st=>`<span class="pill ${st==='paper'?'':st==='trial'?'trial':st==='p
 // ---------- the workshop scene ----------
 function drawScene(d){
   const wide=window.innerWidth>=700,W=wide?900:420,s=document.getElementById('scene'),mk=market(new Date());s.innerHTML='';
-  const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),cols=wide?5:3,cw=wide?170:134,rows=Math.ceil(elves.length/cols),rh=166;
+  const elves=floorElves(d),cols=wide?5:3,cw=wide?170:134,rh=166;
+  const rank=b=>{const m=elfState(b,d,mk).mood;return m==='trade'?0:m==='won'||m==='lost'?1:m==='paused'?3:2};
+  const groups=Object.entries(d.departments||{}).map(([k,dep])=>({k,dep,list:elves.filter(b=>b.department===k).map((b,i)=>[rank(b),i,b]).sort((a,b)=>a[0]-b[0]||a[1]-b[1]).map(x=>x[2])})).filter(g=>g.list.length);
+  const loose=elves.filter(b=>!(d.departments||{})[b.department]);if(loose.length)groups.push({k:'other',dep:{name:'Other desks'},list:loose});
+  const floorH=groups.reduce((a,g)=>a+50+Math.ceil(g.list.length/cols)*rh,0);
   const sCols=wide?7:4,sw=wide?122:100,sRows=Math.ceil(STAFF.length/sCols),sh=112;
-  const yStaff=198,yFloor=yStaff+sRows*sh+30,yBelt=yFloor+rows*rh+76,H=yBelt+52;
+  const yStaff=198,yFloor=yStaff+sRows*sh+30,yBelt=yFloor+34+floorH+30,H=yBelt+52;
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const defs=el('defs',{});defs.innerHTML=`<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#f3e6cf"/></linearGradient>
    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6e4"/><stop offset="1" stop-color="#e8f7fa"/></linearGradient>
@@ -334,20 +367,27 @@ function drawScene(d){
     hook(g,{t:'staff',id:st.id});s.appendChild(g);
   });
   s.appendChild(sign(W/2,yFloor-2,'The trading floor'));
-  // trading desks
-  elves.forEach((b,i)=>{
-    const col=i%cols,row=Math.floor(i/cols),inRow=Math.min(cols,elves.length-row*cols),x0=(W-inRow*cw)/2,cx=x0+col*cw+cw/2,y=yFloor+50+row*rh,st=elfState(b,d,mk),sel=SEL&&SEL.t==='elf'&&SEL.id===b.id;
+  // trading desks, one block per desk (department), elves in a trade first
+  let cur=yFloor+34;
+  groups.forEach(grp=>{
+    const net=grp.list.reduce((a,b)=>a+b.net_usd,0),label=grp.dep.name,pw=Math.min(W-40,label.length*8.2+110);
+    s.appendChild(el('rect',{x:W/2-pw/2,y:cur,width:pw,height:24,rx:6,fill:'url(#deskg)',stroke:C.woodDark,'stroke-width':1.5}));
+    s.appendChild(txt(W/2-pw/2+12,cur+16.5,label,13,'#3d2a12',800,'start','Grandstander,sans-serif'));
+    s.appendChild(txt(W/2+pw/2-12,cur+16.5,short(net)==='$0.00'?'level':short(net),12.5,net>0?C.tealDeep:net<0?'#a3310f':'#5a3f1e',800,'end'));
+    const top=cur+50;
+  grp.list.forEach((b,i)=>{
+    const col=i%cols,row=Math.floor(i/cols),inRow=Math.min(cols,grp.list.length-row*cols),x0=(W-inRow*cw)/2,cx=x0+col*cw+cw/2,y=top+row*rh,st=elfState(b,d,mk),sel=SEL&&SEL.t==='elf'&&SEL.id===b.id,L=lookOf(d,b.id);
     const star=d.elf_of_day&&d.elf_of_day.star&&d.elf_of_day.star.bot===b.id;
     const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${b.elf}: ${st.l1}`});
     g.appendChild(el('rect',{class:'hit',x:cx-cw/2+3,y:y-12,width:cw-6,height:rh-4,rx:12,fill:'transparent'}));
     g.appendChild(el('rect',{x:cx-25,y:y+24,width:50,height:52,rx:13,fill:'#4f6a6e',stroke:'#34494c','stroke-width':1.4}));   // chair back
     g.appendChild(el('rect',{x:cx-20,y:y+29,width:40,height:40,rx:9,fill:'#63858a'}));
-    const e=elf(lookFor(i),{armsOff:true,asleep:st.mood==='asleep'||st.mood==='paused',happy:st.mood==='won',star});const wrap=el('g',{transform:`translate(${cx},${y+28})`});wrap.appendChild(e);g.appendChild(wrap);
+    const e=elf(L,{armsOff:true,asleep:st.mood==='asleep'||st.mood==='paused',happy:st.mood==='won',star});const wrap=el('g',{transform:`translate(${cx},${y+28})`});wrap.appendChild(e);g.appendChild(wrap);
     const mw=cw-22,mx=cx-mw/2,my=y+70;
     g.appendChild(el('rect',{x:mx-3,y:my-3,width:mw+6,height:50,rx:8,fill:'#fff',stroke:'#c7d6d3','stroke-width':1.5}));
     g.appendChild(el('rect',{x:mx,y:my,width:mw,height:44,rx:5,fill:'url(#screen)',class:st.mood==='trade'?'glow':''}));
     // hands gripping the monitor
-    if(st.mood!=='asleep'&&st.mood!=='paused')[-1,1].forEach((k,j)=>{const L=lookFor(i),a=el('g',{class:st.mood==='trade'?('tap'+(j?' t2':'')):''});a.appendChild(el('path',{d:`M${cx+k*15},${y+50} C${cx+k*25},${y+54} ${cx+k*26},${y+60} ${cx+k*23},${my-4}`,stroke:shade(L.tunic,.5),'stroke-width':9.4,fill:'none','stroke-linecap':'round'}));a.appendChild(el('path',{d:`M${cx+k*15},${y+50} C${cx+k*25},${y+54} ${cx+k*26},${y+60} ${cx+k*23},${my-4}`,stroke:L.tunic,'stroke-width':7,fill:'none','stroke-linecap':'round'}));a.appendChild(el('ellipse',{cx:cx+k*23,cy:my-3,rx:5.2,ry:3.8,fill:SKIN[L.skin],stroke:shade(SKIN[L.skin],.6),'stroke-width':1}));g.appendChild(a)});
+    if(st.mood!=='asleep'&&st.mood!=='paused')[-1,1].forEach((k,j)=>{const a=el('g',{class:st.mood==='trade'?('tap'+(j?' t2':'')):''});a.appendChild(el('path',{d:`M${cx+k*15},${y+50} C${cx+k*25},${y+54} ${cx+k*26},${y+60} ${cx+k*23},${my-4}`,stroke:shade(L.tunic,.5),'stroke-width':9.4,fill:'none','stroke-linecap':'round'}));a.appendChild(el('path',{d:`M${cx+k*15},${y+50} C${cx+k*25},${y+54} ${cx+k*26},${y+60} ${cx+k*23},${my-4}`,stroke:L.tunic,'stroke-width':7,fill:'none','stroke-linecap':'round'}));a.appendChild(el('ellipse',{cx:cx+k*23,cy:my-3,rx:5.2,ry:3.8,fill:SKIN[L.skin],stroke:shade(SKIN[L.skin],.6),'stroke-width':1}));g.appendChild(a)});
     g.appendChild(txt(cx,my+19,st.l1,wide?13:11.5,st.mood==='won'?'#8ff0b8':st.mood==='lost'?'#ffb199':st.mood==='trade'?'#ffe2ad':'#e8f7fa',700));
     g.appendChild(txt(cx,my+34,st.l2,wide?11:9.8,'#bfe9ef',600));
     g.appendChild(el('circle',{cx:mx+mw-7,cy:my+7,r:3.4,fill:st.light,class:st.mood==='trade'?'twinkle':''}));
@@ -362,6 +402,8 @@ function drawScene(d){
     if(b.status==='trial')g.appendChild(el('path',{d:`M${cx-cw/2+12},${my+53} v-13 h11 l-3,3.2 l3,3.2 h-11`,fill:C.purple,stroke:'#5c0e3d','stroke-width':.6}));
     hook(g,{t:'elf',id:b.id});s.appendChild(g);
   });
+    cur=top+Math.ceil(grp.list.length/cols)*rh;
+  });
   // conveyor of parcels
   s.appendChild(el('rect',{x:10,y:yBelt+18,width:W-20,height:14,rx:7,fill:'#6d8084'}));
   s.appendChild(el('line',{x1:18,y1:yBelt+25,x2:W-18,y2:yBelt+25,stroke:'#a9bcc0','stroke-width':4,'stroke-dasharray':'12 12',class:'belt'}));
@@ -374,7 +416,18 @@ function drawScene(d){
   if(!recent.length)s.appendChild(txt(W/2,yBelt+8,mk.open?'The belt is clear. A parcel rolls by each time a trade closes.':'The belt is cleared for the next session.',11.5,'#7a6a52',700));
   tick();
 }
-function hook(g,sel){const pick=()=>{SEL=sel;render(DATA,true);document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+let LASTFOCUS=null;
+function openSheet(sel,from){
+  SEL=sel;LASTFOCUS=from||document.activeElement;detail(DATA);
+  document.querySelectorAll('.station.sel').forEach(x=>x.classList.remove('sel'));if(from&&from.classList)from.classList.add('sel');
+  document.getElementById('veil').classList.add('on');const sh=document.getElementById('sheet');sh.classList.add('on');sh.scrollTop=0;document.getElementById('shut').focus({preventScroll:true});
+}
+function closeSheet(){
+  document.getElementById('veil').classList.remove('on');document.getElementById('sheet').classList.remove('on');
+  document.querySelectorAll('.station.sel').forEach(x=>x.classList.remove('sel'));SEL=null;
+  if(LASTFOCUS&&document.contains(LASTFOCUS)&&LASTFOCUS.focus)LASTFOCUS.focus({preventScroll:true});
+}
+function hook(g,sel){const pick=()=>openSheet(sel,g);
   g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})}
 
 // ---------- the cards ----------
@@ -396,20 +449,20 @@ function story(d,mk){
 }
 function detail(d){
   const box=document.getElementById('detail'),mk=market(new Date());
-  if(!SEL){box.innerHTML='<h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p>';return}
+  if(!SEL||!d){box.innerHTML='';return}
   if(SEL.t==='staff'){const st=STAFF.find(s=>s.id===SEL.id),state=staffState(st,d);
     const up=staffAwake(st.id,new Date(),mk);box.innerHTML=`<div class="who">${portrait(st.look,{asleep:!up})}<div><h2>${st.name}, ${st.role.toLowerCase()}</h2><p><span class="pill ${state.bad?'warn':''}">${esc(state.l1)}</span> <span class="pill ${up?'':'idle'}">${up?'at work now':'resting'}</span></p></div></div><p>${st.what}</p><p><b>Hours:</b> ${HOURS[st.id]}, UK time.</p>${state.body}`;return}
-  const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),i=elves.findIndex(b=>b.id===SEL.id),b=elves[i];if(!b){SEL=null;return detail(d)}
+  const b=floorElves(d).find(x=>x.id===SEL.id);if(!b){closeSheet();return}
   const st=elfState(b,d,mk),hb=(d.heartbeats||[]).find(h=>h.bot===b.id),mine=d.trades.filter(t=>t.bot===b.id).slice(-5).reverse(),dep=(d.departments||{})[b.department];
-  box.innerHTML=`<div class="who">${portrait(lookFor(i),{happy:st.mood==='won'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
+  box.innerHTML=`<div class="who">${portrait(lookOf(d,b.id),{happy:st.mood==='won',asleep:st.mood==='asleep'||st.mood==='paused'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
    <p><b>${esc(b.name)}.</b> ${esc(st.l1)}${st.l2?', '+esc(st.l2):''}.</p>
    <div class="facts"><div><b class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</b><span>made so far</span></div><div><b>${b.trades}</b><span>parcels, ${b.wins} winners</span></div><div><b>${b.sessions}</b><span>of 60 sessions</span></div></div>
    ${st.op?`<p><span class="pill wait">in a trade</span> ${esc(st.op.contracts)} ${esc(st.op.symbol)} ${esc(st.op.side)}${st.op.strike&&st.op.strike!=0?' '+esc(st.op.strike):''}, in at ${esc(st.op.entry_px??'')} since ${esc(String(st.op.entry_time).slice(0,5))} New York time.</p>`:''}
-   ${hb?`<p><b>Last report, ${esc(hb.time)} New York:</b> ${esc(hb.text)}</p>`:''}
+   ${hb?`<p><b>Last report, ${esc(hb.time)} New York:</b> ${esc(String(hb.text).replace(/^\d\d:\d\d check: /,''))}</p>`:''}
    ${mine.length?'<table>'+mine.map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}</td><td>${esc(t.reason)}</td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':''}
    <p class="small">${esc(b.note||'')}</p>`;
 }
-function render(d,keepScene){
+function render(d){
   if(!d)return;
   drawScene(d);
   const live=d.bots.filter(b=>TRADING.includes(b.status)),pot=live.reduce((a,b)=>a+b.pot_usd,0),net=d.bots.reduce((a,b)=>a+b.net_usd,0);
@@ -419,28 +472,30 @@ function render(d,keepScene){
   tween('k-net',net,v=>usd(v,1));tween('k-day',tp,v=>usd(v,1));tween('k-pot',pot,v=>'$'+Math.round(v).toLocaleString('en-GB'));tween('k-n',n,v=>Math.round(v));
   document.getElementById('k-net').className=net>0?'up':net<0?'down':'';document.getElementById('k-day').className=tp>0?'up':tp<0?'down':'';
   document.getElementById('k-win').textContent=n?Math.round(wins/n*100)+'%':'n/a';
+  const sd=document.getElementById('sday'),hasDay=d.trades.some(t=>t.date===day);sd.textContent=hasDay?'today '+usd(tp,1):'so far '+usd(net,1);sd.className=(hasDay?tp:net)>0?'up':(hasDay?tp:net)<0?'down':'';
   detail(d);
   document.getElementById('story').innerHTML=story(d,market(new Date()));
   // elf of the day
   const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
-  const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1;
-  document.getElementById('star').innerHTML=(si>=0?portrait(lookFor(si),{happy:true,star:true}):portrait(STAFF[0].look,{}))+`<div><h2>Elf of the day</h2>`+
+  const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1,starLook=e.star?lookOf(d,e.star.bot):null;
+  document.getElementById('star').innerHTML=(si>=0?portrait(starLook,{happy:true,star:true}):portrait(STAFF[0].look,{}))+`<div><h2>Elf of the day</h2>`+
     (e.star?`<p><b style="font-family:var(--display);font-size:1.3rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the money elves.</p>`
       :`<p>${e.date&&e.final===false?'The floor is still open. Frost picks the star at the close, about 21:00 UK time.':e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. It goes to the money elf that makes the most in a session, and only if it made money.'}</p>`)+
     (tally.length?`<p class="small">Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'')+'</div>';
   // feed
   const op=d.open_positions||[],hb=d.heartbeats||[];
   document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(String(o.entry_time).slice(0,5))} New York time.</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
-    (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(b.time)}: ${esc(b.text)}</p>`).join(''):'')+
+    (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(b.time)}: ${esc(String(b.text).replace(/^\d\d:\d\d check: /,''))}</p>`).join(''):'')+
     `<p class="small">Times on the floor are New York time, five hours behind the UK. This page checks for news every 30 seconds.</p>`;
   // league table
   const ranked=elves.slice().sort((a,b)=>b.net_usd-a.net_usd),mx=Math.max(1,...ranked.map(b=>Math.abs(b.net_usd)));
   const r=document.getElementById('ranks');r.innerHTML=ranked.map((b,i)=>{const w=Math.abs(b.net_usd)/mx*50;
     return `<button class="rank" data-id="${esc(b.id)}"><span class="n">${i+1}</span><span class="nm">${esc(b.elf)}</span><span class="track"><i style="background:${b.net_usd>=0?C.teal:C.orange};width:${w}%;left:${b.net_usd>=0?50:50-w}%"></i></span><span class="amt ${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</span></button>`}).join('')+
-    `<p class="small">Each elf started with the same pot of ${usd(d.pot_start_usd)}. Tap a name for its story.</p>`;
-  r.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>{SEL={t:'elf',id:x.dataset.id};render(DATA);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})}));
+    `<p class="small">Each elf started with the same pot of ${usd(d.pot_start_usd)}. Tap a name for its card.</p>`;
+  r.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>openSheet({t:'elf',id:x.dataset.id},x)));
   // gate
   const g=d.go_live_sessions,pct=Math.min(100,Math.round(sessions/g*100));
+  document.getElementById('gate-line').textContent=`${sessions} of ${g} paper sessions done`;
   document.getElementById('gate').innerHTML=`<p>No real money until an elf has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Ideas that passed every test: <b>${d.research.passed}</b> of ${d.research.attempts} tried, with ${d.research.trials||0} more on trial.</p>`;
   // takings line: all elves together, day by day
   const byDay={};d.daily.forEach(x=>{byDay[x.date]=(byDay[x.date]||0)+x.pnl});const days=Object.keys(byDay).sort();let run=0;const pts=[0].concat(days.map(k=>run+=byDay[k]));
@@ -452,7 +507,8 @@ function render(d,keepScene){
   document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Day</th><th>Elf</th><th>Parcel</th><th class="num">Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td><b>${esc(t.elf||'')}</b></td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}<br><span class="small">${esc(t.reason)}</span></td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No parcels yet. The first one arrives when a trade closes.</p>';
   // notebook
   const log=d.research.log.slice().reverse(),shown=SHOWALL?log:log.slice(0,4);
-  document.getElementById('research').innerHTML=`<p>${d.research.attempts} ideas tested. ${d.research.passed} passed everything.</p><table><tr><th>Idea</th><th>Verdict</th></tr>`+shown.map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>'+
+  document.getElementById('research-line').textContent=`${d.research.attempts} ideas tested, ${d.research.passed} passed everything`;
+  document.getElementById('research').innerHTML=`<table><tr><th>Idea</th><th>Verdict</th></tr>`+shown.map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>'+
     (log.length>4?`<button class="btn" id="more">${SHOWALL?'Show the latest four':'Show all '+log.length+' pages'}</button>`:'');
   const more=document.getElementById('more');if(more)more.addEventListener('click',()=>{SHOWALL=!SHOWALL;render(DATA)});
   document.getElementById('foot').innerHTML=`Paper trading on a notional pot of £${d.pot_gbp.toLocaleString('en-GB')} an elf. A research project, not financial advice.`;
@@ -469,9 +525,12 @@ function tick(){
   const key=awakeKey(now,mk);if(DATA&&window.__awake!==key){const first=window.__awake===undefined;window.__awake=key;if(!first)render(DATA)}   // wake or rest elves as their hours start and end
 }
 async function load(){
-  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.updated!==STAMP){STAMP=d.updated;DATA=d;render(DATA)}}}
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.updated!==STAMP){const first=!DATA;STAMP=d.updated;DATA=d;render(DATA);
+      const show=new URLSearchParams(location.search).get('show');if(first&&show)openSheet(STAFF.some(s=>s.id===show)?{t:'staff',id:show}:{t:'elf',id:show})}}}
   catch(e){if(!DATA)document.getElementById('detail').innerHTML='<h2>The workshop door is shut</h2><p>The news file could not be loaded. Check your connection and reload the page.</p>'}
 }
+document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
+addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 load();setInterval(load,30000);setInterval(tick,1000);
 let rz,lastWide=window.innerWidth>=700;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const w=window.innerWidth>=700;if(w!==lastWide){lastWide=w;render(DATA)}},150)});
 </script>

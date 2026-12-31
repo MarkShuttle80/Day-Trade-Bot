@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T10:56:48Z",
+ "updated": "2026-12-31T11:19:13Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -28,7 +28,7 @@
    "id": "range-spy",
    "name": "Opening range with VWAP and volume on SPY shares",
    "status": "paper",
-   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first bot the luck check rates 'luck unlikely' (5 of 6). Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
+   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first elf the luck check rates 'luck unlikely' (5 of 6). Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Bell",
    "sessions": 0,
@@ -195,6 +195,15 @@
   "tally": {
    "Zip": 1
   }
+ },
+ "audit": {
+  "date": "",
+  "result": "",
+  "ok": false,
+  "fills_date": "",
+  "fills": 0,
+  "avg_bps": null,
+  "by_elf": []
  },
  "heartbeats": [],
  "open_positions": [],

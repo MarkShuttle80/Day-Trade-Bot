@@ -79,12 +79,29 @@ def main():
     final = all(b in logged for b in cleared)
     beats = [jload(p, {}) for p in sorted(Path("state").glob("beat_*.json"))] if Path("state").exists() else []
 
+    # Sprocket's close-out check: the audit's verdict and what share orders cost against what was expected.
+    audit_text = text("state/audit.md")
+    a_day, a_res = re.search(r"# Audit for (\S+)", audit_text), re.search(r"\*\*Result: (.*?)\*\*", audit_text)
+    fills = rows("logs/fills.csv")
+    f_day = max((r["date"] for r in fills), default="")
+    per = {}
+    for r in fills:
+        if r["date"] == f_day:
+            per.setdefault(r.get("bot", ""), []).append(float(r["slip_bps"]))
+    every = [x for v in per.values() for x in v]
+    audit = dict(date=a_day.group(1) if a_day else "", result=a_res.group(1) if a_res else "",
+                 ok=bool(a_res) and "match" in a_res.group(1) and "to look at" not in a_res.group(1),
+                 fills_date=f_day, fills=len(every), avg_bps=round(sum(every) / len(every), 2) if every else None,
+                 by_elf=[dict(elf=elf_names.get(b, b), fills=len(v), avg_bps=round(sum(v) / len(v), 2), worst_bps=round(max(v), 2))
+                         for b, v in sorted(per.items())])
+
     data = dict(
         updated=datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         pot_start_usd=round(cfg.pot_usd, 2), pot_gbp=cfg.pot_gbp, risk=reg.get("risk", {}),
         bots=bots,
         departments=reg.get("departments", {}),
         elf_of_day=dict(date=last_day, star=star if final else None, final=final, tally=tally),
+        audit=audit,
         heartbeats=[dict(b, elf=elf_names.get(b.get('bot'), b.get('bot'))) for b in beats if b],
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
