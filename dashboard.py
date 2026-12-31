@@ -89,7 +89,8 @@ def main():
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],
-        trades=[dict(date=r["date"], symbol=r["symbol"], side=r["side"], strike=r["strike"],
+        trades=[dict(date=r["date"], bot=r.get("bot", "orb-0dte"), elf=elf_names.get(r.get("bot", "orb-0dte"), ""),
+                     symbol=r["symbol"], side=r["side"], strike=r["strike"],
                      entry=r["entry_time"], exit=r["exit_time"], reason=r["reason"], pnl=float(r["pnl_usd"]))
                 for r in trades][-40:],
         research=dict(attempts=int(m.group(1)) if m else 0,
@@ -105,7 +106,7 @@ def main():
     )
     Path("docs").mkdir(exist_ok=True)
     Path("docs/data.json").write_text(json.dumps(data, indent=1))
-    print(f"dashboard data written: {len(bots)} bots, {len(trades)} trades, {data['research']['attempts']} research attempts")
+    print(f"dashboard data written: {len(bots)} elves, {len(trades)} trades, {data['research']['attempts']} research attempts")
 
 
 if __name__ == "__main__":

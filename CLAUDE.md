@@ -2,6 +2,8 @@
 
 Paper trading only. Nothing in this repo may trade real money. Research, not financial advice.
 Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamation marks.
+Mark calls them his money elves, not bots. In anything he reads (the workshop page, reports, alerts) say
+elf and use the elf's name from `bots/registry.json`. Code, file names and ids keep the word bot.
 
 ## Read first
 - `research/RULES.md` binds every change. Do not edit it, `master.py`, the risk limits in

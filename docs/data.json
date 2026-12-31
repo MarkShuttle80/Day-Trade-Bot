@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:48:17Z",
+ "updated": "2026-12-31T10:00:16Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -259,6 +259,8 @@
  "trades": [
   {
    "date": "2026-12-30",
+   "bot": "spread-condor-qqq",
+   "elf": "Feather",
    "symbol": "QQQ",
    "side": "condor",
    "strike": "673",
@@ -269,6 +271,8 @@
   },
   {
    "date": "2026-12-30",
+   "bot": "orb-0dte",
+   "elf": "Zip",
    "symbol": "IWM",
    "side": "put",
    "strike": "265.0",
@@ -279,6 +283,8 @@
   },
   {
    "date": "2026-12-30",
+   "bot": "noise-qqq",
+   "elf": "Nimble",
    "symbol": "QQQ",
    "side": "short",
    "strike": "0",
@@ -289,6 +295,8 @@
   },
   {
    "date": "2026-12-30",
+   "bot": "late-qqq",
+   "elf": "Dusk",
    "symbol": "QQQ",
    "side": "short",
    "strike": "0",

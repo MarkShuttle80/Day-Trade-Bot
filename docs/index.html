@@ -3,237 +3,434 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Paper trading bots and their results. No real money.">
-<title>The Bot Workshop</title>
+<meta name="description" content="Mark's money elves and what they made today. Paper money only.">
+<title>The Money Elves</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Grandstander:wght@500;700;800&family=Nunito+Sans:opsz,wght@6..12,400;6..12,600;6..12,700&display=swap" rel="stylesheet">
 <style>
-:root{--teal:#0D7D8A;--purple:#821457;--yellow:#FAA329;--orange:#DE471A;--ink:#17323a;--snow:#F3F9FB;--card:#fff;--line:#d9e8ec}
+:root{--teal:#0D7D8A;--teal-deep:#08535c;--purple:#821457;--yellow:#FAA329;--orange:#DE471A;
+  --ink:#1d2b2e;--soft:#5b6f73;--page:#eef6f4;--card:#fff;--line:#d5e4e1;--wood:#c9955a;--wood-dark:#9c6b3a;
+  --display:"Grandstander","Trebuchet MS",sans-serif;--body:"Nunito Sans",Arial,sans-serif}
 *{box-sizing:border-box}
-body{margin:0;font-family:Fredoka,Arial,sans-serif;background:var(--snow);color:var(--ink)}
-header{padding:18px 16px 6px;text-align:center}
-h1{margin:0;font-size:1.7rem;color:var(--teal);letter-spacing:.3px}
-.sub{font-size:.92rem;color:#4b6870;margin-top:2px}
-.badge{display:inline-block;margin-top:8px;padding:3px 12px;border-radius:99px;background:var(--yellow);color:#3b2600;font-weight:600;font-size:.8rem}
-main{max-width:900px;margin:0 auto;padding:0 12px 40px}
-.scene{background:var(--card);border:2px solid var(--line);border-radius:18px;overflow:hidden;margin-top:10px}
-.kpi:last-child{grid-column:1/-1}
-@media(min-width:640px){.kpi:last-child{grid-column:auto}}
+body{margin:0;font-family:var(--body);background:var(--page);color:var(--ink);font-size:16px;line-height:1.45}
+header{max-width:960px;margin:0 auto;padding:20px 16px 4px}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2rem,8vw,3.1rem);line-height:1;color:var(--teal-deep);letter-spacing:-.5px}
+h1 .coin{display:inline-block;width:.78em;height:.78em;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ffe9a8,var(--yellow) 60%,#c97a00);
+  box-shadow:inset 0 0 0 .07em #c97a00;vertical-align:-.04em;margin:0 .02em}
+.sub{margin:6px 0 0;color:var(--soft);font-size:.98rem;max-width:34em}
+.strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;align-items:center}
+.tag{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:99px;font-weight:700;font-size:.82rem;background:#fff;border:2px solid var(--line)}
+.tag.paper{background:var(--yellow);border-color:var(--yellow);color:#3b2600}
+.dot{width:9px;height:9px;border-radius:50%;background:#9bb0b3}
+.dot.on{background:#1aa35f;box-shadow:0 0 0 0 rgba(26,163,95,.5);animation:pulse 1.8s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 8px rgba(26,163,95,0)}100%{box-shadow:0 0 0 0 rgba(26,163,95,0)}}
+main{max-width:960px;margin:0 auto;padding:0 12px 48px}
+.scene{margin-top:14px;border-radius:22px;overflow:hidden;border:3px solid var(--wood-dark);background:#f7efe2;box-shadow:0 10px 0 -4px #d9c6a7}
 svg{display:block;width:100%;height:auto}
-.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:12px 0}
-@media(min-width:640px){.kpis{grid-template-columns:repeat(5,1fr)}}
-.kpi{background:var(--card);border:2px solid var(--line);border-radius:14px;padding:10px 12px}
-.kpi b{display:block;font-size:1.35rem;font-weight:700}
-.kpi span{font-size:.78rem;color:#56727a}
+.kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
+.kpi{background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
+.kpi b{display:block;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.82rem;color:var(--soft)}
+.kpi.wide{grid-column:1/-1}
+@media(min-width:700px){.kpis{grid-template-columns:repeat(5,1fr)}.kpi.wide{grid-column:auto}}
 .up{color:var(--teal)}.down{color:var(--orange)}
-.card{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:12px}
-.card h2{margin:0 0 8px;font-size:1.08rem;color:var(--purple)}
-.card p{margin:6px 0;font-size:.93rem;line-height:1.4}
-.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.75rem;font-weight:600;color:#fff;background:var(--teal)}
-.pill.idle{background:#8aa3aa}.pill.trial{background:var(--purple)}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}
-table{width:100%;border-collapse:collapse;font-size:.85rem}
-th,td{text-align:left;padding:6px 4px;border-bottom:1px solid var(--line);vertical-align:top}
-th{color:#56727a;font-weight:500}
-.bar{height:14px;border-radius:99px;background:#e4eff2;overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal);border-radius:99px}
+section{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px;margin-top:14px}
+section h2{margin:0 0 8px;font-family:var(--display);font-weight:700;font-size:1.25rem;color:var(--purple);line-height:1.15}
+section p{margin:6px 0;font-size:.95rem;max-width:62ch}
+#star{border-color:var(--yellow);background:linear-gradient(180deg,#fff8e8,#fff 70%);display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:center}
+#star svg{width:86px;height:86px}
+#star h2{color:#8a5a00}
+#detail{border-color:var(--teal);scroll-margin-top:12px}
+#detail .who{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center}
+#detail .who svg{width:74px;height:74px}
+.pill{display:inline-block;padding:2px 10px;border-radius:99px;font-size:.76rem;font-weight:700;color:#fff;background:var(--teal);white-space:nowrap}
+.pill.trial{background:var(--purple)}.pill.warn{background:var(--orange)}.pill.wait{background:var(--yellow);color:#3b2600}.pill.idle{background:#8ea3a6}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:10px 0}
+.facts div{background:var(--page);border-radius:12px;padding:8px 10px}
+.facts b{display:block;font-family:var(--display);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.facts span{font-size:.76rem;color:var(--soft)}
+.rank{display:grid;grid-template-columns:1.6rem 5.4rem 1fr 5.6rem;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--line);background:none;border-left:0;border-right:0;border-top:0;width:100%;font:inherit;color:inherit;text-align:left;cursor:pointer}
+.rank:last-child{border-bottom:0}
+.rank:focus-visible,.btn:focus-visible{outline:3px solid var(--purple);outline-offset:2px;border-radius:8px}
+.rank .n{font-family:var(--display);color:var(--soft)}
+.rank .nm{font-weight:700}
+.rank .amt{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.track{position:relative;height:14px;background:var(--page);border-radius:99px}
+.track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#b9cbc8}
+.track i{position:absolute;top:0;bottom:0;border-radius:99px;transition:width .6s ease,left .6s ease}
+.bar{height:16px;border-radius:99px;background:var(--page);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .6s ease}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--soft);font-weight:600}
+td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.btn{margin-top:10px;font:inherit;font-weight:700;color:var(--teal-deep);background:var(--page);border:2px solid var(--line);border-radius:99px;padding:7px 16px;cursor:pointer}
+.small{font-size:.82rem;color:var(--soft)}
+.foot{font-size:.8rem;color:var(--soft);text-align:center;margin-top:20px}
 .station{cursor:pointer}
 .station:focus{outline:none}
-.station:focus .desk,.station.sel .desk{stroke:var(--purple);stroke-width:4}
-.bob{animation:bob 2.4s ease-in-out infinite}
-.bob.b2{animation-delay:.5s}.bob.b3{animation-delay:1s}.bob.b4{animation-delay:1.5s}
-@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
-.blink{animation:blink 1.6s steps(2) infinite}
-@keyframes blink{50%{opacity:.35}}
-.belt{animation:belt 1.2s linear infinite}
+.station:focus-visible .hit,.station.sel .hit{stroke:var(--purple);stroke-width:3;stroke-dasharray:6 4;fill:rgba(130,20,87,.06)}
+.breathe{animation:breathe 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes breathe{50%{transform:translateY(-1.6px)}}
+.eyes{animation:blink 5.5s infinite;transform-box:fill-box;transform-origin:50% 50%}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
+.tap{animation:tap .32s ease-in-out infinite alternate;transform-box:fill-box;transform-origin:50% 0}
+.tap.t2{animation-delay:.16s}
+@keyframes tap{to{transform:translateY(2.2px)}}
+.zz{animation:zz 3s ease-out infinite;opacity:0}
+.zz.z2{animation-delay:1.5s}
+@keyframes zz{0%{opacity:0;transform:translate(0,0)}20%{opacity:.9}100%{opacity:0;transform:translate(9px,-20px)}}
+.twinkle{animation:tw 2.2s ease-in-out infinite}
+@keyframes tw{50%{opacity:.35}}
+.glow{animation:glow 1.6s ease-in-out infinite}
+@keyframes glow{50%{opacity:.55}}
+.belt{animation:belt 1s linear infinite}
 @keyframes belt{to{stroke-dashoffset:-24}}
-.parcel{animation:ride 14s linear infinite}
-@keyframes ride{from{transform:translateX(-80px)}to{transform:translateX(860px)}}
-.smoke{animation:smoke 5s ease-out infinite;opacity:0}
-.smoke.s2{animation-delay:1.7s}.smoke.s3{animation-delay:3.3s}
-@keyframes smoke{0%{transform:translate(0,0) scale(.6);opacity:.7}100%{transform:translate(18px,-60px) scale(1.6);opacity:0}}
+.parcel{animation:ride 18s linear infinite}
+@keyframes ride{from{transform:translateX(-60px)}to{transform:translateX(var(--run,960px))}}
 .flake{animation:fall linear infinite}
-@keyframes fall{to{transform:translateY(560px)}}
-.foot{font-size:.78rem;color:#56727a;text-align:center;margin-top:18px;line-height:1.5}
+@keyframes fall{to{transform:translateY(120px)}}
+.coinpop{animation:pop 2.6s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes pop{50%{transform:translateY(-3px)}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
 <header>
-  <h1>The Bot Workshop</h1>
-  <div class="sub">Trading bots hard at work in the snow, and every result reported as it is</div>
-  <div class="badge" id="mode">Paper trading only. No real money.</div>
+  <h1>The M<span class="coin" aria-hidden="true"></span>ney Elves</h1>
+  <p class="sub">Mark's little trading elves at their desks. Tap any elf to see what it is up to.</p>
+  <div class="strip">
+    <span class="tag paper">Paper money only</span>
+    <span class="tag"><span class="dot" id="mdot"></span><span id="market">New York floor</span></span>
+    <span class="tag" id="ago">Waiting for the workshop</span>
+  </div>
 </header>
 <main>
-  <div class="scene"><svg id="scene" viewBox="0 0 800 560" role="img" aria-label="Cartoon workshop with seven elf bots at their desks"></svg></div>
-  <div class="card" id="star" style="border-color:var(--yellow)"></div>
+  <div class="scene"><svg id="scene" viewBox="0 0 420 900" role="img" aria-label="Cartoon trading workshop with the money elves at their desks"></svg></div>
   <div class="kpis" id="kpis"></div>
-  <div class="card" id="detail"><h2>Tap an elf</h2><p>Each elf is one bot. Tap one to see what it does and what it last reported.</p></div>
-  <div class="card"><h2>Latest from the floor</h2><div id="beats"></div></div>
-  <div class="card"><h2>Departments</h2><div id="depts"></div></div>
-  <div class="card"><h2>Road to real money</h2><div id="gate"></div></div>
-  <div class="card"><h2>Pot so far</h2><div id="equity"></div></div>
-  <div class="card"><h2>Latest parcels (trades)</h2><div id="trades"></div></div>
-  <div class="card"><h2>Research lab notebook</h2><div id="research"></div></div>
+  <section id="detail"><h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p></section>
+  <section id="star"></section>
+  <section><h2>Latest from the floor</h2><div id="beats"></div></section>
+  <section><h2>Who has made the most</h2><div id="ranks"></div></section>
+  <section><h2>Road to real money</h2><div id="gate"></div></section>
+  <section><h2>Takings so far</h2><div id="equity"></div></section>
+  <section><h2>Latest parcels</h2><div id="trades"></div></section>
+  <section><h2>Tinker's notebook</h2><div id="research"></div></section>
   <div class="foot" id="foot"></div>
 </main>
 <script>
-const C={teal:'#0D7D8A',purple:'#821457',yellow:'#FAA329',orange:'#DE471A',ink:'#17323a'};
+const C={teal:'#0D7D8A',tealDeep:'#08535c',purple:'#821457',yellow:'#FAA329',orange:'#DE471A',ink:'#1d2b2e',wood:'#c9955a',woodDark:'#9c6b3a'};
 const NS='http://www.w3.org/2000/svg';
 const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const usd=(n,sign)=>(sign&&n>0?'+':'')+(n<0?'-':'')+'$'+Math.abs(n).toLocaleString('en-GB',{minimumFractionDigits:2,maximumFractionDigits:2});
-let DATA=null,SEL='master';
+const short=n=>(n>0?'+':n<0?'-':'')+'$'+(Math.abs(n)>=100?Math.round(Math.abs(n)).toLocaleString('en-GB'):Math.abs(n).toFixed(2));
+let DATA=null,SEL=null,STAMP='',SHOWALL=false,PREV={};
 
-// Seven elves, one per bot. x,y is the desk position in the scene.
-const STATIONS=[
- {id:'master',name:'Frost',role:'Master bot',x:400,y:150,tunic:C.purple,
-  what:'Runs the workshop. Each morning it decides which trading elves may work, and it sends home any elf whose pot falls 20% from its peak or who has five losing days in a row. Only Mark can let a paused elf back in.'},
- {id:'trader',name:'Pip',role:'Trading bot',x:150,y:290,tunic:C.teal,
-  what:'Watches the first 15 minutes of the US session, then buys a call or a put if the price breaks out. One position at a time, never more than 5% of the pot at risk, and everything closed by 15:15 New York time.'},
- {id:'research',name:'Tinker',role:'Research bot',x:400,y:290,tunic:C.yellow,
-  what:'Tests new strategy ideas on five years of prices every Sunday. Every idea needs a reason to work, every test is written in the notebook, and the most recent year stays locked away for a final exam.'},
- {id:'evolve',name:'Juniper',role:'Evolution bot',x:650,y:290,tunic:C.orange,
-  what:'Sorts strategies. Anything that passes the tests goes forward for a final check. Any paper bot that has lost money after 60 sessions is retired. It cannot loosen a safety limit.'},
- {id:'journal',name:'Quill',role:'Journal bot',x:150,y:420,tunic:C.purple,
-  what:'Keeps the ledger. After every session it scores each trade: win rate, average win and loss, and what each trade is worth after costs. Under 40 trades it says the numbers are noise.'},
- {id:'health',name:'Sprocket',role:'Health bot',x:400,y:420,tunic:C.teal,
-  what:'Checks the machinery, not the strategy: that the broker answers, that no position is left open after the close, and that no trading day was missed. A problem raises an alert.'},
- {id:'learning',name:'Sage',role:'Learning bot',x:650,y:420,tunic:C.yellow,
-  what:'Reviews the week every Saturday, fixes faults in the code and may suggest one change per bot once there are 40 trades. Suggestions go to Tinker for testing first.'}
+// The workshop staff. They run the place; the trading elves below them make the trades.
+const STAFF=[
+ {id:'master',name:'Frost',role:'Head elf',look:{tunic:C.purple,hat:C.purple,skin:0,hair:'#f1f1ee',acc:'scarf'},
+  what:'Runs the workshop. Each morning Frost decides which money elves may trade, and sends home any elf whose pot falls 20% from its peak or who has five losing days in a row. Only Mark can let a paused elf back in.'},
+ {id:'trader',name:'Pip',role:'Floor manager',look:{tunic:C.teal,hat:C.orange,skin:1,hair:'#7a4a21',acc:'headset'},
+  what:'Looks after the trading floor. Every money elf has its own desk, its own pot and one rule it must follow to the letter.'},
+ {id:'research',name:'Tinker',role:'Inventor',look:{tunic:C.yellow,hat:C.teal,skin:2,hair:'#d9682b',acc:'goggles'},
+  what:'Invents and tests new trading ideas every weekday evening on five years of prices. Every idea needs a reason to work, every test goes in the notebook, and the most recent year stays locked away for a final exam.'},
+ {id:'evolve',name:'Juniper',role:'Talent scout',look:{tunic:C.orange,hat:'#2f8f5b',skin:3,hair:'#2b2118',acc:'none'},
+  what:'Decides who gets a desk. An idea that passes every test joins the floor. A money elf that has lost money after 60 sessions is retired. Juniper cannot loosen a safety limit.'},
+ {id:'journal',name:'Quill',role:'Bookkeeper',look:{tunic:C.purple,hat:C.yellow,skin:1,hair:'#3b2a1a',acc:'glasses'},
+  what:'Keeps the ledger. After every session Quill scores each trade: win rate, average win and loss, and what a trade is worth after costs. Under 40 trades the numbers are noise.'},
+ {id:'health',name:'Sprocket',role:'Engineer',look:{tunic:C.teal,hat:C.purple,skin:0,hair:'#b98a3a',acc:'none'},
+  what:'Checks the machinery, not the trading: that the broker answers, that nothing is left open after the close, and that every order at the broker matches the ledger. A problem raises an alert.'},
+ {id:'learning',name:'Sage',role:'Teacher',look:{tunic:C.yellow,hat:C.orange,skin:2,hair:'#e8e2d6',acc:'glasses'},
+  what:'Reviews the week every Saturday and fixes faults. Once an elf has 40 trades, Sage may suggest one new idea, which goes to Tinker for testing first.'}
 ];
+const SKIN=['#f8d9bd','#eec39a','#d9a074','#b27a52'];
+const LOOKS=[[C.teal,C.orange,0,'#7a4a21'],[C.orange,C.teal,2,'#2b2118'],[C.purple,C.yellow,1,'#d9682b'],[C.yellow,C.purple,3,'#2b2118'],
+ ['#2f8f5b',C.orange,0,'#b98a3a'],[C.teal,C.purple,2,'#3b2a1a'],[C.orange,C.yellow,1,'#f1f1ee'],[C.purple,C.teal,0,'#7a4a21'],
+ [C.yellow,'#2f8f5b',3,'#3b2a1a'],['#2f8f5b',C.purple,1,'#d9682b'],[C.teal,C.yellow,2,'#b98a3a'],[C.orange,C.purple,0,'#2b2118']];
+const lookFor=i=>{const l=LOOKS[i%LOOKS.length];return{tunic:l[0],hat:l[1],skin:l[2],hair:l[3],acc:'headset'}};
 
-function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>e.appendChild(k));return e}
-function txt(x,y,s,size,fill,weight,anchor){const t=el('text',{x,y,'font-size':size,fill:fill||C.ink,'font-weight':weight||500,'text-anchor':anchor||'middle','font-family':'Fredoka,Arial,sans-serif'});t.textContent=s;return t}
+function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>k&&e.appendChild(k));return e}
+function txt(x,y,s,size,fill,weight,anchor,font){const t=el('text',{x,y,'font-size':size,fill:fill||C.ink,'font-weight':weight||600,'text-anchor':anchor||'middle','font-family':font||'"Nunito Sans",Arial,sans-serif'});t.textContent=s;return t}
+const shade=(hex,k)=>{const n=parseInt(hex.slice(1),16),f=v=>Math.max(0,Math.min(255,Math.round(v*k)));return'#'+[n>>16,(n>>8)&255,n&255].map(v=>f(v).toString(16).padStart(2,'0')).join('')};
 
-function elf(x,y,tunic,i){
-  const g=el('g',{class:'bob b'+(i%4+1)});
-  g.appendChild(el('path',{d:`M${x-17},${y+34} Q${x},${y+2} ${x+17},${y+34} Z`,fill:tunic}));           // body
-  g.appendChild(el('path',{d:`M${x-15},${y-2} L${x-25},${y-8} L${x-14},${y+5} Z`,fill:'#f2c9a5'}));       // ears
-  g.appendChild(el('path',{d:`M${x+15},${y-2} L${x+25},${y-8} L${x+14},${y+5} Z`,fill:'#f2c9a5'}));
-  g.appendChild(el('circle',{cx:x,cy:y,r:15,fill:'#f7d7b8'}));                                           // head
-  g.appendChild(el('path',{d:`M${x-16},${y-8} Q${x},${y-20} ${x+16},${y-8} L${x+6},${y-38} Z`,fill:tunic})); // hat
-  g.appendChild(el('circle',{cx:x+6,cy:y-39,r:5,fill:'#fff',stroke:'#d9e8ec'}));
-  g.appendChild(el('rect',{x:x-16,y:y-11,width:32,height:5,rx:2.5,fill:'#fff'}));
-  g.appendChild(el('circle',{cx:x-5,cy:y,r:2,fill:C.ink}));g.appendChild(el('circle',{cx:x+5,cy:y,r:2,fill:C.ink}));
-  g.appendChild(el('path',{d:`M${x-5},${y+6} Q${x},${y+10} ${x+5},${y+6}`,stroke:C.ink,'stroke-width':1.6,fill:'none','stroke-linecap':'round'}));
-  g.appendChild(el('circle',{cx:x-9,cy:y+4,r:2.6,fill:'#f4a9a0',opacity:.7}));g.appendChild(el('circle',{cx:x+9,cy:y+4,r:2.6,fill:'#f4a9a0',opacity:.7}));
+// One elf, drawn around (0,0) = centre of the face. opts: asleep, typing, body (show shoulders and arms), star.
+function elf(look,opts){
+  opts=opts||{};const s=SKIN[look.skin],g=el('g',{class:'breathe'}),dark=shade(look.tunic,.78);
+  if(opts.body!==false){
+    g.appendChild(el('path',{d:'M-19,40 C-20,22 -12,15 0,15 C12,15 20,22 19,40 Z',fill:look.tunic}));
+    g.appendChild(el('path',{d:'M-19,40 C-20,30 -17,22 -12,18 L-9,40 Z',fill:dark,opacity:.55}));
+    g.appendChild(el('path',{d:'M-11,16 L-6,22 L0,16 L6,22 L11,16 L8,13 L-8,13 Z',fill:'#fff'}));
+    g.appendChild(el('circle',{cx:0,cy:27,r:1.7,fill:'#ffe08a'}));g.appendChild(el('circle',{cx:0,cy:34,r:1.7,fill:'#ffe08a'}));
+    const arm=(sx,cls)=>{const a=el('g',{class:opts.typing?cls:''});a.appendChild(el('path',{d:`M${sx*15},22 C${sx*24},26 ${sx*24},36 ${sx*15},39`,stroke:look.tunic,'stroke-width':7,fill:'none','stroke-linecap':'round'}));a.appendChild(el('circle',{cx:sx*14,cy:40,r:4.2,fill:s}));return a};
+    g.appendChild(arm(-1,'tap'));g.appendChild(arm(1,'tap t2'));
+  }
+  // ears
+  g.appendChild(el('path',{d:'M-13,-1 C-22,-3 -27,-10 -29,-15 C-22,-13 -16,-9 -13,-6 Z',fill:s,stroke:shade(s,.82),'stroke-width':.8}));
+  g.appendChild(el('path',{d:'M13,-1 C22,-3 27,-10 29,-15 C22,-13 16,-9 13,-6 Z',fill:s,stroke:shade(s,.82),'stroke-width':.8}));
+  // head
+  g.appendChild(el('ellipse',{cx:0,cy:1,rx:15.5,ry:15,fill:s}));
+  g.appendChild(el('path',{d:'M-15,3 C-14,13 -7,16.5 0,16.5 C7,16.5 14,13 15,3 C13,10 7,13 0,13 C-7,13 -13,10 -15,3 Z',fill:shade(s,.9),opacity:.7}));
+  g.appendChild(el('ellipse',{cx:-9.5,cy:6.5,rx:3.4,ry:2.3,fill:'#f08f86',opacity:.55}));g.appendChild(el('ellipse',{cx:9.5,cy:6.5,rx:3.4,ry:2.3,fill:'#f08f86',opacity:.55}));
+  // hair fringe
+  g.appendChild(el('path',{d:'M-14.5,-5 C-10,-11 -3,-9 0,-6 C3,-10 11,-11 14.5,-5 C12,-13 -12,-13 -14.5,-5 Z',fill:look.hair}));
+  // eyes
+  if(opts.asleep){
+    g.appendChild(el('path',{d:'M-9.5,1.5 q3.2,2.6 6.4,0 M3.1,1.5 q3.2,2.6 6.4,0',stroke:C.ink,'stroke-width':1.5,fill:'none','stroke-linecap':'round'}));
+    g.appendChild(el('ellipse',{cx:0,cy:9.2,rx:1.8,ry:1.4,fill:'#7a3b32'}));
+    ['zz','zz z2'].forEach((c,i)=>{const z=txt(17+i*4,-20-i*4,'z',9+i*2,C.tealDeep,800,'middle','Grandstander,sans-serif');z.setAttribute('class',c);g.appendChild(z)});
+  }else{
+    const e=el('g',{class:'eyes'});
+    [-6.3,6.3].forEach(x=>{e.appendChild(el('ellipse',{cx:x,cy:1,rx:3.6,ry:4.2,fill:'#fff'}));e.appendChild(el('circle',{cx:x+.5,cy:1.6,r:2.3,fill:'#2a1d14'}));e.appendChild(el('circle',{cx:x+1.3,cy:.6,r:.8,fill:'#fff'}))});
+    g.appendChild(e);
+    g.appendChild(el('path',{d:'M-9.6,-4.6 q3.2,-1.8 6,-.4 M3.6,-5 q3,-1.4 6,.4',stroke:shade(look.hair,.8),'stroke-width':1.3,fill:'none','stroke-linecap':'round'}));
+    g.appendChild(el('path',opts.happy?{d:'M-5.5,8 Q0,14 5.5,8 Z',fill:'#7a3b32'}:{d:'M-4.8,8.6 Q0,12.2 4.8,8.6',stroke:'#7a3b32','stroke-width':1.6,fill:'none','stroke-linecap':'round'}));
+  }
+  g.appendChild(el('ellipse',{cx:0,cy:5,rx:1.9,ry:1.5,fill:shade(s,.86)}));
+  // hat: curved cone, folded tip, fur brim and bobble
+  g.appendChild(el('path',{d:'M-16,-9 C-12,-30 2,-40 16,-39 C22,-38 24,-33 21,-28 C14,-30 12,-20 16,-9 Z',fill:look.hat}));
+  g.appendChild(el('path',{d:'M-16,-9 C-13,-24 -6,-33 2,-37 C-4,-30 -8,-20 -8,-9 Z',fill:shade(look.hat,.8),opacity:.6}));
+  g.appendChild(el('rect',{x:-17.5,y:-13,width:35,height:7.5,rx:3.75,fill:'#fff',stroke:'#e3ecea','stroke-width':.8}));
+  g.appendChild(el('circle',{cx:22,cy:-27,r:4.6,fill:'#fff',stroke:'#e3ecea','stroke-width':.8}));
+  if(opts.star)g.appendChild(el('path',{d:'M0,-31 l2.2,4.6 5,.6 -3.7,3.4 1,5 -4.5,-2.5 -4.5,2.5 1,-5 -3.7,-3.4 5,-.6 Z',fill:'#ffd54a',stroke:'#c98a00','stroke-width':.8}));
+  // accessories
+  if(look.acc==='glasses'&&!opts.asleep){g.appendChild(el('path',{d:'M-11,1 a4.8,4.8 0 1,0 9.6,0 a4.8,4.8 0 1,0 -9.6,0 M1.4,1 a4.8,4.8 0 1,0 9.6,0 a4.8,4.8 0 1,0 -9.6,0 M-1.4,1 h2.8',stroke:'#3a4a4d','stroke-width':1.2,fill:'none'}))}
+  if(look.acc==='goggles'){g.appendChild(el('rect',{x:-16,y:-10,width:32,height:5,rx:2,fill:'#3a4a4d'}));[-6,6].forEach(x=>g.appendChild(el('circle',{cx:x,cy:-9,r:4.3,fill:'#bfe9ef',stroke:'#3a4a4d','stroke-width':1.6})))}
+  if(look.acc==='headset'){g.appendChild(el('path',{d:'M-16,-3 C-17,-16 17,-16 16,-3',stroke:'#3a4a4d','stroke-width':2.2,fill:'none'}));g.appendChild(el('rect',{x:-19,y:-4,width:5.5,height:9,rx:2.5,fill:'#3a4a4d'}));g.appendChild(el('path',{d:'M-16.5,5 C-16,11 -9,12 -6,11',stroke:'#3a4a4d','stroke-width':1.4,fill:'none'}));g.appendChild(el('circle',{cx:-5.5,cy:11,r:1.7,fill:'#3a4a4d'}))}
+  if(look.acc==='scarf'&&opts.body!==false){g.appendChild(el('path',{d:'M-11,13 Q0,20 11,13 L11,18 Q0,25 -11,18 Z',fill:C.yellow}));g.appendChild(el('path',{d:'M6,18 l5,12 l-6,0 l-3,-10 Z',fill:C.yellow,stroke:'#c98a00','stroke-width':.6}))}
   return g;
 }
+function portrait(look,opts){const s=el('svg',{viewBox:'-36 -46 72 92','aria-hidden':'true'});s.appendChild(el('circle',{cx:0,cy:4,r:34,fill:'#e7f2f0'}));s.appendChild(elf(look,opts));return s.outerHTML}
 
-function stationState(s,d){
-  // returns {light, l1, l2, body}
-  const r=d.research, t=d.trades, wins=d.bots.reduce((a,b)=>a+b.wins,0), n=d.bots.reduce((a,b)=>a+b.trades,0);
-  const cleared=d.bots.filter(b=>b.allowed).length, paused=d.bots.filter(b=>b.status==='paused').length;
+// ---------- New York market clock ----------
+const HOLIDAYS=['2027-01-01','2027-01-18','2027-02-15','2027-03-26','2027-05-31','2027-06-18','2027-07-05','2027-09-06','2027-11-25','2027-12-24'];
+function ny(d){const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'America/New_York',weekday:'short',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(d).map(x=>[x.type,x.value]));
+  return{day:p.weekday,date:`${p.year}-${p.month}-${p.day}`,h:+p.hour,m:+p.minute,s:+p.second}}
+const PREVIEW=new URLSearchParams(location.search).get('preview');
+function market(now){if(PREVIEW==='open')return{open:true,text:'Floor open, closes in 3h 12m',board:'OPEN',sub:'closes in 3h 12m'};const t=ny(now),mins=t.h*60+t.m,trading=!['Sat','Sun'].includes(t.day)&&!HOLIDAYS.includes(t.date);
+  const span=m=>{const h=Math.floor(m/60),mm=m%60;return h?`${h}h ${String(mm).padStart(2,'0')}m`:`${mm}m`};
+  if(trading&&mins>=570&&mins<960)return{open:true,text:`Floor open, closes in ${span(960-mins)}`,board:'OPEN',sub:`closes in ${span(960-mins)}`};
+  if(trading&&mins<570)return{open:false,text:`Floor opens in ${span(570-mins)}`,board:'OPENS SOON',sub:`in ${span(570-mins)}`};
+  return{open:false,text:'Floor closed, elves resting',board:'CLOSED',sub:t.date==='2026-12-31'||t.day==='Fri'||t.day==='Sat'||t.day==='Sun'?'back after the break':'back tomorrow'}}
+
+// ---------- what each elf is doing ----------
+const TRADING=['paper','trial','plumbing_test'];
+function today(d){return(d.trades.length?d.trades[d.trades.length-1].date:'')}
+function elfState(b,d,mk){
+  const op=(d.open_positions||[]).find(o=>o.bot===b.id),day=ny(new Date()).date;
+  const mine=d.trades.filter(t=>t.bot===b.id&&t.date===day),pnl=mine.reduce((a,t)=>a+t.pnl,0);
+  if(b.status==='paused')return{l1:'sent home',l2:'paused by Frost',mood:'paused',light:C.orange};
+  if(b.status==='retired')return{l1:'retired',l2:'',mood:'paused',light:'#8ea3a6'};
+  if(op)return{l1:`${op.side} ${op.symbol}`,l2:`in since ${String(op.entry_time).slice(0,5)}`,mood:'trade',light:C.yellow,op};
+  if(mine.length)return{l1:short(pnl)+' today',l2:`${mine.length} parcel${mine.length>1?'s':''}`,mood:pnl>0?'won':'lost',light:pnl>0?'#1aa35f':C.orange,pnl};
+  if(!mk.open)return{l1:short(b.net_usd)==='$0.00'?'no parcels yet':short(b.net_usd)+' so far',l2:'resting',mood:'asleep',light:'#8ea3a6'};
+  return{l1:'watching',l2:b.allowed===false?'not cleared':'waiting for a signal',mood:'watch',light:C.teal};
+}
+function staffState(s,d){
+  const r=d.research,n=d.bots.reduce((a,b)=>a+b.trades,0),wins=d.bots.reduce((a,b)=>a+b.wins,0),paused=d.bots.filter(b=>b.status==='paused').length,cleared=d.bots.filter(b=>b.allowed).length;
   switch(s.id){
-   case 'master':return{light:paused?C.orange:C.teal,l1:`${d.bots.length} bot${d.bots.length===1?'':'s'} on the books`,l2:paused?`${paused} paused`:(cleared?`${cleared} cleared today`:'awaiting next bell'),
-     body:d.bots.map(b=>`<p><b>${esc(b.id)}</b> <span class="pill ${b.status==='paused'?'warn':b.status==='paper'?'':'wait'}">${esc(b.status.replace('_',' '))}</span><br>${esc(b.decision||b.note)}</p>`).join('')+`<p>Safety limits: pause at ${Math.round((d.risk.max_pot_drawdown||0)*100)}% drawdown or ${d.risk.max_losing_days_in_row} losing days in a row.</p>`};
-   case 'trader':{const open=d.open_positions||[],last=t[t.length-1],tb=d.bots.filter(b=>['paper','plumbing_test','trial'].includes(b.status)),ready=d.bots.filter(b=>b.status==='ready').length;
-     return{light:open.length?C.yellow:(tb.length?C.teal:C.orange),l1:open.length?(open.length===1?`holding ${open[0].symbol} ${open[0].side}`:`${open.length} trades open`):(last?`last: ${last.symbol} ${last.side}`:'no trades yet'),
-     l2:open.length?`in since ${String(open[0].entry_time).slice(0,5)}`:(last?usd(last.pnl,1):`${tb.length} trading, ${ready} waiting`),
-     body:`<p>Pip runs the trading floor. Each trading elf below runs one bot with its own pot, once Frost has cleared it.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b>: ${esc(b.name)} <span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':b.status==='trial'?'trial':'wait'}">${esc(b.status.replace('_',' '))}</span><br>Sessions ${b.sessions}, trades ${b.trades}, net ${usd(b.net_usd,1)}.</p>`).join('')+open.map(o=>`<p><span class="pill wait">in a trade</span> ${esc(o.symbol)} ${esc(o.side)} ${esc(o.strike)}, entered ${esc(o.entry_time)} New York time.</p>`).join('')};}
-   case 'research':return{light:C.teal,l1:`${r.attempts} ideas tested`,l2:`${r.passed} passed, ${r.trials||0} on trial`,
-     body:`<p><b>${r.attempts}</b> strategy ideas tested so far. <b>${r.passed}</b> passed every test, including the final exam on unseen data. <b>${r.trials||0}</b> came close and are on trial.</p><p>Final-exam data locked away: ${r.lockbox_days??'n/a'} trading days.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>Queue is empty.</p>')};
-   case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;
-     return{light:C.teal,l1:`${r.passed} promoted, ${r.trials||0} on trial`,l2:`${ret} retired`,
-     body:`<p><b>${r.passed}</b> strategy has passed every test and trades on paper. <b>${r.trials||0}</b> near misses trade on paper as trials. A trial is not a pass.</p><p>Each paper bot gets an early read at 20 sessions and a full review at 60. Retired bots: ${ret}.</p>`};}
-   case 'journal':return{light:C.teal,l1:n?`${n} trades scored`:'ledger is empty',l2:n?`win rate ${Math.round(wins/n*100)}%`:'waiting for parcels',
-     body:n?`<p>${n} trades, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 trades, so these figures are noise. No conclusions yet.':'Enough trades to start reading the figures.'}</p>`:'<p>No trades logged yet.</p>'};
-   case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM'));
-     return{light:bad.length?C.orange:C.teal,l1:bad.length?`${bad.length} problem${bad.length>1?'s':''}`:'all machines fine',l2:d.health.length?'checked weekly':'first check pending',
-     body:d.health.length?'<p>'+d.health.map(esc).join('<br>')+'</p>':'<p>First check runs with the weekly report.</p>'};}
-   case 'learning':return{light:C.teal,l1:'reviews on Saturdays',l2:n<40?`${n}/40 trades to learn`:'ready to suggest',
-     body:`<p>${n<40?`Needs 40 trades before it may suggest a change. So far: ${n}.`:'Enough trades to suggest one change per bot.'}</p>`};
+   case 'master':return{l1:paused?`${paused} sent home`:`${cleared} elves cleared`,bad:!!paused,
+     body:`<p>Safety limits: an elf is sent home at ${Math.round((d.risk.max_pot_drawdown||0)*100)}% down from its peak or after ${d.risk.max_losing_days_in_row} losing days in a row.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b> ${pill(b.status)} ${esc(b.decision||'')}</p>`).join('')};
+   case 'trader':{const tb=d.bots.filter(b=>TRADING.includes(b.status)),op=d.open_positions||[];
+     return{l1:op.length?`${op.length} in a trade`:`${tb.length} at their desks`,body:`<p>${tb.length} money elves have a desk. ${op.length?op.length+' are in a trade right now.':'Nobody is in a trade right now.'}</p>`+Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);return bs.length?`<p><b>${esc(dep.name)}</b>: ${bs.map(b=>esc(b.elf)).join(', ')}. ${esc(dep.what)}</p>`:''}).join('')};}
+   case 'research':return{l1:`${r.attempts} ideas tested`,body:`<p><b>${r.attempts}</b> ideas tested so far. <b>${r.passed}</b> passed every test, including the final exam on prices nobody had looked at. <b>${r.trials||0}</b> came close and are on trial.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.slice(0,6).map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>The bench is clear.</p>')};
+   case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;return{l1:`${r.passed} hired, ${r.trials||0} on trial`,body:`<p><b>${r.passed}</b> ideas have passed every test and have a desk. <b>${r.trials||0}</b> near misses are on trial, which is not a pass. Every elf gets an early review at 20 sessions and a full one at 60. Retired so far: ${ret}.</p>`};}
+   case 'journal':return{l1:n?`${n} parcels scored`:'ledger is empty',body:n?`<p>${n} parcels, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 parcels, so these figures are noise. No conclusions yet.':'Enough parcels to start reading the figures.'}</p>`:'<p>No parcels yet.</p>'};
+   case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM'));return{l1:bad.length?`${bad.length} problem${bad.length>1?'s':''}`:'all machines fine',bad:!!bad.length,body:d.health.length?'<p>'+d.health.map(esc).join('<br>')+'</p>':'<p>First check runs with the weekly report.</p>'};}
+   case 'learning':return{l1:n<40?`${n} of 40 parcels`:'ready to suggest',body:`<p>${n<40?`Needs 40 parcels from an elf before suggesting anything. So far across the floor: ${n}.`:'Enough parcels to suggest one new idea per elf.'}</p>`};
   }
 }
+const pill=st=>`<span class="pill ${st==='paper'?'':st==='trial'?'trial':st==='paused'||st==='retired'?'warn':'wait'}">${esc({paper:'on the team',trial:'on trial',plumbing_test:'practice run',paused:'sent home',retired:'retired',ready:'waiting',research:'in the lab'}[st]||st)}</span>`;
 
-function layout(){
-  // Portrait scene on phones so the screens stay readable; landscape on wider displays.
-  if(window.innerWidth<640)return{W:420,H:850,m:14,dw:92,pos:{master:[210,175],trader:[108,335],research:[312,335],evolve:[108,490],journal:[312,490],health:[108,645],learning:[312,645]},belt:800,fs:1.12};
-  return{W:800,H:610,m:50,dw:95,pos:{master:[400,155],trader:[150,305],research:[400,305],evolve:[650,305],journal:[150,455],health:[400,455],learning:[650,455]},belt:562,fs:1};
-}
+// ---------- the workshop scene ----------
 function drawScene(d){
-  const L=layout(),W=L.W,H=L.H,s=document.getElementById('scene');s.innerHTML='';s.setAttribute('viewBox',`0 0 ${W} ${H}`);
-  const defs=el('defs',{});defs.innerHTML='<linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dff1f6"/><stop offset="1" stop-color="#ffffff"/></linearGradient>';s.appendChild(defs);
-  s.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'url(#sky)'}));
-  s.appendChild(el('path',{d:`M0,120 Q${W*.15},60 ${W*.33},110 T${W*.65},95 T${W},115 L${W},${H} L0,${H} Z`,fill:'#ffffff'}));
-  [[W*.05,92],[W*.95,92]].forEach(([x,y])=>{s.appendChild(el('path',{d:`M${x},${y} l-14,30 h28 Z M${x},${y+16} l-18,34 h36 Z`,fill:'#2f8f7a'}))});
-  const cx=W/2;
-  s.appendChild(el('rect',{x:cx-100,y:26,width:24,height:50,fill:'#b9553f'}));
-  [1,2,3].forEach(i=>s.appendChild(el('circle',{cx:cx-88,cy:22,r:10,fill:'#cfdfe4',class:'smoke s'+i})));
-  s.appendChild(el('path',{d:`M${L.m-16},112 L${cx},40 L${W-L.m+16},112 Z`,fill:'#b9553f'}));
-  s.appendChild(el('path',{d:`M${L.m-16},112 L${cx},40 L${W-L.m+16},112 L${W-L.m+16},101 L${cx},29 L${L.m-16},101 Z`,fill:'#fff',stroke:'#d9e8ec'}));
-  s.appendChild(el('rect',{x:L.m,y:108,width:W-2*L.m,height:L.belt-116,rx:10,fill:'#fdf6ea',stroke:'#e6d6bd','stroke-width':3}));
-  const nl=Math.floor((W-2*L.m-30)/40);
-  for(let i=0;i<=nl;i++){s.appendChild(el('circle',{cx:L.m+18+i*((W-2*L.m-36)/nl),cy:122+(i%2?5:0),r:5,fill:[C.teal,C.yellow,C.orange,C.purple][i%4],class:i%2?'blink':''}))}
-  for(let i=0;i<12;i++){const f=el('circle',{cx:(i*61+23)%W,cy:-10,r:2+(i%3),fill:'#fff',class:'flake',opacity:.9});f.style.animationDuration=(9+i%6)+'s';f.style.animationDelay=(-i*1.1)+'s';s.appendChild(f)}
-  STATIONS.forEach((st,i)=>{
-    const [x,y]=L.pos[st.id],state=stationState(st,d),dw=L.dw,f=L.fs;
-    const g=el('g',{class:'station'+(SEL===st.id?' sel':''),tabindex:0,role:'button','aria-label':st.role});
-    g.appendChild(elf(x,y-20,st.tunic,i));
-    g.appendChild(el('rect',{class:'desk',x:x-dw,y:y+12,width:dw*2,height:70,rx:10,fill:'#c89a62',stroke:'#a57a47','stroke-width':2}));
-    g.appendChild(el('rect',{x:x-dw+9,y:y+19,width:dw*2-18,height:42,rx:6,fill:'#12343c'}));
-    g.appendChild(txt(x,y+37,state.l1,13*f,'#9ff0d8',600));
-    g.appendChild(txt(x,y+54,state.l2,12*f,'#ffe2ad',500));
-    g.appendChild(el('circle',{cx:x+dw-9,cy:y+19,r:6,fill:state.light,stroke:'#fff','stroke-width':2,class:'blink'}));
-    g.appendChild(txt(x,y+76,st.name+' · '+st.role,11.5*f,'#4a3319',600));
-    const pick=()=>{SEL=st.id;render(DATA);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'nearest'})};
-    g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}});
-    s.appendChild(g);
+  const wide=window.innerWidth>=700,W=wide?900:420,s=document.getElementById('scene'),mk=market(new Date());s.innerHTML='';
+  const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),cols=wide?5:3,cw=wide?170:134,rows=Math.ceil(elves.length/cols),rh=146;
+  const sCols=wide?7:4,sw=wide?122:100,sRows=Math.ceil(STAFF.length/sCols),sh=104;
+  const yStaff=158,yFloor=yStaff+sRows*sh+30,yBelt=yFloor+rows*rh+44,H=yBelt+52;
+  s.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const defs=el('defs',{});defs.innerHTML=`<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#f3e6cf"/></linearGradient>
+   <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6e4"/><stop offset="1" stop-color="#e8f7fa"/></linearGradient>
+   <linearGradient id="screen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c6f7b"/><stop offset="1" stop-color="#08535c"/></linearGradient>
+   <linearGradient id="deskg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d9a76b"/><stop offset="1" stop-color="#b98249"/></linearGradient>
+   <radialGradient id="coin" cx=".35" cy=".3" r=".8"><stop offset="0" stop-color="#fff1b8"/><stop offset=".55" stop-color="#FAA329"/><stop offset="1" stop-color="#c97a00"/></radialGradient>
+   <clipPath id="win"><rect x="18" y="26" width="${wide?210:112}" height="88" rx="8"/></clipPath>`;s.appendChild(defs);
+  // wall, wainscot and floor
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:H,fill:'url(#wall)'}));
+  for(let x=0;x<W;x+=42)s.appendChild(el('line',{x1:x,y1:0,x2:x,y2:yFloor-14,stroke:'#ead9bd','stroke-width':1.5}));
+  s.appendChild(el('rect',{x:0,y:yFloor-14,width:W,height:H-yFloor+14,fill:'#e9d2ad'}));
+  for(let y=yFloor+10;y<H;y+=24)s.appendChild(el('line',{x1:0,y1:y,x2:W,y2:y,stroke:'#dcc097','stroke-width':1.5}));
+  for(let i=0;i<W/60;i++)s.appendChild(el('line',{x1:i*60+(i%2?20:0),y1:yFloor-14,x2:i*60+(i%2?20:0)-18,y2:H,stroke:'#dcc097','stroke-width':1}));
+  s.appendChild(el('rect',{x:0,y:yFloor-20,width:W,height:8,fill:C.woodDark}));
+  s.appendChild(el('rect',{x:0,y:0,width:W,height:12,fill:C.woodDark}));
+  // window with snowy pines
+  const ww=wide?210:112;
+  s.appendChild(el('rect',{x:12,y:20,width:ww+12,height:100,rx:12,fill:C.woodDark}));
+  const win=el('g',{'clip-path':'url(#win)'});
+  win.appendChild(el('rect',{x:18,y:26,width:ww,height:88,fill:'url(#sky)'}));
+  win.appendChild(el('path',{d:`M18,96 Q${18+ww*.3},74 ${18+ww*.55},92 T${18+ww},86 L${18+ww},114 L18,114 Z`,fill:'#fff'}));
+  [.2,.48,.8].forEach((f,i)=>{const x=18+ww*f,y=62+i*5;win.appendChild(el('path',{d:`M${x},${y} l-10,18 h20 Z M${x},${y+10} l-13,22 h26 Z`,fill:'#2f8f5b'}));win.appendChild(el('path',{d:`M${x},${y} l-5,9 h10 Z`,fill:'#fff'}))});
+  for(let i=0;i<9;i++){const f=el('circle',{cx:22+(i*37)%ww,cy:16,r:1.4+(i%3)*.5,fill:'#fff',class:'flake'});f.style.animationDuration=(6+i%5)+'s';f.style.animationDelay=(-i*.9)+'s';win.appendChild(f)}
+  s.appendChild(win);
+  s.appendChild(el('path',{d:`M${18+ww/2},26 v88 M18,70 h${ww}`,stroke:C.woodDark,'stroke-width':4}));
+  s.appendChild(el('rect',{x:8,y:116,width:ww+20,height:8,rx:3,fill:C.wood}));
+  // the big board
+  const bx=ww+38,bw=W-bx-(wide?170:16),day=ny(new Date()).date,todays=d.trades.filter(t=>t.date===day),tp=todays.reduce((a,t)=>a+t.pnl,0);
+  s.appendChild(el('rect',{x:bx-5,y:19,width:bw+10,height:102,rx:12,fill:C.woodDark}));
+  s.appendChild(el('rect',{x:bx,y:24,width:bw,height:92,rx:8,fill:'url(#screen)'}));
+  s.appendChild(txt(bx+bw/2,44,'New York floor',wide?13:11.5,'#bfe9ef',600));
+  const bt=txt(bx+bw/2,70,mk.board,wide?26:21,mk.open?'#8ff0b8':'#ffe2ad',800,'middle','Grandstander,sans-serif');bt.id='bstate';s.appendChild(bt);
+  const bs=txt(bx+bw/2,88,mk.sub,wide?12.5:11,'#e8f7fa',600);bs.id='bsub';s.appendChild(bs);
+  s.appendChild(txt(bx+bw/2,107,todays.length?`today ${short(tp)}`:`all time ${short(d.bots.reduce((a,b)=>a+b.net_usd,0))}`,wide?13:11.5,(todays.length?tp:1)>=0?'#8ff0b8':'#ffb199',700));
+  // wall clocks (desktop only: London and New York)
+  if(wide){[['London','Europe/London',W-124],['New York','America/New_York',W-48]].forEach(([nm,tz,x])=>{
+    s.appendChild(el('circle',{cx:x,cy:62,r:31,fill:C.woodDark}));s.appendChild(el('circle',{cx:x,cy:62,r:26,fill:'#fff'}));
+    for(let i=0;i<12;i++){const a=i*Math.PI/6;s.appendChild(el('line',{x1:x+Math.sin(a)*21,y1:62-Math.cos(a)*21,x2:x+Math.sin(a)*24,y2:62-Math.cos(a)*24,stroke:'#9bb0b3','stroke-width':i%3?1:2}))}
+    s.appendChild(el('line',{x1:x,y1:62,x2:x,y2:47,stroke:C.ink,'stroke-width':3,'stroke-linecap':'round',class:'hh','data-tz':tz,'data-x':x}));
+    s.appendChild(el('line',{x1:x,y1:62,x2:x,y2:41,stroke:C.teal,'stroke-width':2,'stroke-linecap':'round',class:'mh','data-tz':tz,'data-x':x}));
+    s.appendChild(el('circle',{cx:x,cy:62,r:2.5,fill:C.ink}));s.appendChild(txt(x,110,nm,12,'#6b4a26',700))})}
+  // string of lights
+  let dpath=`M0,136`;const n=Math.round(W/36);for(let i=1;i<=n;i++)dpath+=` Q${(i-.5)*W/n},${150} ${i*W/n},136`;
+  s.appendChild(el('path',{d:dpath,stroke:'#6b4a26','stroke-width':1.4,fill:'none'}));
+  for(let i=0;i<n;i++)s.appendChild(el('ellipse',{cx:(i+.5)*W/n,cy:146,rx:3.6,ry:5,fill:[C.teal,C.yellow,C.orange,C.purple][i%4],class:i%2?'twinkle':''}));
+  // staff row
+  STAFF.forEach((st,i)=>{
+    const col=i%sCols,row=Math.floor(i/sCols),inRow=Math.min(sCols,STAFF.length-row*sCols),x0=(W-inRow*sw)/2,cx=x0+col*sw+sw/2,y=yStaff+row*sh,state=staffState(st,d),sel=SEL&&SEL.t==='staff'&&SEL.id===st.id;
+    const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${st.name}, ${st.role}`});
+    g.appendChild(el('rect',{class:'hit',x:cx-sw/2+3,y:y+2,width:sw-6,height:sh-6,rx:12,fill:'transparent'}));
+    const e=elf(st.look,{asleep:!mk.open&&st.id==='trader'});e.setAttribute('transform',`translate(${cx},${y+44}) scale(.92)`);const wrap=el('g',{});wrap.appendChild(e);g.appendChild(wrap);
+    g.appendChild(el('rect',{x:cx-sw/2+8,y:y+66,width:sw-16,height:30,rx:7,fill:'url(#deskg)',stroke:C.woodDark,'stroke-width':1.5}));
+    g.appendChild(txt(cx,y+79,st.name,12.5,'#3d2a12',800,'middle','Grandstander,sans-serif'));
+    g.appendChild(txt(cx,y+91,st.role,9.5,'#5a3f1e',600));
+    g.appendChild(el('circle',{cx:cx+sw/2-14,cy:y+72,r:4,fill:state.bad?C.orange:'#1aa35f',stroke:'#fff','stroke-width':1.5}));
+    hook(g,{t:'staff',id:st.id});s.appendChild(g);
   });
-  const by=L.belt;
-  s.appendChild(el('rect',{x:L.m,y:by,width:W-2*L.m,height:16,rx:8,fill:'#5c6f75'}));
-  s.appendChild(el('line',{x1:L.m+8,y1:by+8,x2:W-L.m-8,y2:by+8,stroke:'#8ea1a7','stroke-width':4,'stroke-dasharray':'12 12',class:'belt'}));
-  const recent=d.trades.slice(-(W<500?4:6));
-  recent.forEach((t,i)=>{const g=el('g',{class:'parcel'});g.style.animationDelay=(-i*14/Math.max(recent.length,1))+'s';
-    g.appendChild(el('rect',{x:0,y:by-28,width:34,height:28,rx:4,fill:t.pnl>0?C.teal:C.orange}));
-    g.appendChild(el('rect',{x:14,y:by-28,width:6,height:28,fill:'#fff',opacity:.8}));
-    g.appendChild(txt(17,by-33,t.symbol,11,C.ink,600));s.appendChild(g)});
-  if(!recent.length)s.appendChild(txt(W/2,by+34,'Conveyor is empty. Parcels appear as trades close.',12.5*L.fs,'#5c6f75',500));
+  // rug label for the trading floor
+  s.appendChild(txt(W/2,yFloor+6,'The trading floor',13,'#8a6a3e',800,'middle','Grandstander,sans-serif'));
+  // trading desks
+  elves.forEach((b,i)=>{
+    const col=i%cols,row=Math.floor(i/cols),inRow=Math.min(cols,elves.length-row*cols),x0=(W-inRow*cw)/2,cx=x0+col*cw+cw/2,y=yFloor+18+row*rh,st=elfState(b,d,mk),sel=SEL&&SEL.t==='elf'&&SEL.id===b.id;
+    const star=d.elf_of_day&&d.elf_of_day.star&&d.elf_of_day.star.bot===b.id;
+    const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${b.elf}: ${st.l1}`});
+    g.appendChild(el('rect',{class:'hit',x:cx-cw/2+3,y:y-12,width:cw-6,height:rh-4,rx:12,fill:'transparent'}));
+    const e=elf(lookFor(i),{body:false,asleep:st.mood==='asleep'||st.mood==='paused',happy:st.mood==='won',star});e.setAttribute('transform',`translate(${cx},${y+31})`);const wrap=el('g',{});wrap.appendChild(e);g.appendChild(wrap);
+    const mw=cw-22,mx=cx-mw/2,my=y+50;
+    g.appendChild(el('rect',{x:mx-3,y:my-3,width:mw+6,height:50,rx:8,fill:'#fff',stroke:'#c7d6d3','stroke-width':1.5}));
+    g.appendChild(el('rect',{x:mx,y:my,width:mw,height:44,rx:5,fill:'url(#screen)',class:st.mood==='trade'?'glow':''}));
+    // hands gripping the monitor
+    if(st.mood!=='asleep'&&st.mood!=='paused')[-1,1].forEach((k,j)=>g.appendChild(el('ellipse',{cx:cx+k*22,cy:my-3,rx:5,ry:3.6,fill:SKIN[lookFor(i).skin],class:st.mood==='trade'?('tap'+(j?' t2':'')):''})));
+    g.appendChild(txt(cx,my+19,st.l1,wide?13:11.5,st.mood==='won'?'#8ff0b8':st.mood==='lost'?'#ffb199':st.mood==='trade'?'#ffe2ad':'#e8f7fa',700));
+    g.appendChild(txt(cx,my+34,st.l2,wide?11:9.8,'#bfe9ef',600));
+    g.appendChild(el('circle',{cx:mx+mw-7,cy:my+7,r:3.4,fill:st.light,class:st.mood==='trade'?'twinkle':''}));
+    g.appendChild(el('rect',{x:cx-6,y:my+47,width:12,height:7,fill:'#c7d6d3'}));
+    g.appendChild(el('rect',{x:cx-cw/2+5,y:my+54,width:cw-10,height:9,rx:3,fill:'#e0b67e',stroke:C.woodDark,'stroke-width':1}));
+    g.appendChild(el('rect',{x:cx-cw/2+9,y:my+63,width:cw-18,height:19,rx:3,fill:'url(#deskg)',stroke:C.woodDark,'stroke-width':1}));
+    g.appendChild(el('rect',{x:cx-30,y:my+66,width:60,height:13,rx:3,fill:'#fff8e8',stroke:'#c98a00','stroke-width':.8}));
+    g.appendChild(txt(cx,my+76.5,b.elf,11,'#3d2a12',800,'middle','Grandstander,sans-serif'));
+    // coins for what the elf has made in total
+    const coins=b.net_usd>0?Math.min(5,1+Math.floor(Math.log10(b.net_usd+1)*1.4)):0;
+    for(let k=0;k<coins;k++)g.appendChild(el('ellipse',{cx:cx+cw/2-17,cy:my+52-k*3.4,rx:7,ry:3,fill:'url(#coin)',stroke:'#a86400','stroke-width':.7,class:k===coins-1&&st.mood==='won'?'coinpop':''}));
+    if(b.status==='trial')g.appendChild(el('path',{d:`M${cx-cw/2+12},${my+53} v-13 h11 l-3,3.2 l3,3.2 h-11`,fill:C.purple,stroke:'#5c0e3d','stroke-width':.6}));
+    hook(g,{t:'elf',id:b.id});s.appendChild(g);
+  });
+  // conveyor of parcels
+  s.appendChild(el('rect',{x:10,y:yBelt+18,width:W-20,height:14,rx:7,fill:'#6d8084'}));
+  s.appendChild(el('line',{x1:18,y1:yBelt+25,x2:W-18,y2:yBelt+25,stroke:'#a9bcc0','stroke-width':4,'stroke-dasharray':'12 12',class:'belt'}));
+  const recent=d.trades.slice(-(wide?7:4));
+  recent.forEach((t,i)=>{const g=el('g',{class:'parcel'});g.style.setProperty('--run',(W+60)+'px');g.style.animationDelay=(-i*18/Math.max(recent.length,1))+'s';
+    if(t.pnl>0){g.appendChild(el('path',{d:`M4,${yBelt+18} C-2,${yBelt+2} 8,${yBelt-6} 17,${yBelt-6} C26,${yBelt-6} 36,${yBelt+2} 30,${yBelt+18} Z`,fill:'#d9b16f',stroke:C.woodDark,'stroke-width':1}));
+      g.appendChild(el('path',{d:`M10,${yBelt-5} l-4,-7 h22 l-4,7 Z`,fill:'#c59a55',stroke:C.woodDark,'stroke-width':1}));g.appendChild(txt(17,yBelt+11,'$',13,'#6b4a26',800,'middle','Grandstander,sans-serif'))}
+    else{g.appendChild(el('rect',{x:2,y:yBelt-6,width:30,height:24,rx:3,fill:'#e9a48c',stroke:C.orange,'stroke-width':1}));g.appendChild(el('path',{d:`M17,${yBelt-6} v24 M2,${yBelt+6} h30`,stroke:C.orange,'stroke-width':1.5}))}
+    g.appendChild(txt(17,yBelt-16,t.elf||t.symbol,10.5,C.ink,700));s.appendChild(g)});
+  if(!recent.length)s.appendChild(txt(W/2,yBelt+46,'The belt is empty. A parcel appears each time a trade closes.',11,'#6d8084',600));
+  tick();
 }
+function hook(g,sel){const pick=()=>{SEL=sel;render(DATA,true);document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
+  g.addEventListener('click',pick);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();pick()}})}
 
-function render(d){
+// ---------- the cards ----------
+function tween(id,to,fmt){const e=document.getElementById(id);if(!e)return;const from=PREV[id]??to;PREV[id]=to;
+  if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=fmt(to);return}
+  const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/700),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=fmt(v);if(k<1)requestAnimationFrame(step)})(t0)}
+function detail(d){
+  const box=document.getElementById('detail'),mk=market(new Date());
+  if(!SEL){box.innerHTML='<h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p>';return}
+  if(SEL.t==='staff'){const st=STAFF.find(s=>s.id===SEL.id),state=staffState(st,d);
+    box.innerHTML=`<div class="who">${portrait(st.look,{})}<div><h2>${st.name}, ${st.role.toLowerCase()}</h2><p><span class="pill ${state.bad?'warn':''}">${esc(state.l1)}</span></p></div></div><p>${st.what}</p>${state.body}`;return}
+  const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),i=elves.findIndex(b=>b.id===SEL.id),b=elves[i];if(!b){SEL=null;return detail(d)}
+  const st=elfState(b,d,mk),hb=(d.heartbeats||[]).find(h=>h.bot===b.id),mine=d.trades.filter(t=>t.bot===b.id).slice(-5).reverse(),dep=(d.departments||{})[b.department];
+  box.innerHTML=`<div class="who">${portrait(lookFor(i),{happy:st.mood==='won'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
+   <p><b>${esc(b.name)}.</b> ${esc(st.l1)}${st.l2?', '+esc(st.l2):''}.</p>
+   <div class="facts"><div><b class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</b><span>made so far</span></div><div><b>${b.trades}</b><span>parcels, ${b.wins} winners</span></div><div><b>${b.sessions}</b><span>of 60 sessions</span></div></div>
+   ${st.op?`<p><span class="pill wait">in a trade</span> ${esc(st.op.contracts)} ${esc(st.op.symbol)} ${esc(st.op.side)}${st.op.strike&&st.op.strike!=0?' '+esc(st.op.strike):''}, in at ${esc(st.op.entry_px??'')} since ${esc(String(st.op.entry_time).slice(0,5))} New York time.</p>`:''}
+   ${hb?`<p><b>Last report, ${esc(hb.time)} New York:</b> ${esc(hb.text)}</p>`:''}
+   ${mine.length?'<table>'+mine.map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}</td><td>${esc(t.reason)}</td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':''}
+   <p class="small">${esc(b.note||'')}</p>`;
+}
+function render(d,keepScene){
   if(!d)return;
   drawScene(d);
-  const live=d.bots.filter(b=>!['ready','research'].includes(b.status)), pot=live.reduce((a,b)=>a+b.pot_usd,0)||d.pot_start_usd, net=d.bots.reduce((a,b)=>a+b.net_usd,0);
-  const n=d.bots.reduce((a,b)=>a+b.trades,0), wins=d.bots.reduce((a,b)=>a+b.wins,0), sessions=Math.max(0,...d.bots.map(b=>b.sessions));
-  document.getElementById('kpis').innerHTML=[
-    ['Paper pot, bots in play',usd(pot),''],['Made or lost',usd(net,1),net>0?'up':net<0?'down':''],['Sessions',sessions,''],['Trades',n,''],['Win rate',n?Math.round(wins/n*100)+'%':'n/a','']
-  ].map(([k,v,c])=>`<div class="kpi"><b class="${c}">${v}</b><span>${k}</span></div>`).join('');
-  const st=STATIONS.find(s=>s.id===SEL), state=stationState(st,d);
-  document.getElementById('detail').innerHTML=`<h2>${st.name} the elf · ${st.role}</h2><p>${st.what}</p><p><span class="pill" style="background:${state.light}">${esc(state.l1)}</span></p>${state.body}`;
-  const e=d.elf_of_day||{}, tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]);
-  document.getElementById('star').innerHTML=`<h2 style="color:#8a5a00">&#9733; Elf of the day</h2>`+
-    (e.star?`<p><b style="font-size:1.25rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the trading elves.</p>`
-      :`<p>${e.date&&e.final===false?'Today\'s session is still running. The star is chosen at the close, about 21:00 UK time.':e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. The award goes to the trading elf that makes the most in a session, and only if it made money.'}</p>`)+
-    (tally.length?`<p>Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'');
-  const op=d.open_positions||[], hb=d.heartbeats||[];
-  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(String(o.entry_time).slice(0,5))} New York time.</p>`).join(''):'<p>No open trades.</p>')+
+  const live=d.bots.filter(b=>TRADING.includes(b.status)),pot=live.reduce((a,b)=>a+b.pot_usd,0),net=d.bots.reduce((a,b)=>a+b.net_usd,0);
+  const n=d.bots.reduce((a,b)=>a+b.trades,0),wins=d.bots.reduce((a,b)=>a+b.wins,0),sessions=Math.max(0,...d.bots.map(b=>b.sessions));
+  const day=ny(new Date()).date,tp=d.trades.filter(t=>t.date===day).reduce((a,t)=>a+t.pnl,0);
+  if(!document.getElementById('k-net'))document.getElementById('kpis').innerHTML=`<div class="kpi wide"><b id="k-net"></b><span>made or lost so far</span></div><div class="kpi"><b id="k-day"></b><span>today</span></div><div class="kpi"><b id="k-pot"></b><span>paper pot at work</span></div><div class="kpi"><b id="k-n"></b><span>parcels delivered</span></div><div class="kpi"><b id="k-win"></b><span>winners</span></div>`;
+  tween('k-net',net,v=>usd(v,1));tween('k-day',tp,v=>usd(v,1));tween('k-pot',pot,v=>'$'+Math.round(v).toLocaleString('en-GB'));tween('k-n',n,v=>Math.round(v));
+  document.getElementById('k-net').className=net>0?'up':net<0?'down':'';document.getElementById('k-day').className=tp>0?'up':tp<0?'down':'';
+  document.getElementById('k-win').textContent=n?Math.round(wins/n*100)+'%':'n/a';
+  detail(d);
+  // elf of the day
+  const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
+  const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1;
+  document.getElementById('star').innerHTML=(si>=0?portrait(lookFor(si),{happy:true,star:true}):portrait(STAFF[0].look,{}))+`<div><h2>Elf of the day</h2>`+
+    (e.star?`<p><b style="font-family:var(--display);font-size:1.3rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the money elves.</p>`
+      :`<p>${e.date&&e.final===false?'The floor is still open. Frost picks the star at the close, about 21:00 UK time.':e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. It goes to the money elf that makes the most in a session, and only if it made money.'}</p>`)+
+    (tally.length?`<p class="small">Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'')+'</div>';
+  // feed
+  const op=d.open_positions||[],hb=d.heartbeats||[];
+  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(String(o.entry_time).slice(0,5))} New York time.</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
     (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(b.time)}: ${esc(b.text)}</p>`).join(''):'')+
-    `<p style="color:#56727a;font-size:.82rem">New York time is five hours behind the UK. The page refreshes by itself when a bot trades or checks in.</p>`;
-  document.getElementById('depts').innerHTML=Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);
-    const net=bs.reduce((a,b)=>a+b.net_usd,0);
-    return `<p><b>${esc(dep.name)}</b> ${bs.length?`<span class="${net>0?'up':net<0?'down':''}"><b>${usd(net,1)}</b></span>`:''}<br>${esc(dep.what)}</p>`+
-      (bs.length?'<table>'+bs.map(b=>`<tr><td><b>${esc(b.elf)}</b><br>${esc(b.name)}</td><td><span class="pill ${b.status==='paper'?'':b.status==='paused'||b.status==='retired'?'warn':b.status==='trial'?'trial':'wait'}">${esc(b.status.replace('_',' '))}</span></td><td>${b.trades} trades</td><td class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</td></tr>`).join('')+'</table>':'')}).join('');
-  const g=d.go_live_sessions, pct=Math.min(100,Math.round(sessions/g*100));
-  document.getElementById('gate').innerHTML=`<p>No real money until a bot has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Strategies that have passed their tests: <b>${d.research.passed}</b> of ${d.research.attempts} tried, with ${d.research.trials||0} more on trial.</p>`;
-  // equity line
-  const pts=[d.pot_start_usd].concat(d.daily.map(x=>x.pot));
-  if(pts.length<2){document.getElementById('equity').innerHTML='<p>The line starts after the first session.</p>'}
-  else{const lo=Math.min(...pts),hi=Math.max(...pts),W=600,H=120,sp=(hi-lo)||1;
-    const path=pts.map((p,i)=>`${i?'L':'M'}${(i/(pts.length-1)*W).toFixed(1)},${(H-8-(p-lo)/sp*(H-16)).toFixed(1)}`).join(' ');
-    const base=(H-8-(d.pot_start_usd-lo)/sp*(H-16)).toFixed(1);
-    document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}"><line x1="0" x2="${W}" y1="${base}" y2="${base}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path}" fill="none" stroke="${pts[pts.length-1]>=d.pot_start_usd?C.teal:C.orange}" stroke-width="3" stroke-linejoin="round"/></svg><p>One bot's pot after each session, from a start of ${usd(d.pot_start_usd)}. Dashed line is the start.</p>`}
-  document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Date</th><th>Trade</th><th>Exit</th><th>Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date)}</td><td>${esc(t.symbol)} ${esc(t.side)} ${esc(t.strike)}</td><td>${esc(t.reason)}</td><td class="${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No trades yet.</p>';
-  document.getElementById('research').innerHTML='<table><tr><th>Idea</th><th>Verdict</th></tr>'+d.research.log.slice().reverse().map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>';
-  const u=new Date(d.updated);
-  document.getElementById('foot').innerHTML=`Last update from the workshop: ${u.toLocaleString('en-GB',{dateStyle:'medium',timeStyle:'short'})}. Figures refresh by themselves.<br>Paper trading on a notional pot of £${d.pot_gbp.toLocaleString('en-GB')}. Research project, not financial advice.`;
+    `<p class="small">Times on the floor are New York time, five hours behind the UK. This page checks for news every 30 seconds.</p>`;
+  // league table
+  const ranked=elves.slice().sort((a,b)=>b.net_usd-a.net_usd),mx=Math.max(1,...ranked.map(b=>Math.abs(b.net_usd)));
+  const r=document.getElementById('ranks');r.innerHTML=ranked.map((b,i)=>{const w=Math.abs(b.net_usd)/mx*50;
+    return `<button class="rank" data-id="${esc(b.id)}"><span class="n">${i+1}</span><span class="nm">${esc(b.elf)}</span><span class="track"><i style="background:${b.net_usd>=0?C.teal:C.orange};width:${w}%;left:${b.net_usd>=0?50:50-w}%"></i></span><span class="amt ${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</span></button>`}).join('')+
+    `<p class="small">Each elf started with the same pot of ${usd(d.pot_start_usd)}. Tap a name for its story.</p>`;
+  r.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>{SEL={t:'elf',id:x.dataset.id};render(DATA);document.getElementById('detail').scrollIntoView({behavior:'smooth',block:'start'})}));
+  // gate
+  const g=d.go_live_sessions,pct=Math.min(100,Math.round(sessions/g*100));
+  document.getElementById('gate').innerHTML=`<p>No real money until an elf has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Ideas that passed every test: <b>${d.research.passed}</b> of ${d.research.attempts} tried, with ${d.research.trials||0} more on trial.</p>`;
+  // takings line: all elves together, day by day
+  const byDay={};d.daily.forEach(x=>{byDay[x.date]=(byDay[x.date]||0)+x.pnl});const days=Object.keys(byDay).sort();let run=0;const pts=[0].concat(days.map(k=>run+=byDay[k]));
+  if(pts.length<2)document.getElementById('equity').innerHTML='<p>The line starts after the first session.</p>';
+  else{const lo=Math.min(...pts),hi=Math.max(...pts),W=600,H=130,sp=(hi-lo)||1,X=i=>(i/(pts.length-1)*(W-20)+10).toFixed(1),Y=p=>(H-14-(p-lo)/sp*(H-30)).toFixed(1);
+    const path=pts.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p)}`).join(' '),col=pts[pts.length-1]>=0?C.teal:C.orange;
+    document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Total made or lost after each session"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path} L${X(pts.length-1)},${Y(0)} L${X(0)},${Y(0)} Z" fill="${col}" opacity=".12"/><path d="${path}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`).join('')}</svg><p class="small">All the elves together after each session: ${usd(pts[pts.length-1],1)} over ${days.length} session${days.length>1?'s':''}. The dashed line is where they started.</p>`}
+  // parcels
+  document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Day</th><th>Elf</th><th>Parcel</th><th class="num">Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td><b>${esc(t.elf||'')}</b></td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}<br><span class="small">${esc(t.reason)}</span></td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No parcels yet. The first one arrives when a trade closes.</p>';
+  // notebook
+  const log=d.research.log.slice().reverse(),shown=SHOWALL?log:log.slice(0,4);
+  document.getElementById('research').innerHTML=`<p>${d.research.attempts} ideas tested. ${d.research.passed} passed everything.</p><table><tr><th>Idea</th><th>Verdict</th></tr>`+shown.map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>'+
+    (log.length>4?`<button class="btn" id="more">${SHOWALL?'Show the latest four':'Show all '+log.length+' pages'}</button>`:'');
+  const more=document.getElementById('more');if(more)more.addEventListener('click',()=>{SHOWALL=!SHOWALL;render(DATA)});
+  document.getElementById('foot').innerHTML=`Paper trading on a notional pot of £${d.pot_gbp.toLocaleString('en-GB')} an elf. A research project, not financial advice.`;
 }
 
-async function load(){
-  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){DATA=await r.json();render(DATA)}}
-  catch(e){if(!DATA)document.getElementById('detail').innerHTML='<h2>Workshop is closed</h2><p>The data file could not be loaded. Try again in a minute.</p>'}
+// ---------- clocks, market state and "updated" text, once a second ----------
+function tick(){
+  const now=new Date(),mk=market(now);
+  document.getElementById('market').textContent=mk.text;document.getElementById('mdot').className='dot'+(mk.open?' on':'');
+  const a=document.getElementById('bstate'),b=document.getElementById('bsub');if(a){a.textContent=mk.board;a.setAttribute('fill',mk.open?'#8ff0b8':'#ffe2ad')}if(b)b.textContent=mk.sub;
+  document.querySelectorAll('.hh,.mh').forEach(h=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:h.dataset.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
+    const deg=h.classList.contains('hh')?((+p.hour%12)+(+p.minute)/60)*30:(+p.minute)*6;h.setAttribute('transform',`rotate(${deg} ${h.dataset.x} 62)`)});
+  if(DATA){const m=Math.max(0,Math.round((now-new Date(DATA.updated))/60000));document.getElementById('ago').textContent=m<1?'News from the workshop just now':m<60?`News from the workshop ${m} min ago`:m<1440?`News from the workshop ${Math.floor(m/60)}h ${m%60}m ago`:`News from the workshop ${Math.floor(m/1440)} days ago`}
+  if(DATA&&window.__open!==mk.open){const first=window.__open===undefined;window.__open=mk.open;if(!first)render(DATA)}   // wake or rest the elves at the bell
 }
-load();setInterval(load,60000);
-let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>render(DATA),150)});
+async function load(){
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.updated!==STAMP){STAMP=d.updated;DATA=d;render(DATA)}}}
+  catch(e){if(!DATA)document.getElementById('detail').innerHTML='<h2>The workshop door is shut</h2><p>The news file could not be loaded. Check your connection and reload the page.</p>'}
+}
+load();setInterval(load,30000);setInterval(tick,1000);
+let rz,lastWide=window.innerWidth>=700;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const w=window.innerWidth>=700;if(w!==lastWide){lastWide=w;render(DATA)}},150)});
 </script>
 </body>
 </html>

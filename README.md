@@ -5,7 +5,7 @@ Automated day trading test for SPY, QQQ and IWM same-day calls and puts.
 
 ## Dashboard
 
-The Bot Workshop: https://markshuttle80.github.io/Day-Trade-Bot/ (GitHub Pages, served from `docs/`).
+The Money Elves (the workshop page): https://markshuttle80.github.io/Day-Trade-Bot/ (GitHub Pages, served from `docs/`).
 
 ## How it works
 
