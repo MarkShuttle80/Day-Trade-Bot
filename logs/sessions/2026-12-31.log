@@ -13,3 +13,9 @@ spread-condor-qqq done: 0 trades, day pnl USD +0.00, pot USD 3,889
 10:40 ENTRY noise-qqq short 5 QQQ at 661.59
 spread-trend-iwm done: 0 trades, day pnl USD +0.00, pot USD 3,900
 10:45 ENTRY range-spy short 5 SPY at 723.12 stop 727.21 targets 716.98, 712.89
+15:10 NY | range-spy | notional pot USD 3,900 | in
+15:10 NY | range-qqq | notional pot USD 3,900 | in
+15:10 NY | noise-smh | notional pot USD 3,900 | position 0
+15:10 NY | late-qqq | notional pot USD 3,902 | position -1
+15:10 NY | noise-tsla | notional pot USD 3,900 | position 0
+15:10 NY | noise-qqq | notional pot USD 3,905 | position -1
