@@ -268,7 +268,7 @@ function drawScene(d){
   const wide=window.innerWidth>=700,W=wide?900:420,s=document.getElementById('scene'),mk=market(new Date());s.innerHTML='';
   const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),cols=wide?5:3,cw=wide?170:134,rows=Math.ceil(elves.length/cols),rh=166;
   const sCols=wide?7:4,sw=wide?122:100,sRows=Math.ceil(STAFF.length/sCols),sh=112;
-  const yStaff=164,yFloor=yStaff+sRows*sh+30,yBelt=yFloor+rows*rh+44,H=yBelt+52;
+  const yStaff=198,yFloor=yStaff+sRows*sh+30,yBelt=yFloor+rows*rh+76,H=yBelt+52;
   s.setAttribute('viewBox',`0 0 ${W} ${H}`);
   const defs=el('defs',{});defs.innerHTML=`<linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fbf4e6"/><stop offset="1" stop-color="#f3e6cf"/></linearGradient>
    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fd6e4"/><stop offset="1" stop-color="#e8f7fa"/></linearGradient>
@@ -314,6 +314,13 @@ function drawScene(d){
   let dpath=`M0,136`;const n=Math.round(W/36);for(let i=1;i<=n;i++)dpath+=` Q${(i-.5)*W/n},${150} ${i*W/n},136`;
   s.appendChild(el('path',{d:dpath,stroke:'#6b4a26','stroke-width':1.4,fill:'none'}));
   for(let i=0;i<n;i++)s.appendChild(el('ellipse',{cx:(i+.5)*W/n,cy:146,rx:3.6,ry:5,fill:[C.teal,C.yellow,C.orange,C.purple][i%4],class:i%2?'twinkle':''}));
+  // hanging signs name the two rooms
+  const sign=(cx,y,label)=>{const bw=label.length*8.6+34,g=el('g',{});
+    [-1,1].forEach(k=>g.appendChild(el('line',{x1:cx+k*(bw/2-14),y1:y-12,x2:cx+k*(bw/2-14),y2:y+2,stroke:'#6b4a26','stroke-width':2,'stroke-dasharray':'3 2'})));
+    g.appendChild(el('rect',{x:cx-bw/2,y:y,width:bw,height:26,rx:6,fill:C.woodDark}));
+    g.appendChild(el('rect',{x:cx-bw/2+3,y:y+3,width:bw-6,height:20,rx:4,fill:C.tealDeep}));
+    g.appendChild(txt(cx,y+18,label,14,'#fff4d6',700,'middle','Grandstander,sans-serif'));return g};
+  s.appendChild(sign(W/2,164,'Head office'));
   // staff row
   STAFF.forEach((st,i)=>{
     const col=i%sCols,row=Math.floor(i/sCols),inRow=Math.min(sCols,STAFF.length-row*sCols),x0=(W-inRow*sw)/2,cx=x0+col*sw+sw/2,y=yStaff+row*sh,state=staffState(st,d),sel=SEL&&SEL.t==='staff'&&SEL.id===st.id;
@@ -326,11 +333,10 @@ function drawScene(d){
     g.appendChild(el('circle',{cx:cx+sw/2-14,cy:y+78,r:4,fill:state.bad?C.orange:'#1aa35f',stroke:'#fff','stroke-width':1.5}));
     hook(g,{t:'staff',id:st.id});s.appendChild(g);
   });
-  // rug label for the trading floor
-  s.appendChild(txt(W/2,yFloor+6,'The trading floor',13,'#8a6a3e',800,'middle','Grandstander,sans-serif'));
+  s.appendChild(sign(W/2,yFloor-2,'The trading floor'));
   // trading desks
   elves.forEach((b,i)=>{
-    const col=i%cols,row=Math.floor(i/cols),inRow=Math.min(cols,elves.length-row*cols),x0=(W-inRow*cw)/2,cx=x0+col*cw+cw/2,y=yFloor+18+row*rh,st=elfState(b,d,mk),sel=SEL&&SEL.t==='elf'&&SEL.id===b.id;
+    const col=i%cols,row=Math.floor(i/cols),inRow=Math.min(cols,elves.length-row*cols),x0=(W-inRow*cw)/2,cx=x0+col*cw+cw/2,y=yFloor+50+row*rh,st=elfState(b,d,mk),sel=SEL&&SEL.t==='elf'&&SEL.id===b.id;
     const star=d.elf_of_day&&d.elf_of_day.star&&d.elf_of_day.star.bot===b.id;
     const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${b.elf}: ${st.l1}`});
     g.appendChild(el('rect',{class:'hit',x:cx-cw/2+3,y:y-12,width:cw-6,height:rh-4,rx:12,fill:'transparent'}));
@@ -359,13 +365,13 @@ function drawScene(d){
   // conveyor of parcels
   s.appendChild(el('rect',{x:10,y:yBelt+18,width:W-20,height:14,rx:7,fill:'#6d8084'}));
   s.appendChild(el('line',{x1:18,y1:yBelt+25,x2:W-18,y2:yBelt+25,stroke:'#a9bcc0','stroke-width':4,'stroke-dasharray':'12 12',class:'belt'}));
-  const recent=d.trades.slice(-(wide?7:4));
+  const recent=d.trades.filter(t=>t.date===day).slice(-(wide?7:4));   // today's parcels only: the belt is cleared each morning
   recent.forEach((t,i)=>{const g=el('g',{class:'parcel'});g.style.setProperty('--run',(W+60)+'px');g.style.animationDelay=(-i*18/Math.max(recent.length,1))+'s';
     if(t.pnl>0){g.appendChild(el('path',{d:`M4,${yBelt+18} C-2,${yBelt+2} 8,${yBelt-6} 17,${yBelt-6} C26,${yBelt-6} 36,${yBelt+2} 30,${yBelt+18} Z`,fill:'#d9b16f',stroke:C.woodDark,'stroke-width':1}));
       g.appendChild(el('path',{d:`M10,${yBelt-5} l-4,-7 h22 l-4,7 Z`,fill:'#c59a55',stroke:C.woodDark,'stroke-width':1}));g.appendChild(txt(17,yBelt+11,'$',13,'#6b4a26',800,'middle','Grandstander,sans-serif'))}
     else{g.appendChild(el('rect',{x:2,y:yBelt-6,width:30,height:24,rx:3,fill:'#e9a48c',stroke:C.orange,'stroke-width':1}));g.appendChild(el('path',{d:`M17,${yBelt-6} v24 M2,${yBelt+6} h30`,stroke:C.orange,'stroke-width':1.5}))}
     g.appendChild(txt(17,yBelt-16,t.elf||t.symbol,10.5,C.ink,700));s.appendChild(g)});
-  if(!recent.length)s.appendChild(txt(W/2,yBelt+46,'The belt is empty. A parcel appears each time a trade closes.',11,'#6d8084',600));
+  if(!recent.length)s.appendChild(txt(W/2,yBelt+8,mk.open?'The belt is clear. A parcel rolls by each time a trade closes.':'The belt is cleared for the next session.',11.5,'#7a6a52',700));
   tick();
 }
 function hook(g,sel){const pick=()=>{SEL=sel;render(DATA,true);document.getElementById('detail').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'nearest'})};
