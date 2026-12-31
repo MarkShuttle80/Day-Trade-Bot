@@ -101,7 +101,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 <body>
 <header>
   <h1>The M<span class="coin" aria-hidden="true"></span>ney Elves</h1>
-  <p class="sub">Mark's little trading elves at their desks. Tap any elf to see what it is up to.</p>
+  <p class="sub">Mark's little trading elves at their desks. Whoever is awake is working right now. Tap any elf to see what it is up to.</p>
   <div class="strip">
     <span class="tag paper">Paper money only</span>
     <span class="tag"><span class="dot" id="mdot"></span><span id="market">New York floor</span></span>
@@ -216,6 +216,24 @@ function market(now){if(PREVIEW==='open')return{open:true,text:'Floor open, clos
   if(trading&&mins<570)return{open:false,text:`Floor opens in ${span(570-mins)}`,board:'OPENS SOON',sub:`in ${span(570-mins)}`};
   return{open:false,text:'Floor closed, elves resting',board:'CLOSED',sub:t.date==='2026-12-31'||t.day==='Fri'||t.day==='Sat'||t.day==='Sun'?'back after the break':'back tomorrow'}}
 
+// Staff keep their real hours (UK time). Whoever is awake on the page is whoever is working right now.
+const HOURS={master:'Trading days, from 13:00 until the floor is closed and checked',trader:'While the New York floor is open, 14:30 to 21:00',
+  research:'Weekday evenings from 21:15, when the day\'s prices are in',evolve:'Sunday mornings, for the weekly review',
+  journal:'Trading days, from the open until the books are closed at 21:45',health:'Trading days, from the open until the close-out check at 21:45',learning:'Saturday mornings'};
+function staffAwake(id,now,mk){
+  const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/London',weekday:'short',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
+  const m=+p.hour*60+ +p.minute,wd=p.weekday,t=ny(now),tradingDay=!['Sat','Sun'].includes(t.day)&&!HOLIDAYS.includes(t.date)&&!['Sat','Sun'].includes(wd);
+  switch(id){
+    case 'trader':return mk.open;
+    case 'master':return tradingDay&&m>=780&&m<1275;
+    case 'journal':case 'health':return mk.open||(tradingDay&&m>=870&&m<1305);
+    case 'research':return !['Sat','Sun'].includes(wd)&&m>=1275;
+    case 'evolve':return wd==='Sun'&&m>=360&&m<600;
+    case 'learning':return wd==='Sat'&&m>=420&&m<630;
+  }
+  return true;
+}
+const awakeKey=(now,mk)=>STAFF.map(s=>staffAwake(s.id,now,mk)?1:0).join('')+(mk.open?'o':'c');
 // ---------- what each elf is doing ----------
 const TRADING=['paper','trial','plumbing_test'];
 function today(d){return(d.trades.length?d.trades[d.trades.length-1].date:'')}
@@ -301,7 +319,7 @@ function drawScene(d){
     const col=i%sCols,row=Math.floor(i/sCols),inRow=Math.min(sCols,STAFF.length-row*sCols),x0=(W-inRow*sw)/2,cx=x0+col*sw+sw/2,y=yStaff+row*sh,state=staffState(st,d),sel=SEL&&SEL.t==='staff'&&SEL.id===st.id;
     const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${st.name}, ${st.role}`});
     g.appendChild(el('rect',{class:'hit',x:cx-sw/2+3,y:y-4,width:sw-6,height:sh-4,rx:12,fill:'transparent'}));
-    const e=elf(st.look,{asleep:!mk.open&&st.id==='trader'});const wrap=el('g',{transform:`translate(${cx},${y+36}) scale(.95)`});wrap.appendChild(e);g.appendChild(wrap);   // position on the wrapper: the elf itself is animated
+    const e=elf(st.look,{asleep:!staffAwake(st.id,new Date(),mk)});const wrap=el('g',{transform:`translate(${cx},${y+36}) scale(.95)`});wrap.appendChild(e);g.appendChild(wrap);   // position on the wrapper: the elf itself is animated
     g.appendChild(el('rect',{x:cx-sw/2+8,y:y+72,width:sw-16,height:30,rx:7,fill:'url(#deskg)',stroke:C.woodDark,'stroke-width':1.5}));
     g.appendChild(txt(cx,y+85,st.name,12.5,'#3d2a12',800,'middle','Grandstander,sans-serif'));
     g.appendChild(txt(cx,y+97,st.role,9.5,'#5a3f1e',600));
@@ -374,7 +392,7 @@ function detail(d){
   const box=document.getElementById('detail'),mk=market(new Date());
   if(!SEL){box.innerHTML='<h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p>';return}
   if(SEL.t==='staff'){const st=STAFF.find(s=>s.id===SEL.id),state=staffState(st,d);
-    box.innerHTML=`<div class="who">${portrait(st.look,{})}<div><h2>${st.name}, ${st.role.toLowerCase()}</h2><p><span class="pill ${state.bad?'warn':''}">${esc(state.l1)}</span></p></div></div><p>${st.what}</p>${state.body}`;return}
+    const up=staffAwake(st.id,new Date(),mk);box.innerHTML=`<div class="who">${portrait(st.look,{asleep:!up})}<div><h2>${st.name}, ${st.role.toLowerCase()}</h2><p><span class="pill ${state.bad?'warn':''}">${esc(state.l1)}</span> <span class="pill ${up?'':'idle'}">${up?'at work now':'resting'}</span></p></div></div><p>${st.what}</p><p><b>Hours:</b> ${HOURS[st.id]}, UK time.</p>${state.body}`;return}
   const elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready'),i=elves.findIndex(b=>b.id===SEL.id),b=elves[i];if(!b){SEL=null;return detail(d)}
   const st=elfState(b,d,mk),hb=(d.heartbeats||[]).find(h=>h.bot===b.id),mine=d.trades.filter(t=>t.bot===b.id).slice(-5).reverse(),dep=(d.departments||{})[b.department];
   box.innerHTML=`<div class="who">${portrait(lookFor(i),{happy:st.mood==='won'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
@@ -442,7 +460,7 @@ function tick(){
   document.querySelectorAll('.hh,.mh').forEach(h=>{const p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:h.dataset.tz,hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(now).map(x=>[x.type,x.value]));
     const deg=h.classList.contains('hh')?((+p.hour%12)+(+p.minute)/60)*30:(+p.minute)*6;h.setAttribute('transform',`rotate(${deg} ${h.dataset.x} 62)`)});
   if(DATA){const m=Math.max(0,Math.round((now-new Date(DATA.updated))/60000));document.getElementById('ago').textContent=m<1?'News from the workshop just now':m<60?`News from the workshop ${m} min ago`:m<1440?`News from the workshop ${Math.floor(m/60)}h ${m%60}m ago`:`News from the workshop ${Math.floor(m/1440)} days ago`}
-  if(DATA&&window.__open!==mk.open){const first=window.__open===undefined;window.__open=mk.open;if(!first)render(DATA)}   // wake or rest the elves at the bell
+  const key=awakeKey(now,mk);if(DATA&&window.__awake!==key){const first=window.__awake===undefined;window.__awake=key;if(!first)render(DATA)}   // wake or rest elves as their hours start and end
 }
 async function load(){
   try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.updated!==STAMP){STAMP=d.updated;DATA=d;render(DATA)}}}
