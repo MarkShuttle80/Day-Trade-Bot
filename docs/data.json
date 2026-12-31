@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T18:30:20Z",
+ "updated": "2026-12-31T18:30:22Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -215,6 +215,40 @@
     "fills": 1,
     "avg_bps": -0.14,
     "worst_bps": -0.14
+   }
+  ]
+ },
+ "luck": {
+  "results": [
+   {
+    "bot": "noise-qqq",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
+   },
+   {
+    "bot": "noise-tsla",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
+   },
+   {
+    "bot": "late-qqq",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
+   },
+   {
+    "bot": "orb-vwap-spy",
+    "passed": 5,
+    "checks": 6,
+    "ok": true
+   },
+   {
+    "bot": "orb-vwap-qqq",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
    }
   ]
  },
