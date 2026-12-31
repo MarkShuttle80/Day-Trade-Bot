@@ -38,6 +38,23 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
     Reason: a late start (31 December) or a failed first break leaves the desk idle all day. Declare the variants
     first. Same standards as every other idea.
 
+4c. **Pre-market range break (SPY, QQQ, IWM).** From a reel Mark sent on 31 December 2026 (five strategies on gold,
+    USDJPY and the US 500; the two yen ones trade the break of a quiet overnight range). We have no currency or
+    24-hour gold data, so this is the nearest thing we can test: the range from 04:00 to 09:30 New York on
+    full-market bars with extended hours. Reason: the overnight range marks where thin-hours traders are
+    positioned; a break in regular hours with volume forces them out. Declare before running: (1) follow the
+    first 5-minute close beyond the range, stop at the other side, flat at 15:50; (2) the same with the stop at
+    the range midpoint; (3) the fade, which is the reel's fourth idea (a sweep beyond the range that closes back
+    inside, entered 10:00 to 14:00, target the midpoint). Note the reel's own author dropped the fade, and our
+    prior-day sweep fade failed in the ninth batch, so (3) is the least likely.
+4d. **Unusually large candle, follow it (SPY, QQQ, IWM, GLD).** Same reel, first idea (gold, hourly). An hourly
+    candle more than 2.5 times the 200-bar average range that closes in its top or bottom quarter; follow it.
+    The reel holds for days with a 0.5% stop and 3.5% target. We are day traders, so declare: (1) follow to
+    15:50 with a 0.5% stop; (2) the same on 30-minute candles. Reason: a move that large is usually news, and
+    prices tend to under-react to news at first. GLD is the gold stand-in.
+    Not taken forward: the 175-bar hourly channel break on gold. It holds for days, and the reel's own figures
+    show a 10.5% drawdown for 33.9% over ten years.
+
 5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
    influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
    data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
