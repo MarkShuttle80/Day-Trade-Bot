@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:30:10Z",
+ "updated": "2026-12-31T20:30:20Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -273,14 +273,18 @@
   },
   {
    "bot": "noise-smh",
-   "time": "15:00",
-   "text": "15:00 check: SMH 429.50 is inside its band (427.33 to 444.60). No trade.",
+   "time": "15:30",
+   "text": "15:30 check: SMH 431.54 is inside its band (427.76 to 444.17). No trade.",
+   "symbol": "SMH",
+   "price": 431.54,
    "elf": "Chip"
   },
   {
    "bot": "noise-tsla",
-   "time": "15:00",
-   "text": "15:00 check: TSLA 389.35 is inside its band (381.59 to 393.01). No trade.",
+   "time": "15:30",
+   "text": "15:30 check: TSLA 391.53 is inside its band (381.90 to 392.71). No trade.",
+   "symbol": "TSLA",
+   "price": 391.53,
    "elf": "Volt"
   },
   {
