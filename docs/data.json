@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:59:18Z",
+ "updated": "2026-12-31T23:12:01Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -28,7 +28,7 @@
    "id": "range-spy",
    "name": "Opening range with VWAP and volume on SPY shares",
    "status": "paper",
-   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first elf the luck check rates 'luck unlikely' (5 of 6). Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
+   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first elf the luck check rates 'luck unlikely' (5 of 6). That check starts in December 2021: from 2016 to 2021 the same rule made only 0.3 bps a day, so the edge is recent. Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Bell",
    "sessions": 1,
@@ -44,7 +44,7 @@
    "id": "range-qqq",
    "name": "Opening range with VWAP and volume on QQQ shares",
    "status": "paper",
-   "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
+   "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. From 2016 to 2021 the same rule made only 1.2 bps a day, so the edge is recent. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Dash",
    "sessions": 1,

@@ -6,8 +6,9 @@ Updated 31 December 2026, late evening, after attempt 231. One screen. Research,
 - **Nimble has the best evidence.** Its rule also made money from 2016 to 2021, years nobody here had read: 2.8 bps a day,
   t 2.05. That is about half its later size, and about two thirds of it came in 2018. Published studies cover these
   years too, so the check is fresh for us but not for the idea.
-- **Bell and Dash are weaker than they looked.** The same six years give 0.3 and 1.2 bps a day, which is chance. Their edge
-  is confined to data since December 2021. The luck check could not see this, because it starts there.
+- **Bell and Dash are not fading, but their edge is recent.** Last 250 days: +4.4 and +4.3 bps. From 2016 to 2021: +0.3 and
+  +1.2, which is chance. Costs do not explain it. Same-day option hedging fits, but is not proven; luck is possible.
+- **Dusk is the one that has faded.** It is on its last trial already. Volt has thinned since 2024.
 - **Changing Nimble's exit does not help.** Leaving only at VWAP cleared two tests and failed the lock-box (combined t 2.82).
 - **Range breaks, fades, pairs and big candles add nothing.** None of tonight's other 34 share variants came near the bar.
 - **Same-day options still lose.** A second entry each day adds a second loss.
@@ -28,6 +29,7 @@ Updated 31 December 2026, late evening, after attempt 231. One screen. Research,
 - **Look for what is new, monthly.** First run of each month: search for new products, trading hours, expiry dates and
   rule changes, and queue at least one idea that depends on a recent change, if a credible one exists.
 - Rules with few trades a year (auctions, month-ends) are declared on 2016 onwards from the start.
+- **Read `results/elf_watch.md` each run.** It updates every Saturday. Act on "Weaker" and "Faded" under rule 18.
 
 ## New for 2027
 - **Near round-the-clock share trading.** Planned start on several US exchanges 6 December 2026, 21:00 to 04:00 New

@@ -139,6 +139,19 @@ Mark asked why the elves look worse and how to stop it. `elf_watch.py` runs each
 "Fading" is judged separately, on the last 250 days against everything before. Chip, Acorn and Echo stop at 28 December
 2025, so their lock-box stays shut.
 
+Result, 1 January 2027 (`results/elf_watch.md`, average bps a day after costs):
+
+- **Is anyone fading?** Only Dusk: -2.6 over its last 250 trades against +3.6 before (gap t -1.71). Bell +4.4 against +2.2,
+  Dash +4.3 against +3.5 and Nimble +4.5 against +3.8 are steady. Volt passes the test, but has made 1.1 to 3.8 a
+  day in each year since 2024, after 34.6 in 2022.
+- **1. Costs: no.** Bell made +1.3 before costs in 2016 to 2021 (t 1.1) against +6.2 since. Dash +2.2 against +7.3.
+- **2. Volatility: part of it.** Since 2022 Bell, Dash and Nimble earn most when the market is volatile. But Bell and Dash
+  made little on volatile days before 2022 too (-1.2 and +2.1), so calmer years do not explain the gap.
+- **3. Same-day options: fits, not proven.** Before daily expiries all four SPY and QQQ elves earned more on expiry days
+  (Bell +3.4 against +0.6, Dash +4.2 against +0.3), but no gap has a t above 0.9.
+- **4. Luck: not ruled out.** Bell and Dash were chosen for doing well from 2022, so some of the later figure is selection.
+- **No filter follows.** Calm days still made money on average for Nimble, Bell and Dash, so skipping them would cut profit.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
 Attempts to date: 231. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).

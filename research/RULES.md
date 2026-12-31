@@ -57,3 +57,11 @@ These rules bind every bot and every person changing this repo.
     Markets change, so this check never blocks research, a lock-box opening or paper trading. A rule that fails
     it, or that cannot be run on those years because its market or its reason is new, can still reach a pilot by
     a longer route: 120 paper sessions instead of 60, in profit after costs, with every other rule met.
+18. **No elf is replaced by a worse one** (Mark's request, 1 January 2027).
+    (a) A running version stays frozen (rule 7). A new version runs beside it, on paper or as a shadow with no orders,
+    and replaces it only if it clears rule 12 and earns more than the old one after costs on the same days, in
+    develop, in validate and over at least 60 paper sessions. Otherwise the old version stays and nothing is lost.
+    (b) `elf_watch.py` checks every share elf weekly for a fading edge. "Weaker" means look for the cause. "Faded"
+    means no real money and no larger pot. "Faded" at two monthly readings in a row means the research bot
+    recommends retirement and Mark decides.
+    (c) No filter is added to an elf because it would have avoided past losses. It is a new idea and is tested as one.

@@ -11,6 +11,7 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
 - `research/log.md` lists every idea tested and the attempt count. Log every new test, pass or fail,
   and declare its variants in the log BEFORE running it.
 - `research/queue.md` and `research/plan.md` hold what is next.
+- `results/elf_watch.md` shows whether any share elf is fading (weekly, Saturdays). Rule 18 says what to do about it.
 - `bots/registry.json` holds every bot, its department, elf name and status.
 
 ## How things run
