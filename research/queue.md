@@ -36,12 +36,12 @@ missed the bar, and changing its settings now would be tuning a failed strategy.
 
 ## Engineering queue (not research attempts)
 
-A. **Daily audit step** (`audit.py`, run in the close job after flatten; read-only on the paper account):
-   1. Reconcile: every Alpaca paper order and fill today against `logs/paper_trades.csv`, and confirm the
-      account is flat. Any mismatch raises the alert issue.
+A. **Daily audit step** (`audit.py`). Part 1 is live from 31 December: the close job lists every order at the
+   broker, reconciles fills against `logs/paper_trades.csv`, checks the account is flat and alerts on a
+   mismatch (`state/audit.md`). On its first run it found two share trades the log had lost. Still to build:
    2. Fill quality: for share bots, fill price against the 5-minute close the signal used, in basis points.
       Nimble's pass depends on a 1 bp round trip, so this is the number that matters most.
    3. Drift: re-run each share bot's rule on the day's final SIP bars and compare with what the bot did.
-   Write `state/audit.md` and show the three figures on the workshop page.
+   Then show the three figures on the workshop page.
 B. **Scheduled-news days.** Tag Fed decision, CPI and jobs-report days and report Nimble's results on and off
    them. Diagnostic first; a filter would be a new declared idea, not a tweak to Nimble.
