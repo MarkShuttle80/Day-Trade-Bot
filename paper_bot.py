@@ -204,6 +204,12 @@ class AlpacaBroker:
     def close_spread(self, legs, qty: int, debit: float, max_debit: float):
         """Close as one package. If that fails, pay up; if that fails, close each leg of THIS spread on its own.
         It used to close everything in the account, which would also have closed other elves' shares."""
+        if max_debit is None:      # a target exit: one bid at the target price, and no paying up if it is refused
+            try:
+                return self._mleg(legs, qty, abs(debit), False, 30)
+            except Exception as e:
+                print(f"target close attempt failed: {str(e)[:120]}", flush=True)
+                return 0, 0.0
         for limit in (debit, max_debit):
             try:
                 filled, px = self._mleg(legs, qty, abs(limit), False, 30)

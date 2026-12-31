@@ -1,29 +1,4 @@
 {
- "note": "Extra options session, 31 December 2026. Merged into the ledger after the close, then emptied.",
- "trades": [
-  {
-   "date": "2026-12-31",
-   "bot": "spread-put-spy",
-   "elf": "Penny",
-   "symbol": "SPY",
-   "side": "put spread",
-   "strike": "717",
-   "entry": "11:53:31",
-   "exit": "11:56:37",
-   "reason": "target",
-   "pnl": -3.0
-  },
-  {
-   "date": "2026-12-31",
-   "bot": "spread-condor-qqq",
-   "elf": "Feather",
-   "symbol": "QQQ",
-   "side": "condor",
-   "strike": "656",
-   "entry": "11:53:31",
-   "exit": "13:06:19",
-   "reason": "target",
-   "pnl": 0.0
-  }
- ]
+ "note": "Trades made outside the main session wait here until merged into the ledger after the close.",
+ "trades": []
 }

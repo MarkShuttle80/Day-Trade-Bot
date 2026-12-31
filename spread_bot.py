@@ -101,31 +101,58 @@ def run(broker, cfg: Config, bot: str) -> str:
         t = broker.now()
         if pos is not None:
             q = spread_quote(broker, pos["legs"])
+            # the buy-back price that earns half the credit, rounded down to a whole cent
+            goal = math.floor(pos["entry_px"] * (1 - TAKE_PROFIT) * 100 + 1e-9) / 100
             reason = None
             if t >= pb.at(broker, cfg.flat_time):
                 reason = "time"
-            elif q and q[2] <= pos["entry_px"] * (1 - TAKE_PROFIT):
-                reason = "target"   # judged on what it costs to buy back, not on the mid price (fault found 30 Dec 2026)
             elif q and q[1] >= pos["entry_px"] * STOP_MULT:
                 reason = "stop"
+            elif q and q[2] <= goal:
+                # One quote is not enough: the free options feed shows prices the market will not trade at
+                # (30 and 31 December 2026). The target needs two checks in a row.
+                pos["seen"] = pos.get("seen", 0) + 1
+                if pos["seen"] >= 2:
+                    reason = "target"
+            else:
+                pos["seen"] = 0
             if reason is None:
                 broker.sleep(30)
                 continue
-            limit = min(pos["max_debit"], (q[2] if q else pos["max_debit"]) + 0.02)
-            filled, debit = broker.close_spread(pos["legs"], pos["contracts"], limit, pos["max_debit"])
-            fees = costs(cfg, pos["legs"], pos["contracts"])
-            pnl = (pos["entry_px"] - debit) * 100 * pos["contracts"] - fees
+            if reason == "target":
+                # Bid the target price once. If the market will not sell there, the target was not really
+                # reached: stay in and keep watching. Never pay up to leave at a "target".
+                filled, debit = broker.close_spread(pos["legs"], pos["contracts"], goal, None)
+                if filled < 1:
+                    pos["seen"] = 0
+                    if not pos.get("told"):
+                        pos["told"] = True
+                        notes.append("target quoted but not filled, still holding")
+                        print(f"{t:%H:%M} {bot} target quoted at {q[2]:.2f} but no fill at {goal:.2f}, holding", flush=True)
+                    broker.sleep(30)
+                    continue
+            else:
+                limit = min(pos["max_debit"], (q[2] if q else pos["max_debit"]) + 0.02)
+                filled, debit = broker.close_spread(pos["legs"], pos["contracts"], limit, pos["max_debit"])
+            filled = min(filled, pos["contracts"])
+            fees = costs(cfg, pos["legs"], filled)
+            pnl = (pos["entry_px"] - debit) * 100 * filled - fees
             pot += pnl
             day_pnl += pnl
             n_trades += 1
             row = dict(bot=bot, date=t.date(), symbol=sym, side=pos["label"], strike=pos["strike"],
-                       contracts=pos["contracts"], entry_time=pos["entry_time"], exit_time=f"{t:%H:%M:%S}",
+                       contracts=filled, entry_time=pos["entry_time"], exit_time=f"{t:%H:%M:%S}",
                        underlying_entry=round(pos["entry"], 2), underlying_exit=round(broker.last_price(sym), 2),
                        option_entry=pos["entry_px"], option_exit=round(debit, 2), reason=reason,
                        costs_usd=round(fees, 2), pnl_usd=round(pnl, 2), pot_usd=round(pot, 2))
             pb._append(pb.TRADES, pb.TRADE_FIELDS, row)
             pb.to_supabase("paper_trades", row)
-            print(f"{t:%H:%M} EXIT {bot} {reason} pnl USD {pnl:+.2f} | pot USD {pot:,.0f}", flush=True)
+            print(f"{t:%H:%M} EXIT {bot} {reason} x{filled} pnl USD {pnl:+.2f} | pot USD {pot:,.0f}", flush=True)
+            left = pos["contracts"] - filled
+            if left > 0:                      # part filled at the target: keep watching the rest
+                pos["contracts"], pos["seen"] = left, 0
+                pb.publish(pos, bot)
+                continue
             pos = None
             pb.publish(None, bot)
 

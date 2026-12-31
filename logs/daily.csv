@@ -6,8 +6,8 @@ spread-condor-qqq,2026-12-30,09:28,1,-11.0,3889.0,
 late-qqq,2026-12-30,09:28,1,1.6,3901.6,rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved
 noise-qqq,2026-12-30,09:28,1,4.65,3904.65,rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved
 noise-tsla,2026-12-30,09:28,0,0.0,3900.0,no band break; no orders at the broker
-spread-put-spy,2026-12-31,10:40,0,0.0,3900.0,
-spread-condor-qqq,2026-12-31,10:40,0,0.0,3889.0,
+spread-put-spy,2026-12-31,10:40,1,-3.0,3897.0,extra session 11:53 New York after the late start; closed at a false target (quote fault)
+spread-condor-qqq,2026-12-31,10:40,1,0.0,3889.0,extra session 11:53 New York after the late start; closed at a false target (quote fault)
 spread-trend-iwm,2026-12-31,10:40,0,0.0,3900.0,breakout missed
 orb-0dte,2026-12-31,10:40,0,0.0,4443.5,SPY breakout missed; QQQ breakout missed; IWM breakout missed
 range-spy,2026-12-31,10:40,2,5.19,3905.19,
