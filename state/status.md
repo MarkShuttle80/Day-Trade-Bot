@@ -1,15 +1,17 @@
 # Master bot status
 
-Updated 2026-12-31 05:55 UTC. Paper trading only.
+Updated 2026-12-31 09:48 UTC. Paper trading only.
 
 | Department | Bots trading | Sessions | Trades | Net USD |
 |---|---|---|---|---|
-| Momentum desk | 4 of 4 | 1 | 2 | +6.25 |
+| Momentum desk | 6 of 6 | 1 | 2 | +6.25 |
 | Options desk | 4 of 4 | 1 | 2 | +532.50 |
 
 | Bot | Department | Status | Sessions | Trades | Net USD | Pot USD | Drawdown | Decision |
 |---|---|---|---|---|---|---|---|---|
 | noise-qqq | Momentum desk | paper | 1 | 1 | +4.65 | 3,904.65 | 0% | cleared to trade on paper |
+| range-spy | Momentum desk | paper | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
+| range-qqq | Momentum desk | paper | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
 | late-qqq | Momentum desk | trial | 1 | 1 | +1.60 | 3,901.60 | 0% | cleared to trade on paper |
 | noise-tsla | Momentum desk | trial | 1 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |
 | noise-smh | Momentum desk | trial | 0 | 0 | +0.00 | 3,900.00 | 0% | cleared to trade on paper |

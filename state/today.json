@@ -1,7 +1,9 @@
 {
- "checked": "2026-12-31 05:55 UTC",
+ "checked": "2026-12-31 09:46 UTC",
  "allowed": [
   "noise-qqq",
+  "range-spy",
+  "range-qqq",
   "late-qqq",
   "noise-tsla",
   "noise-smh",
@@ -18,6 +20,32 @@
    "trades": 1,
    "pot_usd": 3904.65,
    "net_usd": 4.65,
+   "drawdown": 0.0,
+   "losing_streak": 0,
+   "allowed": true,
+   "reason": "cleared to trade on paper",
+   "pause": false
+  },
+  {
+   "id": "range-spy",
+   "status": "paper",
+   "sessions": 0,
+   "trades": 0,
+   "pot_usd": 3900.0,
+   "net_usd": 0.0,
+   "drawdown": 0.0,
+   "losing_streak": 0,
+   "allowed": true,
+   "reason": "cleared to trade on paper",
+   "pause": false
+  },
+  {
+   "id": "range-qqq",
+   "status": "paper",
+   "sessions": 0,
+   "trades": 0,
+   "pot_usd": 3900.0,
+   "net_usd": 0.0,
    "drawdown": 0.0,
    "losing_streak": 0,
    "allowed": true,

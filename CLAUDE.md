@@ -13,7 +13,7 @@ Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamati
 
 ## How things run
 - Trading bots: `paper_bot.py` (breakout options), `spread_bot.py` (option selling), `noise_bot.py`
-  (noise band and late-day momentum on shares). The master bot clears them daily.
+  (noise band and late-day momentum on shares), `range_bot.py` (opening range with VWAP and volume on shares). The master bot clears them daily.
 - Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
   `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`. Then `git pull`
@@ -26,7 +26,7 @@ Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamati
 - Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
   Supabase has what the bots wrote at the time.
 - Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
-  `python tests/test_spreads.py`, `python tests/test_noise.py`. For `luck_check.py`: `python tests/test_luck.py`.
+  `python tests/test_spreads.py`, `python tests/test_noise.py`, `python tests/test_range.py`. For `luck_check.py`: `python tests/test_luck.py`.
 - After changing logs, state or the registry, run `python dashboard.py` so the workshop page is current.
 
 ## Standards

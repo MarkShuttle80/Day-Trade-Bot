@@ -21,12 +21,10 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    through the day, so shares bid up overnight tend to fall intraday. Published: the top against the bottom tenth
    by last month's overnight return differ by 3.2% a month intraday, or about 15 bps a day, before costs. Two legs
    at 6 bps leave about 3 bps, so check the cost first and drop it if the margin is not there.
-5. **Build the paper bot for the opening range with VWAP and volume (SPY and QQQ).** Passed develop, validate
-   and the lock-box on both funds on 31 December 2026 (rules in `batch9.orb_vwap`). Needs: a share bot that
-   places the entry after the 15-minute close, a stop at the range midpoint and two targets (half at 1.5R,
-   half at 2.5R) as broker-side orders so fills match the test; hand-over between the trade and close jobs;
-   a replay test against `batch9.orb_vwap` like `tests/test_noise.py`; registry entries with status paper.
-   Target: Monday 4 January 2027. This replaces the earlier plan to trial the published SPY version.
+5. **Opening range bot, version 1.1.** Version 1.0 (Bell on SPY, Dash on QQQ) started on 31 December 2026.
+   Still to do, as a new version with its own record: stop and targets as broker-side orders so fills sit at
+   the level; compare the live-feed volume test with full-market volume on the same days (the drift check);
+   whole-share halves are uneven on a small pot.
 5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
    influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
    data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave

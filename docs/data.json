@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T09:28:52Z",
+ "updated": "2026-12-31T09:48:17Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -20,6 +20,38 @@
    "wins": 1,
    "net_usd": 4.65,
    "pot_usd": 3904.65,
+   "drawdown": 0.0,
+   "decision": "cleared to trade on paper",
+   "allowed": true
+  },
+  {
+   "id": "range-spy",
+   "name": "Opening range with VWAP and volume on SPY shares",
+   "status": "paper",
+   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first bot the luck check rates 'luck unlikely' (5 of 6). Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Bell",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "cleared to trade on paper",
+   "allowed": true
+  },
+  {
+   "id": "range-qqq",
+   "name": "Opening range with VWAP and volume on QQQ shares",
+   "status": "paper",
+   "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Dash",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
@@ -278,7 +310,7 @@
    "Noise band on a basket of heavily traded shares",
    "Closing-pressure reversal (SPY, QQQ, IWM)",
    "Overnight favourites fade by day (S&P 500 shares)",
-   "Build the paper bot for the opening range with VWAP and volume (SPY and QQQ)",
+   "Opening range bot, version 1",
    "Turn of the month (SPY, QQQ, IWM), open to close",
    "Fed decision days (SPY)",
    "Noise band with a trailing exit (QQQ)",
@@ -286,13 +318,6 @@
    "Longer-dated option selling"
   ],
   "log": [
-   {
-    "date": "31 Dec 2026",
-    "idea": "TRIAL STARTED (rule 14, Mark's request, no new attempt): noise band on SMH, rules unchanged from the sixth batch",
-    "variants": "0",
-    "result": "Develop +6.3 bps (t 2.07), validate +4.1 bps. Lock-box unread",
-    "decision": "On trial as Chip. Not a pass. Early read at 20 sessions"
-   },
    {
     "date": "31 Dec 2026",
     "idea": "Ninth batch (declared first, rules in `batch9.py`): VWAP band fade, plain and on range days only, SPY and QQQ",
@@ -341,6 +366,13 @@
     "variants": "0",
     "result": "SPY 5 of 6: fails only selection (t 3.23 against 3.44 needed); unseen year t 1.89 (3% by chance); no coin-toss market beat it in 300; positive in all five years; still +3.2 bps at a 3 bp cost. QQQ 4 of 6: fails selection (t 3.20) and the unseen year alone (t 1.37, 9% by chance); passes the rest; +4.4 bps at a 3 bp cost",
     "decision": "SPY: LUCK UNLIKELY, the first bot to earn it. QQQ: luck not ruled out. Both still need 60 paper sessions"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "PAPER BOTS STARTED (no new attempt): opening range with VWAP and volume as Bell (SPY) and Dash (QQQ), `range_bot.py` version 1.0, built the same day at Mark's request",
+    "variants": "0",
+    "result": "Replay test: 62 trades over 67 made-up days match `batch9.orb_vwap` on every day, including 8 positions carried across the 15:10 hand-over",
+    "decision": "Status paper. Known gap: exits are market orders sent when a 15-second price check crosses a level, and live volume comes from one exchange's feed, not the full market the test used. The audit will measure both"
    }
   ]
  },

@@ -94,6 +94,23 @@ class AlpacaBroker:
         df.index = df.index.tz_convert("America/New_York")
         return df[df.index + pd.Timedelta(minutes=5) <= pd.Timestamp(t)]
 
+    def recent_bars(self, sym: str, days: int) -> pd.DataFrame:
+        """Completed 5-minute bars for the last few sessions AND today, all from the same live feed, so a
+        volume today can be compared with volumes on earlier days like for like."""
+        from alpaca.data.enums import DataFeed
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame, TimeFrameUnit
+        t = self.now()
+        req = StockBarsRequest(symbol_or_symbols=sym, timeframe=TimeFrame(5, TimeFrameUnit.Minute),
+                               start=t - timedelta(days=days), feed=DataFeed.IEX)
+        df = self.stocks.get_stock_bars(req).df
+        if df.empty:
+            return df
+        df = df.droplevel(0)[["open", "high", "low", "close", "volume"]].astype(float)
+        df.index = df.index.tz_convert("America/New_York")
+        df = df.between_time("09:30", "15:55")
+        return df[df.index + pd.Timedelta(minutes=5) <= pd.Timestamp(t)]
+
     def last_price(self, sym: str) -> float:
         from alpaca.data.enums import DataFeed
         from alpaca.data.requests import StockLatestTradeRequest
@@ -219,8 +236,7 @@ class AlpacaBroker:
         df.index = df.index.tz_convert("America/New_York")
         return df.between_time("09:30", "15:55")
 
-    def trade_shares(self, sym: str, qty: int) -> float:
-        """Market order for shares (negative qty sells or shorts). Returns the fill price."""
+    def _market(self, sym: str, qty: int) -> float:
         from alpaca.trading.enums import OrderSide, TimeInForce
         from alpaca.trading.requests import MarketOrderRequest
         order = self.trading.submit_order(MarketOrderRequest(
@@ -228,6 +244,32 @@ class AlpacaBroker:
         order = self._wait(order.id, 60)
         px = float(order.filled_avg_price or 0)
         return px if px > 0 else self.last_price(sym)
+
+    def _held(self, sym: str) -> float:
+        """The account's net shares in a symbol (negative when short). Several bots can share one symbol."""
+        try:
+            pos = self.trading.get_open_position(sym)
+        except Exception:
+            return 0.0
+        q = abs(float(pos.qty))
+        return -q if "short" in str(pos.side).lower() else q
+
+    def trade_shares(self, sym: str, qty: int) -> float:
+        """Market order for shares (negative qty sells or shorts). Returns the fill price.
+        Bots share one paper account, so one bot's order can take the account's net position through zero
+        (say the account is long 5 and this bot sells 7). If the broker refuses that as a single order, it
+        is sent as two: first to flat, then the rest."""
+        try:
+            return self._market(sym, qty)
+        except Exception as first:
+            held = self._held(sym)
+            if held and (held > 0) != (qty > 0) and abs(qty) > abs(held):
+                print(f"order for {qty} {sym} refused ({first}); splitting around the account's {held:g}", flush=True)
+                rest = qty + held
+                a = self._market(sym, int(-held))
+                b = self._market(sym, int(rest))
+                return (a * abs(held) + b * abs(rest)) / abs(qty)
+            raise
 
     def option_positions(self):
         out = []
@@ -510,7 +552,7 @@ def flatten(broker, options_only: bool = False):
     else:
         broker.close_all()
     for f in Path("state").glob("open_*.json"):
-        if not (options_only and f.name.startswith(("open_noise-", "open_late-"))):
+        if not (options_only and f.name.startswith(("open_noise-", "open_late-", "open_range-"))):
             f.unlink()
 
 
