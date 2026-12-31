@@ -1,0 +1,71 @@
+{
+ "rule": "gap 2% or more on the reaction day, 09:35 to 15:55, 6 bp cost",
+ "develop_to": "2024-12-24",
+ "companies": 496,
+ "filings": 8194,
+ "filing_clock": "utc",
+ "first": "2022-01-03",
+ "last": "2025-12-19",
+ "all": {
+  "dev": {
+   "n": 520,
+   "mean_bps": 16.17,
+   "win": 0.531,
+   "t": 1.67,
+   "total_pct": 84.1,
+   "trades": 3280,
+   "per_trade_bps": 15.83
+  },
+  "val": {
+   "n": 186,
+   "mean_bps": -24.84,
+   "win": 0.435,
+   "t": -1.25,
+   "total_pct": -46.2,
+   "trades": 1296,
+   "per_trade_bps": -25.43
+  }
+ },
+ "description_only": {
+  "longs": {
+   "dev": {
+    "n": 416,
+    "mean_bps": 6.67,
+    "win": 0.524,
+    "t": 0.56,
+    "total_pct": 27.8,
+    "trades": 1729,
+    "per_trade_bps": 12.39
+   },
+   "val": {
+    "n": 148,
+    "mean_bps": -13.69,
+    "win": 0.453,
+    "t": -0.6,
+    "total_pct": -20.3,
+    "trades": 657,
+    "per_trade_bps": -31.24
+   }
+  },
+  "shorts": {
+   "dev": {
+    "n": 425,
+    "mean_bps": 22.1,
+    "win": 0.529,
+    "t": 1.67,
+    "total_pct": 93.9,
+    "trades": 1551,
+    "per_trade_bps": 19.66
+   },
+   "val": {
+    "n": 152,
+    "mean_bps": -25.71,
+    "win": 0.434,
+    "t": -1.09,
+    "total_pct": -39.1,
+    "trades": 639,
+    "per_trade_bps": -19.45
+   }
+  }
+ }
+}
