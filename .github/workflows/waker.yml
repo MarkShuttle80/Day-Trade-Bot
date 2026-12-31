@@ -1,0 +1,45 @@
+name: Waker
+
+# GitHub delivered this repository's timed runs about seven hours late on 30 and 31 December 2026, so the
+# session cannot rely on a single timed start. This small job is scheduled every half hour through the
+# night and morning. Whichever copy arrives waits until 09:15 New York time, then starts the session once.
+# A copy that arrives after 10:55 New York time does nothing.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "7,37 1-14 * * 1-5"
+
+permissions:
+  actions: write
+  contents: read
+
+concurrency:
+  group: waker
+  cancel-in-progress: true     # a newer copy takes over the waiting, so only one is ever waiting
+
+jobs:
+  wake:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Wait for 09:15 New York time, then start the session if nobody has
+        run: |
+          ny() { TZ=America/New_York date "+$1"; }
+          [ "$(ny %u)" -le 5 ] || { echo "weekend in New York, nothing to do"; exit 0; }
+          mins=$(( 10#$(ny %H) * 60 + 10#$(ny %M) ))
+          if [ "$mins" -gt 655 ]; then echo "$(ny %H:%M) New York: too late to start a session"; exit 0; fi
+          if [ "$mins" -lt 555 ]; then
+            wait=$(( (555 - mins) * 60 ))
+            if [ "$wait" -gt 19800 ]; then echo "more than five and a half hours early, a later copy will do it"; exit 0; fi
+            echo "$(ny %H:%M) New York: waiting $(( wait / 60 )) minutes"
+            sleep "$wait"
+          fi
+          sleep $(( RANDOM % 40 ))
+          since=$(date -u -d '4 hours ago' +%FT%TZ)
+          recent=$(gh run list --workflow paper-bot.yml --limit 10 --json createdAt --jq "[.[] | select(.createdAt > \"$since\")] | length")
+          if [ "$recent" -gt 0 ]; then echo "a session has already been started today"; exit 0; fi
+          gh workflow run paper-bot.yml --ref main
+          echo "$(ny %H:%M) New York: session started"
