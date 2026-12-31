@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:15:04Z",
+ "updated": "2026-12-31T20:30:08Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -285,10 +285,10 @@
   },
   {
    "bot": "range-qqq",
-   "time": "15:15",
-   "text": "15:15 check: QQQ 662.10. Holding 5, stop 666.93, next target 652.88.",
+   "time": "15:30",
+   "text": "15:30 check: QQQ 662.91. Holding 5, stop 666.93, next target 652.88.",
    "symbol": "QQQ",
-   "price": 662.1,
+   "price": 662.91,
    "elf": "Dash"
   },
   {
