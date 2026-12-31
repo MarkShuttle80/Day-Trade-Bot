@@ -20,5 +20,17 @@
   "combined_t": 2.63,
   "combined_days": 1243,
   "passed": false
+ },
+ "opening range with VWAP and volume QQQ": {
+  "n": 202,
+  "mean_bps": 5.37,
+  "win": 0.5,
+  "t": 1.37,
+  "total_pct": 10.8,
+  "first_day": "2025-12-30",
+  "last_day": "2026-12-30",
+  "combined_t": 3.2,
+  "combined_days": 1027,
+  "passed": true
  }
 }
