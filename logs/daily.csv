@@ -1,8 +1,8 @@
 bot,date,started,trades,day_pnl_usd,pot_usd,notes
 spread-trend-iwm,2026-12-30,09:28,0,0.0,3900.0,credit 0.03 too small
 spread-put-spy,2026-12-30,09:28,0,0.0,3900.0,credit -0.04 too small
-orb-0dte,2026-12-30,15:21,0,0.0,3900.0,
-spread-condor-qqq,2026-12-30,15:21,0,0.0,3889.0,
-late-qqq,2026-12-30,15:21,0,0.0,3900.0,
-noise-qqq,2026-12-30,15:21,0,0.0,3900.0,
-noise-tsla,2026-12-30,15:21,0,0.0,3900.0,
+orb-0dte,2026-12-30,09:28,1,543.5,4443.5,SPY breakout missed; QQQ breakout missed
+spread-condor-qqq,2026-12-30,09:28,1,-11.0,3889.0,
+late-qqq,2026-12-30,15:21,0,0.0,3900.0,row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)
+noise-qqq,2026-12-30,15:21,0,0.0,3900.0,row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)
+noise-tsla,2026-12-30,15:21,0,0.0,3900.0,row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)

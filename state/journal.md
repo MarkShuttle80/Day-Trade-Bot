@@ -14,7 +14,26 @@
 
 ## orb-0dte (plumbing_test)
 
-1 sessions, no trades yet.
+- Sessions 1, trades 1, win rate 100%
+- Average win USD 543.50, average loss USD 0.00
+- Expectancy after costs USD +543.50 a trade
+- Net USD +543.50, costs USD 6.50
+- **Under 40 trades: these figures are noise. No conclusions.**
+- Go-live gate: not met (1/60 sessions)
+
+| symbol | trades | net |
+|---|---|---|
+| IWM | 1 | 543.5 |
+
+| reason | trades | net |
+|---|---|---|
+| target | 1 | 543.5 |
+
+| half_hour | trades | net |
+|---|---|---|
+| 09:30 | 1 | 543.5 |
+
+Session notes: 2026-12-30: SPY breakout missed; QQQ breakout missed
 
 ## spread-condor-qqq (plumbing_test)
 

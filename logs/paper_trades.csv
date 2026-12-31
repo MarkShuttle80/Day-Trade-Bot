@@ -1,2 +1,3 @@
 bot,date,symbol,side,strike,contracts,entry_time,exit_time,underlying_entry,underlying_exit,option_entry,option_exit,reason,costs_usd,pnl_usd,pot_usd
 spread-condor-qqq,2026-12-30,QQQ,condor,673,1,10:00:05,10:07:10,676.98,676.29,0.24,0.27,target,8.0,-11.0,3889.0
+orb-0dte,2026-12-30,IWM,put,265.0,5,09:55:12,11:06:13,265.38,263.62,0.31,1.41,target,6.5,543.5,4443.5

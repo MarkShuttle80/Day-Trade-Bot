@@ -294,7 +294,7 @@ def publish(pos=None, bot: str = None, keep_open_file: bool = False):
                             ["git", "config", "user.email", "actions@users.noreply.github.com"],
                             ["git", "add", "-A", "logs", "state", "docs"],
                             ["git", "commit", "-q", "-m", "Live update"],
-                            ["git", "pull", "-q", "--rebase"], ["git", "push", "-q"]):
+                            ["git", "pull", "-q", "--rebase", "--autostash", "-X", "theirs"], ["git", "push", "-q"]):
                     subprocess.run(cmd, check=False, capture_output=True, timeout=60)
     except Exception as e:  # the dashboard must never stop the bot
         print(f"dashboard update skipped: {e}", flush=True)

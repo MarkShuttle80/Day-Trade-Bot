@@ -20,6 +20,11 @@ Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamati
   until the results appear under `results/`.
 - Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
   data allowance with the live bots.
+- While a session is running (14:15 to 21:15 UK on a trading day) do not commit anything under `logs/`,
+  `state/` or `docs/`, and do not run `dashboard.py`. The running bots own those files. On 30 December a
+  clash there stopped the session saving its log. Code, research and queue files are safe to push.
+- Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
+  Supabase has what the bots wrote at the time.
 - Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
   `python tests/test_spreads.py`, `python tests/test_noise.py`. For `luck_check.py`: `python tests/test_luck.py`.
 - After changing logs, state or the registry, run `python dashboard.py` so the workshop page is current.
