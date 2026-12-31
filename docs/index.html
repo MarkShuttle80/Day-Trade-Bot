@@ -84,7 +84,7 @@ section p{margin:6px 0;font-size:.95rem;max-width:62ch}
 .track::before{content:"";position:absolute;left:50%;top:-2px;bottom:-2px;width:2px;background:#b9cbc8}
 .track i{position:absolute;top:0;bottom:0;border-radius:99px;transition:width .6s ease,left .6s ease}
 .bar{height:16px;border-radius:99px;background:var(--page);overflow:hidden}
-.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .6s ease}
+.bar i{display:block;height:100%;background:var(--teal);border-radius:99px;transition:width .6s ease;min-width:0}
 table{width:100%;border-collapse:collapse;font-size:.88rem}
 th,td{text-align:left;padding:7px 4px;border-bottom:1px solid var(--line);vertical-align:top}
 th{color:var(--soft);font-weight:600}
@@ -286,8 +286,8 @@ function staffState(s,d){
      body:`<p>Safety limits: an elf is sent home at ${Math.round((d.risk.max_pot_drawdown||0)*100)}% down from its peak or after ${d.risk.max_losing_days_in_row} losing days in a row.</p>`+d.bots.map(b=>`<p><b>${esc(b.elf)}</b> ${pill(b.status)} ${esc(b.decision||'')}</p>`).join('')};
    case 'trader':{const tb=d.bots.filter(b=>TRADING.includes(b.status)),op=d.open_positions||[];
      return{l1:op.length?`${op.length} in a trade`:`${tb.length} at their desks`,body:`<p>${tb.length} money elves have a desk. ${op.length?op.length+' are in a trade right now.':'Nobody is in a trade right now.'}</p>`+Object.entries(d.departments||{}).map(([k,dep])=>{const bs=d.bots.filter(b=>b.department===k);return bs.length?`<p><b>${esc(dep.name)}</b>: ${bs.map(b=>esc(b.elf)).join(', ')}. ${esc(dep.what)}</p>`:''}).join('')};}
-   case 'research':return{l1:`${r.attempts} ideas tested`,body:`<p><b>${r.attempts}</b> ideas tested so far. <b>${r.passed}</b> passed every test, including the final exam on prices nobody had looked at. <b>${r.trials||0}</b> came close and are on trial.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.slice(0,6).map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>The bench is clear.</p>')};
-   case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;return{l1:`${r.passed} hired, ${r.trials||0} on trial`,body:`<p><b>${r.passed}</b> ideas have passed every test and have a desk. <b>${r.trials||0}</b> near misses are on trial, which is not a pass. Every elf gets an early review at 20 sessions and a full one at 60. Retired so far: ${ret}.</p>`};}
+   case 'research':return{l1:`${r.attempts} ideas tested`,body:`<p><b>${r.attempts}</b> ideas tested so far. <b>${r.passed}</b> passed the back-tests, including the final exam on prices nobody had looked at. Each still has to clear the luck check and make money on paper. <b>${r.trials||0}</b> came close and are on trial.</p><p><b>Next on the bench</b></p>`+(r.queue.length?'<p>'+r.queue.slice(0,6).map((q,i)=>`${i+1}. ${esc(q)}`).join('<br>')+'</p>':'<p>The bench is clear.</p>')};
+   case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;return{l1:`${r.passed} hired, ${r.trials||0} on trial`,body:`<p><b>${r.passed}</b> ideas have passed the back-tests and have a desk. <b>${r.trials||0}</b> near misses are on trial, which is not a pass. Every elf gets an early review at 20 sessions and a full one at 60. Retired so far: ${ret}.</p>`};}
    case 'journal':return{l1:n?`${n} parcels scored`:'ledger is empty',body:n?`<p>${n} parcels, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 parcels, so these figures are noise. No conclusions yet.':'Enough parcels to start reading the figures.'}</p>`:'<p>No parcels yet.</p>'};
    case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM')),au=d.audit||{},auBad=!!au.result&&!au.ok;
      const check=au.result?`<p><b>Close-out check, ${esc(au.date)}:</b> ${esc(au.result)}.</p>`:'<p><b>Close-out check:</b> the first one runs after today\'s close. It matches every order at the broker against the ledger.</p>';
@@ -500,9 +500,13 @@ function render(d){
     `<p class="small">Each elf started with the same pot of ${usd(d.pot_start_usd)}. Tap a name for its card.</p>`;
   r.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>openSheet({t:'elf',id:x.dataset.id},x)));
   // gate
-  const g=d.go_live_sessions,pct=Math.min(100,Math.round(sessions/g*100));
-  document.getElementById('gate-line').textContent=`${sessions} of ${g} paper sessions done`;
-  document.getElementById('gate').innerHTML=`<p>No real money until an elf has traded on paper for ${g} sessions, made a profit after costs, and Mark has said yes.</p><div class="bar"><i style="width:${pct}%"></i></div><p>${sessions} of ${g} paper sessions. Ideas that passed every test: <b>${d.research.passed}</b> of ${d.research.attempts} tried, with ${d.research.trials||0} more on trial.</p>`;
+  // The road is measured per elf, not for the workshop as a whole: only elves on the team (passed the back-tests) can reach a pilot.
+  const g=d.go_live_sessions,team=elves.filter(b=>b.status==='paper'),best=Math.max(0,...team.map(b=>b.sessions||0));
+  document.getElementById('gate-line').textContent=team.length?`Furthest elf: ${best} of ${g} sessions`:'No elf on the team yet';
+  const luck=Object.fromEntries(((d.luck||{}).results||[]).map(x=>[x.bot,x]));
+  document.getElementById('gate').innerHTML=`<p>No real money until one elf has made a profit on paper after costs, passed the luck check, and Mark has said yes. Each elf gets an early review at 20 sessions and a full one at ${g}.</p>`+
+    team.map(b=>{const n=b.sessions||0,l=luck[b.id];return `<p style="margin:10px 0 4px"><b>${esc(b.elf)}</b> ${n} of ${g} sessions, ${usd(b.net_usd,1)} so far${l?`, luck check ${l.passed} of ${l.checks}${l.ok?' (cleared)':' (not cleared yet)'}`:''}</p><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div>`}).join('')+
+    `<p>The workshop has opened on ${sessions} day${sessions===1?'':'s'}. <b>${d.research.passed}</b> of ${d.research.attempts} ideas passed the back-tests and have a desk here. ${d.research.trials||0} near misses are on trial, and the options elves are practice runs. None of those count towards a pilot.</p>`;
   // takings line: all elves together, day by day
   const byDay={};d.daily.forEach(x=>{byDay[x.date]=(byDay[x.date]||0)+x.pnl});const days=Object.keys(byDay).sort();let run=0;const pts=[0].concat(days.map(k=>run+=byDay[k]));
   if(pts.length<2)document.getElementById('equity').innerHTML='<p>The line starts after the first session.</p>';
@@ -513,7 +517,7 @@ function render(d){
   document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Day</th><th>Elf</th><th>Parcel</th><th class="num">Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td><b>${esc(t.elf||'')}</b></td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}<br><span class="small">${esc(t.reason)}</span></td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No parcels yet. The first one arrives when a trade closes.</p>';
   // notebook
   const log=d.research.log.slice().reverse(),shown=SHOWALL?log:log.slice(0,4);
-  document.getElementById('research-line').textContent=`${d.research.attempts} ideas tested, ${d.research.passed} passed everything`;
+  document.getElementById('research-line').textContent=`${d.research.attempts} ideas tested, ${d.research.passed} passed the back-tests`;
   document.getElementById('research').innerHTML=`<table><tr><th>Idea</th><th>Verdict</th></tr>`+shown.map(r=>`<tr><td><b>${esc(r.idea)}</b><br>${esc(r.result)}</td><td>${esc(r.decision)}</td></tr>`).join('')+'</table>'+
     (log.length>4?`<button class="btn" id="more">${SHOWALL?'Show the latest four':'Show all '+log.length+' pages'}</button>`:'');
   const more=document.getElementById('more');if(more)more.addEventListener('click',()=>{SHOWALL=!SHOWALL;render(DATA)});

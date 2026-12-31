@@ -79,6 +79,13 @@ def main():
     final = all(b in logged for b in cleared)
     beats = [jload(p, {}) for p in sorted(Path("state").glob("beat_*.json"))] if Path("state").exists() else []
 
+    # The luck check (rule 17), for the "Road to real money" card.
+    try:
+        lk = json.loads(text("results/luck.json") or "{}")
+        luck = dict(results=[dict(bot=x["bot"], passed=x["passed"], checks=6, ok=x["verdict"] == "Luck unlikely")
+                             for x in lk.get("results", [])])
+    except Exception:
+        luck = dict(results=[])
     # Sprocket's close-out check: the audit's verdict and what share orders cost against what was expected.
     audit_text = text("state/audit.md")
     a_day, a_res = re.search(r"# Audit for (\S+)", audit_text), re.search(r"\*\*Result: (.*?)\*\*", audit_text)
@@ -102,6 +109,7 @@ def main():
         departments=reg.get("departments", {}),
         elf_of_day=dict(date=last_day, star=star if final else None, final=final, tally=tally),
         audit=audit,
+        luck=luck,
         heartbeats=[dict(b, elf=elf_names.get(b.get('bot'), b.get('bot'))) for b in beats if b],
         open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
