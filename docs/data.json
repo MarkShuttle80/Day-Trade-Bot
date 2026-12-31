@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T03:25:21Z",
+ "updated": "2026-12-31T03:36:04Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -16,10 +16,10 @@
    "department": "momentum",
    "elf": "Nimble",
    "sessions": 1,
-   "trades": 0,
-   "wins": 0,
-   "net_usd": 0.0,
-   "pot_usd": 3900.0,
+   "trades": 1,
+   "wins": 1,
+   "net_usd": 4.65,
+   "pot_usd": 3904.65,
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
@@ -32,10 +32,10 @@
    "department": "momentum",
    "elf": "Dusk",
    "sessions": 1,
-   "trades": 0,
-   "wins": 0,
-   "net_usd": 0.0,
-   "pot_usd": 3900.0,
+   "trades": 1,
+   "wins": 1,
+   "net_usd": 1.6,
+   "pot_usd": 3901.6,
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
@@ -186,18 +186,18 @@
   {
    "date": "2026-12-30",
    "bot": "late-qqq",
-   "trades": 0,
-   "pnl": 0.0,
-   "pot": 3900.0,
-   "notes": "row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)"
+   "trades": 1,
+   "pnl": 1.6,
+   "pot": 3901.6,
+   "notes": "rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved"
   },
   {
    "date": "2026-12-30",
    "bot": "noise-qqq",
-   "trades": 0,
-   "pnl": 0.0,
-   "pot": 3900.0,
-   "notes": "row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)"
+   "trades": 1,
+   "pnl": 4.65,
+   "pot": 3904.65,
+   "notes": "rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved"
   },
   {
    "date": "2026-12-30",
@@ -205,7 +205,7 @@
    "trades": 0,
    "pnl": 0.0,
    "pot": 3900.0,
-   "notes": "row written by a late duplicate run at 15:21; the first run could not save its log (no completed trades in Supabase)"
+   "notes": "no band break; no orders at the broker"
   }
  ],
  "trades": [
@@ -228,6 +228,26 @@
    "exit": "11:06:13",
    "reason": "target",
    "pnl": 543.5
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "14:00:20",
+   "exit": "15:00:53",
+   "reason": "flatten",
+   "pnl": 4.65
+  },
+  {
+   "date": "2026-12-30",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "15:00:20",
+   "exit": "15:00:53",
+   "reason": "flatten",
+   "pnl": 1.6
   }
  ],
  "research": {

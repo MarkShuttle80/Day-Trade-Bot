@@ -2,11 +2,49 @@
 
 ## late-qqq (trial)
 
-1 sessions, no trades yet.
+- Sessions 1, trades 1, win rate 100%
+- Average win USD 1.60, average loss USD 0.00
+- Expectancy after costs USD +1.60 a trade
+- Net USD +1.60, costs USD 0.33
+- **Under 40 trades: these figures are noise. No conclusions.**
+- Go-live gate: not met (1/60 sessions)
+
+| symbol | trades | net |
+|---|---|---|
+| QQQ | 1 | 1.6 |
+
+| reason | trades | net |
+|---|---|---|
+| flatten | 1 | 1.6 |
+
+| half_hour | trades | net |
+|---|---|---|
+| 15:00 | 1 | 1.6 |
+
+Session notes: 2026-12-30: rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved
 
 ## noise-qqq (paper)
 
-1 sessions, no trades yet.
+- Sessions 1, trades 1, win rate 100%
+- Average win USD 4.65, average loss USD 0.00
+- Expectancy after costs USD +4.65 a trade
+- Net USD +4.65, costs USD 0.33
+- **Under 40 trades: these figures are noise. No conclusions.**
+- Go-live gate: not met (1/60 sessions)
+
+| symbol | trades | net |
+|---|---|---|
+| QQQ | 1 | 4.65 |
+
+| reason | trades | net |
+|---|---|---|
+| flatten | 1 | 4.65 |
+
+| half_hour | trades | net |
+|---|---|---|
+| 14:00 | 1 | 4.65 |
+
+Session notes: 2026-12-30: rebuilt from the broker record: position closed early at 15:00:53 by the close-out because the hand-over was not saved
 
 ## noise-tsla (trial)
 
