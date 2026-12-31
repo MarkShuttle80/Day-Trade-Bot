@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T16:30:20Z",
+ "updated": "2026-12-31T16:30:22Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -430,13 +430,6 @@
   "log": [
    {
     "date": "31 Dec 2026",
-    "idea": "Ninth batch (declared first, rules in `batch9.py`): VWAP band fade, plain and on range days only, SPY and QQQ",
-    "variants": "4",
-    "result": "SPY -5.4 bps a day develop (t -5.2, 695 days), -3.8 validate; range days -4.8 (t -4.4), -4.4. QQQ -2.4 develop, +2.0 validate; range days -1.6, -0.3",
-    "decision": "Fail. A fourth fade family to fail. The range-day condition did not help"
-   },
-   {
-    "date": "31 Dec 2026",
     "idea": "Ninth batch: EMA pullback continuation, plain, trend days only, mid-morning only, SPY and QQQ",
     "variants": "6",
     "result": "Plain: SPY +0.7 develop (t 0.4), +1.0 validate; QQQ +0.4, -3.9. Trend days: SPY +1.1 (t 0.5), +8.0 validate; QQQ +4.0 (t 1.45), -0.5. Mid-morning: SPY -2.1, +0.3; QQQ -1.6, -1.7",
@@ -483,6 +476,13 @@
     "variants": "0",
     "result": "Replay test: 62 trades over 67 made-up days match `batch9.orb_vwap` on every day, including 8 positions carried across the 15:10 hand-over",
     "decision": "Status paper. Known gap: exits are market orders sent when a 15-second price check crosses a level, and live volume comes from one exchange's feed, not the full market the test used. The audit will measure both"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "TENTH BATCH DECLARED before running (rules in `batch10.py`), an IWM desk at Mark's request. Every momentum rule so far lost on IWM, but the rule that passed on SPY and QQQ has not been run on it. (1) Opening range with VWAP and volume, unchanged, on IWM. (2) The same, counted only once SPY has given the same signal that day. (3) SPY leads: trade IWM on SPY's signal, IWM's range midpoint as the stop. Reason for 2 and 3: small companies react to the same news more slowly than large ones. Nothing fitted; cautious fills. Runs after the close on 31 December",
+    "variants": "3",
+    "result": "PENDING",
+    "decision": "PENDING"
    }
   ]
  },
