@@ -1,6 +1,6 @@
 # Rolling plan
 
-Updated 31 December 2026 after attempt 162. One screen. Research, not financial advice.
+Updated 31 December 2026 after attempt 163. One screen. Research, not financial advice.
 
 ## Where the evidence points
 - **Going with the move beats fading it, but only just.** Every fade tested has failed, most of them badly. The only
@@ -10,11 +10,11 @@ Updated 31 December 2026 after attempt 162. One screen. Research, not financial 
 - **Costs decide most results.** Few ideas make more than 5 bps a day. Same-day options have never covered theirs.
 - **New momentum entries add nothing.** Fixed stops, ATR, VWAP and MACD versions on QQQ all failed in validate.
   Stop adding variants of this family.
+- **Earnings gaps do not keep going.** Going with them made money to 2024 and lost it in 2025, long and short.
 
 ## Next, in order (rules in queue.md)
 | Idea | Who is on the other side, and why they keep paying | Blocker |
 |---|---|---|
-| Earnings day | Holders taking profit before large orders are filled | `SEC_CONTACT` secret to be added |
 | Month-end rebalancing | Pension and target-date funds that must return to fixed weights | None |
 | Noise band basket | Option hedgers and retail chasers in busy shares | None |
 | Closing-pressure reversal | Hedgers who must trade before the close at any price | None |
@@ -39,4 +39,3 @@ The shift is towards **forced flows** (rebalancing, hedging) and away from chart
 - Rebalancing moves shares 17 bps over the next day: [NBER 33554](https://www.nber.org/papers/w33554)
 - Overnight against intraday returns by share: [Lou, Polk and Skouras, 2019](https://personal.lse.ac.uk/polk/research/TugOfWar.pdf)
 - Prices jump within seconds of results: [Christensen and others](https://arxiv.org/pdf/2601.08962)
-- SEC access rules: [Accessing EDGAR data](https://www.sec.gov/os/accessing-edgar-data)

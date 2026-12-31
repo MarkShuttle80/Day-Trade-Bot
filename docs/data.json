@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:55:22Z",
+ "updated": "2026-12-31T06:00:30Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -267,14 +267,13 @@
   }
  ],
  "research": {
-  "attempts": 162,
+  "attempts": 163,
   "passed": 1,
   "trials": 3,
   "candidates": 0,
   "lockbox_days": 253,
   "tested_to": "2025-12-29",
   "queue": [
-   "Earnings-day momentum on individual shares",
    "Month-end rebalancing, S&P 500 against long Treasuries",
    "Noise band on a basket of heavily traded shares",
    "Closing-pressure reversal (SPY, QQQ, IWM)",
@@ -330,10 +329,10 @@
    },
    {
     "date": "31 Dec 2026",
-    "idea": "Eighth batch: earnings-day momentum, S&P 500 shares",
-    "variants": "0 of 1",
-    "result": "NOT RUN. The SEC refused the job's request (HTTP 403) before any data was read",
-    "decision": "Still first in the queue. Not counted until it runs"
+    "idea": "Eighth batch: earnings-day momentum, S&P 500 shares, gap of 2% or more, 09:35 to 15:55, 6 bp cost",
+    "variants": "1",
+    "result": "+16.2 bps a day develop (t 1.67, 520 days, 3,280 trades), -24.8 validate (t -1.3, 186 days, 1,296 trades). Longs and shorts both lost in validate",
+    "decision": "Fail. The first run was refused by the SEC (HTTP 403) before any data was read; this is the only run. The options version is dropped, since it needed a pass on shares first"
    },
    {
     "date": "31 Dec 2026",

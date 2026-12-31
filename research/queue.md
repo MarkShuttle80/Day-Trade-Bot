@@ -4,41 +4,35 @@ Ideas waiting to be tested, in order. The research bot takes from the top. Durin
 research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
-1. **Earnings-day momentum on individual shares.** Built and declared (`earnings_day.py`), not yet run. The SEC
-   refused the job on 31 December (HTTP 403). Its policy asks automated users to name a contact address. Mark
-   agreed to give one on 31 December. It goes in the repository secret `SEC_CONTACT`, never in this public repo.
-   Once it is added, write a timestamp to `.github/earnings-request`. The job stops cleanly without it. Reason: earnings
-   are the largest scheduled news a share gets, and big orders can take all day to fill. Caution: published work
-   finds most of the move is over within seconds in after-hours trading, so expect a fail.
-2. **Month-end rebalancing, S&P 500 against long Treasuries.** Reason: pension and target-date funds with fixed
+1. **Month-end rebalancing, S&P 500 against long Treasuries.** Reason: pension and target-date funds with fixed
    weights must sell whichever of shares and bonds has done better, whatever the price. Published estimate: 17 bps
    on shares the next day when they are overweight. Declare: on the last four sessions of each month, compare SPY
    with TLT for the month to the prior close; if they differ by more than 2 points, short the stronger and buy the
    weaker, half the pot each, 09:35 to 15:50, 1 bp cost on each leg. One variant. About 190 days at most.
-3. **Noise band on a basket of heavily traded shares.** Reason: same as Nimble and Volt (option hedging and
+2. **Noise band on a basket of heavily traded shares.** Reason: same as Nimble and Volt (option hedging and
    retail chasing), spread across names so that one share cannot decide the answer. Declare: AMD, NFLX, INTC, BA,
    DIS, BAC, F, BABA, MU and COIN, equal weight, rules unchanged, 2 bp cost, judged on the basket's daily average.
    One variant. Known bias: the names are chosen today. None has had this rule tested here before.
-4. **Closing-pressure reversal (SPY, QQQ, IWM).** Reason: the last half hour is pushed by hedging that has to be
+3. **Closing-pressure reversal (SPY, QQQ, IWM).** Reason: the last half hour is pushed by hedging that has to be
    done that day, and published work finds that push reverses over the next days. Declare: if the last half
    hour moved 0.3% or more in the same direction as the day, take the other side next day from 09:35 to 15:50,
    1 bp cost. One variant a symbol.
-5. **Overnight favourites fade by day (S&P 500 shares).** Reason: retail orders set the open and institutions trade
+4. **Overnight favourites fade by day (S&P 500 shares).** Reason: retail orders set the open and institutions trade
    through the day, so shares bid up overnight tend to fall intraday. Published: the top against the bottom tenth
    by last month's overnight return differ by 3.2% a month intraday, or about 15 bps a day, before costs. Two legs
    at 6 bps leave about 3 bps, so check the cost first and drop it if the margin is not there.
-6. **Opening range breakout as published, SPY: build the trial bot.** Near miss in the seventh batch (+13.4 bps
+5. **Opening range breakout as published, SPY: build the trial bot.** Near miss in the seventh batch (+13.4 bps
    develop, t 2.07, 83 trades; +14.8 validate). Mark wants near misses on trial. Needs a new share bot with a
    stop at the range midpoint and a 2.4R target, plus a replay test against `batch7.orb_published`, before it
    may trade. About 20 trades a year, so its 60-session read will rest on very few trades. Target: Monday
    4 January 2027.
-7. **Turn of the month (SPY, QQQ, IWM), open to close.** Reason: pension contributions and month-end
+6. **Turn of the month (SPY, QQQ, IWM), open to close.** Reason: pension contributions and month-end
    rebalancing arrive on fixed dates. Declare: long from the open to the close on the last trading day of the
    month and the first three of the next; compare with all other days; 1 bp cost. One variant per symbol.
-8. **Fed decision days (SPY).** Reason: published work finds shares drift up ahead of the 14:00 announcement
+7. **Fed decision days (SPY).** Reason: published work finds shares drift up ahead of the 14:00 announcement
    as hedges are unwound. Declare: long SPY from 09:35 to 13:55 on scheduled Fed decision days; 1 bp cost.
    Eight days a year, so the error bar is wide.
-9. **Noise band with a trailing exit (QQQ).** Mark's steer on 31 December: accept more losing trades for
+8. **Noise band with a trailing exit (QQQ).** Mark's steer on 31 December: accept more losing trades for
    larger winners. Declare as a NEW idea, not a change to Nimble: same entry; exit only at the close or when
    price crosses back through VWAP (no exit at the band). One variant.
 10. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and

@@ -35,7 +35,7 @@ Every test, pass or fail. Costs are included in every result.
 | 31 Dec 2026 | Seventh batch: VWAP two-deviation breakout, QQQ | 1 | Same | +0.7 bps a day develop (t 0.2, 1,088 trades), +0.2 validate (335) | Fail. No edge once costs are paid |
 | 31 Dec 2026 | Seventh batch: ATR channel breakout, QQQ | 1 | Same | +12.6 bps develop (t 2.03, 154 trades), -8.8 validate (t -0.4, 53) | Fail |
 | 31 Dec 2026 | Seventh batch: MACD with a 200-bar trend, QQQ | 1 | Same | +2.3 bps a day develop (t 1.1, 1,695 trades), -3.8 validate (559) | Fail |
-| 31 Dec 2026 | Eighth batch: earnings-day momentum, S&P 500 shares | 0 of 1 | None | NOT RUN. The SEC refused the job's request (HTTP 403) before any data was read | Still first in the queue. Not counted until it runs |
+| 31 Dec 2026 | Eighth batch: earnings-day momentum, S&P 500 shares, gap of 2% or more, 09:35 to 15:55, 6 bp cost | 1 | Jan 2022 to Dec 2025, 8,194 results filings from 496 companies; filing times checked against filing headers | +16.2 bps a day develop (t 1.67, 520 days, 3,280 trades), -24.8 validate (t -1.3, 186 days, 1,296 trades). Longs and shorts both lost in validate | Fail. The first run was refused by the SEC (HTTP 403) before any data was read; this is the only run. The options version is dropped, since it needed a pass on shares first |
 
 ## Declared before running, 31 December 2026 (seventh and eighth batches)
 
@@ -58,4 +58,4 @@ through a stop fills at the worse open, flat at 15:50 unless stated, develop and
 
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
-Attempts to date: 162. Lock-box opened three times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check).
+Attempts to date: 163. Lock-box opened three times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check).
