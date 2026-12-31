@@ -395,6 +395,13 @@ def main():
                                       **by_period(after_costs(fn(data[sym]), 0.0001), dev_end, val_end)))
     batch9.CAUTIOUS = True
 
+    # Tenth batch, declared in research/log.md on 31 December 2026 before running: an IWM desk. Rules in batch10.py.
+    import batch10
+    if "IWM" in data and "SPY" in data:
+        for name, params, fn in batch10.VARIANTS:
+            under.append(dict(strategy=f"{name}, 1 bp cost", symbol="IWM", params=params,
+                              **by_period(after_costs(fn(data["IWM"], data["SPY"]), 0.0001), dev_end, val_end)))
+
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):
             for itm in (0.0, 0.02):
