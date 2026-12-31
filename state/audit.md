@@ -2,14 +2,14 @@
 
 Read-only check of the Alpaca paper account against the bots' own log.
 
-**Result: 2 item(s) to look at.** 14 orders, 20 filled legs, 6 logged trades. Open positions now: 0. Account equity USD 100,566.85.
+**Result: all fills match the log.** 14 orders, 20 filled legs, 8 logged trades. Open positions now: 0. Account equity USD 100,566.85.
 
 ## Reconciliation by underlying
 
 | Underlying | Filled quantity | Logged (in and out) | Verdict |
 |---|---|---|---|
-| QQQ | 38 | 30 | quantities differ |
-| SPY | 14 | 10 | quantities differ |
+| QQQ | 38 | 38 | matches |
+| SPY | 14 | 14 | matches |
 
 ## Every order
 

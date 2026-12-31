@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:27:04Z",
+ "updated": "2026-12-31T21:28:37Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -199,8 +199,8 @@
  },
  "audit": {
   "date": "2026-12-31",
-  "result": "2 item(s) to look at.",
-  "ok": false,
+  "result": "all fills match the log.",
+  "ok": true,
   "fills_date": "2026-12-31",
   "fills": 10,
   "avg_bps": 0.52,
