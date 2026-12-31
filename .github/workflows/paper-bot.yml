@@ -109,12 +109,19 @@ jobs:
       - run: pip install -r requirements.txt
       - name: Noise band bot finishes its session
         run: |
+          # Side by side: each bot sleeps until 15:50, so one after another would make the later ones miss 15:30.
+          mkdir -p logs/sessions
+          LOG="logs/sessions/$(date -u +%F).log"
+          pids=""
           for f in state/noise_*.json; do
             [ -f "$f" ] || continue
             b=$(basename "$f" .json)
-            mkdir -p logs/sessions
-            python -u noise_bot.py --bot "${b#noise_}" --resume 2>&1 | tee -a "logs/sessions/$(date -u +%F).log"
+            ( set -o pipefail; python -u noise_bot.py --bot "${b#noise_}" --resume 2>&1 | tee -a "$LOG" ) &
+            pids="$pids $!"
           done
+          fail=0
+          for p in $pids; do wait "$p" || fail=1; done
+          exit $fail
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten
