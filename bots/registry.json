@@ -1,161 +1,162 @@
 {
- "risk": {
-  "max_pot_drawdown": 0.2,
-  "max_losing_days_in_row": 5,
-  "max_forward_tests": null
- },
- "bots": [
-  {
-   "id": "noise-qqq",
-   "name": "Noise band momentum on QQQ shares",
-   "status": "paper",
-   "evidence": "results/research.md and results/lockbox.json",
-   "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
-   "department": "momentum",
-   "elf": "Nimble",
-   "gender": "he"
+  "risk": {
+    "max_pot_drawdown": 0.2,
+    "max_losing_days_in_row": 5,
+    "max_forward_tests": null
   },
-  {
-   "id": "range-spy",
-   "name": "Opening range with VWAP and volume on SPY shares",
-   "elf": "Bell",
-   "version": "1.0",
-   "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first elf the luck check rates 'luck unlikely' (5 of 6). That check starts in December 2021: from 2016 to 2021 the same rule made only 0.3 bps a day, so the edge is recent. Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
-   "status": "paper",
-   "department": "momentum",
-   "evidence": "research/log.md (ninth batch, 31 December 2026), results/lockbox.json and results/luck.md",
-   "gender": "she"
+  "bots": [
+    {
+      "id": "noise-qqq",
+      "name": "Noise band momentum on QQQ shares",
+      "status": "paper",
+      "evidence": "results/research.md and results/lockbox.json",
+      "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
+      "department": "momentum",
+      "elf": "Nimble",
+      "gender": "he"
+    },
+    {
+      "id": "range-spy",
+      "name": "Opening range with VWAP and volume on SPY shares",
+      "elf": "Bell",
+      "version": "1.0",
+      "note": "Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.23), and is the first elf the luck check rates 'luck unlikely' (5 of 6). That check starts in December 2021: from 2016 to 2021 the same rule made only 0.3 bps a day, so the edge is recent. Trades at most once a day: a 15-minute close beyond the opening range, on the same side of VWAP, on volume 25% above normal. Stop at the range midpoint, half off at 1.5R, half at 2.5R, flat by 15:50. Built and started the same day at Mark's request; version 1.0 watches the price every 15 seconds, so fills can sit slightly past a level. Early read at 20 sessions, full gate at 60.",
+      "status": "paper",
+      "department": "momentum",
+      "evidence": "research/log.md (ninth batch, 31 December 2026), results/lockbox.json and results/luck.md",
+      "gender": "she"
+    },
+    {
+      "id": "range-qqq",
+      "name": "Opening range with VWAP and volume on QQQ shares",
+      "elf": "Dash",
+      "version": "1.0",
+      "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. From 2016 to 2021 the same rule made only 1.2 bps a day, so the edge is recent. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
+      "status": "paper",
+      "department": "momentum",
+      "evidence": "research/log.md (ninth batch, 31 December 2026), results/lockbox.json and results/luck.md",
+      "gender": "she"
+    },
+    {
+      "id": "late-qqq",
+      "name": "Late-day momentum on QQQ shares",
+      "status": "retired",
+      "department": "momentum",
+      "elf": "Dusk",
+      "evidence": "results/research.md",
+      "note": "Retired by Mark on 1 January 2027. It lost 2.8 bps a day in its unseen year, and its last 250 trades averaged -2.6 bps against +3.6 before. Two paper trades made USD 4.21, too few to mean anything. A successor built on a new reason is being tested; if one passes, Dusk returns with it as version 2.0 and a fresh record.",
+      "gender": "he",
+      "retired_reason": "Mark's decision, 1 January 2027: lost 2.8 bps a day in its unseen year and the elf watch rates it faded"
+    },
+    {
+      "id": "noise-tsla",
+      "name": "Noise band momentum on TSLA shares",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Volt",
+      "evidence": "results/research.md and results/lockbox.json",
+      "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test.",
+      "gender": "he"
+    },
+    {
+      "id": "noise-smh",
+      "name": "Noise band momentum on SMH shares (semiconductors)",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Chip",
+      "evidence": "research/log.md (sixth batch, 30 December 2026)",
+      "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60.",
+      "gender": "she"
+    },
+    {
+      "id": "range-iwm",
+      "name": "Opening range with VWAP and volume on IWM shares",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Acorn",
+      "version": "1.0",
+      "evidence": "research/log.md (tenth batch, 31 December 2026)",
+      "note": "On trial from 4 January 2027 at Mark's request, not a pass. Bell's rule unchanged on the small-company fund: +4.4 bps a trade in develop (t 1.61 against 2.5 needed, 569 trades) and +6.5 in validate (t 1.27), at a 1 bp cost. The first IWM rule to make money in both periods. Its unseen year has not been read. Early read at 20 sessions, full gate at 60.",
+      "gender": "he"
+    },
+    {
+      "id": "range-iwm-spy",
+      "name": "Opening range on IWM shares, only after SPY has signalled the same way",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Echo",
+      "version": "1.0",
+      "evidence": "research/log.md (tenth batch, 31 December 2026)",
+      "note": "On trial from 4 January 2027 at Mark's request, not a pass. Acorn's rule, but an IWM signal only counts once SPY has given its first signal of the day the same way. Reason: small companies react to the same news more slowly than large ones. +6.5 bps a trade in develop (t 1.63 against 2.5 needed, 322 trades) and +11.1 in validate (t 1.53), at a 1 bp cost. Its unseen year has not been read. Expect it to trade on a subset of Acorn's days. Early read at 20 sessions, full gate at 60.",
+      "gender": "she"
+    },
+    {
+      "id": "orb-0dte",
+      "name": "Opening range breakout, same-day calls and puts",
+      "status": "plumbing_test",
+      "max_sessions": 5,
+      "evidence": "results/summary.txt",
+      "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
+      "department": "options",
+      "elf": "Zip",
+      "gender": "he"
+    },
+    {
+      "id": "spread-put-spy",
+      "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5,
+      "department": "options",
+      "elf": "Penny",
+      "gender": "she"
+    },
+    {
+      "id": "spread-condor-qqq",
+      "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5,
+      "department": "options",
+      "elf": "Feather",
+      "gender": "she"
+    },
+    {
+      "id": "spread-trend-iwm",
+      "name": "Sell the same-day spread behind an opening range breakout on IWM",
+      "status": "plumbing_test",
+      "evidence": "results/spread_replay.md",
+      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+      "max_sessions": 5,
+      "department": "options",
+      "elf": "Rusty",
+      "gender": "he"
+    }
+  ],
+  "departments": {
+    "momentum": {
+      "name": "Momentum desk",
+      "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
+    },
+    "options": {
+      "name": "Options desk",
+      "what": "Buys and sells same-day options. Nothing here has passed yet."
+    },
+    "lab": {
+      "name": "Research lab",
+      "what": "Tests ideas. Nothing trades from here."
+    }
   },
-  {
-   "id": "range-qqq",
-   "name": "Opening range with VWAP and volume on QQQ shares",
-   "elf": "Dash",
-   "version": "1.0",
-   "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. From 2016 to 2021 the same rule made only 1.2 bps a day, so the edge is recent. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
-   "status": "paper",
-   "department": "momentum",
-   "evidence": "research/log.md (ninth batch, 31 December 2026), results/lockbox.json and results/luck.md",
-   "gender": "she"
+  "staff": {
+    "Frost": "he",
+    "Tinker": "he",
+    "Sprocket": "he",
+    "Pip": "she",
+    "Juniper": "she",
+    "Quill": "she",
+    "Sage": "she"
   },
-  {
-   "id": "late-qqq",
-   "name": "Late-day momentum on QQQ shares",
-   "status": "trial",
-   "department": "momentum",
-   "elf": "Dusk",
-   "evidence": "results/research.md",
-   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60.",
-   "gender": "he"
-  },
-  {
-   "id": "noise-tsla",
-   "name": "Noise band momentum on TSLA shares",
-   "status": "trial",
-   "department": "momentum",
-   "elf": "Volt",
-   "evidence": "results/research.md and results/lockbox.json",
-   "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test.",
-   "gender": "he"
-  },
-  {
-   "id": "noise-smh",
-   "name": "Noise band momentum on SMH shares (semiconductors)",
-   "status": "trial",
-   "department": "momentum",
-   "elf": "Chip",
-   "evidence": "research/log.md (sixth batch, 30 December 2026)",
-   "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60.",
-   "gender": "she"
-  },
-  {
-   "id": "range-iwm",
-   "name": "Opening range with VWAP and volume on IWM shares",
-   "status": "trial",
-   "department": "momentum",
-   "elf": "Acorn",
-   "version": "1.0",
-   "evidence": "research/log.md (tenth batch, 31 December 2026)",
-   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Bell's rule unchanged on the small-company fund: +4.4 bps a trade in develop (t 1.61 against 2.5 needed, 569 trades) and +6.5 in validate (t 1.27), at a 1 bp cost. The first IWM rule to make money in both periods. Its unseen year has not been read. Early read at 20 sessions, full gate at 60.",
-   "gender": "he"
-  },
-  {
-   "id": "range-iwm-spy",
-   "name": "Opening range on IWM shares, only after SPY has signalled the same way",
-   "status": "trial",
-   "department": "momentum",
-   "elf": "Echo",
-   "version": "1.0",
-   "evidence": "research/log.md (tenth batch, 31 December 2026)",
-   "note": "On trial from 4 January 2027 at Mark's request, not a pass. Acorn's rule, but an IWM signal only counts once SPY has given its first signal of the day the same way. Reason: small companies react to the same news more slowly than large ones. +6.5 bps a trade in develop (t 1.63 against 2.5 needed, 322 trades) and +11.1 in validate (t 1.53), at a 1 bp cost. Its unseen year has not been read. Expect it to trade on a subset of Acorn's days. Early read at 20 sessions, full gate at 60.",
-   "gender": "she"
-  },
-  {
-   "id": "orb-0dte",
-   "name": "Opening range breakout, same-day calls and puts",
-   "status": "plumbing_test",
-   "max_sessions": 5,
-   "evidence": "results/summary.txt",
-   "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
-   "department": "options",
-   "elf": "Zip",
-   "gender": "he"
-  },
-  {
-   "id": "spread-put-spy",
-   "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
-   "status": "plumbing_test",
-   "evidence": "results/spread_replay.md",
-   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-   "max_sessions": 5,
-   "department": "options",
-   "elf": "Penny",
-   "gender": "she"
-  },
-  {
-   "id": "spread-condor-qqq",
-   "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
-   "status": "plumbing_test",
-   "evidence": "results/spread_replay.md",
-   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-   "max_sessions": 5,
-   "department": "options",
-   "elf": "Feather",
-   "gender": "she"
-  },
-  {
-   "id": "spread-trend-iwm",
-   "name": "Sell the same-day spread behind an opening range breakout on IWM",
-   "status": "plumbing_test",
-   "evidence": "results/spread_replay.md",
-   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-   "max_sessions": 5,
-   "department": "options",
-   "elf": "Rusty",
-   "gender": "he"
-  }
- ],
- "departments": {
-  "momentum": {
-   "name": "Momentum desk",
-   "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
-  },
-  "options": {
-   "name": "Options desk",
-   "what": "Buys and sells same-day options. Nothing here has passed yet."
-  },
-  "lab": {
-   "name": "Research lab",
-   "what": "Tests ideas. Nothing trades from here."
-  }
- },
- "staff": {
-  "Frost": "he",
-  "Tinker": "he",
-  "Sprocket": "he",
-  "Pip": "she",
-  "Juniper": "she",
-  "Quill": "she",
-  "Sage": "she"
- },
- "risk_note": "max_forward_tests is null: no cap on trials during the testing phase (Mark's decision, 31 December 2026, RULES.md rule 14). Reviewed before any pilot. The other limits are unchanged."
+  "risk_note": "max_forward_tests is null: no cap on trials during the testing phase (Mark's decision, 31 December 2026, RULES.md rule 14). Reviewed before any pilot. The other limits are unchanged."
 }

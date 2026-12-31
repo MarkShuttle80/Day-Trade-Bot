@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:12:01Z",
+ "updated": "2026-12-31T23:23:53Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -59,8 +59,8 @@
   {
    "id": "late-qqq",
    "name": "Late-day momentum on QQQ shares",
-   "status": "trial",
-   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60.",
+   "status": "retired",
+   "note": "Retired by Mark on 1 January 2027. It lost 2.8 bps a day in its unseen year, and its last 250 trades averaged -2.6 bps against +3.6 before. Two paper trades made USD 4.21, too few to mean anything. A successor built on a new reason is being tested; if one passes, Dusk returns with it as version 2.0 and a fresh record.",
    "department": "momentum",
    "elf": "Dusk",
    "sessions": 2,
@@ -586,7 +586,7 @@
  "research": {
   "attempts": 231,
   "passed": 3,
-  "trials": 5,
+  "trials": 4,
   "candidates": 0,
   "lockbox_days": 254,
   "tested_to": "2025-12-29",

@@ -32,7 +32,7 @@ ELVES = {
     "Nimble": ("QQQ", 0.0001, True, "noise"),
     "Bell": ("SPY", 0.0001, True, ORB),
     "Dash": ("QQQ", 0.0001, True, ORB),
-    "Dusk": ("QQQ", 0.0001, True, "late"),
+    # Dusk (QQQ, late-day) retired 1 January 2027
     "Volt": ("TSLA", 0.0002, True, "noise"),
     "Chip": ("SMH", 0.0001, False, "noise"),
     "Acorn": ("IWM", 0.0001, False, ORB),

@@ -152,6 +152,26 @@ Result, 1 January 2027 (`results/elf_watch.md`, average bps a day after costs):
 - **4. Luck: not ruled out.** Bell and Dash were chosen for doing well from 2022, so some of the later figure is selection.
 - **No filter follows.** Calm days still made money on average for Nimble, Bell and Dash, so skipping them would cut profit.
 
+## Dusk retired and a successor declared before running, 1 January 2027
+
+**Retired:** Dusk (late-day momentum, QQQ), Mark's decision. Lost its unseen year and rated "Faded" by the elf watch.
+
+**Why the old rule may have faded:** leveraged funds must buy after a rise and sell after a fall, near the close. One
+study finds the effect in single shares; an earlier version of it says the fund effect has shrunk over time. A QQQ
+rule leans on the most crowded, most liquid place to trade it.
+
+**Successor idea:** follow the same forced flow where the funds are largest for the share's size. An SEC paper puts
+single-share fund assets at USD 8.98bn on Tesla and USD 8.17bn on NVIDIA at December 2025. Rules in `dusk2.py`. Entry
+15:00 and exit 15:50 are Dusk's own times, unchanged, so nothing is fitted. The 1% trigger becomes "more than the
+share's own average daily move over the prior 14 days", because 1% is nothing for these names. Two attempts:
+
+1. TSLA and NVDA, equal weight across whichever triggers, 2 bp cost.
+2. SMH (semiconductors, home of the large three-times funds), 1 bp cost.
+
+Diagnostics, no attempt: both rules on 2016 to 2021, before single-share funds existed; and the same rule on BA, DIS,
+BAC and F, which have no large leveraged funds. If the control does as well as rule 1, the reason is wrong and a pass
+does not count. Rule 12 applies. Lock-box stays shut until both back-test periods clear and an independent check is done.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
 Attempts to date: 231. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
