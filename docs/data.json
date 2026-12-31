@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:28:37Z",
+ "updated": "2026-12-31T21:40:37Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -552,11 +552,11 @@
   }
  ],
  "research": {
-  "attempts": 182,
+  "attempts": 185,
   "passed": 3,
   "trials": 3,
   "candidates": 0,
-  "lockbox_days": 253,
+  "lockbox_days": 254,
   "tested_to": "2025-12-29",
   "queue": [
    "Month-end rebalancing, S&P 500 against long Treasuries",
@@ -622,10 +622,10 @@
    },
    {
     "date": "31 Dec 2026",
-    "idea": "TENTH BATCH DECLARED before running (rules in `batch10.py`), an IWM desk at Mark's request. Every momentum rule so far lost on IWM, but the rule that passed on SPY and QQQ has not been run on it. (1) Opening range with VWAP and volume, unchanged, on IWM. (2) The same, counted only once SPY has given the same signal that day. (3) SPY leads: trade IWM on SPY's signal, IWM's range midpoint as the stop. Reason for 2 and 3: small companies react to the same news more slowly than large ones. Nothing fitted; cautious fills. Runs after the close on 31 December",
+    "idea": "Tenth batch, declared before running (rules in `batch10.py`), an IWM desk at Mark's request. Every momentum rule so far lost on IWM, but the rule that passed on SPY and QQQ has not been run on it. (1) Opening range with VWAP and volume, unchanged, on IWM. (2) The same, counted only once SPY has given the same signal that day. (3) SPY leads: trade IWM on SPY's signal, IWM's range midpoint as the stop. Reason for 2 and 3: small companies react to the same news more slowly than large ones. Nothing fitted; cautious fills. Run after the close on 31 December",
     "variants": "3",
-    "result": "PENDING",
-    "decision": "PENDING"
+    "result": "(1) Unchanged: +4.4 bps develop (t 1.61, 569 trades), +6.5 validate (t 1.27, 193). (2) Confirmed by SPY: +6.5 develop (t 1.63, 322 trades), +11.1 validate (t 1.53, 120). (3) SPY leads: +1.9 develop (t 0.65, 442 trades), +6.9 validate (t 1.27, 166)",
+    "decision": "All three fail rule 12 (develop t below 2.5). All three are positive in both periods, the first IWM rules to manage that, so (1) and (2) are near misses under rule 14. No lock-box opened. An IWM trial elf needs Mark's choice, because three trials already run (Dusk, Volt, Chip)"
    }
   ]
  },
