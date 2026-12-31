@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T21:48:02Z",
+ "updated": "2026-12-31T22:29:14Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -584,80 +584,77 @@
   }
  ],
  "research": {
-  "attempts": 185,
+  "attempts": 231,
   "passed": 3,
   "trials": 5,
   "candidates": 0,
   "lockbox_days": 254,
   "tested_to": "2025-12-29",
   "queue": [
-   "Month-end rebalancing, S&P 500 against long Treasuries",
-   "Noise band on a basket of heavily traded shares",
-   "Closing-pressure reversal (SPY, QQQ, IWM)",
+   "Treasury auction days (TLT)",
+   "Month-end duration buying (TLT)",
+   "Oil inventory report (USO)",
+   "EMA and VWAP cross on 3-minute bars (QQQ, SPY)",
    "Overnight favourites fade by day (S&P 500 shares)",
    "Opening range bot, version 1",
-   "Turn of the month (SPY, QQQ, IWM), open to close",
-   "Fed decision days (SPY)",
-   "Noise band with a trailing exit (QQQ)",
-   "Intraday pairs (relative value), flat by the close",
    "Longer-dated option selling"
   ],
   "log": [
    {
     "date": "31 Dec 2026",
-    "idea": "Ninth batch: EMA pullback continuation, plain, trend days only, mid-morning only, SPY and QQQ",
-    "variants": "6",
-    "result": "Plain: SPY +0.7 develop (t 0.4), +1.0 validate; QQQ +0.4, -3.9. Trend days: SPY +1.1 (t 0.5), +8.0 validate; QQQ +4.0 (t 1.45), -0.5. Mid-morning: SPY -2.1, +0.3; QQQ -1.6, -1.7",
-    "decision": "Fail. Nothing above t 1.5 in develop"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Ninth batch: prior-day high/low sweep fade, to mid-range (SPY, QQQ, IWM) and to VWAP (SPY, QQQ)",
-    "variants": "5",
-    "result": "To mid-range: SPY -2.3 (t -1.4), -1.7; QQQ -0.9, +0.4; IWM -0.5, -0.2. To VWAP: SPY -0.7, -5.1; QQQ -2.1, +4.0",
-    "decision": "Fail. No edge after costs"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Ninth batch: VWAP pullback on trend days, SPY and QQQ",
+    "idea": "Eleventh batch: overnight lean, QQQ and SPY",
     "variants": "2",
-    "result": "SPY -2.4 bps develop (t -2.0, 459 days), +3.4 validate; QQQ 0.0, -4.4",
+    "result": "Develop -1.0, +0.3 bps (385, 303 trades). Validate +3.2, +3.9 (107, 79)",
     "decision": "Fail"
    },
    {
     "date": "31 Dec 2026",
-    "idea": "Ninth batch: 15-minute opening range with VWAP alignment and volume, stop at the range midpoint, half off at 1.5R and half at 2.5R, SPY and QQQ",
+    "idea": "Eleventh batch: intraday pairs, SPY against QQQ, XLF against SPY",
     "variants": "2",
-    "result": "SPY +5.9 bps a day traded, develop (t 2.91, 530 trades), +2.9 validate (t 0.70, 199). QQQ +7.2 develop (t 2.76, 619 trades), +4.9 validate (t 1.03, 206). Generous fills change nothing. A second, separately written version agrees trade for trade (`tests/test_orb_vwap_independent.py`)",
-    "decision": "BOTH CLEAR develop and validate under rule 12. Lock-box to be opened once for each"
+    "result": "Develop -0.3, +0.3 bps (171, 152 trades). Validate -1.9, +3.3 (51, 56)",
+    "decision": "Fail"
    },
    {
     "date": "31 Dec 2026",
-    "idea": "LOCK-BOX opened once each: 15-minute opening range with VWAP and volume, QQQ and SPY",
+    "idea": "Options desk: a 12:00 New York sale for Penny and Feather, alone and with the 10:00 sale",
+    "variants": "4",
+    "result": "US dollars a contract a day, base slippage. Penny: 12:00 -6.68 develop (t -3.8, 162 days), -3.42 validate; both -12.10, -8.91. Feather: 12:00 -12.77 (t -6.9, 301 days), -17.01; both -22.84, -29.92. Baseline 10:00: Penny -8.32, Feather -12.08",
+    "decision": "Fail. A second sale doubles the losses, not the learning"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Options desk: a second breakout for Rusty (IWM) and Zip (SPY, QQQ, IWM)",
+    "variants": "4",
+    "result": "US dollars a contract, base slippage. Rusty -11.17 develop (41 trades), -1.31 validate. Zip: SPY -0.91 (170), -5.95; QQQ -3.44 (142), +14.91; IWM +2.32 (t 0.4, 100), +12.45",
+    "decision": "Fail, all four. No develop t above 0.4"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Older years, fresh data: noise band with a VWAP exit (QQQ) and month-end rebalancing (SPY against TLT)",
+    "variants": "2",
+    "result": "VWAP exit +3.1 bps a day (t 2.37, 1,475 days; +2.3 at 2 bp). Month-end +4.6 (t 1.31, 202 days)",
+    "decision": "VWAP exit holds up, so its lock-box may be opened. Month-end does not reach the t of 1.65 set beforehand, though it is positive in all three periods"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Older years, diagnostic on running elves (no attempt, no rule change)",
     "variants": "0",
-    "result": "QQQ +5.4 bps a day traded (t 1.37, 202 trades, +10.8%), combined t 3.20 over 1,027 trades. SPY +5.4 bps (t 1.89, 189 trades, +10.2%), combined t 3.23 over 918 trades",
-    "decision": "BOTH PASS rule 12 (positive lock-box and combined t above 3). Second and third passes, but one finding: the same rule on two funds that move together. Luck check to follow; paper bot to be built and replay-tested before it trades"
+    "result": "Nimble +2.8 bps a day (t 2.05, 1,475 days). Bell +0.3 (t 0.22, 1,112 days). Dash +1.2 (t 0.80, 1,194 days). At 2 bp: +1.9, -0.7, +0.2",
+    "decision": "Nimble holds up at about half its later size. BELL AND DASH DO NOT: in these six years their rule made nothing that can be told from chance. Their passes rest on data since December 2021"
    },
    {
     "date": "31 Dec 2026",
-    "idea": "LUCK CHECK (rule 17, no new attempt) on the two opening range passes, against 182 attempts",
+    "idea": "Independent check of the VWAP-exit and month-end rules by a separate agent",
     "variants": "0",
-    "result": "SPY 5 of 6: fails only selection (t 3.23 against 3.44 needed); unseen year t 1.89 (3% by chance); no coin-toss market beat it in 300; positive in all five years; still +3.2 bps at a 3 bp cost. QQQ 4 of 6: fails selection (t 3.20) and the unseen year alone (t 1.37, 9% by chance); passes the rest; +4.4 bps at a 3 bp cost",
-    "decision": "SPY: LUCK UNLIKELY, the first bot to earn it. QQQ: luck not ruled out. Both still need 60 paper sessions"
+    "result": "Its own versions match trade for trade (4,658 and 630 trades); no look-ahead. It found that a few early-close days with after-hours prints can count as full days in `engine.load_bars`, about three for QQQ",
+    "decision": "Clean. The early-close fault is in the engineering queue; it affects every share test slightly"
    },
    {
     "date": "31 Dec 2026",
-    "idea": "PAPER BOTS STARTED (no new attempt): opening range with VWAP and volume as Bell (SPY) and Dash (QQQ), `range_bot.py` version 1.0, built the same day at Mark's request",
+    "idea": "LOCK-BOX opened once: noise band with a VWAP exit, QQQ",
     "variants": "0",
-    "result": "Replay test: 62 trades over 67 made-up days match `batch9.orb_vwap` on every day, including 8 positions carried across the 15:10 hand-over",
-    "decision": "Status paper. Known gap: exits are market orders sent when a 15-second price check crosses a level, and live volume comes from one exchange's feed, not the full market the test used. The audit will measure both"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Tenth batch, declared before running (rules in `batch10.py`), an IWM desk at Mark's request. Every momentum rule so far lost on IWM, but the rule that passed on SPY and QQQ has not been run on it. (1) Opening range with VWAP and volume, unchanged, on IWM. (2) The same, counted only once SPY has given the same signal that day. (3) SPY leads: trade IWM on SPY's signal, IWM's range midpoint as the stop. Reason for 2 and 3: small companies react to the same news more slowly than large ones. Nothing fitted; cautious fills. Run after the close on 31 December",
-    "variants": "3",
-    "result": "(1) Unchanged: +4.4 bps develop (t 1.61, 569 trades), +6.5 validate (t 1.27, 193). (2) Confirmed by SPY: +6.5 develop (t 1.63, 322 trades), +11.1 validate (t 1.53, 120). (3) SPY leads: +1.9 develop (t 0.65, 442 trades), +6.9 validate (t 1.27, 166)",
-    "decision": "All three fail rule 12 (develop t below 2.5). All three are positive in both periods, the first IWM rules to manage that, so (1) and (2) are near misses under rule 14. No lock-box opened. An IWM trial elf needs Mark's choice, because three trials already run (Dusk, Volt, Chip)"
+    "result": "+2.9 bps a day (t 0.91), +7.4%. Combined t 2.82 over 1,238 days. Nimble made +4.3 over the same year",
+    "decision": "FAILED rule 12, which needs a combined t above 3. Retired. No trial: it is Nimble's entry on Nimble's fund and did worse, so a trial would teach nothing new"
    }
   ]
  },
