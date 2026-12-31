@@ -55,6 +55,26 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
     Not taken forward: the 175-bar hourly channel break on gold. It holds for days, and the reel's own figures
     show a 10.5% drawdown for 33.9% over ten years.
 
+4f. **Four ideas from a reel of seven Nasdaq futures strategies ("Vader", sent by Mark 31 December 2026).** The
+    reel shows results only, not rules, and it is a product for sale: seven kept out of 22 tried, so the figures
+    are picked winners. We test the ideas on QQQ and SPY with our own rules. Declare each before running.
+    (a) First-hour range break ("initial balance"): range 09:30 to 10:30, follow the first 5-minute close
+        beyond it, stop at the other side, out after 180 minutes or 15:50. Reason: the first hour sets the
+        day's reference range for larger traders; a later break shows one side has given up. Not tested here
+        before (our ranges were 15 and 30 minutes).
+    (b) Long-only volatility breakout with a VWAP exit: a 5-minute close above the prior day's high-low range
+        added to today's open times 0.5, exit on a close back under VWAP or at 15:50. Reason: share indices
+        drift up, and shorts are where our noise-band tests made least.
+    (c) High win-rate opening range: Bell's entry, target 0.5R, stop at the far side of the range. Reason to
+        doubt it: a small target with a wide stop wins often and loses big, and the reel's own drawdown for
+        this one is its worst. Test it to know, not because it is likely.
+    (d) Overnight lean at the open: if 04:00 to 09:30 moved more than 0.3% one way, follow it from 09:35 to
+        11:00. Runs with item 4c, which uses the same pre-market bars. Our gap-follow test (third batch) failed,
+        so this is the least likely.
+    Already covered, no new test: the plain New York opening range (Bell and Dash, and 56 earlier attempts) and
+    the two-way volatility breakout (seventh batch, failed). The seventeen-setup version needs Asian and London
+    session data that we do not have.
+
 5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
    influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
    data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
