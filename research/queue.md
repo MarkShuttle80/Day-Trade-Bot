@@ -32,6 +32,15 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    whole-share halves are uneven on a small pot.
 7. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
+8. **New for 2027: Nimble's rule on single shares, expiry days only.** Reason: since early 2026 more large shares have
+   options expiring on Mondays and Wednesdays, so sellers must hedge the same day and push the price the way it is
+   already going. Declare: noise band unchanged on NVDA, AAPL, AMZN, META, MSFT and AMD, equal weight, days with an
+   expiry against days without, 2 bp cost. One variant. All the relevant data sits in the lock-box year, so do not
+   back-test it: measure forward from January 2027. Check the expiry list with the exchange first.
+9. **New for 2027: does the new overnight session change the open?** Reason: news that used to land at 04:00 or 09:30
+   can now be priced overnight, so gaps may be smaller and early moves may fade or run differently. Measure first,
+   no attempt: gap size, first half-hour range and Bell, Dash and Nimble's results before and after 6 December
+   2026, forward from January 2027. Declare a rule only if a clear change shows after 40 sessions.
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but
 missed the bar, and changing its settings now would be tuning a failed strategy.

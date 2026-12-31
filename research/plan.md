@@ -21,10 +21,19 @@ Updated 31 December 2026, late evening, after attempt 231. One screen. Research,
 | Oil inventory report, USO | Hedgers who trade at any price at 10:30 New York | Report dates |
 | EMA and VWAP cross | No clear payer. A reel idea; likely fail | 1-minute data |
 
-## How testing changes from here
-- Any idea that clears develop and validate is run on 2016 to 2021 **before** its lock-box is opened. This is an extra
-  hurdle, not a replacement: rule 12 stands.
+## Old evidence and new opportunities (Mark, 31 December 2026)
+- Ideas that clear develop and validate are also run on 2016 to 2021. The result is **reported, not a veto**: a rule
+  that only works lately stays open and proves itself on paper. It matters before real money (rule 17).
+- The bar in rule 12 still applies to everything back-tested. Newness is not evidence.
+- **Look for what is new, monthly.** First run of each month: search for new products, trading hours, expiry dates and
+  rule changes, and queue at least one idea that depends on a recent change, if a credible one exists.
 - Rules with few trades a year (auctions, month-ends) are declared on 2016 onwards from the start.
+
+## New for 2027
+- **Near round-the-clock share trading.** Planned start on several US exchanges 6 December 2026, 21:00 to 04:00 New
+  York. It may change what the opening gap and pre-market range mean, so old tests of both may not carry over.
+- **More expiry days on single shares.** Monday and Wednesday options on NVDA, TSLA, AAPL and others, reported from
+  26 January 2026. More same-day hedging is the force behind Nimble, now in more names.
 
 ## What would change the plan
 - Nimble's live fills cost more than 2 bps a round trip: the 2016 to 2021 edge falls to 1.9 bps at 2 bps.
@@ -38,6 +47,8 @@ Updated 31 December 2026, late evening, after attempt 231. One screen. Research,
 - Bitcoin funds (IBIT): not yet. They listed in January 2024, too short for develop and validate.
 
 ## Sources
+- Overnight trading on exchanges: [WilmerHale, September 2026](https://www.wilmerhale.com/en/insights/client-alerts/20260929-23x5-trading-comes-to-us-exchanges-what-firms-should-know-before-launch)
+- Expiry days by ticker, vendor list, to be checked against the exchanges: [SquawkFlow](https://squawkflow.com/learn/0dte-options-list)
 - Treasury auctions, yields up before and down after: [New York Fed staff report 1188](https://www.newyorkfed.org/research/staff_reports/sr1188.html)
 - Month-end Treasury returns, 1990 to 2018: [Hartley and Schwarz, 2019](https://rodneywhitecenter.wharton.upenn.edu/wp-content/uploads/2019/12/17-19.Schwarz.pdf)
 - Month-end Treasury volume 58% above normal: [Liberty Street Economics, 2025](https://libertystreeteconomics.newyorkfed.org/2025/10/end-of-month-activity-across-the-treasury-market)

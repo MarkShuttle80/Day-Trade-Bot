@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T22:29:14Z",
+ "updated": "2026-12-31T22:59:18Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -597,7 +597,9 @@
    "EMA and VWAP cross on 3-minute bars (QQQ, SPY)",
    "Overnight favourites fade by day (S&P 500 shares)",
    "Opening range bot, version 1",
-   "Longer-dated option selling"
+   "Longer-dated option selling",
+   "New for 2027: Nimble's rule on single shares, expiry days only",
+   "New for 2027: does the new overnight session change the open? Reason: news that used to la"
   ],
   "log": [
    {

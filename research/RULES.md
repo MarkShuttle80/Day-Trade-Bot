@@ -52,3 +52,8 @@ These rules bind every bot and every person changing this repo.
     "Luck unlikely" (five of six, placebo included) before real money. It is a diagnostic on the result we
     have: it reads the already-opened lock-box, never one that is still shut, and nothing it shows may be
     used to change a bot's rules. Re-run it monthly as the unseen period grows.
+    **Older years** (Mark's decision, 31 December 2026). Before real money, a bot's rule is also run unchanged on
+    January 2016 to December 2021 (`older_years.py`) and should hold up: positive after costs, t above 1.65.
+    Markets change, so this check never blocks research, a lock-box opening or paper trading. A rule that fails
+    it, or that cannot be run on those years because its market or its reason is new, can still reach a pilot by
+    a longer route: 120 paper sessions instead of 60, in profit after costs, with every other rule met.
