@@ -159,7 +159,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
             handed_over = True
             break
         now = broker.now()
-        if now > when + timedelta(minutes=5):
+        if hhmm != CLOSE_AT and now > when + timedelta(minutes=5):   # the close itself is never skipped
             # Started late: a decision more than five minutes old is not traded. On 31 December a 10:30
             # decision acted on at 10:40 filled 43 basis points away from the price it was made at.
             st["done"].append(hhmm)
