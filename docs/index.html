@@ -541,7 +541,11 @@ async function load(){
 }
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
-load();setInterval(load,30000);setInterval(tick,1000);
+// A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
+const BUILD='202612311822';
+async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
+  if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
+load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);
 let rz,lastWide=window.innerWidth>=700;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>{const w=window.innerWidth>=700;if(w!==lastWide){lastWide=w;render(DATA)}},150)});
 </script>
 </body>

@@ -29,6 +29,9 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
   `state/`, or `docs/data.json`, and do not run `dashboard.py`. The running bots own those files. On
   30 December a clash there stopped the session saving its log. Code, research and queue files are safe to
   push, and so is `docs/index.html` on its own (the bots never write it).
+- After any change to `docs/index.html`, set `BUILD` in it and `docs/version.txt` to the same new stamp
+  (`date -u +%Y%m%d%H%M`). Open pages check `version.txt` every minute and reload themselves. The bots never
+  write either file, so both are safe to push during a session.
 - Show Mark UK time everywhere. The bots keep New York time internally; convert on the way out.
 - Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
   Supabase has what the bots wrote at the time.
