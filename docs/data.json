@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:00:40Z",
+ "updated": "2026-12-31T09:28:52Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -267,8 +267,8 @@
   }
  ],
  "research": {
-  "attempts": 163,
-  "passed": 1,
+  "attempts": 182,
+  "passed": 3,
   "trials": 3,
   "candidates": 0,
   "lockbox_days": 253,
@@ -278,68 +278,69 @@
    "Noise band on a basket of heavily traded shares",
    "Closing-pressure reversal (SPY, QQQ, IWM)",
    "Overnight favourites fade by day (S&P 500 shares)",
-   "Opening range breakout as published, SPY: build the trial bot",
+   "Build the paper bot for the opening range with VWAP and volume (SPY and QQQ)",
    "Turn of the month (SPY, QQQ, IWM), open to close",
    "Fed decision days (SPY)",
    "Noise band with a trailing exit (QQQ)",
+   "Intraday pairs (relative value), flat by the close",
    "Longer-dated option selling"
   ],
   "log": [
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: stacked short RSI dip-buy, SPY and QQQ",
-    "variants": "2",
-    "result": "SPY -3.5 bps a day develop (t -2.9, 1,962 trades), -3.6 validate (644). QQQ -5.5 (t -3.6, 1,920), -3.9 validate (617)",
-    "decision": "Fail. It wins on 54% to 59% of days and still loses money: a third fade family to fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: flush below the 5-day low, SPY, QQQ, IWM",
-    "variants": "3",
-    "result": "Develop +0.8, -0.9, -8.1 bps (47, 45, 74 trades; no t above 0.2). Validate -15.7, -6.9, +5.9 (25, 23, 23)",
-    "decision": "Fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: opening range breakout as published, SPY and QQQ",
-    "variants": "2",
-    "result": "SPY +13.4 bps develop (t 2.07, 83 trades), +14.8 validate (t 1.1, 36). QQQ -0.7 (55), +33.3 validate (24)",
-    "decision": "Fail. SPY is positive in both periods but short of t 2.5 and of 100 trades, and QQQ shows nothing in develop. Vendor claim not confirmed. Lock-box stays shut"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: VWAP two-deviation breakout, QQQ",
-    "variants": "1",
-    "result": "+0.7 bps a day develop (t 0.2, 1,088 trades), +0.2 validate (335)",
-    "decision": "Fail. No edge once costs are paid"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: ATR channel breakout, QQQ",
-    "variants": "1",
-    "result": "+12.6 bps develop (t 2.03, 154 trades), -8.8 validate (t -0.4, 53)",
-    "decision": "Fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: MACD with a 200-bar trend, QQQ",
-    "variants": "1",
-    "result": "+2.3 bps a day develop (t 1.1, 1,695 trades), -3.8 validate (559)",
-    "decision": "Fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Eighth batch: earnings-day momentum, S&P 500 shares, gap of 2% or more, 09:35 to 15:55, 6 bp cost",
-    "variants": "1",
-    "result": "+16.2 bps a day develop (t 1.67, 520 days, 3,280 trades), -24.8 validate (t -1.3, 186 days, 1,296 trades). Longs and shorts both lost in validate",
-    "decision": "Fail. The first run was refused by the SEC (HTTP 403) before any data was read; this is the only run. The options version is dropped, since it needed a pass on shares first"
-   },
    {
     "date": "31 Dec 2026",
     "idea": "TRIAL STARTED (rule 14, Mark's request, no new attempt): noise band on SMH, rules unchanged from the sixth batch",
     "variants": "0",
     "result": "Develop +6.3 bps (t 2.07), validate +4.1 bps. Lock-box unread",
     "decision": "On trial as Chip. Not a pass. Early read at 20 sessions"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Ninth batch (declared first, rules in `batch9.py`): VWAP band fade, plain and on range days only, SPY and QQQ",
+    "variants": "4",
+    "result": "SPY -5.4 bps a day develop (t -5.2, 695 days), -3.8 validate; range days -4.8 (t -4.4), -4.4. QQQ -2.4 develop, +2.0 validate; range days -1.6, -0.3",
+    "decision": "Fail. A fourth fade family to fail. The range-day condition did not help"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Ninth batch: EMA pullback continuation, plain, trend days only, mid-morning only, SPY and QQQ",
+    "variants": "6",
+    "result": "Plain: SPY +0.7 develop (t 0.4), +1.0 validate; QQQ +0.4, -3.9. Trend days: SPY +1.1 (t 0.5), +8.0 validate; QQQ +4.0 (t 1.45), -0.5. Mid-morning: SPY -2.1, +0.3; QQQ -1.6, -1.7",
+    "decision": "Fail. Nothing above t 1.5 in develop"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Ninth batch: prior-day high/low sweep fade, to mid-range (SPY, QQQ, IWM) and to VWAP (SPY, QQQ)",
+    "variants": "5",
+    "result": "To mid-range: SPY -2.3 (t -1.4), -1.7; QQQ -0.9, +0.4; IWM -0.5, -0.2. To VWAP: SPY -0.7, -5.1; QQQ -2.1, +4.0",
+    "decision": "Fail. No edge after costs"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Ninth batch: VWAP pullback on trend days, SPY and QQQ",
+    "variants": "2",
+    "result": "SPY -2.4 bps develop (t -2.0, 459 days), +3.4 validate; QQQ 0.0, -4.4",
+    "decision": "Fail"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "Ninth batch: 15-minute opening range with VWAP alignment and volume, stop at the range midpoint, half off at 1.5R and half at 2.5R, SPY and QQQ",
+    "variants": "2",
+    "result": "SPY +5.9 bps a day traded, develop (t 2.91, 530 trades), +2.9 validate (t 0.70, 199). QQQ +7.2 develop (t 2.76, 619 trades), +4.9 validate (t 1.03, 206). Generous fills change nothing. A second, separately written version agrees trade for trade (`tests/test_orb_vwap_independent.py`)",
+    "decision": "BOTH CLEAR develop and validate under rule 12. Lock-box to be opened once for each"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "LOCK-BOX opened once each: 15-minute opening range with VWAP and volume, QQQ and SPY",
+    "variants": "0",
+    "result": "QQQ +5.4 bps a day traded (t 1.37, 202 trades, +10.8%), combined t 3.20 over 1,027 trades. SPY +5.4 bps (t 1.89, 189 trades, +10.2%), combined t 3.23 over 918 trades",
+    "decision": "BOTH PASS rule 12 (positive lock-box and combined t above 3). Second and third passes, but one finding: the same rule on two funds that move together. Luck check to follow; paper bot to be built and replay-tested before it trades"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "LUCK CHECK (rule 17, no new attempt) on the two opening range passes, against 182 attempts",
+    "variants": "0",
+    "result": "SPY 5 of 6: fails only selection (t 3.23 against 3.44 needed); unseen year t 1.89 (3% by chance); no coin-toss market beat it in 300; positive in all five years; still +3.2 bps at a 3 bp cost. QQQ 4 of 6: fails selection (t 3.20) and the unseen year alone (t 1.37, 9% by chance); passes the rest; +4.4 bps at a 3 bp cost",
+    "decision": "SPY: LUCK UNLIKELY, the first bot to earn it. QQQ: luck not ruled out. Both still need 60 paper sessions"
    }
   ]
  },
