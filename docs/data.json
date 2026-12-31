@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T15:40:45Z",
+ "updated": "2026-12-31T15:40:48Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -200,10 +200,17 @@
   "date": "",
   "result": "",
   "ok": false,
-  "fills_date": "",
-  "fills": 0,
-  "avg_bps": null,
-  "by_elf": []
+  "fills_date": "2026-12-31",
+  "fills": 1,
+  "avg_bps": 42.59,
+  "by_elf": [
+   {
+    "elf": "Nimble",
+    "fills": 1,
+    "avg_bps": 42.59,
+    "worst_bps": 42.59
+   }
+  ]
  },
  "heartbeats": [
   {
@@ -219,7 +226,19 @@
    "elf": "Volt"
   }
  ],
- "open_positions": [],
+ "open_positions": [
+  {
+   "bot": "noise-qqq",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": 0,
+   "contracts": 5,
+   "entry_time": "10:40:43",
+   "option": null,
+   "legs": null,
+   "option_entry": 661.59
+  }
+ ],
  "daily": [
   {
    "date": "2026-12-30",

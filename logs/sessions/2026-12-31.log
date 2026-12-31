@@ -10,3 +10,4 @@ spread-put-spy done: 0 trades, day pnl USD +0.00, pot USD 3,900
 spread-condor-qqq done: 0 trades, day pnl USD +0.00, pot USD 3,889
 10:40 NY | late-qqq | notional pot USD 3,902 | position 0
 10:40 NY | noise-tsla | notional pot USD 3,900 | position 0
+10:40 ENTRY noise-qqq short 5 QQQ at 661.59
