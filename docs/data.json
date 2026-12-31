@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:50:07Z",
+ "updated": "2026-12-31T20:50:37Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -15,12 +15,12 @@
    "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Nimble",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 2,
    "wins": 1,
-   "net_usd": 4.65,
-   "pot_usd": 3904.65,
-   "drawdown": 0.0,
+   "net_usd": 0.12,
+   "pot_usd": 3900.12,
+   "drawdown": 0.001,
    "decision": "cleared to trade on paper",
    "allowed": true
   },
@@ -47,11 +47,11 @@
    "note": "Same rule as Bell on QQQ. Passed develop, validate and the lock-box under rule 12 on 31 December 2026 (combined t 3.20); luck check 4 of 6, luck not ruled out. SPY and QQQ move together, so Bell and Dash are one finding, not two. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Dash",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 2,
    "wins": 2,
-   "net_usd": 0.0,
-   "pot_usd": 3900.0,
+   "net_usd": 0.59,
+   "pot_usd": 3900.59,
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
@@ -64,8 +64,8 @@
    "department": "momentum",
    "elf": "Dusk",
    "sessions": 1,
-   "trades": 1,
-   "wins": 1,
+   "trades": 2,
+   "wins": 2,
    "net_usd": 1.6,
    "pot_usd": 3901.6,
    "drawdown": 0.0,
@@ -79,7 +79,7 @@
    "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test.",
    "department": "momentum",
    "elf": "Volt",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -95,7 +95,7 @@
    "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60.",
    "department": "momentum",
    "elf": "Chip",
-   "sessions": 0,
+   "sessions": 1,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -197,14 +197,14 @@
   "result": "",
   "ok": false,
   "fills_date": "2026-12-31",
-  "fills": 9,
-  "avg_bps": 0.63,
+  "fills": 10,
+  "avg_bps": 0.52,
   "by_elf": [
    {
     "elf": "Dusk",
-    "fills": 1,
-    "avg_bps": -1.33,
-    "worst_bps": -1.33
+    "fills": 2,
+    "avg_bps": -0.89,
+    "worst_bps": -0.45
    },
    {
     "elf": "Nimble",
@@ -300,19 +300,7 @@
    "elf": "Bell"
   }
  ],
- "open_positions": [
-  {
-   "bot": "late-qqq",
-   "symbol": "QQQ",
-   "side": "short",
-   "strike": 0,
-   "contracts": 5,
-   "entry_time": "15:00:20",
-   "option": null,
-   "legs": null,
-   "option_entry": 661.32
-  }
- ],
+ "open_positions": [],
  "daily": [
   {
    "date": "2026-12-30",
@@ -408,6 +396,38 @@
    "trades": 2,
    "pnl": 5.19,
    "pot": 3905.19,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "range-qqq",
+   "trades": 2,
+   "pnl": 0.59,
+   "pot": 3900.59,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "noise-qqq",
+   "trades": 1,
+   "pnl": -4.53,
+   "pot": 3900.12,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "noise-tsla",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "noise-smh",
+   "trades": 0,
+   "pnl": 0.0,
+   "pot": 3900.0,
    "notes": ""
   }
  ],
@@ -519,6 +539,18 @@
    "exit": "15:50:03",
    "reason": "close",
    "pnl": 0.24
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "late-qqq",
+   "elf": "Dusk",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "15:00:20",
+   "exit": "15:50:20",
+   "reason": "close",
+   "pnl": 2.61
   }
  ],
  "research": {

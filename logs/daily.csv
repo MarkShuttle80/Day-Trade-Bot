@@ -11,3 +11,7 @@ spread-condor-qqq,2026-12-31,10:40,0,0.0,3889.0,
 spread-trend-iwm,2026-12-31,10:40,0,0.0,3900.0,breakout missed
 orb-0dte,2026-12-31,10:40,0,0.0,4443.5,SPY breakout missed; QQQ breakout missed; IWM breakout missed
 range-spy,2026-12-31,10:40,2,5.19,3905.19,
+range-qqq,2026-12-31,10:40,2,0.59,3900.59,
+noise-qqq,2026-12-31,10:40,1,-4.53,3900.12,
+noise-tsla,2026-12-31,10:40,0,0.0,3900.0,
+noise-smh,2026-12-31,10:40,0,0.0,3900.0,

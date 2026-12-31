@@ -8,3 +8,4 @@ date,time,bot,symbol,qty,kind,ref_px,fill_px,slip_bps
 2026-12-31,15:50:03,range-qqq,QQQ,3,close,661.81,661.13,-10.27
 2026-12-31,15:50:02,range-spy,SPY,2,close,722.29,722.01,-3.88
 2026-12-31,15:50:03,range-qqq,QQQ,2,close,661.81,661.13,-10.27
+2026-12-31,15:50:20,late-qqq,QQQ,5,exit,660.76,660.73,-0.45
