@@ -1,6 +1,6 @@
 # Rolling plan
 
-Updated 31 December 2026, late evening, after attempt 231. One screen. Research, not financial advice.
+Updated 31 December 2026, late evening, after attempt 233. One screen. Research, not financial advice.
 
 ## Where the evidence points
 - **Nimble has the best evidence.** Its rule also made money from 2016 to 2021, years nobody here had read: 2.8 bps a day,
@@ -8,7 +8,10 @@ Updated 31 December 2026, late evening, after attempt 231. One screen. Research,
   years too, so the check is fresh for us but not for the idea.
 - **Bell and Dash are not fading, but their edge is recent.** Last 250 days: +4.4 and +4.3 bps. From 2016 to 2021: +0.3 and
   +1.2, which is chance. Costs do not explain it. Same-day option hedging fits, but is not proven; luck is possible.
-- **Dusk is the one that has faded.** It is on its last trial already. Volt has thinned since 2024.
+- **Dusk is retired** (Mark, 1 January 2027). A successor on leveraged-fund flows in Tesla, NVIDIA and semiconductors failed.
+  Volt has thinned since 2024.
+- **Dusk's way back:** a forced-flow idea that passes takes Dusk's desk as version 2.0. First in line are the two Treasury
+  ideas below, then option hedging (queue item 10), the one late-day force the research says is not shrinking.
 - **Changing Nimble's exit does not help.** Leaving only at VWAP cleared two tests and failed the lock-box (combined t 2.82).
 - **Range breaks, fades, pairs and big candles add nothing.** None of tonight's other 34 share variants came near the bar.
 - **Same-day options still lose.** A second entry each day adds a second loss.

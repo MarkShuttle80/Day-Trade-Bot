@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:23:53Z",
+ "updated": "2026-12-31T23:29:50Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -60,7 +60,7 @@
    "id": "late-qqq",
    "name": "Late-day momentum on QQQ shares",
    "status": "retired",
-   "note": "Retired by Mark on 1 January 2027. It lost 2.8 bps a day in its unseen year, and its last 250 trades averaged -2.6 bps against +3.6 before. Two paper trades made USD 4.21, too few to mean anything. A successor built on a new reason is being tested; if one passes, Dusk returns with it as version 2.0 and a fresh record.",
+   "note": "Retired by Mark on 1 January 2027. It lost 2.8 bps a day in its unseen year, and its last 250 trades averaged -2.6 bps against +3.6 before. Two paper trades made USD 4.21, too few to mean anything. A first successor, on leveraged-fund trades in Tesla, NVIDIA and semiconductors, failed on 1 January 2027. If a new forced-flow idea passes, Dusk returns with it as version 2.0 and a fresh record.",
    "department": "momentum",
    "elf": "Dusk",
    "sessions": 2,
@@ -584,7 +584,7 @@
   }
  ],
  "research": {
-  "attempts": 231,
+  "attempts": 233,
   "passed": 3,
   "trials": 4,
   "candidates": 0,
@@ -599,7 +599,8 @@
    "Opening range bot, version 1",
    "Longer-dated option selling",
    "New for 2027: Nimble's rule on single shares, expiry days only",
-   "New for 2027: does the new overnight session change the open? Reason: news that used to la"
+   "New for 2027: does the new overnight session change the open? Reason: news that used to la",
+   "Dusk 2"
   ],
   "log": [
    {

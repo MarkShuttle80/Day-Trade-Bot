@@ -172,6 +172,16 @@ Diagnostics, no attempt: both rules on 2016 to 2021, before single-share funds e
 BAC and F, which have no large leveraged funds. If the control does as well as rule 1, the reason is wrong and a pass
 does not count. Rule 12 applies. Lock-box stays shut until both back-test periods clear and an independent check is done.
 
+Result, 1 January 2027 (`results/dusk2.md`, average bps per day traded, after costs):
+
+- **1. TSLA and NVDA: FAIL.** Develop +0.9 (t 0.26, 447 days), validate -4.9 (154 days). It lost in 2024 and 2025, when the
+  funds were largest, which is the opposite of what the reason predicts.
+- **2. SMH: FAIL.** Develop +2.6 (t 0.93, 308 days), validate +0.9 (98 days).
+- **Control:** develop -4.3 (t -2.38), validate +1.4. The control did worse in develop, as the reason predicts, but better in
+  validate. The older years: +3.0, +0.4 and -3.4.
+- No lock-box opened. No settings will be changed to rescue either. Following the day's move into the close is finished
+  as a rule on its own: it has now failed on QQQ, SPY, IWM, TSLA with NVDA, and SMH.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
-Attempts to date: 231. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+Attempts to date: 233. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).

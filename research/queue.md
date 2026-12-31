@@ -41,6 +41,12 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    can now be priced overnight, so gaps may be smaller and early moves may fade or run differently. Measure first,
    no attempt: gap size, first half-hour range and Bell, Dash and Nimble's results before and after 6 December
    2026, forward from January 2027. Declare a rule only if a clear change shows after 40 sessions.
+10. **Dusk 2.0 candidate: option hedging into the close (SPY, QQQ).** Reason: when dealers have sold more options than they
+   hold, they must buy as prices rise and sell as they fall, which pushes the last half hour. Published work finds
+   this force lasting while the leveraged-fund one shrinks. The old rule could not tell which side dealers were on.
+   Blocker: it needs daily open interest by strike, and we have no history of it. First step, no attempt: check what
+   Alpaca's option data gives each day, and if it is enough, record it at 15:00 New York from January 2027. Declare a
+   rule only after 60 sessions of data.
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but
 missed the bar, and changing its settings now would be tuning a failed strategy.
