@@ -32,6 +32,8 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
 - After any change to `docs/index.html`, set `BUILD` in it and `docs/version.txt` to the same new stamp
   (`date -u +%Y%m%d%H%M`). Open pages check `version.txt` every minute and reload themselves. The bots never
   write either file, so both are safe to push during a session.
+- `docs/extra.json` holds trades made outside the main session (an extra run) so the page can show them at
+  once. The bots never write it. After the close, merge those trades into the ledger and empty its list.
 - Show Mark UK time everywhere. The bots keep New York time internally; convert on the way out.
 - Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
   Supabase has what the bots wrote at the time.

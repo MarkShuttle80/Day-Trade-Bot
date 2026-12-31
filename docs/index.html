@@ -535,14 +535,19 @@ function tick(){
   const key=awakeKey(now,mk);if(DATA&&window.__awake!==key){const first=window.__awake===undefined;window.__awake=key;if(!first)render(DATA)}   // wake or rest elves as their hours start and end
 }
 async function load(){
-  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();if(d.updated!==STAMP){const first=!DATA;STAMP=d.updated;DATA=d;render(DATA);
+  try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(r.ok){const d=await r.json();
+    // Trades made outside the main session (an extra run) wait in extra.json until they are merged into the ledger after the close.
+    let xs=[];try{const x=await fetch('extra.json?t='+Date.now(),{cache:'no-store'});if(x.ok)xs=(await x.json()).trades||[]}catch(e){}
+    xs=xs.filter(t=>!d.trades.some(o=>o.bot===t.bot&&o.date===t.date&&o.entry===t.entry));
+    xs.forEach(t=>{d.trades.push(t);const b=d.bots.find(b=>b.id===t.bot);if(b){b.net_usd=Math.round((b.net_usd+t.pnl)*100)/100;b.pot_usd=Math.round((b.pot_usd+t.pnl)*100)/100;b.trades++;if(t.pnl>0)b.wins++}});
+    const stamp=d.updated+'|'+xs.length;if(stamp!==STAMP){const first=!DATA;STAMP=stamp;DATA=d;render(DATA);
       const show=new URLSearchParams(location.search).get('show');if(first&&show)openSheet(STAFF.some(s=>s.id===show)?{t:'staff',id:show}:{t:'elf',id:show})}}}
   catch(e){if(!DATA)document.getElementById('detail').innerHTML='<h2>The workshop door is shut</h2><p>The news file could not be loaded. Check your connection and reload the page.</p>'}
 }
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202612311822';
+const BUILD='202612311832';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);
