@@ -4,3 +4,7 @@ date,time,bot,symbol,qty,kind,ref_px,fill_px,slip_bps
 2026-12-31,15:00:20,late-qqq,QQQ,-5,entry,661.23,661.318,-1.33
 2026-12-31,15:00:23,range-qqq,QQQ,-5,entry,661.18,661.314,-2.03
 2026-12-31,15:30:20,noise-qqq,QQQ,5,exit,662.77,662.43,-5.13
+2026-12-31,15:50:02,range-spy,SPY,3,close,722.29,722.01,-3.88
+2026-12-31,15:50:03,range-qqq,QQQ,3,close,661.81,661.13,-10.27
+2026-12-31,15:50:02,range-spy,SPY,2,close,722.29,722.01,-3.88
+2026-12-31,15:50:03,range-qqq,QQQ,2,close,661.81,661.13,-10.27

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:45:14Z",
+ "updated": "2026-12-31T20:50:06Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -32,8 +32,8 @@
    "department": "momentum",
    "elf": "Bell",
    "sessions": 0,
-   "trades": 0,
-   "wins": 0,
+   "trades": 2,
+   "wins": 2,
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
@@ -48,8 +48,8 @@
    "department": "momentum",
    "elf": "Dash",
    "sessions": 0,
-   "trades": 0,
-   "wins": 0,
+   "trades": 2,
+   "wins": 2,
    "net_usd": 0.0,
    "pot_usd": 3900.0,
    "drawdown": 0.0,
@@ -188,7 +188,8 @@
   "star": null,
   "final": false,
   "tally": {
-   "Zip": 1
+   "Zip": 1,
+   "Bell": 1
   }
  },
  "audit": {
@@ -196,8 +197,8 @@
   "result": "",
   "ok": false,
   "fills_date": "2026-12-31",
-  "fills": 5,
-  "avg_bps": 6.79,
+  "fills": 9,
+  "avg_bps": 0.63,
   "by_elf": [
    {
     "elf": "Dusk",
@@ -213,14 +214,14 @@
    },
    {
     "elf": "Dash",
-    "fills": 1,
-    "avg_bps": -2.03,
+    "fills": 3,
+    "avg_bps": -7.52,
     "worst_bps": -2.03
    },
    {
     "elf": "Bell",
-    "fills": 1,
-    "avg_bps": -0.14,
+    "fills": 3,
+    "avg_bps": -2.63,
     "worst_bps": -0.14
    }
   ]
@@ -321,17 +322,6 @@
    "option": null,
    "legs": null,
    "option_entry": 661.31
-  },
-  {
-   "bot": "range-spy",
-   "symbol": "SPY",
-   "side": "short",
-   "strike": 0,
-   "contracts": 5,
-   "entry_time": "10:45:21",
-   "option": null,
-   "legs": null,
-   "option_entry": 723.12
   }
  ],
  "daily": [
@@ -484,6 +474,54 @@
    "exit": "15:30:20",
    "reason": "band",
    "pnl": -4.53
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "range-spy",
+   "elf": "Bell",
+   "symbol": "SPY",
+   "side": "short",
+   "strike": "0",
+   "entry": "10:45:21",
+   "exit": "15:50:02",
+   "reason": "close",
+   "pnl": 3.11
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "range-qqq",
+   "elf": "Dash",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "15:00:23",
+   "exit": "15:50:03",
+   "reason": "close",
+   "pnl": 0.35
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "range-spy",
+   "elf": "Bell",
+   "symbol": "SPY",
+   "side": "short",
+   "strike": "0",
+   "entry": "10:45:21",
+   "exit": "15:50:02",
+   "reason": "close",
+   "pnl": 2.08
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "range-qqq",
+   "elf": "Dash",
+   "symbol": "QQQ",
+   "side": "short",
+   "strike": "0",
+   "entry": "15:00:23",
+   "exit": "15:50:03",
+   "reason": "close",
+   "pnl": 0.24
   }
  ],
  "research": {
