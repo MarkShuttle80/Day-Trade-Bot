@@ -1,0 +1,536 @@
+{
+ "meta": {
+  "first_day": "2024-02-05",
+  "lockbox_from": "2025-12-29",
+  "api_calls": 2621,
+  "errors": [],
+  "skipped": {
+   "Penny SPY 10:00": {
+    "no option prices": 2
+   },
+   "Penny SPY 12:00": {
+    "no option prices": 3
+   },
+   "Feather QQQ 10:00": {
+    "no option prices": 7
+   },
+   "Feather QQQ 12:00": {
+    "no option prices": 3
+   },
+   "Rusty IWM second breakout": {
+    "no breakout": 324,
+    "no option prices": 7,
+    "short session": 2
+   },
+   "Zip SPY second breakout": {
+    "no breakout": 248,
+    "no option prices": 1
+   },
+   "Zip QQQ second breakout": {
+    "no breakout": 287,
+    "no option prices": 2
+   },
+   "Zip IWM second breakout": {
+    "no breakout": 324,
+    "no option prices": 8,
+    "short session": 2
+   }
+  },
+  "slippage_per_leg": {
+   "base": 0.01,
+   "stress": 0.02
+  }
+ },
+ "results": {
+  "Penny SPY, 10:00 only (baseline)": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 323,
+     "develop": {
+      "n": 264,
+      "win": 0.602,
+      "avg_usd": -8.32,
+      "total_usd": -2197.0,
+      "t": -5.05,
+      "worst_usd": -94.0,
+      "max_drawdown_usd": 2173.0
+     },
+     "validate": {
+      "n": 59,
+      "win": 0.576,
+      "avg_usd": -7.75,
+      "total_usd": -457.0,
+      "t": -2.72,
+      "worst_usd": -52.0,
+      "max_drawdown_usd": 473.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 299,
+     "develop": {
+      "n": 244,
+      "win": 0.492,
+      "avg_usd": -10.97,
+      "total_usd": -2676.0,
+      "t": -6.46,
+      "worst_usd": -96.0,
+      "max_drawdown_usd": 2640.0
+     },
+     "validate": {
+      "n": 55,
+      "win": 0.382,
+      "avg_usd": -14.56,
+      "total_usd": -801.0,
+      "t": -4.49,
+      "worst_usd": -70.0,
+      "max_drawdown_usd": 807.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Penny SPY, 12:00 only": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 195,
+     "develop": {
+      "n": 162,
+      "win": 0.574,
+      "avg_usd": -6.68,
+      "total_usd": -1082.0,
+      "t": -3.76,
+      "worst_usd": -81.0,
+      "max_drawdown_usd": 1064.0
+     },
+     "validate": {
+      "n": 33,
+      "win": 0.576,
+      "avg_usd": -3.42,
+      "total_usd": -113.0,
+      "t": -1.1,
+      "worst_usd": -42.0,
+      "max_drawdown_usd": 160.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 173,
+     "develop": {
+      "n": 144,
+      "win": 0.389,
+      "avg_usd": -10.78,
+      "total_usd": -1552.0,
+      "t": -5.58,
+      "worst_usd": -73.0,
+      "max_drawdown_usd": 1526.0
+     },
+     "validate": {
+      "n": 29,
+      "win": 0.276,
+      "avg_usd": -16.38,
+      "total_usd": -475.0,
+      "t": -3.77,
+      "worst_usd": -65.0,
+      "max_drawdown_usd": 483.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Penny SPY, both": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 518,
+     "develop": {
+      "n": 271,
+      "win": 0.517,
+      "avg_usd": -12.1,
+      "total_usd": -3279.0,
+      "t": -5.64,
+      "worst_usd": -157.0,
+      "max_drawdown_usd": 3255.0
+     },
+     "validate": {
+      "n": 64,
+      "win": 0.469,
+      "avg_usd": -8.91,
+      "total_usd": -570.0,
+      "t": -3.08,
+      "worst_usd": -65.0,
+      "max_drawdown_usd": 605.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 472,
+     "develop": {
+      "n": 249,
+      "win": 0.406,
+      "avg_usd": -16.98,
+      "total_usd": -4228.0,
+      "t": -7.45,
+      "worst_usd": -163.0,
+      "max_drawdown_usd": 4192.0
+     },
+     "validate": {
+      "n": 60,
+      "win": 0.267,
+      "avg_usd": -21.27,
+      "total_usd": -1276.0,
+      "t": -5.26,
+      "worst_usd": -127.0,
+      "max_drawdown_usd": 1297.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Feather QQQ, 10:00 only (baseline)": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 460,
+     "develop": {
+      "n": 351,
+      "win": 0.553,
+      "avg_usd": -12.08,
+      "total_usd": -4240.0,
+      "t": -5.11,
+      "worst_usd": -126.0,
+      "max_drawdown_usd": 4193.0
+     },
+     "validate": {
+      "n": 109,
+      "win": 0.367,
+      "avg_usd": -19.42,
+      "total_usd": -2117.0,
+      "t": -5.54,
+      "worst_usd": -105.0,
+      "max_drawdown_usd": 2148.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 445,
+     "develop": {
+      "n": 344,
+      "win": 0.442,
+      "avg_usd": -19.2,
+      "total_usd": -6605.0,
+      "t": -8.11,
+      "worst_usd": -130.0,
+      "max_drawdown_usd": 6546.0
+     },
+     "validate": {
+      "n": 101,
+      "win": 0.168,
+      "avg_usd": -32.87,
+      "total_usd": -3320.0,
+      "t": -9.19,
+      "worst_usd": -113.0,
+      "max_drawdown_usd": 3320.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Feather QQQ, 12:00 only": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 370,
+     "develop": {
+      "n": 301,
+      "win": 0.432,
+      "avg_usd": -12.77,
+      "total_usd": -3845.0,
+      "t": -6.92,
+      "worst_usd": -123.0,
+      "max_drawdown_usd": 3846.0
+     },
+     "validate": {
+      "n": 69,
+      "win": 0.275,
+      "avg_usd": -17.01,
+      "total_usd": -1174.0,
+      "t": -5.0,
+      "worst_usd": -84.0,
+      "max_drawdown_usd": 1173.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 336,
+     "develop": {
+      "n": 275,
+      "win": 0.265,
+      "avg_usd": -21.61,
+      "total_usd": -5944.0,
+      "t": -11.23,
+      "worst_usd": -124.0,
+      "max_drawdown_usd": 5913.0
+     },
+     "validate": {
+      "n": 61,
+      "win": 0.18,
+      "avg_usd": -26.57,
+      "total_usd": -1621.0,
+      "t": -6.99,
+      "worst_usd": -82.0,
+      "max_drawdown_usd": 1605.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Feather QQQ, both": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 830,
+     "develop": {
+      "n": 354,
+      "win": 0.412,
+      "avg_usd": -22.84,
+      "total_usd": -8085.0,
+      "t": -7.51,
+      "worst_usd": -230.0,
+      "max_drawdown_usd": 8039.0
+     },
+     "validate": {
+      "n": 110,
+      "win": 0.245,
+      "avg_usd": -29.92,
+      "total_usd": -3291.0,
+      "t": -6.72,
+      "worst_usd": -177.0,
+      "max_drawdown_usd": 3319.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 781,
+     "develop": {
+      "n": 348,
+      "win": 0.264,
+      "avg_usd": -36.06,
+      "total_usd": -12549.0,
+      "t": -11.97,
+      "worst_usd": -219.0,
+      "max_drawdown_usd": 12457.0
+     },
+     "validate": {
+      "n": 102,
+      "win": 0.098,
+      "avg_usd": -48.44,
+      "total_usd": -4941.0,
+      "t": -10.17,
+      "worst_usd": -175.0,
+      "max_drawdown_usd": 4941.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Rusty IWM, second breakout": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 57,
+     "develop": {
+      "n": 41,
+      "win": 0.488,
+      "avg_usd": -11.17,
+      "total_usd": -458.0,
+      "t": -3.95,
+      "worst_usd": -61.0,
+      "max_drawdown_usd": 465.0
+     },
+     "validate": {
+      "n": 16,
+      "win": 0.5,
+      "avg_usd": -1.31,
+      "total_usd": -21.0,
+      "t": -0.51,
+      "worst_usd": -25.0,
+      "max_drawdown_usd": 55.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 44,
+     "develop": {
+      "n": 34,
+      "win": 0.265,
+      "avg_usd": -14.71,
+      "total_usd": -500.0,
+      "t": -5.0,
+      "worst_usd": -52.0,
+      "max_drawdown_usd": 503.0
+     },
+     "validate": {
+      "n": 10,
+      "win": 0.4,
+      "avg_usd": -5.1,
+      "total_usd": -51.0,
+      "t": -1.28,
+      "worst_usd": -24.0,
+      "max_drawdown_usd": 48.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Zip SPY, second breakout": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 227,
+     "develop": {
+      "n": 170,
+      "win": 0.382,
+      "avg_usd": -0.91,
+      "total_usd": -155.0,
+      "t": -0.14,
+      "worst_usd": -194.0,
+      "max_drawdown_usd": 964.0
+     },
+     "validate": {
+      "n": 57,
+      "win": 0.333,
+      "avg_usd": -5.95,
+      "total_usd": -339.0,
+      "t": -0.56,
+      "worst_usd": -157.0,
+      "max_drawdown_usd": 894.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 227,
+     "develop": {
+      "n": 170,
+      "win": 0.365,
+      "avg_usd": -2.91,
+      "total_usd": -495.0,
+      "t": -0.44,
+      "worst_usd": -196.0,
+      "max_drawdown_usd": 1026.0
+     },
+     "validate": {
+      "n": 57,
+      "win": 0.298,
+      "avg_usd": -7.95,
+      "total_usd": -453.0,
+      "t": -0.75,
+      "worst_usd": -159.0,
+      "max_drawdown_usd": 976.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Zip QQQ, second breakout": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 187,
+     "develop": {
+      "n": 142,
+      "win": 0.359,
+      "avg_usd": -3.44,
+      "total_usd": -488.0,
+      "t": -0.38,
+      "worst_usd": -221.0,
+      "max_drawdown_usd": 1309.0
+     },
+     "validate": {
+      "n": 45,
+      "win": 0.444,
+      "avg_usd": 14.91,
+      "total_usd": 671.0,
+      "t": 0.83,
+      "worst_usd": -136.0,
+      "max_drawdown_usd": 598.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 187,
+     "develop": {
+      "n": 142,
+      "win": 0.359,
+      "avg_usd": -5.44,
+      "total_usd": -772.0,
+      "t": -0.61,
+      "worst_usd": -223.0,
+      "max_drawdown_usd": 1379.0
+     },
+     "validate": {
+      "n": 45,
+      "win": 0.444,
+      "avg_usd": 12.91,
+      "total_usd": 581.0,
+      "t": 0.72,
+      "worst_usd": -138.0,
+      "max_drawdown_usd": 628.0
+     },
+     "clears": false
+    }
+   }
+  },
+  "Zip IWM, second breakout": {
+   "days": 476,
+   "cases": {
+    "base": {
+     "trades": 142,
+     "develop": {
+      "n": 100,
+      "win": 0.37,
+      "avg_usd": 2.32,
+      "total_usd": 232.0,
+      "t": 0.36,
+      "worst_usd": -91.0,
+      "max_drawdown_usd": 681.0
+     },
+     "validate": {
+      "n": 42,
+      "win": 0.452,
+      "avg_usd": 12.45,
+      "total_usd": 523.0,
+      "t": 1.05,
+      "worst_usd": -94.0,
+      "max_drawdown_usd": 350.0
+     },
+     "clears": false
+    },
+    "stress": {
+     "trades": 142,
+     "develop": {
+      "n": 100,
+      "win": 0.37,
+      "avg_usd": 0.32,
+      "total_usd": 32.0,
+      "t": 0.05,
+      "worst_usd": -93.0,
+      "max_drawdown_usd": 713.0
+     },
+     "validate": {
+      "n": 42,
+      "win": 0.452,
+      "avg_usd": 10.45,
+      "total_usd": 439.0,
+      "t": 0.88,
+      "worst_usd": -96.0,
+      "max_drawdown_usd": 372.0
+     },
+     "clears": false
+    }
+   }
+  }
+ }
+}
