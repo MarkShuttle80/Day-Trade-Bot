@@ -52,3 +52,10 @@ A. **Daily audit step** (`audit.py`). Part 1 is live from 31 December: the close
    Then show the three figures on the workshop page.
 B. **Scheduled-news days.** Tag Fed decision, CPI and jobs-report days and report Nimble's results on and off
    them. Diagnostic first; a filter would be a new declared idea, not a tweak to Nimble.
+C. **Trade tags for the critic (Quill).** Tag every paper trade with the conditions it was taken in: time of
+   entry, size of the opening gap, the day's volatility against its 14-day average, scheduled-news day or not,
+   and how far price ran for and against it before exit. Store in `logs/trade_tags.csv`. Diagnostic only.
+   A pattern in the tags is a reason to declare a NEW idea and test it on data the bot has not traded; it is
+   never a reason to filter a running bot's trades (rule 7).
+D. **Version labels.** Give each bot a version in the registry (all start at 1.0). Any rule change is a new
+   version with its own record from zero, so results before and after a change are never blended.
