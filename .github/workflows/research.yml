@@ -24,7 +24,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Download five years of 5-minute bars
-        run: python fetch_history.py --months 60 --symbols SPY,QQQ,IWM,DIA,GLD,TLT,XLF,NVDA,TSLA,AAPL,MSFT,AMZN,META,SMH,XLE,USO,SLV,EEM,HYG
+        run: python fetch_history.py --months 60 --symbols SPY,QQQ,IWM,DIA,GLD,TLT,XLF,NVDA,TSLA,AAPL,MSFT,AMZN,META,SMH,XLE,USO,SLV,EEM,HYG,AMD,NFLX,INTC,BA,DIS,BAC,F,BABA,MU,COIN
       - name: Run the research round
         run: python research.py --data data --out results > /dev/null
       - name: Save the results

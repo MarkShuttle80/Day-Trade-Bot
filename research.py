@@ -283,6 +283,41 @@ def open_lockbox(a):
     print(json.dumps(st))
 
 
+def eleventh_batch(folder, dev_end, val_end):
+    """36 declared variants. The lock-box is cut off as each file is read. A missing file is reported, not skipped
+    quietly, so a failed download cannot look like a finished test."""
+    import batch11 as b11
+    from batch7 import after_costs
+    cache = {}
+
+    def bars(sym, early=False):
+        if (sym, early) not in cache:
+            f = Path(folder) / f"{sym}.csv"
+            b = b11.load_early(f) if early else load_bars(f)
+            cache[sym, early] = b[b.index.date < val_end]
+        return cache[sym, early]
+
+    out = []
+
+    def add(name, sym, params, df, cost="1 bp cost"):
+        out.append(dict(strategy=f"{name}, {cost}", symbol=sym, params=params, **by_period(df, dev_end, val_end)))
+
+    for name, params, syms, fn in b11.SINGLE:
+        for s in syms:
+            add(name, s, params, after_costs(fn(bars(s)), 0.0001))
+    for name, params, syms, fn in b11.EARLY:
+        for s in syms:
+            add(name, s, params, after_costs(fn(bars(s), bars(s, True)), 0.0001))
+    for name, params, (x, y), fn in b11.PAIRS:
+        add(name, f"{x}/{y}", params, after_costs(fn(bars(x), bars(y)), 0.0001))
+    basket = b11.basket_average([at_cost(0.0002, noise_band, bars(s)) for s in b11.BASKET])
+    add("noise band basket", "10 shares", "Nimble's rules, daily average", basket, "2 bp cost")
+    assert len(out) == 36, len(out)
+    for s in ("SPY", "QQQ", "IWM"):       # comparison only, not an attempt
+        add("all other days (comparison only)", s, "open to close", after_costs(b11.turn_of_month(bars(s), others=True), 0.0001))
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
@@ -401,6 +436,9 @@ def main():
         for name, params, fn in batch10.VARIANTS:
             under.append(dict(strategy=f"{name}, 1 bp cost", symbol="IWM", params=params,
                               **by_period(after_costs(fn(data["IWM"], data["SPY"]), 0.0001), dev_end, val_end)))
+
+    # Eleventh batch, declared in research/log.md on 31 December 2026 before running. Rules in batch11.py.
+    under += eleventh_batch(a.data, dev_end, val_end)
 
     for hold in (None, 60, 90):
         for dte in (0, 5, 10):

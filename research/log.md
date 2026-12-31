@@ -65,6 +65,34 @@ through a stop fills at the worse open, flat at 15:50 unless stated, develop and
 | 31 Dec 2026 | PAPER BOTS STARTED (no new attempt): opening range with VWAP and volume as Bell (SPY) and Dash (QQQ), `range_bot.py` version 1.0, built the same day at Mark's request | 0 | Paper from 31 December 2026 | Replay test: 62 trades over 67 made-up days match `batch9.orb_vwap` on every day, including 8 positions carried across the 15:10 hand-over | Status paper. Known gap: exits are market orders sent when a 15-second price check crosses a level, and live volume comes from one exchange's feed, not the full market the test used. The audit will measure both |
 | 31 Dec 2026 | Tenth batch, declared before running (rules in `batch10.py`), an IWM desk at Mark's request. Every momentum rule so far lost on IWM, but the rule that passed on SPY and QQQ has not been run on it. (1) Opening range with VWAP and volume, unchanged, on IWM. (2) The same, counted only once SPY has given the same signal that day. (3) SPY leads: trade IWM on SPY's signal, IWM's range midpoint as the stop. Reason for 2 and 3: small companies react to the same news more slowly than large ones. Nothing fitted; cautious fills. Run after the close on 31 December | 3 | Dec 2021 to Dec 2025, 1 bp cost | (1) Unchanged: +4.4 bps develop (t 1.61, 569 trades), +6.5 validate (t 1.27, 193). (2) Confirmed by SPY: +6.5 develop (t 1.63, 322 trades), +11.1 validate (t 1.53, 120). (3) SPY leads: +1.9 develop (t 0.65, 442 trades), +6.9 validate (t 1.27, 166) | All three fail rule 12 (develop t below 2.5). All three are positive in both periods, the first IWM rules to manage that, so (1) and (2) are near misses under rule 14. No lock-box opened. An IWM trial elf needs Mark's choice, because three trials already run (Dusk, Volt, Chip) |
 
+## Declared before running, 31 December 2026, evening (eleventh batch and second entries)
+
+Written and pushed before any of these ran. Exact rules are in `batch11.py` and `replay_second.py`. Shares: 36
+variants, develop and validate only, 1 bp round trip (2 bp for the basket), signal at a bar's close, fill at the next
+open, stop first, flat at 15:50. Options: 8 new variants on real option prices, February 2024 to December 2025.
+Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate. Reasons are in the queue as
+it stood on 31 December. Times are New York.
+
+- Month-end rebalancing, SPY against TLT (1). Last four sessions; more than 2 points apart for the month.
+- Noise band basket: AMD, NFLX, INTC, BA, DIS, BAC, F, BABA, MU, COIN (1). Judged on the daily average.
+- Closing-pressure reversal, SPY, QQQ, IWM (3). "The day" is the move from the prior close to 15:30.
+- Turn of the month, SPY, QQQ, IWM (3). All other days are shown for comparison, not as an attempt.
+- Noise band with only a VWAP exit, QQQ (1). Checked half-hourly; fills at the next open, out at 15:50.
+- Large candle, 60 and 30 minutes, SPY, QQQ, IWM, GLD (8). First one a day, signals to 15:00.
+- First-hour range break, QQQ and SPY (2). Signals to 15:00.
+- Long-only volatility breakout with a VWAP exit, QQQ and SPY (2). One trade a day.
+- Bell's entry with a 0.5R target and the stop at the far side, QQQ and SPY (2).
+- Pre-market range, SPY, QQQ, IWM (9): break with the far-side stop, break with the midpoint stop, fade.
+- Overnight lean, QQQ and SPY (2). 0.3% from 04:00 to 09:30, followed from 09:35 to 11:00.
+- Intraday pairs, SPY against QQQ and XLF against SPY (2). Gap measured from the open, signals 10:00 to 15:00.
+- Options, a 12:00 sale for Penny and Feather (4): 12:00 only, and both. 10:00 only is the known baseline, not new.
+- Options, a second breakout for Rusty (IWM) and Zip (SPY, QQQ, IWM) (4). The first break has failed when price
+  returns to the middle of the range; take the next close beyond it before 12:00. Only the extra trade is measured.
+  Zip is one at-the-money option.
+
+Rejected without a test, no attempt used: Fed decision days. Eight a year gives about 32 in our data, and rule 6
+needs 100 trades, so it could not pass whatever it showed.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
 Attempts to date: 185. Lock-box opened five times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed).

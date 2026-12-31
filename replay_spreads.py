@@ -88,19 +88,19 @@ def spread_value(bars, legs, ts):
     return v
 
 
-def replay_day(bot, v, cfg, day, day_bars, data, tp=sb.TAKE_PROFIT, stop=sb.STOP_MULT):
+def replay_day(bot, v, cfg, day, day_bars, data, tp=sb.TAKE_PROFIT, stop=sb.STOP_MULT, clock="10:00", signal=find_signal):
     """One day for one bot. Returns a dict (a trade), or a string reason for no trade."""
     if len(day_bars) < 70:
         return "short session"
     if v["entry"] == "clock":
-        entry_ts = pd.Timestamp(f"{day} 10:00", tz=NY)
+        entry_ts = pd.Timestamp(f"{day} {clock}", tz=NY)
         before = day_bars[day_bars.index < entry_ts]
         if before.empty:
             return "no underlying"
         spot = float(before["close"].iloc[-1])
         sides = ["put", "call"] if v["kind"] == "condor" else ["put"]
     else:
-        sig = find_signal(day_bars, cfg)
+        sig = signal(day_bars, cfg)
         if sig is None:
             return "no breakout"
         entry_ts, spot = day_bars.index[sig["entry_i"]], float(sig["entry"])
