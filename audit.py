@@ -58,7 +58,7 @@ def reconcile(orders, trades):
             filled[underlying(o["symbol"])] += o["filled"]
     logged = defaultdict(float)
     for t in trades:
-        legs = 4 if t["side"] == "condor" else 2 if t["side"] in ("put_spread", "call_spread", "spread") else 1
+        legs = 4 if t["side"] == "condor" else 2 if "spread" in t["side"] else 1
         logged[t["symbol"]] += 2 * legs * float(t["contracts"])     # in and out
     notes = []
     for sym in sorted(set(filled) | set(logged)):
