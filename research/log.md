@@ -93,6 +93,19 @@ it stood on 31 December. Times are New York.
 Rejected without a test, no attempt used: Fed decision days. Eight a year gives about 32 in our data, and rule 6
 needs 100 trades, so it could not pass whatever it showed.
 
+## Declared before running, 31 December 2026, late evening (older years)
+
+The eleventh batch left one rule that clears develop and validate (noise band with a VWAP exit, QQQ) and one near miss
+from a new source (month-end rebalancing). Nimble shares the first rule's entry, and its result for the lock-box year
+is already known, so that year is no longer a clean exam for it. The clean exam is data nobody here has read: 5-minute
+bars from January 2016 to 26 December 2021 (`older_years.py`). Rules unchanged, 1 bp round trip, 2 bp shown beside it.
+
+- Two attempts: noise band with a VWAP exit (QQQ), month-end rebalancing (SPY against TLT).
+- Three diagnostics on running elves, no attempt and no rule change whatever they show: Nimble, Bell and Dash.
+- "Holds up" means a positive average after costs and t above 1.65, fixed now.
+- The lock-box is opened for the VWAP-exit rule only if it holds up here and an independent check finds no look-ahead.
+  Month-end rebalancing missed the bar in develop, so its lock-box stays shut whatever this shows.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
 Attempts to date: 185. Lock-box opened five times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed).
