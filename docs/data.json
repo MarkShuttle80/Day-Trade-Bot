@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T20:50:37Z",
+ "updated": "2026-12-31T20:50:41Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -63,11 +63,11 @@
    "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60.",
    "department": "momentum",
    "elf": "Dusk",
-   "sessions": 1,
+   "sessions": 2,
    "trades": 2,
    "wins": 2,
-   "net_usd": 1.6,
-   "pot_usd": 3901.6,
+   "net_usd": 4.21,
+   "pot_usd": 3904.21,
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
@@ -185,16 +185,21 @@
  },
  "elf_of_day": {
   "date": "2026-12-31",
-  "star": null,
-  "final": false,
+  "star": {
+   "date": "2026-12-31",
+   "bot": "range-spy",
+   "elf": "Bell",
+   "pnl": 5.19
+  },
+  "final": true,
   "tally": {
    "Zip": 1,
    "Bell": 1
   }
  },
  "audit": {
-  "date": "",
-  "result": "",
+  "date": "2026-12-31",
+  "result": "2 item(s) to look at.",
   "ok": false,
   "fills_date": "2026-12-31",
   "fills": 10,
@@ -260,46 +265,7 @@
    }
   ]
  },
- "heartbeats": [
-  {
-   "bot": "noise-qqq",
-   "time": "15:00",
-   "text": "15:00 check: QQQ 661.23 is below its band (661.80 to 676.01). Holding.",
-   "elf": "Nimble"
-  },
-  {
-   "bot": "noise-smh",
-   "time": "15:30",
-   "text": "15:30 check: SMH 431.54 is inside its band (427.76 to 444.17). No trade.",
-   "symbol": "SMH",
-   "price": 431.54,
-   "elf": "Chip"
-  },
-  {
-   "bot": "noise-tsla",
-   "time": "15:30",
-   "text": "15:30 check: TSLA 391.53 is inside its band (381.90 to 392.71). No trade.",
-   "symbol": "TSLA",
-   "price": 391.53,
-   "elf": "Volt"
-  },
-  {
-   "bot": "range-qqq",
-   "time": "15:45",
-   "text": "15:45 check: QQQ 662.16. Holding 5, stop 666.93, next target 652.88.",
-   "symbol": "QQQ",
-   "price": 662.16,
-   "elf": "Dash"
-  },
-  {
-   "bot": "range-spy",
-   "time": "15:45",
-   "text": "15:45 check: SPY 722.79. Holding 5, stop 727.21, next target 716.98.",
-   "symbol": "SPY",
-   "price": 722.79,
-   "elf": "Bell"
-  }
- ],
+ "heartbeats": [],
  "open_positions": [],
  "daily": [
   {
@@ -428,6 +394,14 @@
    "trades": 0,
    "pnl": 0.0,
    "pot": 3900.0,
+   "notes": ""
+  },
+  {
+   "date": "2026-12-31",
+   "bot": "late-qqq",
+   "trades": 1,
+   "pnl": 2.61,
+   "pot": 3904.21,
    "notes": ""
   }
  ],
