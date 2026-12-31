@@ -23,7 +23,7 @@ jobs:
           python-version: "3.12"
           cache: pip
       - run: pip install -r requirements.txt
-      - run: python fetch_history.py --months 60 --symbols QQQ,TSLA
+      - run: python fetch_history.py --months 60 --symbols SPY,QQQ,TSLA
       - name: Open the lock-box
         run: python research.py --data data --out results --lockbox "$(cat .github/lockbox-request)"
       - name: Save

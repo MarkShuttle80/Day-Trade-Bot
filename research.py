@@ -247,7 +247,10 @@ def opt_stats(df):
 
 # ---------------------------------------------------------------- run
 
-LOCKBOX_CANDIDATES = {"noise band 1bp QQQ": ("QQQ", 0.0001, False), "noise band 2bp TSLA": ("TSLA", 0.0002, True)}
+LOCKBOX_CANDIDATES = {"noise band 1bp QQQ": ("QQQ", 0.0001, False), "noise band 2bp TSLA": ("TSLA", 0.0002, True),
+                      # ninth batch, 31 December 2026: cleared develop (t above 2.5) and validate on both funds
+                      "opening range with VWAP and volume SPY": ("SPY", 0.0001, True, "orb_vwap"),
+                      "opening range with VWAP and volume QQQ": ("QQQ", 0.0001, True, "orb_vwap")}
 
 
 def open_lockbox(a):
@@ -258,9 +261,14 @@ def open_lockbox(a):
         raise SystemExit(f"The lock-box has already been opened for '{a.lockbox}'. The result stands.")
     if a.lockbox not in LOCKBOX_CANDIDATES:
         raise SystemExit("Unknown candidate.")
-    sym, cost, rule12 = LOCKBOX_CANDIDATES[a.lockbox]
+    sym, cost, rule12, *rule = LOCKBOX_CANDIDATES[a.lockbox]
     bars = load_bars(Path(a.data) / f"{sym}.csv")
-    df = at_cost(cost, noise_band, bars)
+    if rule:
+        import batch9
+        from batch7 import after_costs
+        df = after_costs(getattr(batch9, rule[0])(bars), cost)
+    else:
+        df = at_cost(cost, noise_band, bars)
     box = df[df.date >= LOCKBOX_START]
     st = stats(box["ret"])
     combined = stats(df["ret"])
