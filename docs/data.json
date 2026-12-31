@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T05:47:35Z",
+ "updated": "2026-12-31T05:55:22Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -48,6 +48,22 @@
    "department": "momentum",
    "elf": "Volt",
    "sessions": 1,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "cleared to trade on paper",
+   "allowed": true
+  },
+  {
+   "id": "noise-smh",
+   "name": "Noise band momentum on SMH shares (semiconductors)",
+   "status": "trial",
+   "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Chip",
+   "sessions": 0,
    "trades": 0,
    "wins": 0,
    "net_usd": 0.0,
@@ -253,7 +269,7 @@
  "research": {
   "attempts": 162,
   "passed": 1,
-  "trials": 2,
+  "trials": 3,
   "candidates": 0,
   "lockbox_days": 253,
   "tested_to": "2025-12-29",
@@ -263,17 +279,13 @@
    "Noise band on a basket of heavily traded shares",
    "Closing-pressure reversal (SPY, QQQ, IWM)",
    "Overnight favourites fade by day (S&P 500 shares)",
-   "Semiconductors (SMH) noise band",
+   "Opening range breakout as published, SPY: build the trial bot",
+   "Turn of the month (SPY, QQQ, IWM), open to close",
+   "Fed decision days (SPY)",
+   "Noise band with a trailing exit (QQQ)",
    "Longer-dated option selling"
   ],
   "log": [
-   {
-    "date": "31 Dec 2026",
-    "idea": "Seventh batch: Turnaround Tuesday, SPY and QQQ",
-    "variants": "2",
-    "result": "SPY -2.7 bps (t -0.2, 13 trades), QQQ +19.0 (t 1.3, 18 trades). Two validate trades each",
-    "decision": "Fail. Far too rare to judge: about five trades a year"
-   },
    {
     "date": "31 Dec 2026",
     "idea": "Seventh batch: stacked short RSI dip-buy, SPY and QQQ",
@@ -322,6 +334,13 @@
     "variants": "0 of 1",
     "result": "NOT RUN. The SEC refused the job's request (HTTP 403) before any data was read",
     "decision": "Still first in the queue. Not counted until it runs"
+   },
+   {
+    "date": "31 Dec 2026",
+    "idea": "TRIAL STARTED (rule 14, Mark's request, no new attempt): noise band on SMH, rules unchanged from the sixth batch",
+    "variants": "0",
+    "result": "Develop +6.3 bps (t 2.07), validate +4.1 bps. Lock-box unread",
+    "decision": "On trial as Chip. Not a pass. Early read at 20 sessions"
    }
   ]
  },

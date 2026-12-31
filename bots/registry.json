@@ -1,90 +1,99 @@
 {
-  "risk": {
-    "max_pot_drawdown": 0.2,
-    "max_losing_days_in_row": 5,
-    "max_forward_tests": 3
+ "risk": {
+  "max_pot_drawdown": 0.2,
+  "max_losing_days_in_row": 5,
+  "max_forward_tests": 3
+ },
+ "bots": [
+  {
+   "id": "noise-qqq",
+   "name": "Noise band momentum on QQQ shares",
+   "status": "paper",
+   "evidence": "results/research.md and results/lockbox.json",
+   "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
+   "department": "momentum",
+   "elf": "Nimble"
   },
-  "bots": [
-    {
-      "id": "noise-qqq",
-      "name": "Noise band momentum on QQQ shares",
-      "status": "paper",
-      "evidence": "results/research.md and results/lockbox.json",
-      "note": "First strategy to pass develop, validate and the lock-box (30 December 2026), at a 1 basis point round-trip cost. Trades QQQ shares with no leverage. Early read at 20 sessions, full gate at 60.",
-      "department": "momentum",
-      "elf": "Nimble"
-    },
-    {
-      "id": "late-qqq",
-      "name": "Late-day momentum on QQQ shares",
-      "status": "trial",
-      "department": "momentum",
-      "elf": "Dusk",
-      "evidence": "results/research.md",
-      "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60."
-    },
-    {
-      "id": "noise-tsla",
-      "name": "Noise band momentum on TSLA shares",
-      "status": "trial",
-      "department": "momentum",
-      "elf": "Volt",
-      "evidence": "results/research.md and results/lockbox.json",
-      "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test."
-    },
-    {
-      "id": "orb-0dte",
-      "name": "Opening range breakout, same-day calls and puts",
-      "status": "plumbing_test",
-      "max_sessions": 5,
-      "evidence": "results/summary.txt",
-      "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
-      "department": "options",
-      "elf": "Zip"
-    },
-    {
-      "id": "spread-put-spy",
-      "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
-      "status": "plumbing_test",
-      "evidence": "results/spread_replay.md",
-      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5,
-      "department": "options",
-      "elf": "Penny"
-    },
-    {
-      "id": "spread-condor-qqq",
-      "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
-      "status": "plumbing_test",
-      "evidence": "results/spread_replay.md",
-      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5,
-      "department": "options",
-      "elf": "Feather"
-    },
-    {
-      "id": "spread-trend-iwm",
-      "name": "Sell the same-day spread behind an opening range breakout on IWM",
-      "status": "plumbing_test",
-      "evidence": "results/spread_replay.md",
-      "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
-      "max_sessions": 5,
-      "department": "options",
-      "elf": "Rusty"
-    }
-  ],
-  "departments": {
-    "momentum": {
-      "name": "Momentum desk",
-      "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
-    },
-    "options": {
-      "name": "Options desk",
-      "what": "Buys and sells same-day options. Nothing here has passed yet."
-    },
-    "lab": {
-      "name": "Research lab",
-      "what": "Tests ideas. Nothing trades from here."
-    }
+  {
+   "id": "late-qqq",
+   "name": "Late-day momentum on QQQ shares",
+   "status": "trial",
+   "department": "momentum",
+   "elf": "Dusk",
+   "evidence": "results/research.md",
+   "note": "On trial, not a pass. It missed the bar (t 2.43 against 2.5 needed). Trades only on days QQQ is more than 1% up or down by 15:00 New York time. It then lost 2.8 bps a day in its unseen year (lock-box read 31 December 2026). Mark's decision that day: one more paper trial, then retire if it fails. Fail means down more than 10% at 20 sessions, or any net loss at 60."
+  },
+  {
+   "id": "noise-tsla",
+   "name": "Noise band momentum on TSLA shares",
+   "status": "trial",
+   "department": "momentum",
+   "elf": "Volt",
+   "evidence": "results/research.md and results/lockbox.json",
+   "note": "On trial, not a pass. Positive in all three periods, including +8.7% in the lock-box year, but its combined t-statistic is 2.63 against the 3 required after 100 attempts. Paper sessions are its fresh test."
+  },
+  {
+   "id": "noise-smh",
+   "name": "Noise band momentum on SMH shares (semiconductors)",
+   "status": "trial",
+   "department": "momentum",
+   "elf": "Chip",
+   "evidence": "research/log.md (sixth batch, 30 December 2026)",
+   "note": "On trial from 31 December 2026 at Mark's request, not a pass. Nimble's rules unchanged on the semiconductor ETF: +6.3 bps a day in develop (t 2.07 against 2.5 needed) and +4.1 in validate, at a 1 bp cost. Its unseen year has not been read. Semiconductors move with the Nasdaq, so expect it to win and lose on the same days as Nimble. Early read at 20 sessions, full gate at 60."
+  },
+  {
+   "id": "orb-0dte",
+   "name": "Opening range breakout, same-day calls and puts",
+   "status": "plumbing_test",
+   "max_sessions": 5,
+   "evidence": "results/summary.txt",
+   "note": "Failed the backtest gate on 30 December 2026. Runs for five sessions only, to prove the Alpaca connection.",
+   "department": "options",
+   "elf": "Zip"
+  },
+  {
+   "id": "spread-put-spy",
+   "name": "Sell a same-day put spread on SPY each morning, 0.5% below the market",
+   "status": "plumbing_test",
+   "evidence": "results/spread_replay.md",
+   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "max_sessions": 5,
+   "department": "options",
+   "elf": "Penny"
+  },
+  {
+   "id": "spread-condor-qqq",
+   "name": "Sell a same-day iron condor on QQQ each morning, 0.5% either side",
+   "status": "plumbing_test",
+   "evidence": "results/spread_replay.md",
+   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "max_sessions": 5,
+   "department": "options",
+   "elf": "Feather"
+  },
+  {
+   "id": "spread-trend-iwm",
+   "name": "Sell the same-day spread behind an opening range breakout on IWM",
+   "status": "plumbing_test",
+   "evidence": "results/spread_replay.md",
+   "note": "Failed the replay on 476 days of real option prices (30 December 2026). Runs for five sessions only, to prove the multi-leg order code.",
+   "max_sessions": 5,
+   "department": "options",
+   "elf": "Rusty"
   }
+ ],
+ "departments": {
+  "momentum": {
+   "name": "Momentum desk",
+   "what": "Follows intraday moves in cheap instruments: shares now, index futures later."
+  },
+  "options": {
+   "name": "Options desk",
+   "what": "Buys and sells same-day options. Nothing here has passed yet."
+  },
+  "lab": {
+   "name": "Research lab",
+   "what": "Tests ideas. Nothing trades from here."
+  }
+ }
 }

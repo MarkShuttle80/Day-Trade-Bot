@@ -27,9 +27,21 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    through the day, so shares bid up overnight tend to fall intraday. Published: the top against the bottom tenth
    by last month's overnight return differ by 3.2% a month intraday, or about 15 bps a day, before costs. Two legs
    at 6 bps leave about 3 bps, so check the cost first and drop it if the margin is not there.
-6. **Semiconductors (SMH) noise band.** Near miss on 30 December (develop t 2.07). Do not re-test the same
-   rules on the same data. Revisit only with new data or as a trial if Mark asks.
-7. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
+6. **Opening range breakout as published, SPY: build the trial bot.** Near miss in the seventh batch (+13.4 bps
+   develop, t 2.07, 83 trades; +14.8 validate). Mark wants near misses on trial. Needs a new share bot with a
+   stop at the range midpoint and a 2.4R target, plus a replay test against `batch7.orb_published`, before it
+   may trade. About 20 trades a year, so its 60-session read will rest on very few trades. Target: Monday
+   4 January 2027.
+7. **Turn of the month (SPY, QQQ, IWM), open to close.** Reason: pension contributions and month-end
+   rebalancing arrive on fixed dates. Declare: long from the open to the close on the last trading day of the
+   month and the first three of the next; compare with all other days; 1 bp cost. One variant per symbol.
+8. **Fed decision days (SPY).** Reason: published work finds shares drift up ahead of the 14:00 announcement
+   as hedges are unwound. Declare: long SPY from 09:35 to 13:55 on scheduled Fed decision days; 1 bp cost.
+   Eight days a year, so the error bar is wide.
+9. **Noise band with a trailing exit (QQQ).** Mark's steer on 31 December: accept more losing trades for
+   larger winners. Declare as a NEW idea, not a change to Nimble: same entry; exit only at the close or when
+   price crosses back through VWAP (no exit at the band). One variant.
+10. **Longer-dated option selling.** Spreads sold for larger premiums and held for days. Not day trading and
    carries overnight risk, so it needs Mark's agreement before any paper bot is built.
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but

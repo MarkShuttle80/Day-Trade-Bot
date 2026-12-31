@@ -54,6 +54,7 @@ through a stop fills at the worse open, flat at 15:50 unless stated, develop and
 | 9 | ATR channel breakout, QQQ | 1 | First 30-minute close (10:00 to 15:00) beyond the prior close plus or minus one 14-day ATR. No stop |
 | 10 | MACD with a 200-bar trend filter, QQQ | 1 | MACD(12,26,9) crosses its signal with price on the same side of the 200-bar EMA, signals 10:00 to 15:30. Out on the opposite cross |
 | 2 | Earnings-day momentum, S&P 500 shares | 1 | Reaction day from SEC 8-K item 2.02 filing times (filed before 09:30: same day; after 16:00: next session; between: skipped). Opening gap of 2% or more: go with it at 09:35, out at 15:55. 6 bp round trip. Judged on the average trade per day, so one busy day counts once |
+| 31 Dec 2026 | TRIAL STARTED (rule 14, Mark's request, no new attempt): noise band on SMH, rules unchanged from the sixth batch | 0 | Paper from 31 December 2026 | Develop +6.3 bps (t 2.07), validate +4.1 bps. Lock-box unread | On trial as Chip. Not a pass. Early read at 20 sessions |
 
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 

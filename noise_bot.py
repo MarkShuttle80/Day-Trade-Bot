@@ -38,6 +38,9 @@ VARIANTS = {
     # Trial, not a pass: late-day momentum missed the bar (t 2.43 against 2.5). If QQQ is more than 1%
     # up or down on the day by 15:00, follow it to the close. One decision a day.
     "late-qqq": dict(symbol="QQQ", kind="late", threshold=0.01),
+    # Trial, not a pass: Nimble's rules unchanged on the semiconductor ETF. Positive in develop (t 2.07)
+    # and validate, short of the 2.5 that rule 12 requires. Its lock-box is unread and stays shut.
+    "noise-smh": dict(symbol="SMH", kind="noise", lookback=14),
 }
 LATE_DECISION = "15:00"
 DECISIONS = [f"{h:02d}:{m:02d}" for h in range(10, 16) for m in (0, 30)]   # 10:00 ... 15:30
