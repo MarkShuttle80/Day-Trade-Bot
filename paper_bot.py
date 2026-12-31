@@ -318,10 +318,31 @@ def elf_name(bot: str) -> str:
         return bot
 
 
+def push_to_phone(text: str):
+    """Send the line straight to Mark's phone through the ntfy app, if the NTFY_TOPIC secret is set.
+    The topic name is the only key, so it lives in a repository secret and is never printed."""
+    topic = os.environ.get("NTFY_TOPIC", "").strip()
+    if not topic:
+        return
+    try:
+        import urllib.request
+        plain = text.replace("**", "")
+        title = "Money Elves: " + plain.split(":")[0]
+        req = urllib.request.Request(f"https://ntfy.sh/{topic}", data=plain.encode(), method="POST",
+                                     headers={"Title": title, "Tags": "moneybag"})
+        urllib.request.urlopen(req, timeout=10).read()
+    except Exception as e:
+        print(f"phone alert skipped: {type(e).__name__}", flush=True)
+
+
 def notify(text: str):
-    """Post a line to today's "Parcels" issue on GitHub, which reaches Mark's phone through the GitHub app.
-    For the testing phase. Set TRADE_ALERTS=off in the workflow to silence it. Best effort, never blocks."""
-    if not os.environ.get("GITHUB_ACTIONS") or not os.environ.get("GH_TOKEN") or os.environ.get("TRADE_ALERTS") == "off":
+    """Tell Mark about a trade as it happens: a push to his phone (ntfy) and a line on today's "Parcels"
+    issue on GitHub. For the testing phase. Set TRADE_ALERTS=off in the workflow to silence both.
+    Best effort, never blocks."""
+    if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("TRADE_ALERTS") == "off":
+        return
+    push_to_phone(text)
+    if not os.environ.get("GH_TOKEN"):
         return
     try:
         import fcntl
