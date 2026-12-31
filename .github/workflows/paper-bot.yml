@@ -118,6 +118,9 @@ jobs:
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten
+      - name: Audit the broker's record against the log
+        if: always()
+        run: python audit.py --out state --strict
       - name: Master bot applies the rules
         if: always()
         run: python master.py --post

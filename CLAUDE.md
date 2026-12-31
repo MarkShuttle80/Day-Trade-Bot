@@ -16,7 +16,7 @@ Write for Mark in UK English, short, mobile-friendly, no em dashes, no exclamati
   (noise band and late-day momentum on shares). The master bot clears them daily.
 - Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
-  `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `autopilot-request`, `session-request`. Then `git pull`
+  `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`. Then `git pull`
   until the results appear under `results/`.
 - Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
   data allowance with the live bots.

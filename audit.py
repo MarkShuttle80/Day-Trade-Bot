@@ -78,7 +78,9 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--date", default="")
     p.add_argument("--out", default="results")
+    p.add_argument("--strict", action="store_true", help="exit 1 on a mismatch or an open position, to raise the alert")
     a = p.parse_args()
+    problem = False
     day = datetime.strptime(a.date, "%Y-%m-%d").date() if a.date else datetime.now(NY).date()
     Path(a.out).mkdir(exist_ok=True)
     report = Path(a.out) / "audit.md"
@@ -98,6 +100,7 @@ def main():
         acct = tc.get_account()
         rec = reconcile(orders, trades)
         bad = [r for r in rec if r[3] != "matches"]
+        problem = bool(bad) or bool(positions)
         L += [f"**Result: {'all fills match the log' if not bad else str(len(bad)) + ' item(s) to look at'}.** "
               f"{len(raw)} orders, {sum(o['filled'] > 0 for o in orders)} filled legs, {len(trades)} logged trades. "
               f"Open positions now: {len(positions)}. Account equity USD {float(acct.equity):,.2f}.", "",
@@ -110,8 +113,11 @@ def main():
             L += ["", "## Open positions", ""] + [f"- {x.symbol}: {x.qty} at {x.avg_entry_price}" for x in positions]
     except Exception:
         L += ["**Audit could not run.**", "", "```", traceback.format_exc()[-1500:], "```"]
+        problem = True
     report.write_text("\n".join(L) + "\n")
     print("\n".join(L[:8]))
+    if a.strict and problem:
+        raise SystemExit(1)
 
 
 if __name__ == "__main__":
