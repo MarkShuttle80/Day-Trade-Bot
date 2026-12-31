@@ -74,6 +74,34 @@ def reconcile(orders, trades):
     return notes
 
 
+def fill_quality(day):
+    """What share orders paid against the price each elf expected, from logs/fills.csv."""
+    f = Path("logs/fills.csv")
+    rows = [r for r in csv.DictReader(f.open()) if r["date"] == str(day)] if f.exists() else []
+    L = ["", "## Fill quality (share orders)", ""]
+    if not rows:
+        return L + ["No share fills logged today."]
+    names = {}
+    try:
+        import json
+        names = {b["id"]: b.get("elf", b["id"]) for b in json.loads(Path("bots/registry.json").read_text())["bots"]}
+    except Exception:
+        pass
+    by = defaultdict(list)
+    for r in rows:
+        by[r["bot"]].append(float(r["slip_bps"]))
+    every = [x for v in by.values() for x in v]
+    avg = sum(every) / len(every)
+    L += [f"**Average slip {avg:+.2f} bps a fill over {len(every)} fills, so about {2 * avg:+.2f} bps a round trip. "
+          f"The rules were tested at 1 bp a round trip (2 bp for Volt).** Positive means the fill was worse than expected.", "",
+          "| Elf | Fills | Average slip (bps) | Worst (bps) |", "|---|---|---|---|"]
+    L += [f"| {names.get(b, b)} | {len(v)} | {sum(v) / len(v):+.2f} | {max(v):+.2f} |" for b, v in sorted(by.items())]
+    L += ["", "| Time | Elf | Order | Expected | Paid | Slip (bps) |", "|---|---|---|---|---|---|"]
+    L += [f"| {r['time']} | {names.get(r['bot'], r['bot'])} | {r['kind']} {r['qty']} {r['symbol']} | {r['ref_px']} | {r['fill_px']} | {float(r['slip_bps']):+.2f} |"
+          for r in rows]
+    return L
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--date", default="")
@@ -111,6 +139,7 @@ def main():
               f"{'' if o['price'] is None else o['price']} | {o['status']} | {o['kind']} |" for o in orders]
         if positions:
             L += ["", "## Open positions", ""] + [f"- {x.symbol}: {x.qty} at {x.avg_entry_price}" for x in positions]
+        L += fill_quality(day)
     except Exception:
         L += ["**Audit could not run.**", "", "```", traceback.format_exc()[-1500:], "```"]
         problem = True

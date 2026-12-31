@@ -28,6 +28,8 @@ h1 .coin{display:inline-block;width:.78em;height:.78em;border-radius:50%;backgro
 main{max-width:960px;margin:0 auto;padding:0 12px 48px}
 .scene{margin-top:14px;border-radius:22px;overflow:hidden;border:3px solid var(--wood-dark);background:#f7efe2;box-shadow:0 10px 0 -4px #d9c6a7}
 svg{display:block;width:100%;height:auto}
+.story{margin:14px 2px 0;font-family:var(--display);font-weight:500;font-size:1.12rem;line-height:1.35;color:var(--teal-deep);max-width:38em}
+.story b{font-weight:800}
 .kpis{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0 0}
 .kpi{background:var(--card);border-radius:16px;padding:12px 14px;border:2px solid var(--line)}
 .kpi b{display:block;font-family:var(--display);font-weight:700;font-size:1.5rem;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -108,6 +110,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 </header>
 <main>
   <div class="scene"><svg id="scene" viewBox="0 0 420 900" role="img" aria-label="Cartoon trading workshop with the money elves at their desks"></svg></div>
+  <p class="story" id="story" aria-live="polite"></p>
   <div class="kpis" id="kpis"></div>
   <section id="detail"><h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p></section>
   <section id="star"></section>
@@ -298,7 +301,7 @@ function drawScene(d){
     const col=i%sCols,row=Math.floor(i/sCols),inRow=Math.min(sCols,STAFF.length-row*sCols),x0=(W-inRow*sw)/2,cx=x0+col*sw+sw/2,y=yStaff+row*sh,state=staffState(st,d),sel=SEL&&SEL.t==='staff'&&SEL.id===st.id;
     const g=el('g',{class:'station'+(sel?' sel':''),tabindex:0,role:'button','aria-label':`${st.name}, ${st.role}`});
     g.appendChild(el('rect',{class:'hit',x:cx-sw/2+3,y:y-4,width:sw-6,height:sh-4,rx:12,fill:'transparent'}));
-    const e=elf(st.look,{asleep:!mk.open&&st.id==='trader'});e.setAttribute('transform',`translate(${cx},${y+36}) scale(.95)`);const wrap=el('g',{});wrap.appendChild(e);g.appendChild(wrap);
+    const e=elf(st.look,{asleep:!mk.open&&st.id==='trader'});const wrap=el('g',{transform:`translate(${cx},${y+36}) scale(.95)`});wrap.appendChild(e);g.appendChild(wrap);   // position on the wrapper: the elf itself is animated
     g.appendChild(el('rect',{x:cx-sw/2+8,y:y+72,width:sw-16,height:30,rx:7,fill:'url(#deskg)',stroke:C.woodDark,'stroke-width':1.5}));
     g.appendChild(txt(cx,y+85,st.name,12.5,'#3d2a12',800,'middle','Grandstander,sans-serif'));
     g.appendChild(txt(cx,y+97,st.role,9.5,'#5a3f1e',600));
@@ -315,7 +318,7 @@ function drawScene(d){
     g.appendChild(el('rect',{class:'hit',x:cx-cw/2+3,y:y-12,width:cw-6,height:rh-4,rx:12,fill:'transparent'}));
     g.appendChild(el('rect',{x:cx-25,y:y+24,width:50,height:52,rx:13,fill:'#4f6a6e',stroke:'#34494c','stroke-width':1.4}));   // chair back
     g.appendChild(el('rect',{x:cx-20,y:y+29,width:40,height:40,rx:9,fill:'#63858a'}));
-    const e=elf(lookFor(i),{armsOff:true,asleep:st.mood==='asleep'||st.mood==='paused',happy:st.mood==='won',star});e.setAttribute('transform',`translate(${cx},${y+28})`);const wrap=el('g',{});wrap.appendChild(e);g.appendChild(wrap);
+    const e=elf(lookFor(i),{armsOff:true,asleep:st.mood==='asleep'||st.mood==='paused',happy:st.mood==='won',star});const wrap=el('g',{transform:`translate(${cx},${y+28})`});wrap.appendChild(e);g.appendChild(wrap);
     const mw=cw-22,mx=cx-mw/2,my=y+70;
     g.appendChild(el('rect',{x:mx-3,y:my-3,width:mw+6,height:50,rx:8,fill:'#fff',stroke:'#c7d6d3','stroke-width':1.5}));
     g.appendChild(el('rect',{x:mx,y:my,width:mw,height:44,rx:5,fill:'url(#screen)',class:st.mood==='trade'?'glow':''}));
@@ -354,6 +357,19 @@ function hook(g,sel){const pick=()=>{SEL=sel;render(DATA,true);document.getEleme
 function tween(id,to,fmt){const e=document.getElementById(id);if(!e)return;const from=PREV[id]??to;PREV[id]=to;
   if(from===to||matchMedia('(prefers-reduced-motion:reduce)').matches){e.textContent=fmt(to);return}
   const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/700),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=fmt(v);if(k<1)requestAnimationFrame(step)})(t0)}
+function story(d,mk){
+  const day=ny(new Date()).date,elfOf=id=>(d.bots.find(b=>b.id===id)||{}).elf||id,out=[];
+  (d.open_positions||[]).forEach(o=>out.push(`<b>${esc(elfOf(o.bot))}</b> is ${esc(o.side)} ${esc(o.symbol)} since ${esc(String(o.entry_time).slice(0,5))}.`));
+  const sums={};d.trades.filter(t=>t.date===day).forEach(t=>{const k=t.elf||elfOf(t.bot);sums[k]=sums[k]||{p:0,s:t.symbol,n:0};sums[k].p+=t.pnl;sums[k].n++});
+  Object.entries(sums).sort((a,b)=>b[1].p-a[1].p).forEach(([k,v])=>out.push(`<b>${esc(k)}</b> ${v.p>0?'made':'lost'} ${usd(Math.abs(v.p))} on ${esc(v.s)}${v.n>1?' over '+v.n+' parcels':''}.`));
+  const watching=d.bots.filter(b=>TRADING.includes(b.status)).length-(d.open_positions||[]).length;
+  if(!out.length){
+    if(mk.open)return `A quiet floor so far. ${watching} money elves are at their desks, watching for a signal.`;
+    const e=d.elf_of_day||{};return e.star?`The floor is closed and the elves are resting. Last session's star was <b>${esc(e.star.elf)}</b>, who made ${usd(e.star.pnl)}.`:'The floor is closed and the elves are resting.';
+  }
+  if(mk.open&&watching>0)out.push(`${watching} more ${watching===1?'is':'are'} watching.`);
+  return out.slice(0,5).join(' ');
+}
 function detail(d){
   const box=document.getElementById('detail'),mk=market(new Date());
   if(!SEL){box.innerHTML='<h2>Tap an elf</h2><p>Every elf has one job. Tap one in the workshop to see what it does and how it is getting on.</p>';return}
@@ -380,6 +396,7 @@ function render(d,keepScene){
   document.getElementById('k-net').className=net>0?'up':net<0?'down':'';document.getElementById('k-day').className=tp>0?'up':tp<0?'down':'';
   document.getElementById('k-win').textContent=n?Math.round(wins/n*100)+'%':'n/a';
   detail(d);
+  document.getElementById('story').innerHTML=story(d,market(new Date()));
   // elf of the day
   const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
   const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1;

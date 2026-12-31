@@ -115,7 +115,14 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         """Move from the current position to the new one, logging each closed leg as a trade."""
         nonlocal pot
         if st["pos"] != 0:
+            ref = px_hint
+            if not ref or ref <= 0:                      # the 15:50 close has no bar price: take the last trade
+                try:
+                    ref = broker.last_price(sym)
+                except Exception:
+                    ref = 0.0
             px = broker.trade_shares(sym, -st["pos"] * st["shares"])
+            pb.log_fill(bot, sym, -st["pos"] * st["shares"], "exit", ref, px, when)
             cost = v.get("cost_bps", COST_BPS) / 1e4 * st["entry_px"] * st["shares"]
             pnl = st["pos"] * (px - st["entry_px"]) * st["shares"] - cost
             pot += pnl
@@ -135,6 +142,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         if new != 0:
             shares = max(1, int(pot // px_hint))
             px = broker.trade_shares(sym, new * shares)
+            pb.log_fill(bot, sym, new * shares, "entry", px_hint, px, when)
             st.update(pos=new, shares=shares, entry_px=px, entry_time=f"{when:%H:%M:%S}")
             print(f"{when:%H:%M} ENTRY {bot} {'long' if new == 1 else 'short'} {shares} {sym} at {px:.2f}", flush=True)
             pb.publish(dict(symbol=sym, label="long" if new == 1 else "short", strike=0, contracts=shares,

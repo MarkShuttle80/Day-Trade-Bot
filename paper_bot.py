@@ -291,8 +291,82 @@ def _append(path: Path, fields, row: dict):
         w.writerow(row)
 
 
+FILLS = Path("logs/fills.csv")
+FILL_FIELDS = ["date", "time", "bot", "symbol", "qty", "kind", "ref_px", "fill_px", "slip_bps"]
+
+
+def log_fill(bot: str, sym: str, qty: float, kind: str, ref: float, fill: float, when=None):
+    """Record what a share order was expected to pay (ref) against what it paid. slip_bps is positive when
+    the fill was worse than expected. The audit turns this into the real round-trip cost."""
+    try:
+        if not ref or not fill or ref <= 0:
+            return
+        when = when or datetime.now(NY)
+        slip = (1 if qty > 0 else -1) * (fill - ref) / ref * 1e4
+        _append(FILLS, FILL_FIELDS, dict(date=when.date(), time=f"{when:%H:%M:%S}", bot=bot, symbol=sym, qty=qty,
+                                         kind=kind, ref_px=round(ref, 4), fill_px=round(fill, 4), slip_bps=round(slip, 2)))
+    except Exception as e:  # measuring must never stop an elf
+        print(f"fill not logged: {e}", flush=True)
+
+
+def elf_name(bot: str) -> str:
+    try:
+        import json
+        reg = json.loads(Path("bots/registry.json").read_text())
+        return next((b.get("elf") or bot for b in reg["bots"] if b["id"] == bot), bot)
+    except Exception:
+        return bot
+
+
+def notify(text: str):
+    """Post a line to today's "Parcels" issue on GitHub, which reaches Mark's phone through the GitHub app.
+    For the testing phase. Set TRADE_ALERTS=off in the workflow to silence it. Best effort, never blocks."""
+    if not os.environ.get("GITHUB_ACTIONS") or not os.environ.get("GH_TOKEN") or os.environ.get("TRADE_ALERTS") == "off":
+        return
+    try:
+        import fcntl
+        import json
+        import subprocess
+        today = f"{datetime.now(NY):%Y-%m-%d}"
+        with open("/tmp/parcels.lock", "w") as lock:
+            fcntl.flock(lock, fcntl.LOCK_EX)
+            note = Path("state/parcels_issue.json")
+            saved = json.loads(note.read_text()) if note.exists() else {}
+            if saved.get("date") != today:
+                owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
+                made = subprocess.run(
+                    ["gh", "issue", "create", "--title", f"Parcels {today}", "--body",
+                     f"@{owner} every trade by the money elves today is posted here as it happens. Paper money only."],
+                    capture_output=True, text=True, timeout=30)
+                number = made.stdout.strip().rstrip("/").split("/")[-1]
+                if not number.isdigit():
+                    print(f"alert skipped: {made.stderr[:120]}", flush=True)
+                    return
+                saved = dict(date=today, number=int(number))
+                Path("state").mkdir(exist_ok=True)
+                note.write_text(json.dumps(saved))
+            subprocess.run(["gh", "issue", "comment", str(saved["number"]), "--body", text],
+                           capture_output=True, text=True, timeout=30)
+    except Exception as e:
+        print(f"alert skipped: {e}", flush=True)
+
+
+def notify_trade(row: dict):
+    try:
+        strike = f" {row['strike']}" if str(row.get("strike", "0")) not in ("0", "0.0", "") else ""
+        pnl = float(row["pnl_usd"])
+        notify(f"{'Win' if pnl > 0 else 'Loss'}: **{elf_name(row['bot'])}** closed {row['contracts']} {row['symbol']} {row['side']}{strike}: "
+               f"**{'+' if pnl > 0 else '-'}${abs(pnl):,.2f}** ({row['reason']}). In {str(row['entry_time'])[:5]}, out "
+               f"{str(row['exit_time'])[:5]} New York. Pot ${float(row['pot_usd']):,.2f}.")
+    except Exception as e:
+        print(f"alert skipped: {e}", flush=True)
+
+
 def to_supabase(table: str, row: dict):
-    """Copy a log row to Supabase. Best effort: the CSV in logs/ stays the master record."""
+    """Copy a log row to Supabase. Best effort: the CSV in logs/ stays the master record.
+    Every closed trade passes through here, so this is also where the phone alert is sent."""
+    if table == "paper_trades":
+        notify_trade(row)
     url, key = os.environ.get("SUPABASE_URL"), os.environ.get("SUPABASE_KEY")
     if not url or not key:
         return
@@ -322,6 +396,10 @@ def publish(pos=None, bot: str = None, keep_open_file: bool = False):
             pass
         elif pos:
             side = pos.get("label") or ("call" if pos.get("direction") == 1 else "put")
+            if not open_file.exists():      # a new position, not an update to one already open
+                strike = f" {pos['strike']}" if str(pos.get("strike", "0")) not in ("0", "0.0", "") else ""
+                notify(f"New trade: **{elf_name(bot)}** is in: {pos['contracts']} {pos['symbol']} {side}{strike} at "
+                       f"{pos['entry_px']}, {str(pos['entry_time'])[:5]} New York.")
             open_file.write_text(json.dumps(dict(bot=bot, symbol=pos["symbol"], side=side, strike=pos["strike"],
                                                  contracts=pos["contracts"], entry_time=pos["entry_time"],
                                                  option=pos.get("option"), legs=pos.get("legs"),

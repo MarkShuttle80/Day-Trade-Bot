@@ -54,13 +54,11 @@ missed the bar, and changing its settings now would be tuning a failed strategy.
 
 ## Engineering queue (not research attempts)
 
-A. **Daily audit step** (`audit.py`). Part 1 is live from 31 December: the close job lists every order at the
-   broker, reconciles fills against `logs/paper_trades.csv`, checks the account is flat and alerts on a
-   mismatch (`state/audit.md`). On its first run it found two share trades the log had lost. Still to build:
-   2. Fill quality: for share bots, fill price against the 5-minute close the signal used, in basis points.
-      Nimble's pass depends on a 1 bp round trip, so this is the number that matters most.
-   3. Drift: re-run each share bot's rule on the day's final SIP bars and compare with what the bot did.
-   Then show the three figures on the workshop page.
+A. **Daily audit step** (`audit.py`, runs in the close job, writes `state/audit.md`). Live: (1) every order at
+   the broker reconciled against the log, and the account checked flat; (2) fill quality from
+   `logs/fills.csv`, the price each share elf expected against the price it paid, as a round-trip cost in
+   basis points (from 31 December). Still to build: (3) drift, re-running each share elf's rule on the day's
+   final full-market bars and comparing with what it did. Then show the figures on the workshop page.
 B. **Scheduled-news days.** Tag Fed decision, CPI and jobs-report days and report Nimble's results on and off
    them. Diagnostic first; a filter would be a new declared idea, not a tweak to Nimble.
 C. **Trade tags for the critic (Quill).** Tag every paper trade with the conditions it was taken in: time of

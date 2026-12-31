@@ -95,13 +95,15 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         return dict(symbol=sym, label="long" if st["side"] == 1 else "short", strike=0, contracts=left,
                     entry_time=st["entry_time"], entry_px=round(st["entry_px"], 2)) if left else None
 
-    def close_legs(legs, reason):
-        """One market order for the given legs; one logged trade per leg."""
+    def close_legs(legs, reason, seen=None):
+        """One market order for the given legs; one logged trade per leg. `seen` is the price that set it off."""
         nonlocal pot
         qty = sum(leg["shares"] for leg in legs)
         px = broker.trade_shares(sym, -st["side"] * qty)
         when = broker.now()
         for leg in legs:
+            ref = st["stop"] if reason == "stop" else leg["target"] if reason == "target" else seen
+            pb.log_fill(bot, sym, -st["side"] * leg["shares"], reason, ref, px, when)
             cost = COST_BPS / 1e4 * st["entry_px"] * leg["shares"]
             pnl = st["side"] * (px - st["entry_px"]) * leg["shares"] - cost
             pot += pnl
@@ -165,6 +167,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
                 break
             shares = max(1, int(pot // px))
             fill = broker.trade_shares(sym, side * shares)
+            pb.log_fill(bot, sym, side * shares, "entry", px, fill, broker.now())
             risk = side * (fill - stop)
             a = shares // 2
             st.update(phase="in", side=side, stop=stop, entry_px=fill, entry_time=f"{broker.now():%H:%M:%S}",
@@ -179,7 +182,11 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
             continue
         # in a position: watch the price
         if now >= close_at:
-            close_legs([leg for leg in st["legs"] if leg["open"]], "close")
+            try:
+                seen = broker.last_price(sym)
+            except Exception:
+                seen = None
+            close_legs([leg for leg in st["legs"] if leg["open"]], "close", seen)
             break
         try:
             px = broker.last_price(sym)
