@@ -1,5 +1,5 @@
 {
- "attempts": 148,
+ "attempts": 182,
  "results": [
   {
    "bot": "noise-qqq",
@@ -10,9 +10,9 @@
    "t": 2.94,
    "total_pct": 59.9,
    "selection": {
-    "attempts": 148,
-    "luck_median_t": 2.6,
-    "luck_95_t": 3.38,
+    "attempts": 182,
+    "luck_median_t": 2.67,
+    "luck_95_t": 3.44,
     "ok": false
    },
    "unseen": {
@@ -178,9 +178,9 @@
    "t": 2.63,
    "total_pct": 125.7,
    "selection": {
-    "attempts": 148,
-    "luck_median_t": 2.6,
-    "luck_95_t": 3.38,
+    "attempts": 182,
+    "luck_median_t": 2.67,
+    "luck_95_t": 3.44,
     "ok": false
    },
    "unseen": {
@@ -346,9 +346,9 @@
    "t": 1.93,
    "total_pct": 22.0,
    "selection": {
-    "attempts": 148,
-    "luck_median_t": 2.6,
-    "luck_95_t": 3.38,
+    "attempts": 182,
+    "luck_median_t": 2.67,
+    "luck_95_t": 3.44,
     "ok": false
    },
    "unseen": {
@@ -500,6 +500,342 @@
     "high_bps": 8.45,
     "chance_average_not_positive": 0.035,
     "chance_60_sessions_lose": 0.273,
+    "ok": true
+   },
+   "passed": 4,
+   "verdict": "Luck not ruled out"
+  },
+  {
+   "bot": "orb-vwap-spy",
+   "elf": "(unnamed) opening range SPY",
+   "symbol": "SPY",
+   "days": 918,
+   "mean_bps": 5.16,
+   "t": 3.23,
+   "total_pct": 47.3,
+   "selection": {
+    "attempts": 182,
+    "luck_median_t": 2.67,
+    "luck_95_t": 3.44,
+    "ok": false
+   },
+   "unseen": {
+    "days": 189,
+    "mean_bps": 5.38,
+    "t": 1.89,
+    "chance_if_no_edge": 0.03,
+    "ok": true
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 0.29,
+    "share_beating_real": 0.0,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 1.0,
+      "cost_bps": 1,
+      "mean_bps": 2.43,
+      "t": 1.89
+     },
+     {
+      "setting": 1.0,
+      "cost_bps": 2,
+      "mean_bps": 1.43,
+      "t": 1.11
+     },
+     {
+      "setting": 1.0,
+      "cost_bps": 3,
+      "mean_bps": 0.43,
+      "t": 0.34
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 1,
+      "mean_bps": 3.53,
+      "t": 2.43
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 2,
+      "mean_bps": 2.53,
+      "t": 1.74
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 3,
+      "mean_bps": 1.53,
+      "t": 1.05
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 1,
+      "mean_bps": 5.16,
+      "t": 3.23
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 2,
+      "mean_bps": 4.16,
+      "t": 2.61
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 3,
+      "mean_bps": 3.16,
+      "t": 1.98
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 1,
+      "mean_bps": 6.51,
+      "t": 3.26
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 2,
+      "mean_bps": 5.51,
+      "t": 2.76
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 3,
+      "mean_bps": 4.51,
+      "t": 2.26
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 1,
+      "mean_bps": 12.73,
+      "t": 3.4
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 2,
+      "mean_bps": 11.73,
+      "t": 3.13
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 3,
+      "mean_bps": 10.73,
+      "t": 2.87
+     }
+    ],
+    "positive": 4.0,
+    "of": 4,
+    "ok": true
+   },
+   "spread": {
+    "years": [
+     {
+      "year": 2022,
+      "mean_bps": 12.32,
+      "days": 186
+     },
+     {
+      "year": 2023,
+      "mean_bps": 3.72,
+      "days": 176
+     },
+     {
+      "year": 2024,
+      "mean_bps": 1.04,
+      "days": 170
+     },
+     {
+      "year": 2025,
+      "mean_bps": 3.14,
+      "days": 197
+     },
+     {
+      "year": 2026,
+      "mean_bps": 5.37,
+      "days": 187
+     }
+    ],
+    "positive_years": 5,
+    "of": 5,
+    "best_days_removed": 9,
+    "mean_bps_without_best": 2.82,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 2.53,
+    "high_bps": 8.08,
+    "chance_average_not_positive": 0.0,
+    "chance_60_sessions_lose": 0.193,
+    "ok": true
+   },
+   "passed": 5,
+   "verdict": "Luck unlikely"
+  },
+  {
+   "bot": "orb-vwap-qqq",
+   "elf": "(unnamed) opening range QQQ",
+   "symbol": "QQQ",
+   "days": 1027,
+   "mean_bps": 6.35,
+   "t": 3.2,
+   "total_pct": 65.2,
+   "selection": {
+    "attempts": 182,
+    "luck_median_t": 2.67,
+    "luck_95_t": 3.44,
+    "ok": false
+   },
+   "unseen": {
+    "days": 202,
+    "mean_bps": 5.37,
+    "t": 1.37,
+    "chance_if_no_edge": 0.086,
+    "ok": false
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 1.0,
+    "share_beating_real": 0.0,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 1.0,
+      "cost_bps": 1,
+      "mean_bps": 5.09,
+      "t": 2.91
+     },
+     {
+      "setting": 1.0,
+      "cost_bps": 2,
+      "mean_bps": 4.09,
+      "t": 2.34
+     },
+     {
+      "setting": 1.0,
+      "cost_bps": 3,
+      "mean_bps": 3.09,
+      "t": 1.77
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 1,
+      "mean_bps": 4.82,
+      "t": 2.7
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 2,
+      "mean_bps": 3.82,
+      "t": 2.14
+     },
+     {
+      "setting": 1.1,
+      "cost_bps": 3,
+      "mean_bps": 2.82,
+      "t": 1.58
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 1,
+      "mean_bps": 6.35,
+      "t": 3.2
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 2,
+      "mean_bps": 5.35,
+      "t": 2.7
+     },
+     {
+      "setting": 1.25,
+      "cost_bps": 3,
+      "mean_bps": 4.35,
+      "t": 2.19
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 1,
+      "mean_bps": 5.61,
+      "t": 2.5
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 2,
+      "mean_bps": 4.61,
+      "t": 2.05
+     },
+     {
+      "setting": 1.5,
+      "cost_bps": 3,
+      "mean_bps": 3.61,
+      "t": 1.61
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 1,
+      "mean_bps": 6.2,
+      "t": 1.82
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 2,
+      "mean_bps": 5.2,
+      "t": 1.53
+     },
+     {
+      "setting": 2.0,
+      "cost_bps": 3,
+      "mean_bps": 4.2,
+      "t": 1.23
+     }
+    ],
+    "positive": 4.0,
+    "of": 4,
+    "ok": true
+   },
+   "spread": {
+    "years": [
+     {
+      "year": 2022,
+      "mean_bps": 9.98,
+      "days": 210
+     },
+     {
+      "year": 2023,
+      "mean_bps": 5.87,
+      "days": 204
+     },
+     {
+      "year": 2024,
+      "mean_bps": 5.56,
+      "days": 205
+     },
+     {
+      "year": 2025,
+      "mean_bps": 5.56,
+      "days": 204
+     },
+     {
+      "year": 2026,
+      "mean_bps": 5.35,
+      "days": 200
+     }
+    ],
+    "positive_years": 5,
+    "of": 5,
+    "best_days_removed": 10,
+    "mean_bps_without_best": 3.88,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 3.12,
+    "high_bps": 9.81,
+    "chance_average_not_positive": 0.001,
+    "chance_60_sessions_lose": 0.222,
     "ok": true
    },
    "passed": 4,
