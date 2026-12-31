@@ -464,12 +464,16 @@ def publish(pos=None, bot: str = None, keep_open_file: bool = False):
         print(f"dashboard update skipped: {e}", flush=True)
 
 
-def heartbeat(bot: str, text: str):
-    """Tell the dashboard what a bot just checked, even when it did not trade."""
+def heartbeat(bot: str, text: str, symbol: str = None, price: float = None):
+    """Tell the dashboard what a bot just checked, even when it did not trade. With a symbol and price the
+    page can show what an open trade is worth at that moment."""
     try:
         import json
         Path("state").mkdir(exist_ok=True)
-        Path(f"state/beat_{bot}.json").write_text(json.dumps(dict(bot=bot, time=f"{datetime.now(NY):%H:%M}", text=text)))
+        beat = dict(bot=bot, time=f"{datetime.now(NY):%H:%M}", text=text)
+        if symbol and price:
+            beat.update(symbol=symbol, price=round(float(price), 2))
+        Path(f"state/beat_{bot}.json").write_text(json.dumps(beat))
         f = Path(f"state/open_{bot}.json")
         publish(json.loads(f.read_text()) if f.exists() else None, bot, keep_open_file=True)
     except Exception as e:

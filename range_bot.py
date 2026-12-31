@@ -208,6 +208,11 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         if hit:
             close_legs(hit, "target")
             continue
+        if now.minute % 15 == 0 and st.get("beat") != f"{now:%H:%M}":   # a quarter-hourly report while holding
+            st["beat"] = f"{now:%H:%M}"
+            left = sum(leg["shares"] for leg in live)
+            pb.heartbeat(bot, f"{now:%H:%M} check: {sym} {px:.2f}. Holding {left}, stop {st['stop']:.2f}, "
+                              f"next target {live[0]['target']:.2f}.", sym, px)
         nxt = min(POLL_SECONDS, max((close_at - now).total_seconds(), 1))
         if stop_at is not None:
             nxt = min(nxt, max((stop_at - now).total_seconds(), 1))

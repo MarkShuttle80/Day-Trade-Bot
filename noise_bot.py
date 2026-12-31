@@ -196,7 +196,7 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         else:
             where = "above its band" if close > upper else "below its band" if close < lower else "inside its band"
             pb.heartbeat(bot, f"{hhmm} check: {sym} {close:.2f} is {where} ({lower:.2f} to {upper:.2f}). "
-                              + ("Holding." if st["pos"] else "No trade."))
+                              + ("Holding." if st["pos"] else "No trade."), sym, close)
 
     if handed_over:
         Path("state").mkdir(exist_ok=True)

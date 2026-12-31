@@ -268,6 +268,7 @@ function uk(hhmm){const m=/^(\d\d):(\d\d)/.exec(String(hhmm||''));if(!m)return S
   const ahead=(hour('Europe/London')-hour('America/New_York')+24)%24;return String((+m[1]+ahead)%24).padStart(2,'0')+':'+m[2]}
 // ---------- what each elf is doing ----------
 const TRADING=['paper','trial','plumbing_test'];
+const dm=s=>s?String(s).slice(8,10)+'-'+String(s).slice(5,7):'',dmy=s=>s?dm(s)+'-'+String(s).slice(0,4):'';
 function today(d){return(d.trades.length?d.trades[d.trades.length-1].date:'')}
 function elfState(b,d,mk){
   const op=(d.open_positions||[]).find(o=>o.bot===b.id),day=ny(new Date()).date;
@@ -290,7 +291,7 @@ function staffState(s,d){
    case 'evolve':{const ret=d.bots.filter(b=>b.status==='retired').length;return{l1:`${r.passed} hired, ${r.trials||0} on trial`,body:`<p><b>${r.passed}</b> ideas have passed the back-tests and have a desk. <b>${r.trials||0}</b> near misses are on trial, which is not a pass. Every elf gets an early review at 20 sessions and a full one at 60. Retired so far: ${ret}.</p>`};}
    case 'journal':return{l1:n?`${n} parcels scored`:'ledger is empty',body:n?`<p>${n} parcels, ${wins} winners (${Math.round(wins/n*100)}%).</p><p>${n<40?'Under 40 parcels, so these figures are noise. No conclusions yet.':'Enough parcels to start reading the figures.'}</p>`:'<p>No parcels yet.</p>'};
    case 'health':{const bad=d.health.filter(h=>h.startsWith('PROBLEM')),au=d.audit||{},auBad=!!au.result&&!au.ok;
-     const check=au.result?`<p><b>Close-out check, ${esc(au.date)}:</b> ${esc(au.result)}.</p>`:'<p><b>Close-out check:</b> the first one runs after today\'s close. It matches every order at the broker against the ledger.</p>';
+     const check=au.result?`<p><b>Close-out check, ${esc(dmy(au.date))}:</b> ${esc(au.result)}.</p>`:'<p><b>Close-out check:</b> the first one runs after today\'s close. It matches every order at the broker against the ledger.</p>';
      const fills=au.fills?`<p><b>What orders really cost, ${esc(au.fills_date)}:</b> ${au.avg_bps>0?'+':''}${au.avg_bps} bps a fill over ${au.fills} share orders, so about ${(2*au.avg_bps).toFixed(2)} bps a round trip. The rules were tested at 1 bp. Above zero means a worse price than expected.</p><table><tr><th>Elf</th><th class="num">Orders</th><th class="num">Average</th><th class="num">Worst</th></tr>`+au.by_elf.map(f=>`<tr><td><b>${esc(f.elf)}</b></td><td class="num">${f.fills}</td><td class="num">${f.avg_bps>0?'+':''}${f.avg_bps}</td><td class="num">${f.worst_bps>0?'+':''}${f.worst_bps}</td></tr>`).join('')+'</table>':'<p><b>What orders really cost:</b> measured from today. Each share order records the price the elf expected and the price it paid.</p>';
      return{l1:bad.length||auBad?'needs a look':'all machines fine',bad:!!bad.length||auBad,body:check+fills+(d.health.length?'<p class="small">'+d.health.map(esc).join('<br>')+'</p>':'')};}
    case 'learning':return{l1:n<40?`${n} of 40 parcels`:'ready to suggest',body:`<p>${n<40?`Needs 40 parcels from an elf before suggesting anything. So far across the floor: ${n}.`:'Enough parcels to suggest one new idea per elf.'}</p>`};
@@ -465,9 +466,16 @@ function detail(d){
    <div class="facts"><div><b class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</b><span>made so far</span></div><div><b>${b.trades}</b><span>parcels, ${b.wins} winners</span></div><div><b>${b.sessions}</b><span>of 60 sessions</span></div></div>
    ${st.op?`<p><span class="pill wait">in a trade</span> ${esc(st.op.contracts)} ${esc(st.op.symbol)} ${esc(st.op.side)}${st.op.strike&&st.op.strike!=0?' '+esc(st.op.strike):''}, in at ${esc(st.op.entry_px??'')} since ${esc(uk(st.op.entry_time))}.</p>`:''}
    ${hb?`<p><b>Last report, ${esc(uk(hb.time))}:</b> ${esc(String(hb.text).replace(/^\d\d:\d\d check: /,''))}</p>`:''}
-   ${mine.length?'<table>'+mine.map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}</td><td>${esc(t.reason)}</td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':''}
+   ${mine.length?'<table>'+mine.map(t=>`<tr><td>${esc(dm(t.date))}</td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}</td><td>${esc(t.reason)}</td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':''}
    <p class="small">${esc(b.note||'')}</p>`;
 }
+// What an open share trade is worth, from the latest price any elf reported for that symbol.
+function mark(o,hb){if(o.option||o.legs||(o.strike&&o.strike!=0))return null;let best=null;
+  hb.forEach(b=>{let px=b.symbol===o.symbol&&b.price?+b.price:null;if(px===null){const m=String(b.text||'').match(new RegExp('\\b'+o.symbol+' (\\d+\\.\\d+)'));if(m)px=+m[1]}
+    if(px!==null&&(!best||b.time>best.time||(b.time===best.time&&b.bot===o.bot)))best={px,time:b.time}});
+  if(!best)return null;const dir=/short/.test(o.side)?-1:1;return{px:best.px,time:best.time,pnl:Math.round(dir*(best.px-o.option_entry)*o.contracts*100)/100}}
+function worth(o,hb){const m=mark(o,hb);if(!m)return ' <span class="small">No price report yet.</span>';
+  return ` <b class="${m.pnl>0?'up':m.pnl<0?'down':''}">${m.pnl>0?'Up':m.pnl<0?'Down':'Level'} ${usd(Math.abs(m.pnl),1).replace('+','')}</b> at ${esc(uk(m.time))}, with ${esc(o.symbol)} at ${m.px.toFixed(2)} against ${(+o.option_entry).toFixed(2)} in.`}
 function render(d){
   if(!d)return;
   drawScene(d);
@@ -485,12 +493,12 @@ function render(d){
   const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
   const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1,starLook=e.star?lookOf(d,e.star.bot):null;
   document.getElementById('star').innerHTML=(si>=0?portrait(starLook,{happy:true,star:true}):portrait(STAFF[0].look,{}))+`<div><h2>Elf of the day</h2>`+
-    (e.star?`<p><b style="font-family:var(--display);font-size:1.3rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(e.star.date)}, the best of the money elves.</p>`
-      :`<p>${e.date&&e.final===false?'The floor is still open. Frost picks the star at the close, about 21:00.':e.date?`No star on ${esc(e.date)}. Nobody finished the day in profit.`:'No star yet. It goes to the money elf that makes the most in a session, and only if it made money.'}</p>`)+
+    (e.star?`<p><b style="font-family:var(--display);font-size:1.3rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(dmy(e.star.date))}, the best of the money elves.</p>`
+      :`<p>${e.date&&e.final===false?'The floor is still open. Frost picks the star at the close, about 21:00.':e.date?`No star on ${esc(dmy(e.date))}. Nobody finished the day in profit.`:'No star yet. It goes to the money elf that makes the most in a session, and only if it made money.'}</p>`)+
     (tally.length?`<p class="small">Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'')+'</div>';
   // feed
   const op=d.open_positions||[],hb=d.heartbeats||[];
-  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(uk(o.entry_time))}.</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
+  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(uk(o.entry_time))}.${worth(o,hb)}</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
     (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(uk(b.time))}: ${esc(String(b.text).replace(/^\d\d:\d\d check: /,''))}</p>`).join(''):'')+
     `<p class="small">All times are UK time. This page checks for news every 30 seconds.</p>`;
   // league table
@@ -514,7 +522,7 @@ function render(d){
     const path=pts.map((p,i)=>`${i?'L':'M'}${X(i)},${Y(p)}`).join(' '),col=pts[pts.length-1]>=0?C.teal:C.orange;
     document.getElementById('equity').innerHTML=`<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Total made or lost after each session"><line x1="0" x2="${W}" y1="${Y(0)}" y2="${Y(0)}" stroke="#b7c9ce" stroke-dasharray="4 4"/><path d="${path} L${X(pts.length-1)},${Y(0)} L${X(0)},${Y(0)} Z" fill="${col}" opacity=".12"/><path d="${path}" fill="none" stroke="${col}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"/>${pts.map((p,i)=>`<circle cx="${X(i)}" cy="${Y(p)}" r="4.5" fill="#fff" stroke="${col}" stroke-width="2.5"/>`).join('')}</svg><p class="small">All the elves together after each session: ${usd(pts[pts.length-1],1)} over ${days.length} session${days.length>1?'s':''}. The dashed line is where they started.</p>`}
   // parcels
-  document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Day</th><th>Elf</th><th>Parcel</th><th class="num">Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(t.date.slice(5))}</td><td><b>${esc(t.elf||'')}</b></td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}<br><span class="small">${esc(t.reason)}</span></td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No parcels yet. The first one arrives when a trade closes.</p>';
+  document.getElementById('trades').innerHTML=d.trades.length?'<table><tr><th>Day</th><th>Elf</th><th>Parcel</th><th class="num">Result</th></tr>'+d.trades.slice(-10).reverse().map(t=>`<tr><td>${esc(dm(t.date))}</td><td><b>${esc(t.elf||'')}</b></td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}<br><span class="small">${esc(t.reason)}</span></td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':'<p>No parcels yet. The first one arrives when a trade closes.</p>';
   // notebook
   const log=d.research.log.slice().reverse(),shown=SHOWALL?log:log.slice(0,4);
   document.getElementById('research-line').textContent=`${d.research.attempts} ideas tested, ${d.research.passed} passed the back-tests`;
@@ -547,7 +555,7 @@ async function load(){
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202612311832';
+const BUILD='202612311924';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);

@@ -67,7 +67,7 @@ def research_by_day(bars):
 def main():
     cfg = Config()
     pb.publish = lambda pos=None, bot=None, keep_open_file=False: None
-    pb.heartbeat = lambda bot, text: None
+    pb.heartbeat = lambda *a, **k: None
     pb.to_supabase = lambda table, row: None
     walk = fine_walk_bars(days=70, seed=12)
     walk[["open", "high", "low", "close"]] *= 600 / walk["open"].iloc[0]          # six whole shares in the pot
