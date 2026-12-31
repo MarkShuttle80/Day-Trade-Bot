@@ -32,5 +32,17 @@
   "combined_t": 3.2,
   "combined_days": 1027,
   "passed": true
+ },
+ "opening range with VWAP and volume SPY": {
+  "n": 189,
+  "mean_bps": 5.38,
+  "win": 0.519,
+  "t": 1.89,
+  "total_pct": 10.2,
+  "first_day": "2025-12-29",
+  "last_day": "2026-12-30",
+  "combined_t": 3.23,
+  "combined_days": 918,
+  "passed": true
  }
 }
