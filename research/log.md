@@ -125,6 +125,20 @@ bars from January 2016 to 26 December 2021 (`older_years.py`). Rules unchanged, 
 - The lock-box is opened for the VWAP-exit rule only if it holds up here and an independent check finds no look-ahead.
   Month-end rebalancing missed the bar in develop, so its lock-box stays shut whatever this shows.
 
+## Declared before running, 1 January 2027 (elf watch, diagnostic, no attempts)
+
+Mark asked why the elves look worse and how to stop it. `elf_watch.py` runs each share elf's rule unchanged from January
+2016. No rule is changed or chosen from it. Four possible causes, fixed now:
+
+1. Costs: the older edge was there before costs and too small to pay them.
+2. Volatility: the rules need big days, and the older years were calmer.
+3. Same-day options: hedging pushes prices the way they are going. Until 14 November 2022 SPY and QQQ had no Tuesday or
+   Thursday expiry, so if this is the cause the rules should earn more on Monday, Wednesday and Friday before then.
+4. Luck: the later years flatter the rule. Left standing if the first three do not explain the gap.
+
+"Fading" is judged separately, on the last 250 days against everything before. Chip, Acorn and Echo stop at 28 December
+2025, so their lock-box stays shut.
+
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
 Attempts to date: 231. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
