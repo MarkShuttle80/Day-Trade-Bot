@@ -21,11 +21,17 @@ the testing phase (rule 5); every one is still declared, logged and held to rule
    through the day, so shares bid up overnight tend to fall intraday. Published: the top against the bottom tenth
    by last month's overnight return differ by 3.2% a month intraday, or about 15 bps a day, before costs. Two legs
    at 6 bps leave about 3 bps, so check the cost first and drop it if the margin is not there.
-5. **Opening range breakout as published, SPY: build the trial bot.** Near miss in the seventh batch (+13.4 bps
-   develop, t 2.07, 83 trades; +14.8 validate). Mark wants near misses on trial. Needs a new share bot with a
-   stop at the range midpoint and a 2.4R target, plus a replay test against `batch7.orb_published`, before it
-   may trade. About 20 trades a year, so its 60-session read will rest on very few trades. Target: Monday
-   4 January 2027.
+5. **Build the paper bot for the opening range with VWAP and volume (SPY and QQQ).** Passed develop, validate
+   and the lock-box on both funds on 31 December 2026 (rules in `batch9.orb_vwap`). Needs: a share bot that
+   places the entry after the 15-minute close, a stop at the range midpoint and two targets (half at 1.5R,
+   half at 2.5R) as broker-side orders so fills match the test; hand-over between the trade and close jobs;
+   a replay test against `batch9.orb_vwap` like `tests/test_noise.py`; registry entries with status paper.
+   Target: Monday 4 January 2027. This replaces the earlier plan to trial the published SPY version.
+5a. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
+   influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
+   data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
+   on the opposite cross or at 15:50; 1 bp cost. One variant per fund. Needs 1-minute bars, so it runs as its
+   own job. Our MACD and VWAP breakout tests on 5-minute bars both failed, so expect a fail.
 6. **Turn of the month (SPY, QQQ, IWM), open to close.** Reason: pension contributions and month-end
    rebalancing arrive on fixed dates. Declare: long from the open to the close on the last trading day of the
    month and the first three of the next; compare with all other days; 1 bp cost. One variant per symbol.
