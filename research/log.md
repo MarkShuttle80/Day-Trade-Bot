@@ -24,4 +24,24 @@ Every test, pass or fail. Costs are included in every result.
 | 30 Dec 2026 | LOCK-BOX opened once: noise band momentum on TSLA at 2 bp cost | 0 | 29 Dec 2025 to 29 Dec 2026, 252 unseen days | +3.5 bps a day after costs, +8.7% over the year. Combined t across all 1,243 days: 2.63 | FAILED rule 12, which needs a combined t above 3. Positive in all three periods, so it trades on paper as a trial (noise-tsla) |
 | 30 Dec 2026 | Calls and puts on Nimble's signal, declared first: express each noise band trade on QQQ as (a) a same-day USD 5 debit spread, (b) a single same-day at-the-money option, (c) the same spread expiring next day. Calls for long, puts for short | 3 | Replay on real option prices, Feb 2024 to Dec 2025, 376 signal trades over 266 days | Per contract a day: same-day spread -USD 8.81 (t -1.1); single option +USD 4.11 (t 0.2, develop +13, validate -23); next-day spread -USD 9.11 (t -1.9) | All fail. The share edge of about 5 bps a day is worth roughly USD 17 a contract, which time decay and spreads more than use up |
 
+## Declared before running, 31 December 2026 (seventh and eighth batches)
+
+Written and pushed before any of these ran. Common rules: 5-minute bars, full 78-bar days only, a signal is read at
+a bar's close and filled at the next bar's open, the stop is assumed first if stop and target fall in one bar, a gap
+through a stop fills at the worse open, flat at 15:50 unless stated, develop and validate only, 1 bp round trip.
+
+| Queue | Idea | Variants | Exact rule |
+|---|---|---|---|
+| 3 | Prior-day range breakout, QQQ | 2 | First 30-minute close (10:00 to 15:00) beyond (a) the prior day's high or low, (b) Nimble's noise band. The bar must close on the breakout side of its own midpoint, which is the stop. Target 2.5R. One trade a day |
+| 4 | Turnaround Tuesday, SPY and QQQ | 2 | Monday closes in the bottom 20% of its range. Tuesday: first 15-minute close at or above Monday's low, up to 15:00. Stop 0.5% below Tuesday's low so far. Target Monday's midpoint; no trade if already above it |
+| 5 | Stacked short RSI dip-buy, SPY and QQQ | 2 | RSI(2) below 10, RSI(3) below 20, RSI(5) below 30, signals 10:00 to 15:30. Out on a close above the 5-bar average, or a 1.5% stop |
+| 6 | Flush below the 5-day low, SPY, QQQ, IWM | 3 | First bar that trades below the prior five days' low, on at least 3 times its 14-day average volume for that time, closing in the top half of its range. Stop at that bar's low. Long only |
+| 7 | Opening range breakout as published, SPY and QQQ | 2 | 09:30 to 09:45 range. First later 15-minute close outside it, on at least 1.5 times the opening bar's volume. Stop at the midpoint, target 2.4R, out at 15:55 |
+| 8 | VWAP two-deviation breakout, QQQ | 1 | Close after 10:00 beyond VWAP plus or minus two volume-weighted deviations. Out on a close back through VWAP. Re-entry allowed |
+| 9 | ATR channel breakout, QQQ | 1 | First 30-minute close (10:00 to 15:00) beyond the prior close plus or minus one 14-day ATR. No stop |
+| 10 | MACD with a 200-bar trend filter, QQQ | 1 | MACD(12,26,9) crosses its signal with price on the same side of the 200-bar EMA, signals 10:00 to 15:30. Out on the opposite cross |
+| 2 | Earnings-day momentum, S&P 500 shares | 1 | Reaction day from SEC 8-K item 2.02 filing times (filed before 09:30: same day; after 16:00: next session; between: skipped). Opening gap of 2% or more: go with it at 09:35, out at 15:55. 6 bp round trip. Judged on the average trade per day, so one busy day counts once |
+
+Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
+
 Attempts to date: 148. Lock-box opened once (QQQ noise band, passed).
