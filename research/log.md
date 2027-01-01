@@ -498,7 +498,7 @@ and VIXY is reported beside it.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| V8 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high | 1 bp | PENDING | PENDING |
+| V8 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high | 1 bp | VIX index from Cboe: develop +30.0 bps a trade (t 1.35, 71 trades), validate +52.9 (t 1.37, 25). 78% and 80% winners; 2018 -103.6. Worst trade -6.1%. Above the market's usual rise: +12.5 (t 0.54) and +19.4 (t 0.47). VIXY stand-in beside it: +52.5 (t 1.51, 48) and +41.1 (t 0.93, 17) | Fail rule 12 (develop t 1.35, and 71 trades against 100). Positive in both periods, but most of it is the market's own rise over the days held. 31% of its entries fall the day after an RSI bounce entry, so it is largely the same trade with fewer signals. Useful by-product: Cboe publishes daily VIX closes back to 1990 free, so the index is now in our data for daily rules |
 
 **Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
 A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
