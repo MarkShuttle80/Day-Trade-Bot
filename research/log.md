@@ -614,4 +614,34 @@ version under rule 18, not a change to the running elves. Base case 1 cent of sl
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
+**Luck check on internal bar strength, read 1 January 2027, 21:40 UK** (`results/luck.md`, 295 attempts): QQQ **luck unlikely, 6 of 6**,
+the first rule here to clear every item, selection (t 4.90 against 3.56) and the unseen year on its own (+70.0 bps a trade,
+t 2.47, 18 trades) included. DIA **luck not ruled out, 4 of 6** (t 2.86; unseen year t 0.98). DIA goes no further, as already decided.
+
+## Twenty-third batch, declared 1 January 2027 (evening run) before running: pinning on same-day volume, and weak closes in country funds
+
+Rules in `batch23.py`, checked by `tests/test_batch23.py`. Settings fixed here. Nothing from 29 December 2025 onwards is requested
+from the data feed. Rule 12 applies: develop t above 2.5 on 100 or more trades and a positive validate before any lock-box.
+
+- **K1 (SPY) and K2 (QQQ), same-day pinning.** The rule promised in queue.md. Real option volume since February 2024: at 12:00 New York
+  find the strike, within 1% of the price, with the most same-day contracts traded since 09:30 (calls plus puts). If the price
+  is at least 0.10% from it, trade shares towards it at 12:05; out at the strike, or at 15:30. 1 bp. Reason: if market makers
+  are net long the busiest strike, their hedging sells rises and buys dips around it. Weak prior, stated now: Cboe puts net
+  same-day hedging at 0.2% of S&P liquidity at most, and a 2026 Princeton thesis finds no support for the hedging channel.
+- **C1 and C2, weak closes in 13 country funds** (EWJ EWH FXI EWU EWG EWQ EWP EWA EPI EWD EWS EWI EWY: the published list without its
+  two US funds). Daily bars from January 2016. Buy a fund's close when it sits in the bottom tenth of the day's range. C1: sell
+  at the next close, as published. C2: sell at the first later close in the upper half of the range, our QQQ exit. Each fund
+  has a thirteenth of the pot. 4 bp a round trip (8 bp shown beside it). Judged on the book's daily result, so 13 funds falling
+  together count as one day, not 13 trades. Reason: late sellers of a fund whose home market is shut need someone to
+  carry it until that market opens, and pay for it. Published evidence (Quantpedia, December 2026) is positive but halved since
+  2013, before costs. That study runs to October 2026, so our lock-box year is not unseen by the world.
+- **C3, IWM.** Internal bar strength below 0.10, out above 0.5, exactly as it passed on QQQ. 1 bp. A replication on the one large US
+  index fund not yet tried.
+- **Diagnostic, no attempt, no rule change whatever it shows: does deciding at 15:55 keep the edge?** The swing rules were tested at
+  the 16:00 close, but the elves decide and trade at 15:55. The RSI bounce (SPY, QQQ) and bar strength (QQQ) are re-run with
+  the 15:55 price for signal and fill, on 5-minute bars from 2016 to 26 December 2025.
+
+Rejected without a test, no attempt used: **buy the close after late selling, sell the next open** (the overnight drift). The New York
+Fed's own follow-up of 1 July 2026 finds the drift has averaged close to zero since 2021, because late order imbalances shrank.
+
 Attempts to date: 295. Lock-box opened twelve times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed).
