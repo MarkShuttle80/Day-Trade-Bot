@@ -1,6 +1,6 @@
 # Journal bot
 
-## late-qqq (trial)
+## late-qqq (retired)
 
 - Sessions 2, trades 2, win rate 100%
 - Average win USD 2.10, average loss USD 0.00
@@ -124,28 +124,50 @@ Session notes: 2026-12-30: SPY breakout missed; QQQ breakout missed; 2026-12-31:
 
 ## spread-condor-qqq (plumbing_test)
 
-- Sessions 2, trades 1, win rate 0%
-- Average win USD 0.00, average loss USD -11.00
-- Expectancy after costs USD -11.00 a trade (-1.00R)
-- Net USD -11.00, costs USD 8.00
+- Sessions 2, trades 2, win rate 0%
+- Average win USD 0.00, average loss USD -5.50
+- Expectancy after costs USD -5.50 a trade (-1.00R)
+- Net USD -11.00, costs USD 16.00
 - **Under 40 trades: these figures are noise. No conclusions.**
 - Go-live gate: not met (2/60 sessions)
 
 | symbol | trades | net |
 |---|---|---|
-| QQQ | 1 | -11.0 |
+| QQQ | 2 | -11.0 |
 
 | reason | trades | net |
 |---|---|---|
-| target | 1 | -11.0 |
+| target | 2 | -11.0 |
 
 | half_hour | trades | net |
 |---|---|---|
 | 10:00 | 1 | -11.0 |
+| 11:30 | 1 | 0.0 |
+
+Session notes: 2026-12-31: extra session 11:53 New York after the late start; closed at a false target (quote fault)
 
 ## spread-put-spy (plumbing_test)
 
-2 sessions, no trades yet.
+- Sessions 2, trades 1, win rate 0%
+- Average win USD 0.00, average loss USD -3.00
+- Expectancy after costs USD -3.00 a trade (-1.00R)
+- Net USD -3.00, costs USD 4.00
+- **Under 40 trades: these figures are noise. No conclusions.**
+- Go-live gate: not met (2/60 sessions)
+
+| symbol | trades | net |
+|---|---|---|
+| SPY | 1 | -3.0 |
+
+| reason | trades | net |
+|---|---|---|
+| target | 1 | -3.0 |
+
+| half_hour | trades | net |
+|---|---|---|
+| 11:30 | 1 | -3.0 |
+
+Session notes: 2026-12-30: credit -0.04 too small; 2026-12-31: extra session 11:53 New York after the late start; closed at a false target (quote fault)
 
 ## spread-trend-iwm (plumbing_test)
 
