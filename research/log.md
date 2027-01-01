@@ -221,4 +221,29 @@ the pot. Known bias: today's list of large companies.
 | P4b | Follow the move when a headline names it (three shares or fewer in the headline) | PENDING | PENDING |
 | P4c | Both together | PENDING | PENDING |
 
-Attempts to date: 246. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Declared before running, 1 January 2027 (thirteenth batch)
+
+Written and pushed before any of these ran. Exact rules are in `batch13.py`. Five attempts. Rule 12 applies to all: t above 2.5
+in develop, at least 100 trading days, positive validate. Times are New York. The lock-box (29 December 2025 on) is not read.
+
+1. **Treasury auction days, TLT (1).** Short 09:35 to 12:55, long 13:05 to 15:50 on days with a 10, 20 or 30-year auction closing
+   at 13:00, dates from the US Treasury. 1 bp on each of the two trades. Dealers must take each issue and hedge it first.
+2. **Month-end duration buying, TLT (1).** Long 09:35 to 15:50 on the last three sessions of each month, 1 bp. Index funds must buy
+   longer bonds as the index changes, whatever the price.
+3. **Oil inventory report fade, USO (1).** Wednesdays in weeks with no federal holiday from Monday to Wednesday. If the 10:30 to
+   10:35 bar moves 0.3% or more, take the other side to 11:00, 2 bp. Hedgers trade at once and overshoot.
+4. **EMA and VWAP cross, 3-minute bars, QQQ and SPY (2).** The 9 EMA crossing session VWAP from 09:45 to 15:30, reversed on the
+   opposite cross, out at 15:50, 1 bp. A reel idea Mark asked for. No clear payer, so a fail is expected.
+
+Split for 1 to 3: develop 2016 to 2022, validate 2023 to 28 December 2025, because they trade few days a year. Split for 4:
+the usual December 2021 to December 2024, then to 28 December 2025. Scheduled early closes are left out by calendar.
+
+Controls, not attempts: 1 and 2 on every other day, and 3 on days with no report. If a control does as well as its rule, the
+reason is wrong and a pass does not count. TLT's share of this data was already read once, as one leg of the month-end
+rebalancing test, so item 2 is not a fully fresh look.
+
+**Rejected without a test, no attempt used: overnight favourites fade by day.** The published gap is about 15 bps a day between
+the top and bottom tenth of shares. Two legs at 6 bps leave 3 bps before any decay. A study of 97 published effects finds
+them 58% smaller after publication, which would leave about 6 bps against 12 bps of cost.
+
+Attempts to date: 251. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).

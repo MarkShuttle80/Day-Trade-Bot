@@ -1,0 +1,38 @@
+name: Option open interest
+
+# One small file a weekday. Data gathering only: it places no orders. The count is published once a day, so a late
+# start does not matter. It writes only under results/oi, which the bots never touch.
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 11 * * 1-5"
+  push:
+    paths:
+      - ".github/oi-request"
+
+permissions:
+  contents: write
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - run: python record_oi.py --out results/oi
+      - name: Save
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/oi
+          git diff --cached --quiet || git commit -m "Option open interest $(date -u +%F)"
+          git pull --rebase
+          git push
