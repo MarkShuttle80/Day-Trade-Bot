@@ -1,0 +1,51 @@
+name: Batch 21 (expectation failure on QQQ)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/batch21-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch21
+  cancel-in-progress: false
+
+jobs:
+  batch21:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up data
+        run: python tests/test_batch21.py
+      - name: Twenty-first batch
+        run: |
+          set -o pipefail
+          python -u batch21.py --out results 2>&1 | tee /tmp/b21.log
+      - name: Keep the end of the run's output (no keys or addresses are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 40 /tmp/b21.log > results/batch21_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/batch21_log.txt
+          [ -f results/batch21.json ] && git add results/batch21.json
+          git diff --cached --quiet || git commit -m "Batch 21 results $(date -u +%F)"
+          git pull --rebase
+          git push

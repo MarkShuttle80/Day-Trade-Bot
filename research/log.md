@@ -412,11 +412,11 @@ swallowed, so these three each trade ONE fund at 1 bp. Rules in `batch20.py`, ch
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| E1 | European close reversal, SPY: at 11:30 New York, if the move from the open is at least its 20-session usual size, trade against it from 11:30 to 12:30 | 1 bp | PENDING | PENDING |
-| E2 | The same on QQQ | 1 bp | PENDING | PENDING |
-| M3 | Hollow move, QQQ: first bar closing 10:30 to 14:30 at a new high for the day with four or more of NVDA, AAPL, MSFT, AMZN, META, GOOGL down on the day: short to 15:30. Mirror at a new low | 1 bp | PENDING | PENDING |
-| M4 | In-step move, QQQ: the same bar with five or more of the six up on the day: buy to 15:30. Mirror at a new low | 1 bp | PENDING | PENDING |
-| V5 | VIX against price, SPY: first bar closing 10:30 to 14:30 at a new low for the day while VIXY falls over that bar: buy to 15:30. New high while VIXY rises: short | 1 bp | PENDING | PENDING |
+| E1 | European close reversal, SPY: at 11:30 New York, if the move from the open is at least its 20-session usual size, trade against it from 11:30 to 12:30 | 1 bp | Develop -0.5 bps a trade (t -0.42, 730 trades), validate -5.2 (t -2.74, 259). Control read at 13:00: -2.2, -3.1 | Fail. The morning move carried on after 11:30, more so since 2023 |
+| E2 | The same on QQQ | 1 bp | Develop -1.8 (t -1.27, 761), validate -6.9 (t -2.97, 259). Control: -3.7, -5.2 | Fail, as E1. The control loses as much, so the European close is not special: a fade of the day's move loses at any hour. That is Nimble's trend seen from the other side |
+| M3 | Hollow move, QQQ: first bar closing 10:30 to 14:30 at a new high for the day with four or more of NVDA, AAPL, MSFT, AMZN, META, GOOGL down on the day: short to 15:30. Mirror at a new low | 1 bp | Develop +2.4 (t 0.65, 582), validate -11.0 (t -2.14, 210). Negative every year since 2021 | Fail |
+| M4 | In-step move, QQQ: the same bar with five or more of the six up on the day: buy to 15:30. Mirror at a new low | 1 bp | Develop +5.2 (t 2.41, 1,374), validate +0.2 (t 0.04, 434). By year 2023 +4.1, 2024 +2.9, 2025 -3.3 | Fail. Just under the 2.5 bar in develop and flat in validate. It buys a new high when the big shares agree, which is trend following on QQQ and overlaps Nimble. Not proposed as a trial: validate is nil and it adds no separate trade (engineering item L would measure the overlap) |
+| V5 | VIX against price, SPY: first bar closing 10:30 to 14:30 at a new low for the day while VIXY falls over that bar: buy to 15:30. New high while VIXY rises: short | 1 bp | Develop -4.0 (t -2.10, 854), validate +0.1 (t 0.04, 342) | Fail. Through a futures fund, a calm VIX at a new low did not mark a turn |
 
 Reported beside E1 and E2, not counted: the same rule read at 13:00 and held to 14:00, when nobody's market is closing.
 VIXY holds VIX futures, so V5 is a stand-in for the index, which is not in our data.
@@ -427,8 +427,25 @@ VIXY holds VIX futures, so V5 is a stand-in for the index, which is not in our d
   declared after 60 sessions. Friday pinning on shares failed in the twelfth batch.
 - QQQ against SPY pairs: tested in the eleventh batch (-0.3 develop, -1.9 validate). Fail.
 
+## Twenty-first batch, declared 1 January 2027 before running: expectation failure on QQQ
+
+From Mark's hybrid note ("trade the failure of the expected move"). Its one measurable core is tested as written in
+`batch21.py` (checked by `tests/test_batch21.py`): QQQ's 30-minute return against what SPY and its six largest shares
+imply, from a fit on the prior 60 sessions only. First bar closing 10:00 to 14:30 with a gap of 2 standard deviations
+or more; trade QQQ against the gap. Settings fixed here.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| X1 | Against the gap, out one bar later | 1 bp | PENDING | PENDING |
+| X2 | Against the gap, out at 15:30 | 1 bp | PENDING | PENDING |
+
+Not tested, no attempt used: the note's 0 to 100 score with five weights, three learned classes and a trade selector.
+Every weight and class boundary is a setting fitted to the past, and four of the five inputs failed on their own today
+(hollow moves, pairs, VIX against price, time of day); the fifth (gamma) has no data yet. The note's own test, "keep a
+part only if it helps on unseen data after costs", is rule 12.
+
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 277. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+Attempts to date: 279. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
