@@ -1,0 +1,6 @@
+bars 0/112 SPY
+bars 20/112 C
+CMCSA retry APIError {"message": "too many requests."}
+
+bars 40/112 GILD
+bars 60/112 MDLZ
