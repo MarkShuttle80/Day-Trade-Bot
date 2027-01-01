@@ -87,6 +87,14 @@ def main():
     assert list(x.date) == list(y.date) and np.allclose(x.ret, y.ret), (len(x), len(y))
     f = b.at_1555(day(np.r_[np.full(77, 500.0), 520.0]))
     assert f.px.iloc[0] == 500 and f.close.iloc[0] == 520 and f.hi55.iloc[0] < 501 and f.high.iloc[0] > 519
+    g = day(np.full(78, 500.0))
+    halted = g.drop(g.index[3:6])                           # a trading halt: three bars missing, the day still counts
+    assert len(b.at_1555(halted)) == 1 and b.at_1555(halted).full.iloc[0]
+    assert not b.at_1555(g.iloc[:42]).full.iloc[0], "an early close is history, not a decision day"
+    w = same.assign(full=True)
+    i = list(w.index).index(b.live_ibs(w).iloc[0].date)
+    w.iloc[i, w.columns.get_loc("full")] = False
+    assert b.live_ibs(w).iloc[0].date != w.index[i]
     print("batch 23 checks passed")
 
 

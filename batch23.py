@@ -21,7 +21,8 @@ import pandas as pd
 
 import paper_bot as pb
 from batch12 import report, stats
-from batch22 import ibs_bounce, rsi_bounce
+from batch19 import fetch
+from batch22 import daily, ibs_bounce, rsi_bounce
 
 NY = ZoneInfo("America/New_York")
 LOCKBOX_START = date(2025, 12, 29)
@@ -116,14 +117,17 @@ def book(funds, cost, above=None):
 
 # ------------------------------------------------------------ diagnostic: 15:55 instead of 16:00
 def at_1555(bars):
-    """Daily frame for full sessions: the official day plus the price, high and low as they stood at 15:55."""
+    """Daily frame: the day as it ended, plus the price, high and low as they stood at 15:55. Every session is kept, because a
+    live elf sees them all. Trading halts leave gaps in 5-minute bars, so a day is judged by its last bar and not by a count
+    of 78 (the first run did that, lost the halted days of March 2020 and misstated the SPY bounce). `full` is False on
+    early-close days, when the elves make no decision but the day still counts as history."""
     rows = {}
     for d, g in bars.groupby(bars.index.date):
-        if len(g) != 78:
-            continue
-        e = g.iloc[:77]                                       # bars up to and including 15:50 to 15:55
-        rows[d] = (g["close"].iloc[-1], g["high"].max(), g["low"].min(), e["close"].iloc[-1], e["high"].max(), e["low"].min())
-    return pd.DataFrame.from_dict(rows, orient="index", columns=["close", "high", "low", "px", "hi55", "lo55"])
+        t = g.index.strftime("%H:%M")
+        full = t[-1] == "15:55"
+        e = g[t <= "15:50"] if full else g
+        rows[d] = (g["close"].iloc[-1], g["high"].max(), g["low"].min(), e["close"].iloc[-1], e["high"].max(), e["low"].min(), full)
+    return pd.DataFrame.from_dict(rows, orient="index", columns=["close", "high", "low", "px", "hi55", "lo55", "full"])
 
 
 def live_ibs(d, below=LOW, above=0.5):
@@ -149,6 +153,8 @@ def live_rsi(d, below=15):
 
 
 def _hold(d, enter, leave, start):
+    ok = d["full"].values.astype(bool) if "full" in d else np.ones(len(d), bool)
+    enter, leave = np.asarray(enter) & ok, np.asarray(leave) & ok
     px, days, rows, i = d.px.values, list(d.index), [], start
     while i < len(px) - 1:
         if enter[i]:
@@ -245,19 +251,27 @@ def main():
 
     five = {s: share_bars(shares, s, first, 5) for s in ("SPY", "QQQ", "IWM")}
     full = {s: at_1555(b) for s, b in five.items()}
-    dev2 = split(list(full["SPY"].index))
-    out.append(report("C3 IWM, weak close, out in the upper half", ibs_bounce(full["IWM"], LOW), 0.0001, dev2))
+    half = fetch(("SPY", "QQQ", "IWM"))                        # the data the passes were made on: batch 22's own daily frame
+    tested = {s: daily(half[s]) for s in half}
+    dev2 = split(list(tested["SPY"].index))
+    out.append(report("C3 IWM, weak close, out in the upper half", ibs_bounce(tested["IWM"], LOW), 0.0001, dev2))
 
     checks = {}
     for name, s, close_rule, live_rule in (("RSI bounce SPY", "SPY", rsi_bounce, live_rsi), ("RSI bounce QQQ", "QQQ", rsi_bounce, live_rsi),
                                            ("Bar strength QQQ", "QQQ", lambda d: ibs_bounce(d, LOW), live_ibs)):
-        x, y = close_rule(full[s]), live_rule(full[s])
+        x, y = close_rule(tested[s]), live_rule(full[s])
         checks[name] = dict(at_close=stats(x.ret - 0.0001), at_1555=stats(y.ret - 0.0001), worst_1555_pct=round(float(y.ret.min() * 100), 2),
                             at_1555_develop=stats((y.ret - 0.0001)[[z < dev2 for z in y.date]]), at_1555_validate=stats((y.ret - 0.0001)[[z >= dev2 for z in y.date]]),
                             same_entry_days=round(len(set(x.date) & set(y.date)) / max(1, len(x)), 2))
     meta["decide_at_1555"] = dict(sessions=len(full["SPY"]), develop_to=str(dev2), rules=checks)
 
+    book_file = Path(a.out) / "batch23.json"
+    before = json.loads(book_file.read_text()) if book_file.exists() else dict(meta={}, results=[])
     for name, s in (("K1 same-day pinning SPY", "SPY"), ("K2 same-day pinning QQQ", "QQQ")):
+        if name in before["meta"]:                            # a repeat run keeps the pinning result it already has
+            out += [r for r in before["results"] if r["strategy"] == name]
+            meta[name] = before["meta"][name]
+            continue
         raw = share_bars(shares, s, datetime(2024, 2, 5, tzinfo=NY), 5, adjust="SPLIT")      # strikes need unadjusted dividends
         df, skips = pin_days(raw, option_volume(options, s))
         ds = [d for d in sorted(set(raw.index.date))]
