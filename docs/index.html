@@ -276,7 +276,7 @@ function elfState(b,d,mk){
   if(b.status==='paused')return{l1:'sent home',l2:'paused by Frost',mood:'paused',light:C.orange};
   if(b.status==='retired')return{l1:'retired',l2:'',mood:'paused',light:'#8ea3a6'};
   if(op)return{l1:`${op.side} ${op.symbol}`,l2:`in since ${uk(op.entry_time)}`,mood:'trade',light:C.yellow,op};
-  if(mine.length)return{l1:short(pnl)+' today',l2:`${mine.length} parcel${mine.length>1?'s':''}`,mood:pnl>0?'won':'lost',light:pnl>0?'#1aa35f':C.orange,pnl};
+  if(mine.length)return{l1:short(pnl)+' today',l2:`${mine.length} parcel${mine.length>1?'s':''}`,mood:mk.open?(pnl>0?'won':'lost'):'asleep',light:pnl>0?'#1aa35f':C.orange,pnl};
   if(!mk.open)return{l1:short(b.net_usd)==='$0.00'?'no parcels yet':short(b.net_usd)+' so far',l2:'resting',mood:'asleep',light:'#8ea3a6'};
   return{l1:'watching',l2:b.allowed===false?'not cleared':'waiting for a signal',mood:'watch',light:C.teal};
 }
@@ -555,7 +555,7 @@ async function load(){
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202612311924';
+const BUILD='202701010053';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);
