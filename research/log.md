@@ -404,4 +404,8 @@ Settings are fixed here and will not be changed after the result.
 - 19 in its true form needs every trade marked buy or sell. Ten years of that for SPY is beyond the free data
   allowance, so B1 to B3 are the bar version and a fail there does not settle the tick version.
 
+**Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
+signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
+readings of it. Not a day trade.
+
 Attempts to date: 272. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).

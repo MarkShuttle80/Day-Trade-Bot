@@ -96,17 +96,19 @@ second options breakout. Rejected untested: Fed decision days (32 days in our da
     (2) 20%. Baseline is every day. Use the option replay data since February 2024. This is a new version under
     rule 18, not a change to the running elves.
 
-12. **The day gives back the night (SPY, QQQ).** Reason: small investors buy at the open and overnight, and institutions trade
-    against them by day, so a long run of strong overnight returns is followed by weak days. Published: past overnight
-    returns predict the market's return from the first half hour to the close, with a negative sign (Lou, Polk and Skouras,
-    July 2026, t -3.98 on quarterly data). Before declaring: take the smoothing rule from the paper, not from our data. Then
-    one variant a fund: short 10:00 to 15:50 when the smoothed overnight return is high, long when low, 1 bp. The signal
-    changes slowly, so ten years holds few separate readings. Expect a low t.
+12. **The day gives back the night (SPY, QQQ): rejected untested on 1 January 2027, no attempt used.** Read the paper for
+    its smoothing rule as this item asked (Lou, Polk and Skouras, FMG discussion paper 961). The signal is a monthly
+    average of overnight returns with a half-life of about seven years and a four-year burn-in, forecasting the next
+    quarter. Our ten years would give six usable years in which the signal hardly moves, so a day rule built on it would
+    sit long or short for years: one or two separate readings, against the 100 trades rule 6 needs. It is a slow
+    market-timing signal, not a day trade.
 13. **Treasury dates, watched forward with no orders (TLT).** The auction and month-end rules both made money in both periods
     and both missed the bar on 1 January 2027. Re-tuning them is not allowed, but new days are fair evidence. Build: after
     each month, work out what the two unchanged rules would have made from 4 January 2027 at 1.5 bp a trade, and add
     it to a table. No attempt and no paper orders. About 70 days a year, so a first useful reading is a year away.
     An auction or month-end day is rare, so a trial elf would break rule 11 (trade on 30% of sessions by session 20).
+    Update, 1 January 2027: the joined rule's lock-box year (2026) lost 10.6 bps a day, both parts negative. The forward
+    table may still be kept, but it starts from a failed unseen year, not from two near misses.
 
 Tested and removed on 1 January 2027 (thirteenth batch): Treasury auction days, month-end bond buying, oil report fade, EMA and
 VWAP cross. Rejected untested: overnight favourites fade by day (costs of 12 bps against a likely 6 bps).
@@ -133,7 +135,8 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
    trials: many of our attempts are close cousins, so the true number of independent tries is below the raw
    count and the selection bar may be set too high. Diagnostic only, same guard rails as rule 17.
 
-- **F. Remove the two old session timers** (`cron` lines at 13:25 and 14:25 UTC in `paper-bot.yml`). Agreed by
+- **F. Done, 1 January 2027.** Old session timers removed; the waker is a relay started by push (`.github/waker-request`).
+  Original note: **F. Remove the two old session timers** (`cron` lines at 13:25 and 14:25 UTC in `paper-bot.yml`). Agreed by
   Mark on 31 December 2026, on condition that the waker rehearsal on 1 January starts a session on time. They
   arrived seven hours late on 30 and 31 December; the gate stopped them trading but each ran a close-out and
   raised a duplicate alert. Leave the waker, `workflow_dispatch` and the `session-request` trigger in place.
