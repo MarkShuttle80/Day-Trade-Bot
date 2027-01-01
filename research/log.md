@@ -535,6 +535,16 @@ other two (0.20). QQQ is the only one to carry forward with any confidence. It i
 (buy a weak close, sell the recovery), so it adds trades to that idea and is not another strategy. Holds 1.6 to 2.1
 sessions, so it needs rule 20. Still to do: the luck check on QQQ and DIA.
 
+**Bar strength on QQQ against the other elves, 1 January 2027** (`results/elf_watch.md`, daily results since December 2021):
+it moves with the RSI bounce at 0.52 (QQQ) and 0.48 (SPY), and with the trend elves at -0.05 to 0.09. So it is half the
+bounce idea again and half its own: worth about half an extra strategy, not a whole one. Its luck check was started at
+19:45 UK and had not finished by 20:12; read `results/luck.md` for `ibs-qqq` and `ibs-dia` before building anything.
+
+**Looked at and not tested, 1 January 2027, no attempt used: "NQ Frontier Stack"** (a post Mark sent). Twelve strategies
+sold as one system for Nasdaq futures. No rule is published, so there is nothing to test, and its size runs from 1 to
+21 contracts against a buy-and-hold line with no borrowing, so its chart cannot be compared with anything. Its one
+usable point is the one the desk already acts on: several unrelated rules in one book beat any single rule.
+
 **Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
 A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
 before the unseen year was used (`lockbox22.py`, `results/lockbox.json`).
