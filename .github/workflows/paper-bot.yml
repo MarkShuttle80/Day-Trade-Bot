@@ -1,11 +1,9 @@
 name: Paper bot
 
-# Two start times cover UK/US clock changes. The bot exits at once if it is too
-# early, and the concurrency group stops two sessions running together.
+# Started by the waker relay (waker.yml), by a push to .github/session-request, or by hand. The two timed
+# starts were removed on 1 January 2027 (agreed by Mark): GitHub delivered them hours late or not at all, and
+# the late copies raised duplicate alerts. The concurrency group stops two sessions running together.
 on:
-  schedule:
-    - cron: "25 13 * * 1-5"
-    - cron: "25 14 * * 1-5"
   workflow_dispatch:
   push:
     paths:
