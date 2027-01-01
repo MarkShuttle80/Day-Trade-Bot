@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T14:29:24Z",
+ "updated": "2027-01-01T14:30:04Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -230,7 +230,7 @@
   }
  },
  "audit": {
-  "date": "2026-12-31",
+  "date": "2027-01-01",
   "result": "all fills match the log.",
   "ok": true,
   "fills_date": "2026-12-31",
