@@ -21,9 +21,11 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
   `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`, `batch13-request`, `oi-request`. Then `git pull`
   until the results appear under `results/`.
-- The session is started by `.github/workflows/waker.yml`, because GitHub delivered timed runs about seven
-  hours late on 30 and 31 December 2026. If there is no `logs/sessions/<date>.log` by 09:40 New York time,
-  write a timestamp to `.github/session-request` and push. Nothing may start after 11:00 New York time.
+- The session is started by `.github/workflows/waker.yml`, because GitHub's timers cannot be trusted: runs came about
+  seven hours late on 30 and 31 December 2026, and on 1 January 2027 one of 27 arrived. The waker is a relay: one copy is
+  always asleep and starts the next before it ends. If no Waker run is in progress, write a timestamp to
+  `.github/waker-request` and push. If there is no `logs/sessions/<date>.log` by 09:40 New York time, write a
+  timestamp to `.github/session-request` and push. Nothing may start after 11:00 New York time.
 - Do not start heavy data jobs between 14:15 and 21:00 UK time on a trading day. They share the Alpaca
   data allowance with the live bots.
 - While a session is running (14:15 to 21:15 UK on a trading day) do not commit anything under `logs/` or

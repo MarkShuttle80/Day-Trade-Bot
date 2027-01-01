@@ -1,13 +1,17 @@
 name: Waker
 
-# GitHub delivered this repository's timed runs about seven hours late on 30 and 31 December 2026, so the
-# session cannot rely on a single timed start. This small job is scheduled every half hour through the
-# night and morning. Whichever copy arrives waits until 09:15 New York time, then starts the session once.
-# A copy that arrives after 10:55 New York time does nothing.
+# GitHub delivered this repository's timed runs about seven hours late on 30 and 31 December 2026, and on
+# 1 January 2027 it delivered one of this job's first 27 timed runs. So the session cannot rely on timers.
+# This job is now a relay: one copy is always asleep, and before it finishes it starts the next copy itself.
+# Whichever copy is awake near 09:15 New York time on a weekday starts the session once. The timers stay as
+# a second way in, and a push to .github/waker-request restarts the relay by hand.
 on:
   workflow_dispatch:
+  push:
+    paths:
+      - ".github/waker-request"
   schedule:
-    - cron: "7,37 1-14 * * 1-5"
+    - cron: "7,37 * * * *"
 
 permissions:
   actions: write
@@ -25,21 +29,31 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Wait for 09:15 New York time, then start the session if nobody has
+      - name: Sleep, start the session near 09:15 New York time, and hand on to the next copy
         run: |
           ny() { TZ=America/New_York date "+$1"; }
-          [ "$(ny %u)" -le 5 ] || { echo "weekend in New York, nothing to do"; exit 0; }
+          hand_on() { gh workflow run waker.yml --ref main && echo "$(ny '%a %H:%M') New York: handed on to the next copy"; }
           mins=$(( 10#$(ny %H) * 60 + 10#$(ny %M) ))
-          if [ "$mins" -gt 655 ]; then echo "$(ny %H:%M) New York: too late to start a session"; exit 0; fi
+          if [ "$(ny %u)" -gt 5 ] || [ "$mins" -gt 655 ]; then
+            echo "$(ny '%a %H:%M') New York: no session to start now, sleeping five hours"
+            sleep 18000; hand_on; exit 0
+          fi
           if [ "$mins" -lt 555 ]; then
             wait=$(( (555 - mins) * 60 ))
-            if [ "$wait" -gt 19800 ]; then echo "more than five and a half hours early, a later copy will do it"; exit 0; fi
+            if [ "$wait" -gt 14400 ]; then
+              echo "$(ny %H:%M) New York: more than four hours early, sleeping four hours"
+              sleep 14400; hand_on; exit 0
+            fi
             echo "$(ny %H:%M) New York: waiting $(( wait / 60 )) minutes"
             sleep "$wait"
           fi
           sleep $(( RANDOM % 40 ))
           since=$(date -u -d '4 hours ago' +%FT%TZ)
           recent=$(gh run list --workflow paper-bot.yml --limit 10 --json createdAt --jq "[.[] | select(.createdAt > \"$since\")] | length")
-          if [ "$recent" -gt 0 ]; then echo "a session has already been started today"; exit 0; fi
-          gh workflow run paper-bot.yml --ref main
-          echo "$(ny %H:%M) New York: session started"
+          if [ "$recent" -gt 0 ]; then
+            echo "a session has already been started today"
+          else
+            gh workflow run paper-bot.yml --ref main
+            echo "$(ny %H:%M) New York: session started"
+          fi
+          sleep 6000; hand_on
