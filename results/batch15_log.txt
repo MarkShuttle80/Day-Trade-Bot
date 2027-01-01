@@ -1,6 +1,10 @@
 bars 0/112 SPY
 bars 20/112 C
-CMCSA retry APIError {"message": "too many requests."}
-
 bars 40/112 GILD
 bars 60/112 MDLZ
+bars 80/112 PLTR
+bars 100/112 UAL
+{"shares": 111, "first": "2016-01-04", "last": "2025-12-26", "develop_to": "2023-06-28", "buyers": 24, "blackout_share_of_days": 0.408}
+B2 same time tomorrow: last half hour, top tenth against bottom tenth | gross 1.82 | dev {'n': 1856, 'mean_bps': -1.8, 'win': 0.431, 't': -5.49, 'total_pct': -33.4} | val {'n': 622, 'mean_bps': -3.34, 'win': 0.359, 't': -6.61, 'total_pct': -20.8}
+B1 buyback windows: open-window days, 10:00 to 15:30, against SPY | gross -0.26 | dev {'n': 1881, 'mean_bps': -3.6, 'win': 0.439, 't': -4.96, 'total_pct': -67.8} | val {'n': 627, 'mean_bps': -2.23, 'win': 0.447, 't': -1.51, 'total_pct': -14.0}
+B1 placebo, not counted: the same on blackout days | gross -0.04 | dev {'n': 1875, 'mean_bps': -4.18, 'win': 0.449, 't': -3.79, 'total_pct': -78.4} | val {'n': 616, 'mean_bps': 0.44, 'win': 0.466, 't': 0.18, 'total_pct': 2.7}
