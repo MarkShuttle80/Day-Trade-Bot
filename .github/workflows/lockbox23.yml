@@ -1,0 +1,52 @@
+name: Lock-box for the country funds rule
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/lockbox23-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lockbox23
+  cancel-in-progress: false
+
+jobs:
+  lockbox23:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main          # always the latest book, so a repeat run sees that the box is already open
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up data
+        run: python tests/test_lockbox23.py
+      - name: Open once
+        run: |
+          set -o pipefail
+          python -u lockbox23.py --out results 2>&1 | tee /tmp/l23.log
+      - name: Keep the end of the run's output (no keys or addresses are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 40 /tmp/l23.log > results/lockbox23_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/lockbox23_log.txt
+          [ -f results/lockbox.json ] && git add results/lockbox.json
+          git diff --cached --quiet || git commit -m "Lock-box opened, country funds $(date -u +%F)"
+          git pull --rebase
+          git push

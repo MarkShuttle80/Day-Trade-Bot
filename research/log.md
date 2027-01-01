@@ -644,4 +644,34 @@ from the data feed. Rule 12 applies: develop t above 2.5 on 100 or more trades a
 Rejected without a test, no attempt used: **buy the close after late selling, sell the next open** (the overnight drift). The New York
 Fed's own follow-up of 1 July 2026 finds the drift has averaged close to zero since 2021, because late order imbalances shrank.
 
-Attempts to date: 295. Lock-box opened twelve times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed).
+**Result, 1 January 2027, 22:05 UK** (`results/batch23.json`, develop to 27 June 2023 for shares, to 9 July 2025 for pinning):
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| K1 | Pinning on same-day volume, SPY | 1 bp | Develop -1.3 bps a trade (t -0.41, 206 trades), validate -3.5 (t -1.09, 71). Before costs -0.8 | Fail |
+| K2 | The same on QQQ | 1 bp | Develop -4.8 (t -1.35, 242), validate -5.1 (t -1.44, 78). Before costs -3.9 | Fail. The price reached the busiest strike on 45% and 47% of days, but the days it did not cost more. Not to be turned round. Closes pinning: shares on Fridays and both index funds have now failed |
+| C1 | 13 country funds, weak close, out at the next close | 4 bp | Develop +2.9 bps of pot a day in use (t 2.61, 1,092 days, 2,233 purchases), validate +2.0 (t 1.21, 375 days). At 8 bp: +2.3 (t 2.05) and +1.4 | Clears develop and validate, less well than C2 and not at 8 bp. Same idea as C2, so not carried forward and its lock-box stays shut |
+| C2 | The same, out at the first close in the upper half | 4 bp | Develop +3.9 (t 3.19, 1,250 days, 2,133 purchases), validate +3.8 (t 1.72, 439 days). At 8 bp: +3.4 (t 2.77) and +3.3 (t 1.50). Lost in 2018 and 2023; 2020 was three times any normal year. Above the funds' usual rise: +3.0 (t 2.44) and +2.9 (t 1.32) | Clears develop and validate, and still does at double the cost. Independent re-check, then one lock-box opening (`lockbox23.py`). Verdict below |
+| C3 | IWM, bar strength below 0.10, out above 0.5 | 1 bp | Develop +33.8 bps a trade (t 2.20, 169 trades), validate +46.6 (t 1.91, 48). 65% and 75% winners | Fail (t 2.20 against 2.5). Positive in both periods: a near miss. Same family and same days as the other bounce elves, so no trial is proposed |
+
+Two runs, and why. The first run kept only days with all 78 five-minute bars. Trading halts leave gaps, so it dropped the halted
+days of March 2020 and misread C3 (develop t 1.89) and the 15:55 check. The second run keeps them and matches the logged trade
+counts exactly (151, 148 and 213). C1, C2, K1 and K2 never used that frame and did not change. C3 fails either way.
+Worth knowing: without those few days the SPY bounce falls from +53.7 to +28.1 bps a trade (t 3.42 to 1.60). QQQ's hardly moves.
+
+**Deciding at 15:55 keeps the edge (diagnostic, to 26 December 2025, 1 bp):**
+
+| Rule | At the 16:00 close | At 15:55, as the elves trade | Same entry days |
+|---|---|---|---|
+| RSI bounce, SPY (Spring) | +53.7 bps a trade (t 3.42, 151) | +48.0 (t 3.38, 153) | 88% |
+| RSI bounce, QQQ (Pogo) | +76.9 (t 4.09, 148) | +82.8 (t 4.81, 153) | 95% |
+| Bar strength, QQQ | +58.9 (t 4.51, 213) | +61.5 (t 4.79, 206) | 66% |
+
+Bar strength picks different days a third of the time, because five minutes can move a close off the low. The result holds.
+
+**Independent re-check of C2 before the lock-box, by a separate agent:** a third version written from the declaration matched both of
+ours on 40 made-up markets, no later data leaks in, costs are right. Its warnings, kept here: any positive lock-box year will
+pass, because the combined t already sits at about 3.6, so the unseen year tests little more than the sign; part of the profit is the
+funds' ordinary rise; and bar strength on three US funds has already been opened on the same year.
+
+Attempts to date: 300. Lock-box opened twelve times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed).
