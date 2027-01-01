@@ -316,4 +316,21 @@ January 2016; lock-box never downloaded. Source: Baltussen, Da and Soebhag, "End
 | R1 | At 15:30 buy the tenth of shares with the worst return since the prior close and short the best tenth; leave at the close | 4 bp | PENDING | PENDING |
 | R2 | The same, ranked on the return since today's open | 4 bp | PENDING | PENDING |
 
-Attempts to date: 260. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Declared before running, 1 January 2027 (seventeenth batch)
+
+Two untested ideas from a list of ten Mark sent; he asked for IWM as well. Six attempts. Rules in `batch17.py`, checked against a
+second version on made-up prices. 1 bp round trip. Develop 2016 to 2022, validate 2023 to 28 December 2025. Rule 12 applies to
+each: t above 2.5, at least 100 trades, positive validate. The lock-box is not read. A fail is expected from both.
+
+1. **Compression clock, SPY, QQQ, IWM (3).** From 10:30 to 14:30, if the last 30 minutes' range is the smallest for that time of
+   day in 20 sessions, follow the first 5-minute close outside it within 30 minutes. Stop at its far side, out at 15:50.
+   Reason: in a quiet spell traders who sell the range leave stops just outside it, and those orders must be filled when
+   it breaks. Weakness: quiet spells tend to predict the size of the next move, not its direction.
+2. **Failed move, SPY, QQQ, IWM (3).** Bell's breakout signal, loud volume included. If a 5-minute bar closes back inside the opening
+   range within 30 minutes, trade against the breakout. Stop at its extreme, target the far side, out at 15:50.
+   Reason: traders who bought the break are trapped and have to sell. Weakness: five fade families have already failed.
+
+Controls, not attempts: the same break of any 30-minute range, and failed breakouts on ordinary volume. If a control does as
+well as its rule, the stated reason is wrong and a pass does not count.
+
+Attempts to date: 266. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
