@@ -313,8 +313,8 @@ January 2016; lock-box never downloaded. Source: Baltussen, Da and Soebhag, "End
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| R1 | At 15:30 buy the tenth of shares with the worst return since the prior close and short the best tenth; leave at the close | 4 bp | PENDING | PENDING |
-| R2 | The same, ranked on the return since today's open | 4 bp | PENDING | PENDING |
+| R1 | At 15:30 buy the tenth of shares with the worst return since the prior close and short the best tenth; leave at the close | 4 bp | Develop -3.5 bps a day (t -9.13, 1,858 days), validate -3.0 (t -4.84, 616). Before costs +0.6. Negative every year | Fail. The reversal is there before costs but is a sixth of the 4 bp cost |
+| R2 | The same, ranked on the return since today's open | 4 bp | Develop -3.7 (t -9.76, 1,870 days), validate -3.3 (t -5.86, 622). Before costs +0.4. Negative every year | Fail, as R1. With B2 this closes last-half-hour trades across many shares: each has a real but tiny effect that a basket's costs swamp |
 
 ## Declared before running, 1 January 2027 (seventeenth batch)
 
