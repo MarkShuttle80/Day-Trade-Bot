@@ -372,4 +372,34 @@ trial: a rule that loses in its unseen year is not a near miss (rule 14). What t
 results of a batch produced a develop t of 3.18 exactly as arithmetic said it would, and the only data nobody had
 seen said no. The Treasury-dates lead is closed unless a new reason appears.
 
-Attempts to date: 267. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+## Nineteenth batch, declared 1 January 2027 before running: bond shock and absorption
+
+From Mark's list of ten further ideas (numbers 16 to 25). Two have a payer we can name and have not been tested.
+Rules in `batch19.py`, checked by `tests/test_batch19.py`. 30-minute bars from January 2016, lock-box not downloaded.
+Settings are fixed here and will not be changed after the result.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| A1 | Bond shock: first half-hour bar (closing 10:00 to 14:30) in which TLT moves 3 times its 20-session average. TLT up: long XLU and XLRE, short SPY, half the pot a side; TLT down: the reverse. In at the next bar's open, out at 15:30 | 2 bp | PENDING | PENDING |
+| A2 | The same signal: long GLD when TLT jumps, short GLD when it drops | 1 bp | PENDING | PENDING |
+| B1 | Absorption, bar version, SPY: day has moved at least its usual amount from the open, then a bar (closing 10:30 to 14:30) with 1.5 times its usual volume that moves no more than a third of its usual amount. Trade against the day's move to 15:30 | 1 bp | PENDING | PENDING |
+| B2 | The same on QQQ | 1 bp | PENDING | PENDING |
+| B3 | The same on IWM | 1 bp | PENDING | PENDING |
+
+**The other eight of the ten, looked at and not tested, no attempt used:**
+
+- 16 Exhaustion without reversal, 21 False volatility breakout: fades of a move. Six fade families have failed, the last
+  two this morning (compression clock, failed move on loud volume, seventeenth batch).
+- 17 Stop-loss cascade: prior-day highs and lows were tested both ways (breakout, third batch; sweep and fade, ninth).
+- 18 Time-of-day anomaly: the published form is "same time tomorrow", declared as B2 of the fifteenth batch and
+  waiting to run. Searching all 78 five-minute slots on three funds would be 234 tests with no reason behind them.
+- 22 Relative strength rotation: sector leaders and laggards, twelfth batch. Before costs -0.3 bps, so neither
+  following nor fading them pays.
+- 23 Micro-trend persistence: what Nimble's noise band already trades. No separate payer.
+- 24 Spread behaviour: needs the order book, which we do not have. The list itself says wide spreads eat the edge.
+- 25 Strategy disagreement: no payer named; pattern first, reason afterwards (rule 3). Kept as engineering item L
+  (which elves are the same trade), where it is useful.
+- 19 in its true form needs every trade marked buy or sell. Ten years of that for SPY is beyond the free data
+  allowance, so B1 to B3 are the bar version and a fail there does not settle the tick version.
+
+Attempts to date: 272. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
