@@ -89,6 +89,8 @@ How closely each pair's daily results move together: 1 is the same trade, 0 is u
 | Bell and Dash | 0.63 |
 | Bell and Echo | 0.61 |
 | Nimble and Dash | 0.53 |
+| Bounce QQQ and Bar strength QQQ | 0.52 |
+| Bounce SPY and Bar strength QQQ | 0.48 |
 | Bell and Acorn | 0.45 |
 | Nimble and Bell | 0.44 |
 | Dash and Chip | 0.41 |
@@ -110,15 +112,22 @@ How closely each pair's daily results move together: 1 is the same trade, 0 is u
 | Echo and Bounce QQQ | 0.11 |
 | Chip and Bounce SPY | 0.1 |
 | Bell and Bounce QQQ | 0.09 |
+| Echo and Bar strength QQQ | 0.09 |
 | Chip and Bounce QQQ | 0.08 |
 | Acorn and Bounce SPY | 0.08 |
 | Acorn and Bounce QQQ | 0.08 |
 | Echo and Bounce SPY | 0.08 |
 | Bell and Bounce SPY | 0.07 |
 | Dash and Bounce QQQ | 0.07 |
+| Acorn and Bar strength QQQ | 0.06 |
 | Dash and Bounce SPY | 0.05 |
+| Bell and Bar strength QQQ | 0.02 |
 | Volt and Bounce SPY | 0.01 |
+| Dash and Bar strength QQQ | -0.0 |
+| Chip and Bar strength QQQ | 0.0 |
 | Volt and Bounce QQQ | -0.01 |
+| Nimble and Bar strength QQQ | -0.03 |
+| Volt and Bar strength QQQ | -0.05 |
 
 ## Sizing (for information, no limit changed)
 
