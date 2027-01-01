@@ -111,16 +111,49 @@ def causes(r, state, sym):
     return out
 
 
+BOOK = ("Nimble", "Bell", "Dash")       # the elves that passed rule 12
+
+
+def one_book(rs, since=ERA, members=BOOK):
+    """The desk as one book (engineering item L). Daily results after costs since `since`, a day with no trade
+    counting as nil. Returns each elf and the equal-share book (mean, t, yearly Sharpe, deepest fall), plus how
+    closely every pair of elves moves together on the days both could trade."""
+    daily = {e: r[r.date >= since].set_index("date")["net"].astype(float) for e, r in rs.items()}
+    cal = sorted(set().union(*[set(daily[e].index) for e in members if e in daily])) if any(e in daily for e in members) else []
+
+    def row(s):
+        s = np.asarray(s, float)
+        if len(s) < 20 or s.std(ddof=1) == 0:
+            return None
+        eq = np.cumsum(s)
+        return dict(bps=round(float(s.mean() * 1e4), 2), t=round(float(s.mean() / s.std(ddof=1) * math.sqrt(len(s))), 2),
+                    sharpe=round(float(s.mean() / s.std(ddof=1) * math.sqrt(252)), 2), days=int(len(s)),
+                    deepest_fall_pct=round(float((eq - np.maximum.accumulate(eq)).min() * 100), 2))
+    full = {e: daily[e].reindex(cal).fillna(0.0) for e in members if e in daily}
+    out = dict(since=str(since), members={e: row(v) for e, v in full.items()}, pairs={})
+    if full:
+        out["book"] = row(sum(full.values()) / len(full))
+    names = list(daily)
+    for i, a in enumerate(names):
+        for b in names[i + 1:]:
+            lo, hi = max(daily[a].index.min(), daily[b].index.min()), min(daily[a].index.max(), daily[b].index.max())
+            days = sorted({d for d in set(daily[a].index) | set(daily[b].index) if lo <= d <= hi})
+            x, y = daily[a].reindex(days).fillna(0.0), daily[b].reindex(days).fillna(0.0)
+            if len(days) >= 60 and x.std() > 0 and y.std() > 0:
+                out["pairs"][f"{a} and {b}"] = round(float(np.corrcoef(x, y)[0, 1]), 2)
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="results")
     a = p.parse_args()
     data = {s: load_bars(Path(a.data) / f"{s}.csv") for s in sorted({"SPY"} | {v[0] for v in ELVES.values()})}
-    out = {}
+    out, rs = {}, {}
     for elf, (sym, cost, opened, rule) in ELVES.items():
         d = data if opened else {k: b[b.index.date < LOCKBOX_START] for k, b in data.items()}
-        r = results(d[sym], cost, rule, d)
+        r = rs[elf] = results(d[sym], cost, rule, d)
         out[elf] = dict(symbol=sym, first=str(r.date.min()), last=str(r.date.max()), lockbox_open=opened,
                         health=health(r.net), **causes(r, market_state(d[sym]), sym))
         print(elf, out[elf]["health"], flush=True)
@@ -144,6 +177,16 @@ def main():
         if "expiry" in x:
             L.append(f"| {e} | {f(x['expiry']['yes'])} | {f(x['expiry']['no'])} | {x['expiry']['gap_t']} |")
     L += ["\n## By year\n"] + [f"- {e}: " + ", ".join(f"{y} {v}" for y, v in x["years"].items()) for e, x in out.items()]
+    book = one_book(rs)
+    g = lambda x: "n/a" if not x else f"{x['bps']:+.2f} | {x['t']} | {x['sharpe']} | {x['deepest_fall_pct']}% | {x['days']}"
+    L += ["\n## The desk as one book\n", f"The elves that passed rule 12, each with a third of the pot, since {book['since']}. "
+          "A day with no trade counts as nil. Back-test figures, which flatter: they include the years each rule was chosen on.\n",
+          "| | Average bps a day | t | Yearly Sharpe | Deepest fall | Days |", "|---|---|---|---|---|---|"]
+    L += [f"| {e} alone | {g(x)} |" for e, x in book["members"].items()] + [f"| One book | {g(book.get('book'))} |"]
+    L += ["\n## Which elves are the same trade?\n", "How closely each pair's daily results move together: 1 is the same trade, "
+          "0 is unrelated. Two elves above about 0.6 add little to each other.\n", "| Pair | Link |", "|---|---|"]
+    L += [f"| {k} | {v} |" for k, v in sorted(book["pairs"].items(), key=lambda kv: -kv[1])]
+    out["_book"] = book
     Path(a.out).mkdir(exist_ok=True)
     (Path(a.out) / "elf_watch.json").write_text(json.dumps(out, indent=1))
     (Path(a.out) / "elf_watch.md").write_text("\n".join(L) + "\n")

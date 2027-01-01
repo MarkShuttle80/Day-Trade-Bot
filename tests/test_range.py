@@ -45,6 +45,16 @@ class ShareBroker(FakeBroker):
         return self.last_price(sym)
 
 
+    def trade_shares_limit(self, sym, qty, limit, wait=20):
+        """Fills at the market price when that is at or better than the limit; otherwise waits and goes at market."""
+        self.limit_calls = getattr(self, "limit_calls", 0) + 1
+        last = self.last_price(sym)
+        if (qty > 0 and last <= limit + 1e-9) or (qty < 0 and last >= limit - 1e-9):
+            return self.trade_shares(sym, qty), abs(qty)
+        self.sleep(wait)
+        return self.trade_shares(sym, qty), 0
+
+
 def research_by_day(bars, rule=None):
     """{date: (side, first bar, cautious return, generous return)} after the 1 bp cost."""
     rule = rule or b9.orb_vwap
@@ -114,6 +124,55 @@ def main():
     assert all(reasons.get(k, 0) > 0 for k in ("stop", "target", "close")), reasons
     print(f"OK: {len(days)} days, {traded} trades. Bot matches batch9.orb_vwap on every day (largest gap "
           f"{worst * 1e4:.1f} bps), {handovers} positions carried across the 15:10 hand-over. Exits: {reasons}")
+
+    # Version 1.1 with limit orders: the same days, the same way round, the same legs and reasons as version 1.0,
+    # and no target exit worse than its target unless the limit went unfilled.
+    plain_trades = trades
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        calls = 0
+        for i, day in enumerate(days):
+            brokers = [ShareBroker(bars, day, cfg)]
+            if i % 2:
+                rb.run(brokers[0], cfg, "range-spy-limit", until="15:10")
+                brokers.append(ShareBroker(bars, day, cfg, start="15:12"))
+                rb.run(brokers[1], cfg, "range-spy-limit", resume=True)
+            else:
+                rb.run(brokers[0], cfg, "range-spy-limit")
+            calls += sum(getattr(b, "limit_calls", 0) for b in brokers)
+        lim = pd.read_csv(pb.TRADES)
+        lim_daily = pd.read_csv(pb.DAILY)
+    key = ["date", "side", "contracts", "reason", "entry_time"]
+    a, b = plain_trades[key].reset_index(drop=True), lim[key].reset_index(drop=True)
+    assert len(a) == len(b) and (a.astype(str) == b.astype(str)).all().all(), "the limit version made different trades"
+    assert set(lim.bot) == {"range-spy-limit"}
+    gap = (lim.pnl_usd.values - plain_trades.pnl_usd.values) / (plain_trades.contracts * plain_trades.underlying_entry).values
+    assert abs(gap).max() < 0.0015, f"limit version result strays from version 1.0 by {abs(gap).max():.5f}"
+    assert calls >= traded + int((lim.reason == "target").sum()) // 2, "limit orders were not used"
+    assert lim_daily.notes.fillna("").str.contains("at the limit").sum() >= traded
+    print(f"OK: limit version makes the same {len(lim)} exits as version 1.0 on the same days; {calls} limit orders sent; "
+          f"largest difference in a leg's result {abs(gap).max() * 1e4:.1f} bps.")
+
+    # The order helper itself: part filled at the limit, the rest at market; a refused limit goes wholly at market.
+    class Half(pb.AlpacaBroker):
+        def __init__(self, fail=False):
+            self.fail = fail
+
+        def _limit(self, sym, qty, side, limit, wait):
+            if self.fail:
+                raise RuntimeError("refused")
+            return 4, 100.0
+
+        def trade_shares(self, sym, qty):
+            self.sent = qty
+            return 101.0
+    h = Half()
+    px, n = h.trade_shares_limit("SPY", -10, 100.0)
+    assert n == 4 and h.sent == -6 and abs(px - (4 * 100 + 6 * 101) / 10) < 1e-9
+    h = Half(fail=True)
+    px, n = h.trade_shares_limit("SPY", 10, 100.0)
+    assert n == 0 and h.sent == 10 and px == 101.0
+    print("OK: limit helper fills the remainder at market and survives a refusal.")
 
     # The IWM trial that waits for SPY (batch10.confirmed): same days, same way round, same candle, same result.
     import batch10 as b10

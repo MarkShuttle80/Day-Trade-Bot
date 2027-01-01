@@ -16,7 +16,7 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
 
 ## How things run
 - Trading bots: `paper_bot.py` (breakout options), `spread_bot.py` (option selling), `noise_bot.py`
-  (noise band and late-day momentum on shares), `range_bot.py` (opening range with VWAP and volume on shares). The master bot clears them daily.
+  (noise band and late-day momentum on shares), `range_bot.py` (opening range with VWAP and volume on shares; ids ending `-limit` are the same trades sent as limit orders, a cost trial). The master bot clears them daily.
 - Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
   `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`, `batch13-request`, `oi-request`. Then `git pull`

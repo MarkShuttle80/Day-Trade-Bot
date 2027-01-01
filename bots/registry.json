@@ -38,6 +38,28 @@
       "gender": "she"
     },
     {
+      "id": "range-spy-limit",
+      "name": "Opening range on SPY shares, version 1.1 with limit orders",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Chime",
+      "version": "1.1",
+      "evidence": "research/log.md (1 January 2027, why near misses fail: costs)",
+      "gender": "she",
+      "note": "On trial beside Bell from 4 January 2027 (rule 18), at Mark's request. The same signals, stop and targets as Bell. Only the orders differ: the entry is a limit order at the last price for up to 20 seconds and a target exit is a limit order at the target for up to 10 seconds; anything unfilled goes at market, so the same trades are made. The test is whether its fills cost less than Bell's on the same days. It is not a new strategy and not a pass. Paper limit fills are simulated and can flatter, so a saving must also show in the audit's fill figures. Read at 40 fills."
+    },
+    {
+      "id": "range-qqq-limit",
+      "name": "Opening range on QQQ shares, version 1.1 with limit orders",
+      "status": "trial",
+      "department": "momentum",
+      "elf": "Dart",
+      "version": "1.1",
+      "evidence": "research/log.md (1 January 2027, why near misses fail: costs)",
+      "gender": "she",
+      "note": "On trial beside Dash from 4 January 2027 (rule 18), at Mark's request. The same signals, stop and targets as Dash. Only the orders differ: the entry is a limit order at the last price for up to 20 seconds and a target exit is a limit order at the target for up to 10 seconds; anything unfilled goes at market, so the same trades are made. The test is whether its fills cost less than Dash's on the same days. It is not a new strategy and not a pass. Paper limit fills are simulated and can flatter, so a saving must also show in the audit's fill figures. Read at 40 fills."
+    },
+    {
       "id": "late-qqq",
       "name": "Late-day momentum on QQQ shares",
       "status": "retired",

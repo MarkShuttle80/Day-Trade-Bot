@@ -282,6 +282,23 @@ class AlpacaBroker:
                 return (a * abs(held) + b * abs(rest)) / abs(qty)
             raise
 
+    def trade_shares_limit(self, sym: str, qty: int, limit: float, wait: int = 20):
+        """A limit order at `limit` for up to `wait` seconds, then a market order for whatever is left, so the
+        trade is always done. Returns (average fill price, shares filled at the limit). If the broker refuses
+        the limit order, the whole trade goes as a market order."""
+        from alpaca.trading.enums import OrderSide
+        done, px = 0, 0.0
+        try:
+            done, px = self._limit(sym, abs(int(qty)), OrderSide.BUY if qty > 0 else OrderSide.SELL, limit, wait)
+        except Exception as e:
+            print(f"limit order for {qty} {sym} at {limit:.2f} refused ({str(e)[:100]}); using a market order", flush=True)
+            done, px = 0, 0.0
+        rest = abs(int(qty)) - done
+        if rest <= 0:
+            return px, done
+        mpx = self.trade_shares(sym, rest if qty > 0 else -rest)
+        return (px * done + mpx * rest) / abs(int(qty)), done
+
     def option_positions(self):
         out = []
         for p in self.trading.get_all_positions():

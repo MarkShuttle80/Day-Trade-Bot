@@ -156,7 +156,8 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   row and drawdown, and write `results/fast_track.md` after each close. Show it on the "Road to real money" card.
   Nimble is the only eligible elf today.
 
-- **L. Which elves are the same trade?** Add to `elf_watch.py` a table of how closely each pair of share elves' daily
+- **L. Built, 1 January 2027.** `elf_watch.py` now ends with the desk as one book (Nimble, Bell, Dash, a third each) and a
+  table of how closely every pair of elves moves together. Original note: **L. Which elves are the same trade?** Add to `elf_watch.py` a table of how closely each pair of share elves' daily
   results move together (correlation over the back-test days), and the combined result of the team as one
   portfolio. Three elves were short QQQ together on 31 December. A pilot should not count three copies of one
   trade as three strategies. Diagnostic only.
@@ -177,6 +178,12 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   Two ways on: (a) record each morning's headlines from now, as the open-interest recorder does, and test forward;
   (b) use SEC filing times, which go back years and are free, for the events they cover (results, deals, director
   dealings). The three P4 attempts stay counted.
+
+- **Limit-order trial, from 4 January 2027 (Mark, 1 January).** Chime (`range-spy-limit`) and Dart (`range-qqq-limit`) make
+  Bell's and Dash's trades with limit orders: entry at the last price for 20 seconds, target exits at the target for
+  10 seconds, the rest at market. Read at 40 fills each: compare `slip_bps` in `logs/fills.csv` and the audit's fill
+  figures with Bell's and Dash's on the same days. Paper limit fills are simulated and can flatter. If cheaper by
+  1 bp or more a round trip, propose version 1.1 under rule 18 and re-cost the cost-bound near misses.
 
 ## Parked by Mark (do not run until he asks)
 

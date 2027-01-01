@@ -36,7 +36,14 @@ VARIANTS = {
     # only once SPY has given its first signal of the day the same way (batch10.confirmed).
     "range-iwm": dict(symbol="IWM"),
     "range-iwm-spy": dict(symbol="IWM", leader="SPY"),
+    # Version 1.1 on trial beside Bell and Dash (rule 18), from 4 January 2027. Same signals, same stop, same
+    # targets. Only the orders differ: the entry is a limit order at the last price for up to 20 seconds, and a
+    # target exit is a limit order at the target for up to 10 seconds. Whatever is unfilled goes at market, so the
+    # same trades are always made. The question is whether fills come in cheaper.
+    "range-spy-limit": dict(symbol="SPY", limit=True),
+    "range-qqq-limit": dict(symbol="QQQ", limit=True),
 }
+ENTRY_WAIT, TARGET_WAIT = 20, 10
 CHECKS = [f"{h:02d}:{m:02d}" for h in range(10, 15) for m in (0, 15, 30, 45)] + ["15:00"]
 CLOSE_AT = "15:50"
 VOLUME_MULT = 1.25
@@ -73,6 +80,7 @@ def signal(data: pd.DataFrame, when) -> tuple:
 
 def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) -> str:
     sym = VARIANTS[bot]["symbol"]
+    use_limits = bool(VARIANTS[bot].get("limit"))
     t = broker.now()
     today = str(t.date())
     state_file = Path(f"state/range_{bot}.json")
@@ -106,7 +114,13 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
         """One market order for the given legs; one logged trade per leg. `seen` is the price that set it off."""
         nonlocal pot
         qty = sum(leg["shares"] for leg in legs)
-        px = broker.trade_shares(sym, -st["side"] * qty)
+        if use_limits and reason == "target":
+            # Never worse than the furthest target among these legs unless ten seconds pass without a fill.
+            goal = max(leg["target"] for leg in legs) if st["side"] == 1 else min(leg["target"] for leg in legs)
+            px, at_limit = broker.trade_shares_limit(sym, -st["side"] * qty, goal, TARGET_WAIT)
+            st["notes"].append(f"target: {at_limit} of {qty} at the limit")
+        else:
+            px = broker.trade_shares(sym, -st["side"] * qty)
         when = broker.now()
         for leg in legs:
             ref = st["stop"] if reason == "stop" else leg["target"] if reason == "target" else seen
@@ -189,7 +203,11 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
                 st["phase"] = "done"
                 break
             shares = max(1, int(pot // px))
-            fill = broker.trade_shares(sym, side * shares)
+            if use_limits:
+                fill, at_limit = broker.trade_shares_limit(sym, side * shares, px, ENTRY_WAIT)
+                st["notes"].append(f"entry: {at_limit} of {shares} at the limit")
+            else:
+                fill = broker.trade_shares(sym, side * shares)
             pb.log_fill(bot, sym, side * shares, "entry", px, fill, broker.now())
             risk = side * (fill - stop)
             a = shares // 2
