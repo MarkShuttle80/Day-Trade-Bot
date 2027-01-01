@@ -134,6 +134,7 @@ td.num{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
   <section><h2>Latest from the floor</h2><div id="beats"></div></section>
   <section><h2>Who has made the most</h2><div id="ranks"></div></section>
   <details class="fold"><summary><h2>Road to real money</h2><span id="gate-line"></span></summary><div id="gate"></div></details>
+  <details class="fold" id="retired-fold" hidden><summary><h2>Retired elves</h2><span id="retired-line"></span></summary><div id="retired"></div></details>
   <section><h2>Takings so far</h2><div id="equity"></div></section>
   <section><h2>Latest trades</h2><div id="trades"></div></section>
   <details class="fold"><summary><h2>Tinker's notebook</h2><span id="research-line"></span></summary><div id="research"></div></details>
@@ -174,8 +175,10 @@ const LOOKS=[[C.teal,C.orange,0,'#7a4a21'],[C.orange,C.teal,2,'#2b2118'],[C.purp
  ['#2f8f5b',C.orange,0,'#b98a3a'],[C.teal,C.purple,2,'#3b2a1a'],[C.orange,C.yellow,1,'#f1f1ee'],[C.purple,C.teal,0,'#7a4a21'],
  [C.yellow,'#2f8f5b',3,'#3b2a1a'],['#2f8f5b',C.purple,1,'#d9682b'],[C.teal,C.yellow,2,'#b98a3a'],[C.orange,C.purple,0,'#2b2118']];
 const lookFor=i=>{const l=LOOKS[Math.max(i,0)%LOOKS.length];return{tunic:l[0],hat:l[1],skin:l[2],hair:l[3],acc:'headset'}};
-const floorElves=d=>d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
-const lookOf=(d,id)=>lookFor(floorElves(d).findIndex(b=>b.id===id));
+// Every elf that has ever had a desk keeps its own look, so the list used for looks includes the retired.
+const allElves=d=>d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
+const floorElves=d=>allElves(d).filter(b=>b.status!=='retired');
+const lookOf=(d,id)=>lookFor(allElves(d).findIndex(b=>b.id===id));
 
 function el(tag,attrs,kids){const e=document.createElementNS(NS,tag);for(const k in attrs)e.setAttribute(k,attrs[k]);(kids||[]).forEach(k=>k&&e.appendChild(k));return e}
 function txt(x,y,s,size,fill,weight,anchor,font){const t=el('text',{x,y,'font-size':size,fill:fill||C.ink,'font-weight':weight||600,'text-anchor':anchor||'middle','font-family':font||'"Nunito Sans",Arial,sans-serif'});t.textContent=s;return t}
@@ -445,7 +448,7 @@ function detail(d){
   if(!SEL||!d){box.innerHTML='';return}
   if(SEL.t==='staff'){const st=STAFF.find(s=>s.id===SEL.id),state=staffState(st,d);
     const up=staffAwake(st.id,new Date(),mk);box.innerHTML=`<div class="who">${portrait(st.look,{asleep:!up})}<div><h2>${st.name}, ${st.role.toLowerCase()}</h2><p><span class="pill ${state.bad?'warn':''}">${esc(state.l1)}</span> <span class="pill ${up?'':'idle'}">${up?'at work now':'resting'}</span></p></div></div><p>${st.what}</p><p><b>Hours:</b> ${HOURS[st.id]}, UK time.</p>${state.body}`;return}
-  const b=floorElves(d).find(x=>x.id===SEL.id);if(!b){closeSheet();return}
+  const b=allElves(d).find(x=>x.id===SEL.id);if(!b){closeSheet();return}
   const st=elfState(b,d,mk),hb=(d.heartbeats||[]).find(h=>h.bot===b.id),mine=d.trades.filter(t=>t.bot===b.id).slice(-5).reverse(),dep=(d.departments||{})[b.department];
   box.innerHTML=`<div class="who">${portrait(lookOf(d,b.id),{happy:st.mood==='won',asleep:st.mood==='asleep'||st.mood==='paused'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
    <p><b>${esc(b.name)}.</b> ${esc(st.l1)}${st.l2?', '+esc(st.l2):''}.</p>
@@ -476,8 +479,8 @@ function render(d){
   detail(d);
   document.getElementById('story').innerHTML=story(d,market(new Date()));
   // elf of the day
-  const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=d.bots.filter(b=>b.status!=='research'&&b.status!=='ready');
-  const si=e.star?elves.findIndex(b=>b.id===e.star.bot):-1,starLook=e.star?lookOf(d,e.star.bot):null;
+  const e=d.elf_of_day||{},tally=Object.entries(e.tally||{}).sort((a,b)=>b[1]-a[1]),elves=floorElves(d),gone=allElves(d).filter(b=>b.status==='retired');
+  const si=e.star?allElves(d).findIndex(b=>b.id===e.star.bot):-1,starLook=e.star?lookOf(d,e.star.bot):null;
   document.getElementById('star').innerHTML=(si>=0?portrait(starLook,{happy:true,star:true}):portrait(STAFF[0].look,{}))+`<div><h2>Elf of the day</h2>`+
     (e.star?`<p><b style="font-family:var(--display);font-size:1.3rem">${esc(e.star.elf)}</b> made <b class="up">${usd(e.star.pnl,1)}</b> on ${esc(dmy(e.star.date))}, the best of the money elves.</p>`
       :`<p>${e.date&&e.final===false?'The floor is still open. Frost picks the star at the close, about 21:00.':e.date?`No star on ${esc(dmy(e.date))}. Nobody finished the day in profit.`:'No star yet. It goes to the money elf that makes the most in a session, and only if it made money.'}</p>`)+
@@ -493,6 +496,13 @@ function render(d){
     return `<button class="rank" data-id="${esc(b.id)}"><span class="n">${i+1}</span><span class="nm">${esc(b.elf)}</span><span class="track"><i style="background:${b.net_usd>=0?C.teal:C.orange};width:${w}%;left:${b.net_usd>=0?50:50-w}%"></i></span><span class="amt ${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</span></button>`}).join('')+
     `<p class="small">Each elf started with the same pot of ${usd(d.pot_start_usd)}. Tap a name for its card.</p>`;
   r.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>openSheet({t:'elf',id:x.dataset.id},x)));
+  // retired elves: off the floor, kept on record
+  const rf=document.getElementById('retired-fold');rf.hidden=!gone.length;
+  if(gone.length){document.getElementById('retired-line').textContent=gone.length===1?'1 on record':gone.length+' on record';
+    const rd=document.getElementById('retired');
+    rd.innerHTML=gone.map(b=>`<button class="rank" data-id="${esc(b.id)}"><span class="nm">${esc(b.elf)}</span><span class="amt ${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</span></button><p class="small">${esc(b.sessions||0)} sessions, ${esc(b.trades||0)} trades. ${esc(String(b.note||'').split('. ').slice(0,2).join('. '))}.</p>`).join('')+
+      `<p class="small">Retired elves have left the floor. Their trades stay in the record. Tap a name for its card.</p>`;
+    rd.querySelectorAll('.rank').forEach(x=>x.addEventListener('click',()=>openSheet({t:'elf',id:x.dataset.id},x)));}
   // gate
   // The road is measured per elf, not for the workshop as a whole: only elves on the team (passed the back-tests) can reach a pilot.
   const g=d.go_live_sessions,team=elves.filter(b=>b.status==='paper'),best=Math.max(0,...team.map(b=>b.sessions||0));
@@ -541,7 +551,7 @@ async function load(){
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202701011055';
+const BUILD='202701011946';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);
