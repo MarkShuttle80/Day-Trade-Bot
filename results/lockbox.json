@@ -56,5 +56,55 @@
   "combined_t": 2.82,
   "combined_days": 1238,
   "passed": false
+ },
+ "Treasury calendar TLT": {
+  "n": 68,
+  "mean_bps": -10.56,
+  "win": 0.441,
+  "t": -2.23,
+  "total_pct": -7.2,
+  "first_day": "2025-12-29",
+  "last_day": "2026-12-31",
+  "combined_t": 2.83,
+  "combined_days": 728,
+  "passed": false,
+  "develop": {
+   "n": 449,
+   "mean_bps": 8.28,
+   "win": 0.595,
+   "t": 3.18,
+   "total_pct": 37.2
+  },
+  "validate": {
+   "n": 211,
+   "mean_bps": 5.5,
+   "win": 0.502,
+   "t": 1.41,
+   "total_pct": 11.6
+  },
+  "at_2bp": {
+   "n": 68,
+   "mean_bps": -12.0,
+   "win": 0.412,
+   "t": -2.53,
+   "total_pct": -8.2
+  },
+  "days_by_kind": {
+   "month-end": 38,
+   "auction": 30
+  },
+  "auctions_in_lockbox": 30,
+  "by_kind_bps": {
+   "auction": -9.02,
+   "month-end": -11.78
+  },
+  "formed_after_the_fact": true,
+  "independent_check": {
+   "days_first": 660,
+   "days_second": 660,
+   "only_first": [],
+   "only_second": [],
+   "largest_gap_bps": 0.0
+  }
  }
 }
