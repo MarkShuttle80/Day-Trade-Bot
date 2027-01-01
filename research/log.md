@@ -259,18 +259,18 @@ No rule, time, cost or fund is changed. This is a correction, not a new attempt.
 the corrected days. If it falls short it has failed, and it is not adjusted further. The result is also shown at 1.5 and 2 bp
 a trade, because one cent on TLT is now about 1.15 bp.
 
-## Fourteenth batch, 1 January 2027: earnings spillover and a seven-day bitcoin desk (declared before running)
+## Fourteenth batch, 1 January 2027: earnings spillover and a seven-day bitcoin desk (declared before running; all five failed)
 
 Rules and reasons in `spillover.py` and `crypto_desk.py`; checked by `tests/test_spillover.py` and
 `tests/test_crypto_desk.py`. Lock-box never downloaded (spillover) or dropped before any rule (bitcoin).
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| S1 | Earnings spillover: a company opens 3% or more away after results; trade its quiet rivals the same way, 09:35 to 15:55. Eleven fixed industry groups, 2016 onwards | 6 bp | PENDING | PENDING |
-| S2 | The same, only the first event of each group in each calendar quarter | 6 bp | PENDING | PENDING |
-| C1 | Bitcoin day trend, long only: up 1% by 08:00 UTC, buy, sell at 23:00 UTC | 50 bp | PENDING | PENDING |
-| C2 | Bitcoin, New York hours: up 1.5% by 14:00 UTC, buy, sell at 21:00 UTC | 50 bp | PENDING | PENDING |
-| C3 | C1 on Saturdays and Sundays only | 50 bp | PENDING | PENDING |
+| S1 | Earnings spillover: a company opens 3% or more away after results; trade its quiet rivals the same way, 09:35 to 15:55. Eleven fixed industry groups, 2016 onwards | 6 bp | Develop -3.6 bps a day (t -0.50, 453 days), validate -4.6 (t -0.38, 198). 3,462 rival trades from 893 events, 53 companies. Before costs +2.4 a day | Fail. No follow-through in rivals after the open. By group it is scattered: oil +55, airlines -67 a trade, which is what chance looks like |
+| S2 | The same, only the first event of each group in each calendar quarter | 6 bp | Develop -10.0 (t -0.90, 207 days), validate +22.1 (t 1.01, 76) | Fail. Opposite signs in the two periods |
+| C1 | Bitcoin day trend, long only: up 1% by 08:00 UTC, buy, sell at 23:00 UTC | 50 bp | Develop -11.7 bps a trade (t -0.56, 238 days), validate -50.1 (t -1.73, 67). Before fees +29.9. At the 30 bp maker fee: +8.4, then -30.1 | Fail. There is a small gross edge but the fee is larger than it, and validate is negative at either fee |
+| C2 | Bitcoin, New York hours: up 1.5% by 14:00 UTC, buy, sell at 21:00 UTC | 50 bp | Develop -72.3 (t -5.10, 253 days), validate -29.5 (t -1.06, 64). Before fees -13.7 | Fail before fees |
+| C3 | C1 on Saturdays and Sundays only | 50 bp | Develop -121.4 (t -2.85, 41 days), validate -12.2 (7 days) | Fail. No case for a weekend elf at this broker's fees |
 
 Bitcoin cannot be sold short at this broker, so C1 to C3 are long only. Results at the 30 bp maker fee are reported
 beside the 50 bp figure but the test is judged at 50.
