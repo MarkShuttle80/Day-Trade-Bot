@@ -29,6 +29,8 @@ def main():
         ("one share, a week in 2016", dict(symbols="AAPL", start=datetime(2016, 3, 1, tzinfo=UTC), end=datetime(2016, 3, 8, tzinfo=UTC))),
         ("one share, last week", dict(symbols="AAPL", start=datetime(2026, 12, 21, tzinfo=UTC), end=datetime(2026, 12, 28, tzinfo=UTC))),
         ("one share, no dates", dict(symbols="AAPL")),
+        ("one share, from 2025", dict(symbols="AAPL", start=datetime(2025, 1, 1, tzinfo=UTC), sort="asc")),
+        ("a busy small share, no dates", dict(symbols="MARA")),
     ]
     for name, kw in tries:
         try:
@@ -36,6 +38,9 @@ def main():
             got = raw.get_news(req)
             items = got.get("news", []) if isinstance(got, dict) else got
             first = items[0] if items else {}
+            if items:
+                stamps = sorted(a.get("created_at") for a in items)
+                print(f"   oldest {stamps[0]} newest {stamps[-1]}", flush=True)
             print(f"{name}: sent {req.to_request_fields()} | reply {type(got).__name__} keys {list(got)[:4] if isinstance(got, dict) else ''} "
                   f"| {len(items)} items | first {first.get('created_at')} {str(first.get('symbols'))[:40]} {str(first.get('headline'))[:50]}", flush=True)
         except Exception as e:
