@@ -1,0 +1,51 @@
+"""Checks on the overnight and multi-day rules, on made-up prices.
+
+    python tests/test_batch22.py
+"""
+import sys
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
+import batch22 as b  # noqa: E402
+
+
+def main():
+    days = [x.date() for x in pd.bdate_range("2023-01-02", periods=260)]
+    # N. Every night gains 0.1%, every day loses 0.1%.
+    o, c, px = [], [], 100.0
+    for _ in days:
+        px *= 1.001
+        o.append(px)
+        px *= 0.999
+        c.append(px)
+    d = pd.DataFrame(dict(open=o, close=c), index=days)
+    n = b.night(d)
+    assert len(n) == len(days) - 1 and np.allclose(n.ret, 0.001) and n.date.iloc[0] == days[0]
+
+    # T. One trade a month, second-to-last session to the third session of the next month.
+    t = b.turn_of_month(pd.DataFrame(dict(open=1.0, close=np.arange(1.0, 261.0)), index=days))
+    first = t.date.iloc[0]
+    jan = [x for x in days if x.month == 1]
+    feb = [x for x in days if x.month == 2]
+    assert first == jan[-2] and len(t) == 11, (first, len(t))
+    want = (days.index(feb[2]) + 1) / (days.index(jan[-2]) + 1) - 1
+    assert abs(t.ret.iloc[0] - want) < 1e-12
+
+    # R. Closes: three falls, then up. Enter at the third fall's close, leave at the first higher close.
+    c = [10, 9, 8, 7, 7.5, 8, 7.9, 7.8, 7.7, 7.6, 7.5, 7.4, 7.3, 9, 9.1]
+    r = b.three_falls(pd.DataFrame(dict(open=c, close=c), index=days[:len(c)]))
+    assert list(r.date) == [days[3], days[8]], list(r.date)
+    assert abs(r.ret.iloc[0] - (7.5 / 7 - 1)) < 1e-12
+    assert abs(r.ret.iloc[1] - (9 / 7.7 - 1)) < 1e-12, "should leave at the fifth session's close when no bounce comes"
+    # Prices after the exit change nothing; no trade opens while another is held.
+    c2 = c[:14] + [1.0]
+    r2 = b.three_falls(pd.DataFrame(dict(open=c2, close=c2), index=days[:len(c2)]))
+    assert list(r2.ret) == list(r.ret)
+    print("batch 22 checks passed")
+
+
+if __name__ == "__main__":
+    main()

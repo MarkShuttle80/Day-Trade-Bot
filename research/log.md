@@ -459,8 +459,35 @@ Result, 1 January 2027 (`results/older_years.md`, 1,506 sessions): **neither hol
 With Bell and Dash this makes four readings of the opening range rule before 2022, all flat or worse: the rule's edge
 begins in 2022. The trials starting 4 January stand as trials (rule 14), and this reading goes on their record.
 
+## Twenty-second batch, declared 1 January 2027 before running: holding overnight and for a few days
+
+**Mark's decision, 1 January 2027: research may now test positions held overnight and for several days.** Until today
+every rule closed the same day. This changes the risk: a position held overnight can gap past any stop. No running elf
+holds overnight, and none will until a rule passes and Mark decides how the session's close-out step should treat it
+(that step is a safety step and is not edited by research). Rules in `batch22.py`, checked by `tests/test_batch22.py`.
+Daily opens and closes from January 2016, 1 bp a round trip, lock-box not downloaded. Settings fixed here.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| N1 | Night premium, SPY: buy every close, sell the next open | 1 bp | PENDING | PENDING |
+| N2 | The same on QQQ | 1 bp | PENDING | PENDING |
+| T3 | Turn of the month held through, SPY: in at the close of the second-to-last session, out at the close of the third session of the new month | 1 bp | PENDING | PENDING |
+| R4 | Three falls and a bounce, SPY: after three lower closes buy the close; sell at the first higher close or the fifth session's close | 1 bp | PENDING | PENDING |
+| R5 | The same on QQQ | 1 bp | PENDING | PENDING |
+
+## Sizing study, declared 1 January 2027 before running (engineering item M, and one attempt)
+
+In `elf_watch.py` (`sizing`). For information: Kelly size, a quarter of it and the worst 1% of days for Nimble, Bell and
+Dash. One tested idea, counted: **S1, the book with each elf smaller in wild markets.** Size each day = the fund's normal
+day range (median of the prior 250 sessions) over its recent one (mean of the prior 20), between a quarter and the
+whole pot, known before the open. Reason: the same rule risks more money on a wild day for the same edge. Judged on the
+book's Sharpe and deepest fall in develop and validate against the book as it trades now. It is a new version under
+rule 18, not a change to a running elf, and no risk limit moves without Mark.
+
+S1 result: PENDING-S1
+
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 279. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+Attempts to date: 285. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).

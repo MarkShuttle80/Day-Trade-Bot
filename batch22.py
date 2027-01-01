@@ -1,0 +1,100 @@
+"""Twenty-second research batch, 1 January 2027: holding overnight and for a few days (allowed by Mark today for
+research). Declared in research/log.md before running. Develop and validate only: no lock-box data is downloaded.
+
+Daily opens (09:30) and closes (16:00) from January 2016, prices adjusted for dividends and splits. "At the close"
+means the 16:00 print; a real order would go a few minutes earlier. 1 bp a round trip. One row per trade, dated
+by its entry day.
+
+N. The night premium. Reason: those who will not carry risk overnight sell into the close and buy back after the
+   open, and pay the holder for it. Buy at every close, sell at the next open.   (1) SPY  (2) QQQ
+T. Turn of the month, held through. Reason: pension and salary money is invested around the month end. The
+   intraday version failed on 31 December; the published effect is close to close. Buy SPY at the close of the
+   second-to-last session of the month, sell at the close of the third session of the next.   (3) SPY
+R. Three falls and a bounce. Reason: after forced or frightened selling, whoever buys is paid for providing
+   liquidity. After three lower closes in a row, buy at that close; sell at the first higher close, or at the
+   fifth session's close if none comes.   (4) SPY  (5) QQQ
+
+    python -u batch22.py --out results
+"""
+import argparse
+import json
+from datetime import datetime
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+from batch12 import report
+from batch19 import LAST, fetch
+
+SYMBOLS = ("SPY", "QQQ")
+
+
+def daily(t):
+    return pd.DataFrame(dict(open=t["open"][0], close=t["close"][LAST]))
+
+
+def night(d):
+    r = d["open"].shift(-1) / d["close"] - 1
+    r = r.dropna()
+    return pd.DataFrame(dict(date=list(r.index), ret=r.values, trades=1))
+
+
+def turn_of_month(d):
+    days = list(d.index)
+    ym = [(x.year, x.month) for x in days]
+    rows = []
+    for i in range(1, len(days) - 1):
+        if ym[i + 1] != ym[i] and ym[i - 1] == ym[i]:          # i is the last session of its month
+            a, b = i - 1, i + 3                                 # second-to-last session in, third new session out
+            if b < len(days) and ym[b] == ym[i + 1]:
+                rows.append((days[a], d["close"].iloc[b] / d["close"].iloc[a] - 1, 1))
+    return pd.DataFrame(rows, columns=["date", "ret", "trades"])
+
+
+def three_falls(d, falls=3, longest=5):
+    c = d["close"].values
+    days = list(d.index)
+    rows, i = [], falls
+    while i < len(c) - 1:
+        if all(c[i - k] < c[i - k - 1] for k in range(falls)):
+            j = i + 1
+            while j < len(c) - 1 and j - i < longest and c[j] <= c[j - 1]:
+                j += 1
+            rows.append((days[i], c[j] / c[i] - 1, 1))
+            i = j + 1 if c[j] > c[j - 1] else j                # never two positions at once
+        else:
+            i += 1
+    return pd.DataFrame(rows, columns=["date", "ret", "trades"])
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--out", default="results")
+    a = p.parse_args()
+    t = fetch(SYMBOLS)
+    if any(s not in t for s in SYMBOLS):
+        raise SystemExit("bars missing")
+    d = {s: daily(t[s]) for s in SYMBOLS}
+    days = list(d["SPY"].index)
+    assert max(days) < datetime(2025, 12, 29).date(), "lock-box data must not be loaded"
+    dev_end = days[int(len(days) * 0.75)]
+    tests = [("N1 night premium: SPY", night(d["SPY"])), ("N2 night premium: QQQ", night(d["QQQ"])),
+             ("T3 turn of the month, held through: SPY", turn_of_month(d["SPY"])),
+             ("R4 three falls and a bounce: SPY", three_falls(d["SPY"])), ("R5 three falls and a bounce: QQQ", three_falls(d["QQQ"]))]
+    out = []
+    for name, df in tests:
+        r = report(name, df, 0.0001, dev_end)
+        r["worst_trade_pct"] = round(float(df["ret"].min() * 100), 2) if len(df) else 0.0
+        out.append(r)
+    meta = dict(first=str(days[0]), last=str(days[-1]), days=len(days), develop_to=str(dev_end))
+    Path(a.out).mkdir(exist_ok=True)
+    (Path(a.out) / "batch22.json").write_text(json.dumps(dict(meta=meta, results=out), indent=1, default=float))
+    print(json.dumps(meta))
+    for r in out:
+        print(r["strategy"], "| gross", r["gross_bps"], "| dev", {k: float(v) for k, v in r["dev"].items()},
+              "| val", {k: float(v) for k, v in r["val"].items()}, "| worst", r["worst_trade_pct"], "|", r["by_year"])
+
+
+if __name__ == "__main__":
+    main()

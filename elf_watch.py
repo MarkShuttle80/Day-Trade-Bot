@@ -144,6 +144,51 @@ def one_book(rs, since=ERA, members=BOOK):
     return out
 
 
+def day_ranges(bars):
+    days = _days(bars)
+    return pd.Series([(g["high"].max() - g["low"].min()) / g["open"].iloc[0] for _, g in days], index=[d for d, _ in days])
+
+
+def calm_scale(bars, recent=20, normal=250, floor=0.25):
+    """Each day's size as a share of the pot, known before the open: the normal day range (median of the prior
+    `normal` sessions) over the recent one (mean of the prior `recent`), never above 1 and never below `floor`.
+    Smaller in wild markets, full size in calm ones. No borrowing."""
+    r = day_ranges(bars)
+    s = (r.rolling(normal).median().shift(1) / r.rolling(recent).mean().shift(1)).clip(lower=floor, upper=1.0)
+    return s
+
+
+def sizing(rs, data, since=ERA, members=BOOK):
+    """Engineering item M and attempt S1. For each passed elf: the growth-optimal size (Kelly) as a multiple of the
+    pot, a quarter of it, and the average of its worst 1% of days. Then the book with every elf sized by
+    `calm_scale` on its own fund, against the book as it trades now. For information: no limit is changed here."""
+    out, plain, scaled = dict(elves={}), {}, {}
+    cal = sorted(set().union(*[set(rs[e][rs[e].date >= since].date) for e in members]))
+    for e in members:
+        r = rs[e][rs[e].date >= since].set_index("date")["net"].astype(float)
+        full = r.reindex(cal).fillna(0.0)
+        worst = np.sort(full.values)[:max(1, len(full) // 100)]
+        kelly = float(full.mean() / full.var(ddof=1)) if full.var(ddof=1) > 0 else 0.0
+        sc = calm_scale(data[ELVES[e][0]]).reindex(cal)
+        out["elves"][e] = dict(kelly_times_pot=round(kelly, 1), quarter_kelly=round(kelly / 4, 1), now_times_pot=1.0,
+                               worst_1pct_days_bps=round(float(worst.mean() * 1e4), 1), worst_day_bps=round(float(full.min() * 1e4), 1),
+                               average_size=round(float(sc.fillna(1.0).mean()), 2))
+        plain[e], scaled[e] = full, full * sc.fillna(1.0)
+
+    def row(s):
+        s = np.asarray(s, float)
+        eq = np.cumsum(s)
+        return dict(bps=round(float(s.mean() * 1e4), 2), t=round(float(s.mean() / s.std(ddof=1) * math.sqrt(len(s))), 2),
+                    sharpe=round(float(s.mean() / s.std(ddof=1) * math.sqrt(252)), 2),
+                    deepest_fall_pct=round(float((eq - np.maximum.accumulate(eq)).min() * 100), 2), days=int(len(s)))
+    split = cal[int(len(cal) * 0.75)]
+    a, b = sum(plain.values()) / len(members), sum(scaled.values()) / len(members)
+    for name, s in (("as now", a), ("sized by calm", b)):
+        out[name] = dict(all=row(s), develop=row(s[s.index < split]), validate=row(s[s.index >= split]))
+    out["develop_to"] = str(split)
+    return out
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
@@ -187,6 +232,18 @@ def main():
           "0 is unrelated. Two elves above about 0.6 add little to each other.\n", "| Pair | Link |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in sorted(book["pairs"].items(), key=lambda kv: -kv[1])]
     out["_book"] = book
+    sz = out["_sizing"] = sizing(rs, data)
+    L += ["\n## Sizing (for information, no limit changed)\n", "Kelly is the size that grows the pot fastest if the back-test were the "
+          "truth, as a multiple of the pot. It never is the truth, so a quarter of it is the usual ceiling.\n",
+          "| Elf | Now | Kelly | Quarter Kelly | Worst 1% of days | Worst day |", "|---|---|---|---|---|---|"]
+    L += [f"| {e} | 1.0x | {x['kelly_times_pot']}x | {x['quarter_kelly']}x | {x['worst_1pct_days_bps']:+} bps | {x['worst_day_bps']:+} bps |"
+          for e, x in sz["elves"].items()]
+    L += ["\n### S1: the book with each elf smaller in wild markets\n", f"Develop to {sz['develop_to']}.\n",
+          "| Book | Period | Average bps a day | t | Yearly Sharpe | Deepest fall |", "|---|---|---|---|---|---|"]
+    for name in ("as now", "sized by calm"):
+        for per in ("develop", "validate", "all"):
+            x = sz[name][per]
+            L.append(f"| {name} | {per} | {x['bps']:+} | {x['t']} | {x['sharpe']} | {x['deepest_fall_pct']}% |")
     Path(a.out).mkdir(exist_ok=True)
     (Path(a.out) / "elf_watch.json").write_text(json.dumps(out, indent=1))
     (Path(a.out) / "elf_watch.md").write_text("\n".join(L) + "\n")

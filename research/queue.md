@@ -161,7 +161,7 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   results move together (correlation over the back-test days), and the combined result of the team as one
   portfolio. Three elves were short QQQ together on 31 December. A pilot should not count three copies of one
   trade as three strategies. Diagnostic only.
-- **M. Sizing study before any pilot.** Report for each passed elf the growth-optimal fraction (Kelly) from its
+- **M. Built, 1 January 2027** in `elf_watch.py` (`sizing`), with attempt S1. Original note: **M. Sizing study before any pilot.** Report for each passed elf the growth-optimal fraction (Kelly) from its
   back-test mean and spread, then a quarter of it, against the size it trades now, and its worst 1% of days
   (expected shortfall). For Mark's information only: no risk limit changes without his decision.
 - **E (addition). The overfitting yardstick.** Report in `results/luck.md` the Sharpe ratio the best of N no-skill
