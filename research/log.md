@@ -483,8 +483,8 @@ is a second reading of one idea and not independent evidence. Run exactly as pub
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| Q6 | RSI(2) below 15 at the close, out at the first close above yesterday's high, SPY | 1 bp | PENDING | PENDING |
-| Q7 | The same on QQQ | 1 bp | PENDING | PENDING |
+| Q6 | RSI(2) below 15 at the close, out at the first close above yesterday's high, SPY | 1 bp | Develop +58.6 bps a trade (t 3.04, 113 trades), validate +39.2 (t 1.58, 38). 75% and 74% winners. Worst trade -7.3%, longest hold 15 sessions, average 3.4. Above the market's usual rise over the same sessions: +40.2 (t 2.01) develop, +7.9 (t 0.29) validate | Clears rule 12 in develop and validate. Caution: in validate most of the result is the market's own rise. Independent re-check, then one lock-box opening (`lockbox22.py`). Verdict below |
+| Q7 | The same on QQQ | 1 bp | Develop +77.5 (t 3.45, 109 trades), validate +75.3 (t 2.19, 39). 73% and 80% winners, one losing year (2018). Worst trade -8.8%, longest hold 15 sessions. Above the market's usual rise: +49.6 (t 2.10) and +40.6 (t 1.08) | Clears rule 12 in develop and validate. Independent re-check, then one lock-box opening. Verdict below. Shares 41% of its entry days with R5, so the two are one idea |
 
 ## Sizing study, declared 1 January 2027 before running (engineering item M, and one attempt)
 

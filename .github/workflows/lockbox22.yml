@@ -1,0 +1,51 @@
+name: Lock-box for the RSI bounce rule
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/lockbox22-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: lockbox22
+  cancel-in-progress: false
+
+jobs:
+  lockbox22:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up data
+        run: python tests/test_batch22.py
+      - name: Open the lock-box, once
+        run: |
+          set -o pipefail
+          python -u lockbox22.py --out results 2>&1 | tee /tmp/lb22.log
+      - name: Keep the end of the run's output (no keys or addresses are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 40 /tmp/lb22.log > results/lockbox22_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/lockbox22_log.txt
+          git add results/lockbox.json; [ -f results/lockbox22_check.json ] && git add results/lockbox22_check.json
+          git diff --cached --quiet || git commit -m "Lock-box opened, RSI bounce $(date -u +%F)"
+          git pull --rebase
+          git push

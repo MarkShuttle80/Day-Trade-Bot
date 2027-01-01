@@ -103,7 +103,7 @@ def same_bar_link(tlt, a, b=None):
     return round(float(j.corr().iloc[0, 1]), 3)
 
 
-def fetch(symbols=SYMBOLS):
+def fetch(symbols=SYMBOLS, last=None):
     from alpaca.data.enums import Adjustment, DataFeed
     from alpaca.data.historical import StockHistoricalDataClient
     from alpaca.data.requests import StockBarsRequest
@@ -111,7 +111,7 @@ def fetch(symbols=SYMBOLS):
     from zoneinfo import ZoneInfo
     NY = ZoneInfo("America/New_York")
     client = StockHistoricalDataClient(os.environ["ALPACA_API_KEY"], os.environ["ALPACA_SECRET_KEY"])
-    first, last = datetime(2016, 1, 4, tzinfo=NY), datetime(2025, 12, 29, tzinfo=NY) - timedelta(minutes=1)
+    first, last = datetime(2016, 1, 4, tzinfo=NY), (last or datetime(2025, 12, 29, tzinfo=NY)) - timedelta(minutes=1)
     data = {}
     for sym in symbols:
         for n in range(6):
