@@ -347,7 +347,7 @@ def push_to_phone(text: str):
 
 
 def notify(text: str):
-    """Tell Mark about a trade as it happens: a push to his phone (ntfy) and a line on today's "Parcels"
+    """Tell Mark about a trade as it happens: a push to his phone (ntfy) and a line on today's "Trades"
     issue on GitHub. For the testing phase. Set TRADE_ALERTS=off in the workflow to silence both.
     Best effort, never blocks."""
     if not os.environ.get("GITHUB_ACTIONS") or os.environ.get("TRADE_ALERTS") == "off":
@@ -360,14 +360,14 @@ def notify(text: str):
         import json
         import subprocess
         today = f"{datetime.now(NY):%Y-%m-%d}"
-        with open("/tmp/parcels.lock", "w") as lock:
+        with open("/tmp/trades.lock", "w") as lock:
             fcntl.flock(lock, fcntl.LOCK_EX)
             note = Path("state/parcels_issue.json")
             saved = json.loads(note.read_text()) if note.exists() else {}
             if saved.get("date") != today:
                 owner = os.environ.get("GITHUB_REPOSITORY_OWNER", "")
                 made = subprocess.run(
-                    ["gh", "issue", "create", "--title", f"Parcels {today}", "--body",
+                    ["gh", "issue", "create", "--title", f"Trades {today}", "--body",
                      f"@{owner} every trade by the money elves today is posted here as it happens. Paper money only."],
                     capture_output=True, text=True, timeout=30)
                 number = made.stdout.strip().rstrip("/").split("/")[-1]
