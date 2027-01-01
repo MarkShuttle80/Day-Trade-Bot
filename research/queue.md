@@ -185,6 +185,12 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   figures with Bell's and Dash's on the same days. Paper limit fills are simulated and can flatter. If cheaper by
   1 bp or more a round trip, propose version 1.1 under rule 18 and re-cost the cost-bound near misses.
 
+- **Internal bar strength passed on QQQ (clearly) and DIA (narrowly), failed on SPY, 1 January 2027.** Next: luck check
+  on both (add kind "ibs" to `luck_check.py`); how its daily results move with Spring and Pogo; then, only for QQQ and
+  only if the luck check does not say "looks like luck", a third swing elf using `swing_bot.py` with the IBS signal
+  (needs today's high and low at 15:55, so a different data call). Do not build a DIA elf on a combined t of 3.04.
+  The same-day option spread designs are closed (nine versions failed); the options desk's next test is the pinning
+  rule on volume by strike.
 - **Bounce elves BUILT on 1 January 2027 (evening), ahead of the Saturday reminder.** `swing_bot.py`, Spring (`bounce-spy`)
   and Pogo (`bounce-qqq`), Swing desk, rule 20 exemption in `paper_bot.flatten` and `audit.py`, `tests/test_swing.py`,
   step in the close job. Luck check and book reading done. STILL TO DO: (a) show a position held overnight on the

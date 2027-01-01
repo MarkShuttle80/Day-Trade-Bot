@@ -519,6 +519,22 @@ Not tested, no attempt used: the same reel's 12-month momentum on the Nasdaq 100
 the close 12 months earlier). One decision a month and about ten changes of position in ten years, against the 100
 trades rule 6 needs. It is a slow market-timing rule, like "the day gives back the night".
 
+**Lock-box opened once each for internal bar strength on QQQ, DIA and SPY, 1 January 2027: QQQ PASSED, DIA PASSED
+narrowly, SPY FAILED.** A second, separately written version gave identical trades on the data already seen (213, 339
+and 339) before the unseen year was used (`lockbox_ibs.py`, `results/lockbox.json`).
+
+| Fund | Develop | Validate | Lock-box, 2026 | All three periods | Verdict |
+|---|---|---|---|---|---|
+| QQQ, below 0.10 | +62.4 (t 3.97, 164) | +47.4 (t 2.16, 49) | +70.0 bps a trade (t 2.47, 18 trades, 72% winners, worst -0.9%) | t 4.88, 231 trades | Pass |
+| DIA, below 0.20 | +25.4 (t 2.57, 253) | +16.5 (t 1.29, 86) | +18.7 (t 1.05, 40 trades, worst -3.8%) | t 3.04, 379 trades | Pass, by 0.04 on the combined t |
+| SPY, below 0.20 | +31.3 (t 3.00, 259) | +22.9 (t 1.75, 80) | -7.0 (t -0.35, 26 trades) | t 3.32 | Fail: lost in the unseen year |
+
+Read together, not one by one: the same rule passed on one fund clearly, on one by a hair and failed on the third. That
+is what a real but modest effect with a fitted level looks like, and the reel's level for QQQ (0.10) differs from the
+other two (0.20). QQQ is the only one to carry forward with any confidence. It is the same family as the RSI bounce
+(buy a weak close, sell the recovery), so it adds trades to that idea and is not another strategy. Holds 1.6 to 2.1
+sessions, so it needs rule 20. Still to do: the luck check on QQQ and DIA.
+
 **Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
 A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
 before the unseen year was used (`lockbox22.py`, `results/lockbox.json`).
@@ -588,4 +604,4 @@ version under rule 18, not a change to the running elves. Base case 1 cent of sl
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 295. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
+Attempts to date: 295. Lock-box opened twelve times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed).
