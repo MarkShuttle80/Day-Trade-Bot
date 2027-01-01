@@ -1,0 +1,58 @@
+name: Batch 14 (earnings spillover and the bitcoin desk)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/batch14-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch14
+  cancel-in-progress: false
+
+jobs:
+  batch14:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up data
+        run: |
+          python tests/test_crypto_desk.py
+          python tests/test_spillover.py
+      - name: Bitcoin desk
+        run: |
+          set -o pipefail
+          (python fetch_crypto.py --start 2016-01-01 && python crypto_desk.py --data data --out results) 2>&1 | tee /tmp/crypto.log
+      - name: Earnings spillover
+        if: always()
+        run: |
+          set -o pipefail
+          python -u spillover.py --out results 2>&1 | tee /tmp/spill.log
+      - name: Keep the end of each run's output (no keys or addresses are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          { echo "== bitcoin desk"; tail -n 25 /tmp/crypto.log 2>/dev/null; echo "== earnings spillover"; tail -n 40 /tmp/spill.log 2>/dev/null; } > results/batch14_log.txt
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/batch14_log.txt
+          for f in results/crypto_desk.json results/spillover.json; do [ -f "$f" ] && git add "$f"; done
+          git diff --cached --quiet || git commit -m "Batch 14 results $(date -u +%F)"
+          git pull --rebase
+          git push
