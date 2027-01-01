@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T19:46:17Z",
+ "updated": "2027-01-01T22:14:08Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -263,6 +263,22 @@
    "drawdown": 0.0,
    "decision": "cleared to trade on paper",
    "allowed": true
+  },
+  {
+   "id": "bounce-ibs-qqq",
+   "name": "Bar strength bounce on QQQ shares, held for days",
+   "status": "ready",
+   "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run as published. Luck check: 6 of 6, luck unlikely, the first elf to clear every item. Buys at 15:55 New York when the price is in the bottom tenth of the day's range and sells at the first 15:55 in the upper half. Decided at 15:55 it keeps its edge (+61.5 bps a trade to December 2025). No stop and no time limit. Holds shares overnight under rule 20. About 20 trades a year, held 1.6 sessions on average and up to 9. Worst trade in ten years -8.1%. It moves with Pogo at about 0.5, so it is half a new idea, not a whole one. Waiting: she starts once Pogo has closed one real paper trade, which proves the overnight machinery. Read at 20 closed trades.",
+   "department": "swing",
+   "elf": "Coil",
+   "sessions": 0,
+   "trades": 0,
+   "wins": 0,
+   "net_usd": 0.0,
+   "pot_usd": 3900.0,
+   "drawdown": 0.0,
+   "decision": "",
+   "allowed": false
   }
  ],
  "departments": {
@@ -374,6 +390,18 @@
     "passed": 5,
     "checks": 6,
     "ok": true
+   },
+   {
+    "bot": "ibs-qqq",
+    "passed": 6,
+    "checks": 6,
+    "ok": true
+   },
+   {
+    "bot": "ibs-dia",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
    }
   ]
  },
@@ -664,20 +692,23 @@
   }
  ],
  "research": {
-  "attempts": 295,
-  "passed": 7,
+  "attempts": 300,
+  "passed": 8,
   "trials": 6,
   "candidates": 0,
   "lockbox_days": 254,
   "tested_to": "2025-12-29",
   "queue": [
+   "Country funds: the three checks before any elf (C2)",
+   "The day after a sharp fall in breadth, SPY",
+   "Bonds after a sharp fall, TLT and IEF, RSI(2) as published",
+   "Single large shares after a weak close, no news",
+   "New for 2027, watch only: shares as tokens",
    "Opening range bot, version 1",
    "Longer-dated option selling",
    "New for 2027: Nimble's rule on single shares, expiry days only",
    "New for 2027: does the new overnight session change the open? Reason: news that used to la",
    "Dusk 2",
-   "Sell options only when they are dear (Penny on SPY, Feather on QQQ)",
-   "The day gives back the night (SPY, QQQ): rejected untested on 1 January 2027, no attempt u",
    "Treasury dates, watched forward with no orders (TLT)"
   ],
   "log": [

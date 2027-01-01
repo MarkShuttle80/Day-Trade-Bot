@@ -29,6 +29,20 @@ def jload(path, default):
         return default
 
 
+def held_overnight(folder="state"):
+    """Shares the swing elves hold between sessions (rule 20), from their own records, in the page's open-trade format.
+    The day elves' open_*.json files are cleared at the close, so without this the page showed nothing overnight."""
+    out = []
+    for p in sorted(Path(folder).glob("swing_*.json")):
+        st = jload(p, {})
+        if isinstance(st, dict) and st.get("shares"):
+            since = str(st.get("entry_date", ""))
+            out.append(dict(bot=p.stem[len("swing_"):], symbol=st.get("symbol", ""), side="long", label="long", strike=0,
+                            contracts=st["shares"], entry_time=st.get("entry_time", ""), entry_date=since,
+                            entry_px=round(float(st.get("entry_px", 0)), 2), option_entry=round(float(st.get("entry_px", 0)), 2)))
+    return out
+
+
 def main():
     cfg = Config()
     reg = jload("bots/registry.json", {"bots": [], "risk": {}})
@@ -111,7 +125,7 @@ def main():
         audit=audit,
         luck=luck,
         heartbeats=[dict(b, elf=elf_names.get(b.get('bot'), b.get('bot'))) for b in beats if b],
-        open_positions=[jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else [],
+        open_positions=([jload(p, {}) for p in sorted(Path("state").glob("open_*.json"))] if Path("state").exists() else []) + held_overnight(),
         daily=[dict(date=r["date"], bot=r.get("bot", ""), trades=int(r["trades"]), pnl=float(r["day_pnl_usd"]),
                     pot=float(r["pot_usd"]), notes=r.get("notes", "")) for r in daily][-90:],
         trades=[dict(date=r["date"], bot=r.get("bot", "orb-0dte"), elf=elf_names.get(r.get("bot", "orb-0dte"), ""),

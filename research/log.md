@@ -674,4 +674,28 @@ ours on 40 made-up markets, no later data leaks in, costs are right. Its warning
 pass, because the combined t already sits at about 3.6, so the unseen year tests little more than the sign; part of the profit is the
 funds' ordinary rise; and bar strength on three US funds has already been opened on the same year.
 
-Attempts to date: 300. Lock-box opened twelve times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed).
+**Lock-box opened once for weak closes in country funds (C2), 1 January 2027: PASSED rule 12, weakly** (`results/lockbox.json`).
+
+| Period | Result at 4 bp, bps of pot a day in use |
+|---|---|
+| Develop | +3.9 (t 3.19, 1,250 days) |
+| Validate | +3.8 (t 1.72, 439 days) |
+| Lock-box, 29 Dec 2025 to 31 Dec 2026 | +2.8 (t 0.69, 190 days, 301 purchases). At 8 bp: +2.3. Above the funds' usual rise: +1.8 (t 0.45). Worst day in eleven years -3.6% |
+| All three | t 3.60 |
+
+What to hold against it: the unseen year on its own is chance (t 0.69). South Korea (EWY) and Japan (EWJ) made 67.0 of the 69.6 points
+the 13 funds made between them, and the other eleven together made about nothing. The two earlier periods carried it over the line,
+as the re-check said they would. The same family as the other bounce rules. **No elf is built.** It needs the luck check, a 15:55
+reading, a measured spread for each fund, and a pot large enough for 13 whole-share positions (USD 300 each today) first.
+
+**Coil built, waiting, 1 January 2027:** bar strength on QQQ (`bounce-ibs-qqq`, `swing_bot.py`) under rule 20. Status `ready`; the master
+bot releases her when Pogo has closed one real paper trade. Her replay test matches `batch22.ibs_bounce` trade for trade while
+sharing QQQ with Pogo. No new attempt.
+
+**Second independent read of the overnight machinery, 1 January 2027** (asked for in queue.md before Monday). It found faults that had not
+yet had a chance to bite. Fixed tonight, each with a test: one failed call to the broker was read as "nothing held" and would have
+written off a real holding; a part-filled or unfilled swing order was recorded as filled; an order could be sent twice if its
+status could not be read; a start hours early would have slept past the job's time limit and taken the close-out with it; another
+elf's fault skipped the 15:55 decision. Not fixed, because it is the close-out step and not research's to edit: see queue.md, item N.
+
+Attempts to date: 300. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).

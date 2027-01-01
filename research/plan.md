@@ -1,8 +1,15 @@
 # Rolling plan
 
-Updated 1 January 2027, midday UK, after attempt 258 (two tests still running in another session). One screen. Research, not financial advice.
+Updated 1 January 2027, 22:40 UK, after attempt 300. One screen. Research, not financial advice.
 
 ## Where the evidence points
+- **The strongest result is now a swing rule.** Bar strength on QQQ passed rule 12 (t 4.88) and is the first to clear all six luck checks.
+  With the RSI bounce it is one family: buy a weak close, sell the recovery. It moves with the trend elves at about zero.
+- **The swing rules survive trading at 15:55,** the time the elves really act: SPY +48, QQQ +83, bar strength +61 bps a trade.
+  The SPY version leans on a few days of March 2020; QQQ does not.
+- **The effect is wider than US funds, and thin.** 13 country funds passed rule 12 on the earlier years, but the unseen year alone is chance
+  (t 0.69) and two funds made nearly all of it. Published work finds the same: positive since 2013, at under half its earlier Sharpe.
+- **Pinning is closed.** Real same-day volume by strike lost money on SPY and QQQ.
 - **Nimble has the best evidence.** Its rule also made money from 2016 to 2021, years nobody here had read: 2.8 bps a day,
   t 2.05. That is about half its later size, and about two thirds of it came in 2018. Published studies cover these
   years too, so the check is fresh for us but not for the idea.
@@ -25,8 +32,10 @@ Updated 1 January 2027, midday UK, after attempt 258 (two tests still running in
 ## Next, in order (rules in queue.md)
 | Idea | Who is on the other side, and why they keep paying | Blocker |
 |---|---|---|
-| Option selling only when dear, SPY and QQQ (item 11) | Buyers who overpay for protection on nervous mornings | None: replay data exists |
-| The day gives back the night, SPY and QQQ (item 12) | Small investors who buy at the open after strong nights | Smoothing rule from the paper |
+| Country funds: luck check, 15:55 reading, real spreads (item 14) | Late sellers of funds whose home market is shut | None |
+| Bonds after a sharp fall, TLT and IEF (item 16) | Dealers paid to carry bonds after heavy selling | None |
+| All sectors down together, SPY (item 15) | Funds forced to sell by redemptions and risk limits | None |
+| Large shares after a weak close (item 17) | Funds meeting redemptions | None |
 | Option hedging into the close, SPY and QQQ (item 10) | Dealers who must hedge before 16:00 | 60 sessions of data, late March |
 | Treasury dates, watched forward (item 13) | Dealers and bond index funds with fixed dates | Small build |
 
@@ -40,12 +49,15 @@ Updated 1 January 2027, midday UK, after attempt 258 (two tests still running in
 - **Read `results/elf_watch.md` each run.** It updates every Saturday. Act on "Weaker" and "Faded" under rule 18.
 
 ## New for 2027
+- **Tokenised shares.** Nasdaq is reported to want them trading round the clock by 2027. No approval found. Watched monthly (item 18).
 - **Near round-the-clock share trading.** Five US exchanges started on 6 December 2026. So far it is about 0.8% of daytime
   turnover, and institutions are about 7% of that, so expect little effect yet. It may still change what the opening gap and pre-market range mean, so old tests of both may not carry over.
 - **More expiry days on single shares.** Monday and Wednesday options on NVDA, TSLA, AAPL and others, reported from
   26 January 2026. More same-day hedging is the force behind Nimble, now in more names.
 
 ## What would change the plan
+- Spring or Pogo's first real trades differ from the back-test rule, or the overnight audit fails: the swing desk stops growing and Coil waits.
+- Country funds fall below t 2.5 at 15:55 or at real spreads: closed.
 - Nimble's live fills cost more than 2 bps a round trip: the 2016 to 2021 edge falls to 1.9 bps at 2 bps.
 - Nimble down more than 10% at its 20-session read: retired under rule 11.
 - Bell and Dash flat or down at 20 sessions: the older years were right, and neither should be a pilot candidate.
@@ -56,7 +68,14 @@ Updated 1 January 2027, midday UK, after attempt 258 (two tests still running in
 - USO: closed. The report-day rule failed in validate.
 - Bitcoin funds (IBIT): not yet. They listed in January 2024, too short for develop and validate.
 
+- Country funds (EWJ, EWY and eleven others): daily rules only, spreads to be measured.
+- Bonds (TLT, IEF) for swing rules: next to be tested, as a risk the desk does not yet hold.
+
 ## Sources
+- Overnight drift gone since 2021, so "buy after late selling" was rejected untested: [Liberty Street Economics, July 2026](https://libertystreeteconomics.newyorkfed.org/2026/07/the-disappearing-overnight-drift/)
+- Bar strength in 15 funds, 2013 to 2026, before costs: [Quantpedia, December 2026](https://quantpedia.com/buy-the-panic-skip-the-euphoria-the-internal-bar-strength-effect-thirteen-years-later-2013-2026/)
+- Same-day dealer hedging is small: [Cboe, May 2025](https://www.cboe.com/insights/posts/0-dt-es-decoded-positioning-trends-and-market-impact); hedging channel not supported: [Princeton thesis, 2026](https://theses-dissertations.princeton.edu/entities/publication/61115cd1-cb09-4a8b-9230-ff488fc2a386)
+- Tokenised shares, second-hand report: [NewsBitcoin, September 2026](https://newsbitcoin.cash/nasdaq-2027-tokenized-stock-plan-shareholder-rights-on-chain/)
 - First weeks of overnight trading: [Reuters, 16 December 2026](https://www.globalbankingandfinance.com/analysis-round-the-clock-us-stock-trading-starts-slow/)
 - Bond index buying at the 16:00 price: 20% of month-end volume in ten minutes in 2025, up from 12% in 2021: [Liberty Street Economics, September 2026](https://libertystreeteconomics.newyorkfed.org/2026/09/treasury-trading-at-the-close/)
 - Nights against days for the whole market: [Lou, Polk and Skouras, July 2026](https://www.fmg.ac.uk/sites/default/files/2026-07/DP961.pdf)

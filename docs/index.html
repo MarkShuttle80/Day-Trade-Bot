@@ -268,13 +268,15 @@ function uk(hhmm){const m=/^(\d\d):(\d\d)/.exec(String(hhmm||''));if(!m)return S
 // ---------- what each elf is doing ----------
 const TRADING=['paper','trial','plumbing_test'];
 const dm=s=>s?String(s).slice(8,10)+'-'+String(s).slice(5,7):'',dmy=s=>s?dm(s)+'-'+String(s).slice(0,4):'';
+// An elf that holds for days: show the day it bought as well as the time.
+const since=o=>(o.entry_date&&o.entry_date!==ny(new Date()).date?dm(o.entry_date)+' ':'')+uk(o.entry_time);
 function today(d){return(d.trades.length?d.trades[d.trades.length-1].date:'')}
 function elfState(b,d,mk){
   const op=(d.open_positions||[]).find(o=>o.bot===b.id),day=ny(new Date()).date;
   const mine=d.trades.filter(t=>t.bot===b.id&&t.date===day),pnl=mine.reduce((a,t)=>a+t.pnl,0);
   if(b.status==='paused')return{l1:'sent home',l2:'paused by Frost',mood:'paused',light:C.orange};
   if(b.status==='retired')return{l1:'retired',l2:'',mood:'paused',light:'#8ea3a6'};
-  if(op)return{l1:`${op.side} ${op.symbol}`,l2:`in since ${uk(op.entry_time)}`,mood:'trade',light:C.yellow,op};
+  if(op)return{l1:`${op.side} ${op.symbol}`,l2:`in since ${since(op)}`,mood:'trade',light:C.yellow,op};
   if(mine.length)return{l1:short(pnl)+' today',l2:`${mine.length} trade${mine.length>1?'s':''}`,mood:mk.open?(pnl>0?'won':'lost'):'asleep',light:pnl>0?'#1aa35f':C.orange,pnl};
   if(!mk.open)return{l1:short(b.net_usd)==='$0.00'?'no trades yet':short(b.net_usd)+' so far',l2:'resting',mood:'asleep',light:'#8ea3a6'};
   return{l1:'watching',l2:b.allowed===false?'not cleared':'waiting for a signal',mood:'watch',light:C.teal};
@@ -432,7 +434,7 @@ function tween(id,to,fmt){const e=document.getElementById(id);if(!e)return;const
   const t0=performance.now();(function step(t){const k=Math.min(1,(t-t0)/700),v=from+(to-from)*(1-Math.pow(1-k,3));e.textContent=fmt(v);if(k<1)requestAnimationFrame(step)})(t0)}
 function story(d,mk){
   const day=ny(new Date()).date,elfOf=id=>(d.bots.find(b=>b.id===id)||{}).elf||id,out=[];
-  (d.open_positions||[]).forEach(o=>out.push(`<b>${esc(elfOf(o.bot))}</b> is ${esc(o.side)} ${esc(o.symbol)} since ${esc(uk(o.entry_time))}.`));
+  (d.open_positions||[]).forEach(o=>out.push(`<b>${esc(elfOf(o.bot))}</b> is ${esc(o.side)} ${esc(o.symbol)} since ${esc(since(o))}.`));
   const sums={};d.trades.filter(t=>t.date===day).forEach(t=>{const k=t.elf||elfOf(t.bot);sums[k]=sums[k]||{p:0,s:t.symbol,n:0};sums[k].p+=t.pnl;sums[k].n++});
   Object.entries(sums).sort((a,b)=>b[1].p-a[1].p).forEach(([k,v])=>out.push(`<b>${esc(k)}</b> ${Math.abs(v.p)<0.005?'broke even':(v.p>0?'made':'lost')+' '+usd(Math.abs(v.p))} on ${esc(v.s)}${v.n>1?' over '+v.n+' trades':''}.`));
   const watching=d.bots.filter(b=>TRADING.includes(b.status)).length-(d.open_positions||[]).length;
@@ -453,7 +455,7 @@ function detail(d){
   box.innerHTML=`<div class="who">${portrait(lookOf(d,b.id),{happy:st.mood==='won',asleep:st.mood==='asleep'||st.mood==='paused'})}<div><h2>${esc(b.elf)}</h2><p>${pill(b.status)} <span class="pill idle">${esc(dep?dep.name:'')}</span></p></div></div>
    <p><b>${esc(b.name)}.</b> ${esc(st.l1)}${st.l2?', '+esc(st.l2):''}.</p>
    <div class="facts"><div><b class="${b.net_usd>0?'up':b.net_usd<0?'down':''}">${usd(b.net_usd,1)}</b><span>made so far</span></div><div><b>${b.trades}</b><span>trades, ${b.wins} winners</span></div><div><b>${b.sessions}</b><span>of 60 sessions</span></div></div>
-   ${st.op?`<p><span class="pill wait">in a trade</span> ${esc(st.op.contracts)} ${esc(st.op.symbol)} ${esc(st.op.side)}${st.op.strike&&st.op.strike!=0?' '+esc(st.op.strike):''}, in at ${esc(st.op.entry_px??'')} since ${esc(uk(st.op.entry_time))}.</p>`:''}
+   ${st.op?`<p><span class="pill wait">in a trade</span> ${esc(st.op.contracts)} ${esc(st.op.symbol)} ${esc(st.op.side)}${st.op.strike&&st.op.strike!=0?' '+esc(st.op.strike):''}, in at ${esc(st.op.entry_px??'')} since ${esc(since(st.op))}.</p>`:''}
    ${hb?`<p><b>Last report, ${esc(uk(hb.time))}:</b> ${esc(String(hb.text).replace(/^\d\d:\d\d check: /,''))}</p>`:''}
    ${mine.length?'<table>'+mine.map(t=>`<tr><td>${esc(dm(t.date))}</td><td>${esc(t.symbol)} ${esc(t.side)}${t.strike&&t.strike!='0'?' '+esc(t.strike):''}</td><td>${esc(t.reason)}</td><td class="num ${t.pnl>0?'up':'down'}"><b>${usd(t.pnl,1)}</b></td></tr>`).join('')+'</table>':''}
    <p class="small">${esc(b.note||'')}</p>`;
@@ -487,7 +489,7 @@ function render(d){
     (tally.length?`<p class="small">Stars so far: ${tally.map(([n,c])=>`${esc(n)} ${c}`).join(', ')}</p>`:'')+'</div>';
   // feed
   const op=d.open_positions||[],hb=d.heartbeats||[];
-  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(uk(o.entry_time))}.${worth(o,hb)}</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
+  document.getElementById('beats').innerHTML=(op.length?op.map(o=>`<p><span class="pill wait">in a trade</span> <b>${esc((d.bots.find(b=>b.id===o.bot)||{}).elf||o.bot)}</b> holds ${esc(o.contracts)} ${esc(o.symbol)} ${esc(o.side)}${o.strike&&o.strike!=0?' '+esc(o.strike):''}, in since ${esc(since(o))}.${worth(o,hb)}</p>`).join(''):'<p>Nobody is in a trade right now.</p>')+
     (hb.length?hb.map(b=>`<p><b>${esc(b.elf)}</b> at ${esc(uk(b.time))}: ${esc(String(b.text).replace(/^\d\d:\d\d check: /,''))}</p>`).join(''):'')+
     `<p class="small">All times are UK time. This page checks for news every 30 seconds.</p>`;
   // league table
@@ -551,7 +553,7 @@ async function load(){
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202701011946';
+const BUILD='202701012202';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);

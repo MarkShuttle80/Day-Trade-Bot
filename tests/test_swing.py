@@ -54,6 +54,17 @@ class DayBroker:
         self.account[sym] = self.account.get(sym, 0) + qty
         return self.last_price(sym)
 
+    fills = 1.0                                   # share of each order that fills
+
+    def trade_shares_filled(self, sym, qty, wait=60):
+        n = int(qty * self.fills)
+        if n:
+            self.trade_shares(sym, n)
+        return (self.last_price(sym) if n else 0.0), n
+
+    def today_range(self, sym):
+        return float(self.d.loc[self.day, "high"]), float(self.d.loc[self.day, "low"])
+
 
 def clear(day, bots=("bounce-spy",)):
     Path("state").mkdir(exist_ok=True)
@@ -66,7 +77,8 @@ def made_up(n=420, seed=3):
     warm = 100 * np.cumprod(np.full(35, 1.002))                      # 35 rising days: no signal is possible
     rest = warm[-1] * np.cumprod(1 + rng.normal(0.0003, 0.011, n - 35))
     c = np.concatenate([warm, rest])
-    return pd.DataFrame(dict(open=c, close=c, high=c * (1 + np.abs(rng.normal(0, 0.004, n)))), index=days)
+    high = c * (1 + np.abs(rng.normal(0, 0.004, n)))
+    return pd.DataFrame(dict(open=c, close=c, high=high, low=c * (1 - np.abs(rng.normal(0, 0.004, n)))), index=days)
 
 
 def main():
@@ -109,6 +121,27 @@ def main():
     assert len(ledger) == sent and len(daily) == len(trades), "every order in the ledger, a daily row only when a trade closes"
     assert (ledger.time.str[:5] == "15:55").all(), "orders must go at the decision time"
 
+    # 1b. Bar strength on QQQ beside the RSI elf on QQQ, sharing one account: each matches its own tested rule.
+    with tempfile.TemporaryDirectory() as tmp:
+        os.chdir(tmp)
+        account = {}
+        for day in days[35:]:
+            clear(day, ("bounce-qqq", "bounce-ibs-qqq"))
+            for bot in ("bounce-qqq", "bounce-ibs-qqq"):
+                sw.run(DayBroker(d, day, account), cfg, bot)
+            assert pb.swing_holdings() == ({"QQQ": account["QQQ"]} if account.get("QQQ") else {}), "the two records must add up to the account"
+        both = pd.read_csv(pb.TRADES)
+    os.chdir(home)
+    for bot, rule in (("bounce-qqq", batch22.rsi_bounce(d)), ("bounce-ibs-qqq", batch22.ibs_bounce(d.iloc[34:], sw.WEAK))):
+        mine = both[both.bot == bot]
+        assert len(mine) >= 20 and len(rule) - len(mine) <= 1, (bot, len(mine), len(rule))
+        assert [r.split("bought ")[1][:10] for r in mine.reason] == [str(x) for x in rule.date[:len(mine)]], bot
+        got = mine.pnl_usd / (mine.contracts * mine.underlying_entry) + sw.COST_BPS / 1e4
+        assert np.abs(got.values - rule.ret.values[:len(mine)]).max() < 2e-4, bot
+    assert sw.decide_ibs(0.0999, False) == "buy" and sw.decide_ibs(0.10, False) is None
+    assert sw.decide_ibs(0.5001, True) == "sell" and sw.decide_ibs(0.5, True) is None
+    assert sw.strength(9.0, 11.0, 10.0) == 0.0 and sw.strength(10.0, 10.0, 10.0) == 0.5 and abs(sw.strength(10.25, 11, 10) - 0.25) < 1e-12
+
     # 2. Edge cases, each in a clean folder.
     def fresh(shares=0, entry=100.0, day=days[200]):
         os.chdir(tempfile.mkdtemp())
@@ -124,6 +157,7 @@ def main():
     clear(day)
     b = DayBroker(d, day, {})
     assert "fewer" in sw.run(b, cfg, "bounce-spy") and not b.orders and pb.swing_holdings() == {}
+    assert int(pd.read_csv(pb.DAILY).trades.iloc[0]) == 0, "a position lost outside the elf is not a completed trade"
     day = fresh()                                # not cleared and flat: nothing, and not marked as decided
     b = DayBroker(d, day, {})
     assert "not cleared" in sw.run(b, cfg, "bounce-spy") and not b.orders and not Path("state/swing_bounce-spy.json").exists()
@@ -132,6 +166,65 @@ def main():
         clear(day)
         b = DayBroker(d, day, {"SPY": 5}, **kw)
         assert word in sw.run(b, cfg, "bounce-spy") and not b.orders and pb.swing_holdings() == {"SPY": 5}, word
+    day = fresh(shares=5)                        # started hours early: waiting would outlast the job and its close-out
+    clear(day)
+    b = DayBroker(d, day, {"SPY": 5}, start="11:00")
+    assert "too early" in sw.run(b, cfg, "bounce-spy") and b.t.hour == 11 and not b.orders and pb.swing_holdings() == {"SPY": 5}
+    # Orders that fill in part or not at all: the record holds what filled, and the step fails so the alert goes out.
+    buy_day = want.date[want.date > days[60]].iloc[0]
+    for share, kept in ((0.5, None), (0.0, 0)):
+        fresh()
+        clear(buy_day)
+        acct = {}
+        b = DayBroker(d, buy_day, acct)
+        b.fills = share
+        try:
+            sw.run(b, cfg, "bounce-spy")
+            raise AssertionError("a short fill must fail the step")
+        except RuntimeError as e:
+            assert "filled" in str(e)
+        assert pb.swing_holdings() == ({"SPY": acct["SPY"]} if acct.get("SPY") else {}) and (kept is None) == bool(acct.get("SPY"))
+    for share, left in ((0.5, 3), (0.0, 5)):
+        day = fresh(shares=5)                    # an uncleared sale of 5 that fills 2, then none
+        b = DayBroker(d, day, {"SPY": 5})
+        b.fills = share
+        try:
+            sw.run(b, cfg, "bounce-spy")
+            raise AssertionError("a short fill must fail the step")
+        except RuntimeError:
+            pass
+        assert pb.swing_holdings() == {"SPY": left} == b.account, (share, pb.swing_holdings(), b.account)
+    day = fresh(shares=5)                        # the broker cannot be read: no trade, no false exit, record untouched
+    clear(day)
+    b = DayBroker(d, day, {"SPY": 5})
+    b.held = lambda sym: (_ for _ in ()).throw(RuntimeError("cannot read"))
+    try:
+        sw.run(b, cfg, "bounce-spy")
+        raise AssertionError("must not carry on")
+    except RuntimeError:
+        assert pb.swing_holdings() == {"SPY": 5} and not b.orders and not pb.TRADES.exists()
+    fresh()                                      # a day elf left the account short: no buying into it
+    clear(buy_day)
+    b = DayBroker(d, buy_day, {"SPY": -10})
+    try:
+        sw.run(b, cfg, "bounce-spy")
+        raise AssertionError("bought into a stranded short")
+    except RuntimeError as e:
+        assert "short" in str(e) and not b.orders and pb.swing_holdings() == {}
+    day = fresh(shares=5)                        # holding with no usable history: fail loudly, keep the shares
+    clear(day)
+    b = DayBroker(d, day, {"SPY": 5})
+    b.daily_history = lambda sym, days=120: d.iloc[:0]
+    try:
+        sw.run(b, cfg, "bounce-spy")
+        raise AssertionError("a possible missed sale must raise the alert")
+    except RuntimeError:
+        assert pb.swing_holdings() == {"SPY": 5} and not b.orders
+    day = fresh()                                # no trustworthy range: no decision
+    clear(day, ("bounce-ibs-qqq",))
+    b = DayBroker(d, day, {})
+    b.today_range = lambda sym: None
+    assert "no decision" in sw.run(b, cfg, "bounce-ibs-qqq") and not b.orders
     assert sw.decide([10, 9.5], [10.2, 9.8], 9.0, False) == "buy" and sw.decide([10, 10.5], [10.2, 10.7], 11.0, False) is None
     assert sw.decide([1], [10.0], 10.01, True) == "sell" and sw.decide([1], [10.0], 10.0, True) is None
 
@@ -197,6 +290,86 @@ def main():
     log.clear()
     trading.get_all_positions = lambda: [pos("SPY", 4), pos("SPY", 7, "short")]
     assert br.close_all_except({"SPY": 7}) == {"SPY": 4} and ("close", "SPY") in log and ("market", "SPY", -5) not in log
+
+    # 5b. A failed call is not "nothing held", and an order whose fate is unknown is never sent twice.
+    pb.time.sleep = lambda s: None
+    def broken(msg):
+        def f(*a, **k):
+            raise Exception(msg)
+        return f
+    br.trading = NS(get_open_position=broken('{"code":40410000,"message":"position does not exist"}'))
+    assert br.held("SPY") == 0.0
+    br.trading = NS(get_open_position=broken("500 server error"))
+    try:
+        br.held("SPY")
+        raise AssertionError("a server error was read as nothing held")
+    except RuntimeError:
+        pass
+    sent = []
+    br = pb.AlpacaBroker.__new__(pb.AlpacaBroker)
+    br.trading = NS(submit_order=lambda o: sent.append(o) or NS(id=1), get_order_by_id=broken("timeout"),
+                    get_open_position=lambda s: pos("SPY", 2))
+    try:
+        br.trade_shares("SPY", -5)
+        raise AssertionError("an unknown order must raise")
+    except pb.OrderUnknown:
+        assert len(sent) == 1, "the order was sent again"
+    from alpaca.trading.enums import OrderStatus
+    br.trading = NS(submit_order=lambda o: NS(id=1), cancel_order_by_id=lambda i: None,
+                    get_order_by_id=lambda i: NS(status=OrderStatus.CANCELED, filled_qty="2", filled_avg_price="100.5"))
+    assert br.trade_shares_filled("SPY", 5) == (100.5, 2) and br.trade_shares_filled("SPY", -5) == (100.5, -2)
+    # Sending: a server error that hides an accepted order is followed up, never repeated; only a plain refusal is retried.
+    class Fault(Exception):
+        def __init__(self, code):
+            super().__init__(f"error {code}")
+            self.status_code = code
+    done = NS(id=9, status=OrderStatus.FILLED, filled_qty="5", filled_avg_price="100.0")
+    for code, arrived, expect, tries in ((500, True, (100.0, 5), 1), (500, False, "unknown", 1), (403, False, (0.0, 0), 3), (None, False, "unknown", 1)):
+        sent = []
+        def submit(o, code=code):
+            sent.append(o.client_order_id)
+            raise Fault(code)
+        def find(tag, arrived=arrived):
+            if arrived and tag == sent[-1]:
+                return done
+            raise Fault(404)
+        br.trading = NS(submit_order=submit, get_order_by_client_id=find, get_order_by_id=lambda i: done)
+        try:
+            got = br.trade_shares_filled("SPY", 5)
+        except pb.OrderUnknown:
+            got = "unknown"
+        assert got == expect and len(sent) == tries == len(set(sent)), (code, arrived, got, len(sent))
+    sent = []
+    def refuse(o):
+        sent.append(o)
+        raise Fault(422)
+    br.trading = NS(submit_order=refuse, get_order_by_client_id=broken("timeout"))
+    try:
+        br.trade_shares_filled("SPY", 5)
+        raise AssertionError("refused, but nobody can say whether an earlier copy arrived")
+    except pb.OrderUnknown:
+        assert len(sent) == 1
+    # Today's range needs most of the day's full-market bars, and takes the latest minutes from the live feed.
+    br.now = lambda: datetime(2027, 1, 4, 15, 55, tzinfo=NY)
+    idx = pd.date_range("2027-01-04 09:30", periods=73, freq="5min", tz=NY)
+    full = pd.DataFrame(dict(high=101.0, low=99.0), index=idx)
+    br.history_bars = lambda s, n: full
+    live = pd.DataFrame(dict(high=[100.0], low=[98.0]), index=[pd.Timestamp("2027-01-04 15:50", tz=NY)])
+    br.completed_bars = lambda s: live
+    assert br.today_range("QQQ") == (101.0, 98.0)
+    br.completed_bars = lambda s: live.iloc[:0]
+    assert br.today_range("QQQ") is None, "no live feed: the last minutes are unknown"
+    br.completed_bars = lambda s: live
+    br.history_bars = lambda s, n: full.iloc[:65]
+    assert br.today_range("QQQ") is None, "full-market bars running behind"
+    br.history_bars = lambda s, n: full.iloc[:20]
+    assert br.today_range("QQQ") is None
+    # The workshop page shows what is held between sessions.
+    import dashboard
+    holdings(**{"swing_bounce-spy": dict(symbol="SPY", shares=7, entry_px=500.123, entry_date="2027-01-04", entry_time="15:55:02"),
+                "swing_bounce-qqq": dict(symbol="QQQ", shares=0)})
+    page = dashboard.held_overnight()
+    assert len(page) == 1 and page[0]["bot"] == "bounce-spy" and page[0]["contracts"] == 7 and page[0]["option_entry"] == 500.12
 
     # 6. The audit: open positions must equal the record exactly, and overnight orders are counted one by one.
     v = audit.positions_verdict

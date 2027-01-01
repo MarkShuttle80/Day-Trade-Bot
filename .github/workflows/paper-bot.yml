@@ -130,11 +130,12 @@ jobs:
           for p in $pids; do wait "$p" || fail=1; done
           exit $fail
       - name: Bounce elves decide at 15:55 (rule 20, the only elves that hold overnight)
+        if: ${{ !cancelled() }}      # another elf's fault must not cost these a decision that is due
         run: |
           mkdir -p logs/sessions
           LOG="logs/sessions/$(date -u +%F).log"
           pids=""
-          for b in bounce-spy bounce-qqq; do
+          for b in bounce-spy bounce-qqq bounce-ibs-qqq; do
             ( set -o pipefail; python -u swing_bot.py --bot "$b" 2>&1 | tee -a "$LOG" ) &
             pids="$pids $!"
           done

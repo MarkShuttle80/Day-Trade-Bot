@@ -1,11 +1,15 @@
-"""The bounce elves: the published RSI(2) rule that passed rule 12 on 1 January 2027, on paper.
+"""The swing elves: the published bounce rules that passed rule 12 on 1 January 2027, on paper.
 
     python swing_bot.py --bot bounce-spy        # run once a session, in the close job, before the close-out
 
-One decision a day at 15:55 New York, with the price then standing for the day's close:
+One decision a day at 15:55 New York, with the price then standing for the day's close.
+RSI bounce (bounce-spy, bounce-qqq; batch22.rsi_bounce):
   flat     buy when the 2-day RSI is below 15;
   holding  sell when the price is above yesterday's high.
-Nothing else: no stop, no time limit, settings as published and as tested (batch22.rsi_bounce).
+Bar strength (bounce-ibs-qqq; batch22.ibs_bounce): where the price sits in today's range, 0 at the low and 1 at the high:
+  flat     buy below 0.10;
+  holding  sell above 0.50.
+Nothing else: no stop, no time limit, settings as published and as tested.
 
 This is the only kind of elf that holds shares overnight (rule 20, Mark's decision). Its state file
 state/swing_<bot>.json is the record the close-out and the audit go by: shares it says are held stay open, and
@@ -27,6 +31,9 @@ from batch22 import rsi
 from engine import Config
 
 BELOW, PERIOD = 15, 2
+IBS_BOTS = ("bounce-ibs-qqq",)
+WEAK, STRONG = 0.10, 0.50
+TOO_EARLY_MIN = 60        # sleeping longer than this would run the close job past its time limit, and the close-out with it
 DECIDE_AT, TOO_LATE = "15:55", "15:59"
 COST_BPS = 1.0
 MIN_HISTORY = 30
@@ -38,6 +45,18 @@ def decide(closes, highs, last: float, holding: bool):
         return "sell" if last > highs[-1] else None
     r = rsi(pd.Series(list(closes) + [last], dtype=float), PERIOD).iloc[-1]
     return "buy" if np.isfinite(r) and r < BELOW else None
+
+
+def strength(last: float, high: float, low: float) -> float:
+    """Where the price sits in the day's range. No range means the middle, which is no signal."""
+    high, low = max(high, last), min(low, last)
+    return (last - low) / (high - low) if high > low else 0.5
+
+
+def decide_ibs(s: float, holding: bool):
+    if holding:
+        return "sell" if s > STRONG else None
+    return "buy" if s < WEAK else None
 
 
 def cleared(bot: str, today: str) -> bool:
@@ -67,6 +86,8 @@ def run(broker, cfg: Config, bot: str) -> str:
     if now >= pb.at(broker, TOO_LATE):
         return f"{bot}: too late to decide today, position unchanged"
     when = pb.at(broker, DECIDE_AT)
+    if (when - now).total_seconds() > TOO_EARLY_MIN * 60:
+        return f"{bot}: started at {now:%H:%M}, too early to wait for {DECIDE_AT}; no decision, position unchanged"
     if now < when:
         broker.sleep((when - now).total_seconds())
     may_trade = cleared(bot, today) and not pb.STOP_FILE.exists()
@@ -83,9 +104,9 @@ def run(broker, cfg: Config, bot: str) -> str:
         pb._append(pb.SWING_ORDERS, pb.SWING_FIELDS, dict(date=t.date(), time=f"{t:%H:%M:%S}", bot=bot, symbol=sym,
                                                           qty=qty, price=round(px, 4), kind=kind))
 
-    def book_exit(px, reason, ordered=True):
+    def book_exit(px, reason, ordered=True, n=None):
         pot = pb.current_pot(cfg, bot)
-        n = st["shares"]
+        n = st["shares"] if n is None else n
         cost = COST_BPS / 1e4 * st["entry_px"] * n
         pnl = (px - st["entry_px"]) * n - cost
         t = broker.now()
@@ -97,14 +118,33 @@ def run(broker, cfg: Config, bot: str) -> str:
                    pnl_usd=round(pnl, 2), pot_usd=round(pot + pnl, 2))
         pb._append(pb.TRADES, pb.TRADE_FIELDS, row)
         pb.to_supabase("paper_trades", row)
-        day = dict(bot=bot, date=today, started=f"{t:%H:%M}", trades=1, day_pnl_usd=round(pnl, 2),
+        # A trade counts as completed only when the elf's own order closed all of it. Coil's release waits for one of these.
+        whole = ordered and n >= st["shares"]
+        day = dict(bot=bot, date=today, started=f"{t:%H:%M}", trades=int(whole), day_pnl_usd=round(pnl, 2),
                    pot_usd=round(pot + pnl, 2), notes=reason)
         pb._append(pb.DAILY, pb.DAILY_FIELDS, day)
         pb.to_supabase("paper_daily", day)
         if ordered:
             order_row(-n, px, "exit")
         print(f"{t:%H:%M} EXIT {bot} long {n} {sym} at {px:.2f} ({reason}) pnl USD {pnl:+.2f} | pot USD {pot + pnl:,.0f}", flush=True)
-        st.update(shares=0, entry_px=0.0, entry_date="", entry_time="")
+        if n >= st["shares"]:
+            st.update(shares=0, entry_px=0.0, entry_date="", entry_time="")
+        else:
+            st["shares"] -= n
+        return pnl
+
+    def sell_all(reason):
+        """Sell, and record only what really filled. Anything unsold stays on the record, so the close-out keeps it, and
+        the failed step raises the alert."""
+        want = st["shares"]
+        px, n = broker.trade_shares_filled(sym, -want)
+        n, pnl = abs(n), 0.0
+        if n:
+            pb.log_fill(bot, sym, -n, "exit", last, px, broker.now())
+            pnl = book_exit(px, reason, n=n)
+        save()
+        if n < want:
+            raise RuntimeError(f"{bot}: asked to sell {want} {sym}, {n} filled; {want - n} still held and recorded")
         return pnl
 
     # The account must hold at least what the record says. If the close-out or anything else sold it, say so.
@@ -114,38 +154,56 @@ def run(broker, cfg: Config, bot: str) -> str:
         return f"{bot}: record said shares were held but the account has fewer; recorded as closed, no new trade today"
 
     if st["shares"] and not may_trade:
-        px = broker.trade_shares(sym, -st["shares"])
-        pb.log_fill(bot, sym, -st["shares"], "exit", last, px, broker.now())
-        book_exit(px, "not cleared to trade, position closed")
-        save()
+        sell_all("not cleared to trade, position closed")
         return f"{bot}: not cleared today, position closed"
     if not may_trade:
         return f"{bot}: not cleared to trade today"          # not marked decided: a later run may still act
 
-    hist = broker.daily_history(sym)
-    if len(hist) < MIN_HISTORY or (now.date() - hist.index[-1]) > timedelta(days=5):
-        return f"{bot}: daily history missing or stale ({len(hist)} days), no decision"
-    action = decide(hist["close"].values, hist["high"].values, last, st["shares"] > 0)
+    def no_data(what):
+        """No decision. With shares held that could be a missed sale, so the step fails and the alert goes out."""
+        if st["shares"]:
+            raise RuntimeError(f"{bot}: {what}, no decision; still holding {st['shares']} {sym}")
+        return f"{bot}: {what}, no decision"
+
+    if bot in IBS_BOTS:
+        rng = broker.today_range(sym)
+        if rng is None:
+            return no_data("today's range is missing, short or behind")
+        s = strength(last, *rng)
+        action = decide_ibs(s, st["shares"] > 0)
+        why_in, why_out = f"{s:.2f} of the day's range, below {WEAK:.2f}", "closed in the upper half of its day"
+        waiting = f"at {s:.2f} of the day's range, needs more than {STRONG:.2f}"
+    else:
+        hist = broker.daily_history(sym)
+        if len(hist) < MIN_HISTORY or (now.date() - hist.index[-1]) > timedelta(days=5):
+            return no_data(f"daily history missing or stale ({len(hist)} days)")
+        action = decide(hist["close"].values, hist["high"].values, last, st["shares"] > 0)
+        why_in, why_out = f"RSI({PERIOD}) below {BELOW}", "closed above yesterday's high"
+        waiting = f"not above yesterday's high of {hist['high'].values[-1]:.2f}"
     if action == "buy":
+        if broker.held(sym) < 0:                  # a day elf left a short behind: buying into it would hide both
+            raise RuntimeError(f"{bot}: signal to buy, but the account is short {sym}; no order sent")
         n = int(pb.current_pot(cfg, bot) // last)
         if n < 1:
             note = "signal, but the pot buys no whole share"
         else:
-            px = broker.trade_shares(sym, n)
-            t = broker.now()
-            pb.log_fill(bot, sym, n, "entry", last, px, t)
-            st.update(shares=n, entry_px=px, entry_date=today, entry_time=f"{t:%H:%M:%S}")
-            order_row(n, px, "entry")
-            note = f"bought {n} {sym} at {px:.2f}, held overnight under rule 20"
-            print(f"{t:%H:%M} ENTRY {bot} long {n} {sym} at {px:.2f} (RSI({PERIOD}) below {BELOW})", flush=True)
+            want = n
+            px, n = broker.trade_shares_filled(sym, want)
+            if n > 0:
+                t = broker.now()
+                pb.log_fill(bot, sym, n, "entry", last, px, t)
+                st.update(shares=n, entry_px=px, entry_date=today, entry_time=f"{t:%H:%M:%S}")
+                order_row(n, px, "entry")
+                note = f"bought {n} {sym} at {px:.2f}, held overnight under rule 20"
+                print(f"{t:%H:%M} ENTRY {bot} long {n} {sym} at {px:.2f} ({why_in})", flush=True)
+            if n < want:                          # the record holds what filled, never what was asked for
+                save()
+                raise RuntimeError(f"{bot}: asked to buy {want} {sym}, {n} filled and recorded")
     elif action == "sell":
-        px = broker.trade_shares(sym, -st["shares"])
-        pb.log_fill(bot, sym, -st["shares"], "exit", last, px, broker.now())
-        pnl = book_exit(px, "closed above yesterday's high")
+        pnl = sell_all(why_out)
         note = f"sold, pnl USD {pnl:+.2f}"
     else:
-        note = (f"holding {st['shares']} {sym}, not above yesterday's high of {hist['high'].values[-1]:.2f}"
-                if st["shares"] else "no signal")
+        note = f"holding {st['shares']} {sym}, {waiting}" if st["shares"] else "no signal"
     save()
     pb.heartbeat(bot, f"{DECIDE_AT} check: {sym} {last:.2f}. {note[0].upper() + note[1:]}.", sym, last)
     return f"{bot}: {note}"

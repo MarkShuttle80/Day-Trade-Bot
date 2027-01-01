@@ -32,7 +32,7 @@ TRADES = Path("logs/paper_trades.csv")
 DAILY = Path("logs/daily.csv")
 STOP_FILE = Path("STOP")
 # Rule 20 (Mark, 1 January 2027): the only elves that may hold shares overnight, and the fund each may hold.
-SWING = {"bounce-spy": "SPY", "bounce-qqq": "QQQ"}
+SWING = {"bounce-spy": "SPY", "bounce-qqq": "QQQ", "bounce-ibs-qqq": "QQQ"}
 SWING_ORDERS = Path("logs/swing_orders.csv")
 SWING_FIELDS = ["date", "time", "bot", "symbol", "qty", "price", "kind"]
 
@@ -74,6 +74,10 @@ def parse_occ(symbol: str):
 
 
 # ------------------------------------------------------------ broker
+
+class OrderUnknown(RuntimeError):
+    """The broker took an order but will not say what became of it. It must never be sent a second time."""
+
 
 class AlpacaBroker:
     """Thin wrapper so the trading logic can be tested against a fake broker."""
@@ -156,12 +160,18 @@ class AlpacaBroker:
     def _wait(self, order_id, seconds: int):
         from alpaca.trading.enums import OrderStatus
         final = (OrderStatus.FILLED, OrderStatus.CANCELED, OrderStatus.EXPIRED, OrderStatus.REJECTED)
-        order = self.trading.get_order_by_id(order_id)
-        for _ in range(seconds):
-            if order.status in final:
+        order, fault = None, None
+        for k in range(seconds + 1):
+            try:                                   # one failed status check must not look like a refused order
+                order = self.trading.get_order_by_id(order_id)
+            except Exception as e:
+                fault = e
+            if order is not None and order.status in final:
                 break
-            time.sleep(1)
-            order = self.trading.get_order_by_id(order_id)
+            if k < seconds:
+                time.sleep(1)
+        if order is None:
+            raise OrderUnknown(f"order {order_id} was sent but its status cannot be read: {str(fault)[:100]}")
         return order
 
     def _limit(self, option_symbol, qty, side, limit, wait):
@@ -269,7 +279,72 @@ class AlpacaBroker:
         return left
 
     def held(self, sym: str) -> float:
-        return self._held(sym)
+        """Net shares held, for the elves that hold overnight. Zero only when the broker says there is no position. Any other
+        fault is raised, because reading a failed call as "nothing held" would write off shares that are still there."""
+        last = None
+        for k in range(3):
+            try:
+                pos = self.trading.get_open_position(sym)
+                q = abs(float(pos.qty))
+                return -q if "short" in str(pos.side).lower() else q
+            except Exception as e:
+                if "position does not exist" in str(e).lower():
+                    return 0.0
+                last = e
+                time.sleep(2)
+        raise RuntimeError(f"cannot read the {sym} position: {str(last)[:120]}")
+
+    def trade_shares_filled(self, sym: str, qty: int, wait: int = 60):
+        """Market order that reports what really filled: (average price, signed shares). Anything unfilled is cancelled."""
+        from uuid import uuid4
+        from alpaca.trading.enums import OrderSide, TimeInForce
+        from alpaca.trading.requests import MarketOrderRequest
+        for k in range(3):
+            tag = f"swing-{uuid4().hex}"           # our own name for the order, so we can ask whether it arrived
+            try:
+                order = self.trading.submit_order(MarketOrderRequest(
+                    symbol=sym, qty=abs(int(qty)), side=OrderSide.BUY if qty > 0 else OrderSide.SELL,
+                    time_in_force=TimeInForce.DAY, client_order_id=tag))
+                break
+            except Exception as e:
+                print(f"order for {qty} {sym} not accepted cleanly: {str(e)[:120]}", flush=True)
+                try:
+                    order = self.trading.get_order_by_client_id(tag)
+                    break                          # it did arrive: follow that one, never send another
+                except Exception as look:
+                    absent = getattr(look, "status_code", None) == 404
+                try:
+                    code = e.status_code
+                except Exception:
+                    code = None
+                if code not in (403, 422) or not absent:   # only a plain refusal of an order that never arrived is safe to repeat
+                    raise OrderUnknown(f"order for {qty} {sym} may or may not have been sent: {str(e)[:100]}")
+                if k == 2:
+                    return 0.0, 0
+                time.sleep(5)
+        number = order.id
+        order = self._wait(number, wait)
+        if int(float(order.filled_qty or 0)) < abs(int(qty)):
+            try:
+                self.trading.cancel_order_by_id(number)
+            except Exception:
+                pass
+            order = self._wait(number, 5)
+        n = int(float(order.filled_qty or 0))
+        return float(order.filled_avg_price or 0), n if qty > 0 else -n
+
+    def today_range(self, sym: str):
+        """(high, low) of today's session so far, or None. Full-market bars up to 16 minutes ago, the live feed since."""
+        day = self.now().date()
+        full = self.history_bars(sym, 1)
+        full = full[[x.date() == day for x in full.index]]
+        live = self.completed_bars(sym)
+        late = lambda x, minutes: len(x) and x.index[-1] >= pd.Timestamp(self.now()) - pd.Timedelta(minutes=minutes)
+        # About 74 full-market bars are due at 15:55. Too few, or either feed running behind, and a late low could be missed.
+        if len(full) < 60 or not late(full, 30) or not late(live, 15):
+            return None
+        both = [full, live]
+        return max(float(x["high"].max()) for x in both), min(float(x["low"].min()) for x in both)
 
     def daily_history(self, sym: str, days: int = 120) -> pd.DataFrame:
         """Completed daily bars before today (close and high, adjusted for dividends and splits), oldest first."""
@@ -338,6 +413,8 @@ class AlpacaBroker:
         is sent as two: first to flat, then the rest."""
         try:
             return self._market(sym, qty)
+        except OrderUnknown:
+            raise                                  # it may have filled: sending it again could double the trade
         except Exception as first:
             held = self._held(sym)
             if held and (held > 0) != (qty > 0) and abs(qty) > abs(held):
@@ -356,6 +433,8 @@ class AlpacaBroker:
         done, px = 0, 0.0
         try:
             done, px = self._limit(sym, abs(int(qty)), OrderSide.BUY if qty > 0 else OrderSide.SELL, limit, wait)
+        except OrderUnknown:
+            raise
         except Exception as e:
             print(f"limit order for {qty} {sym} at {limit:.2f} refused ({str(e)[:100]}); using a market order", flush=True)
             done, px = 0, 0.0
