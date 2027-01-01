@@ -769,5 +769,80 @@
    "days": 1254,
    "deepest_fall_pct": -6.55
   }
+ },
+ "_sizing": {
+  "elves": {
+   "Nimble": {
+    "kelly_times_pot": 15.1,
+    "quarter_kelly": 3.8,
+    "now_times_pot": 1.0,
+    "worst_1pct_days_bps": -155.5,
+    "worst_day_bps": -214.0,
+    "average_size": 0.85
+   },
+   "Bell": {
+    "kelly_times_pot": 22.0,
+    "quarter_kelly": 5.5,
+    "now_times_pot": 1.0,
+    "worst_1pct_days_bps": -105.6,
+    "worst_day_bps": -159.0,
+    "average_size": 0.85
+   },
+   "Dash": {
+    "kelly_times_pot": 15.7,
+    "quarter_kelly": 3.9,
+    "now_times_pot": 1.0,
+    "worst_1pct_days_bps": -129.7,
+    "worst_day_bps": -238.3,
+    "average_size": 0.85
+   }
+  },
+  "as now": {
+   "all": {
+    "bps": 4.68,
+    "t": 3.81,
+    "sharpe": 1.71,
+    "deepest_fall_pct": -6.55,
+    "days": 1254
+   },
+   "develop": {
+    "bps": 5.02,
+    "t": 3.39,
+    "sharpe": 1.76,
+    "deepest_fall_pct": -6.22,
+    "days": 940
+   },
+   "validate": {
+    "bps": 3.65,
+    "t": 1.73,
+    "sharpe": 1.55,
+    "deepest_fall_pct": -3.44,
+    "days": 314
+   }
+  },
+  "sized by calm": {
+   "all": {
+    "bps": 3.74,
+    "t": 3.97,
+    "sharpe": 1.78,
+    "deepest_fall_pct": -5.27,
+    "days": 1254
+   },
+   "develop": {
+    "bps": 3.99,
+    "t": 3.58,
+    "sharpe": 1.86,
+    "deepest_fall_pct": -5.12,
+    "days": 940
+   },
+   "validate": {
+    "bps": 2.99,
+    "t": 1.72,
+    "sharpe": 1.54,
+    "deepest_fall_pct": -3.12,
+    "days": 314
+   }
+  },
+  "develop_to": "2025-10-02"
  }
 }

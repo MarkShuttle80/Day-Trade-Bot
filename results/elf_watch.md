@@ -101,3 +101,26 @@ How closely each pair's daily results move together: 1 is the same trade, 0 is u
 | Volt and Echo | 0.14 |
 | Bell and Volt | 0.13 |
 | Volt and Acorn | 0.12 |
+
+## Sizing (for information, no limit changed)
+
+Kelly is the size that grows the pot fastest if the back-test were the truth, as a multiple of the pot. It never is the truth, so a quarter of it is the usual ceiling.
+
+| Elf | Now | Kelly | Quarter Kelly | Worst 1% of days | Worst day |
+|---|---|---|---|---|---|
+| Nimble | 1.0x | 15.1x | 3.8x | -155.5 bps | -214.0 bps |
+| Bell | 1.0x | 22.0x | 5.5x | -105.6 bps | -159.0 bps |
+| Dash | 1.0x | 15.7x | 3.9x | -129.7 bps | -238.3 bps |
+
+### S1: the book with each elf smaller in wild markets
+
+Develop to 2025-10-02.
+
+| Book | Period | Average bps a day | t | Yearly Sharpe | Deepest fall |
+|---|---|---|---|---|---|
+| as now | develop | +5.02 | 3.39 | 1.76 | -6.22% |
+| as now | validate | +3.65 | 1.73 | 1.55 | -3.44% |
+| as now | all | +4.68 | 3.81 | 1.71 | -6.55% |
+| sized by calm | develop | +3.99 | 3.58 | 1.86 | -5.12% |
+| sized by calm | validate | +2.99 | 1.72 | 1.54 | -3.12% |
+| sized by calm | all | +3.74 | 3.97 | 1.78 | -5.27% |
