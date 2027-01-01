@@ -24,7 +24,7 @@ jobs:
           cache: pip
       - run: pip install -r requirements.txt
       - name: Download 5-minute bars since 2016
-        run: python fetch_history.py --months 133 --symbols SPY,QQQ,TLT
+        run: python fetch_history.py --months 133 --symbols SPY,QQQ,TLT,IWM
       - name: Older years
         run: python older_years.py --data data --out results 
       - name: Save the results

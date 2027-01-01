@@ -13,6 +13,7 @@ from datetime import date
 from pathlib import Path
 
 import batch9
+import batch10
 import batch11 as b11
 from batch7 import after_costs
 from engine import load_bars
@@ -29,6 +30,8 @@ def candidates(d):
         "Nimble (noise band, QQQ)": lambda c: at_cost(c, noise_band, d["QQQ"]),
         "Bell (opening range, SPY)": lambda c: after_costs(batch9.orb_vwap(d["SPY"]), c),
         "Dash (opening range, QQQ)": lambda c: after_costs(batch9.orb_vwap(d["QQQ"]), c),
+        "Acorn (opening range, IWM)": lambda c: after_costs(batch10.unchanged(d["IWM"]), c),
+        "Echo (opening range, IWM after SPY)": lambda c: after_costs(batch10.confirmed(d["IWM"], d["SPY"]), c),
     }
 
 
@@ -38,7 +41,7 @@ def main():
     p.add_argument("--out", default="results")
     a = p.parse_args()
     d = {}
-    for s in ("SPY", "QQQ", "TLT"):
+    for s in ("SPY", "QQQ", "TLT", "IWM"):
         b = load_bars(Path(a.data) / f"{s}.csv")
         d[s] = b[b.index.date < BEFORE]
         assert len(d[s]), f"no older bars for {s}"

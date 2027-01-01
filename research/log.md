@@ -444,6 +444,18 @@ Every weight and class boundary is a setting fitted to the past, and four of the
 (hollow moves, pairs, VIX against price, time of day); the fifth (gamma) has no data yet. The note's own test, "keep a
 part only if it helps on unseen data after costs", is rule 12.
 
+## Older years for the two IWM near misses, declared 1 January 2027 before running
+
+Mark asked again whether near misses can be turned into passes. Changing their settings is tuning. Fresh data is fair.
+Acorn (opening range on IWM, unchanged) and Echo (the same, only after SPY's signal) were tested on December 2021 to
+December 2025 only. January 2016 to December 2021 has never been read for either. Both run there exactly as they stand
+(`older_years.py`), at 1 bp and 2 bp. Not a new attempt: same rules, unseen data, one reading. "Holds up" means positive
+after costs with t above 1.65, as for the other elves. It cannot make a rule 12 pass, because rule 12 needs develop t
+above 2.5; it can strengthen or end the case for the trials. Known beforehand: Bell and Dash, the same rule on SPY and
+QQQ, did not hold up in these years (t 0.22 and 0.80).
+
+Result: PENDING-OLDER
+
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
