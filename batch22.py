@@ -28,13 +28,36 @@ from batch12 import report
 from batch19 import LAST, fetch
 
 SYMBOLS = ("SPY", "QQQ")
+IBS = (("QQQ", 0.10), ("DIA", 0.20), ("SPY", 0.20))     # levels as published, one per fund
 
 
 def daily(t):
     d = pd.DataFrame(dict(open=t["open"][0], close=t["close"][LAST]))
     if "high" in t:
         d["high"] = t["high"].max(axis=1)
+    if "low" in t:
+        d["low"] = t["low"].min(axis=1)
     return d
+
+
+def ibs_bounce(d, below, above=0.5):
+    """Internal bar strength, as in the reel Mark sent: where the close sits in the day's range, 0 at the low and
+    1 at the high. Buy the close when it is below `below`; sell at the first later close where it is above `above`.
+    No stop, no target. (The reel reads it at 15:55; the close stands in for that here.)"""
+    rng = (d["high"] - d["low"]).values
+    c, lo, days = d["close"].values, d["low"].values, list(d.index)
+    ibs = np.where(rng > 0, (c - lo) / np.where(rng > 0, rng, 1), 0.5)
+    rows, i = [], 1
+    while i < len(c) - 1:
+        if ibs[i] < below:
+            j = i + 1
+            while j < len(c) - 1 and not ibs[j] > above:
+                j += 1
+            rows.append((days[i], c[j] / c[i] - 1, 1, j - i))
+            i = j + 1
+        else:
+            i += 1
+    return pd.DataFrame(rows, columns=["date", "ret", "trades", "held"])
 
 
 def rsi(close, n=2):
@@ -148,10 +171,10 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="results")
     a = p.parse_args()
-    t = fetch(SYMBOLS)
-    if any(s not in t for s in SYMBOLS):
+    t = fetch(SYMBOLS + ("DIA",))
+    if any(s not in t for s in SYMBOLS + ("DIA",)):
         raise SystemExit("bars missing")
-    d = {s: daily(t[s]) for s in SYMBOLS}
+    d = {s: daily(t[s]) for s in SYMBOLS + ("DIA",)}
     days = list(d["SPY"].index)
     assert max(days) < datetime(2025, 12, 29).date(), "lock-box data must not be loaded"
     dev_end = days[int(len(days) * 0.75)]
@@ -160,6 +183,8 @@ def main():
              ("R4 three falls and a bounce: SPY", three_falls(d["SPY"])), ("R5 three falls and a bounce: QQQ", three_falls(d["QQQ"])),
              ("Q6 RSI(2) below 15, out above yesterday's high: SPY", rsi_bounce(d["SPY"])),
              ("Q7 RSI(2) below 15, out above yesterday's high: QQQ", rsi_bounce(d["QQQ"]))]
+    ibs_trades = {s: ibs_bounce(d[s], lvl) for s, lvl in IBS}
+    tests += [(f"I internal bar strength below {lvl:.2f}: {s}", ibs_trades[s]) for s, lvl in IBS]
     fear = {}
     try:
         vx = pd.Series(vix_history()).sort_index()
@@ -182,6 +207,9 @@ def main():
                 drift_check={s: drift_check(d[s], three_falls(d[s]), dev_end) for s in SYMBOLS},
                 drift_check_rsi={s: drift_check(d[s], rsi_bounce(d[s]), dev_end) for s in SYMBOLS},
                 rsi_longest_hold={s: int(rsi_bounce(d[s]).held.max()) for s in SYMBOLS},
+                ibs_drift_check={s: drift_check(d[s], v, dev_end) for s, v in ibs_trades.items()},
+                ibs_longest_hold={s: int(v.held.max()) for s, v in ibs_trades.items()},
+                ibs_days_also_rsi={s: round(len(set(ibs_trades[s].date) & set(rsi_bounce(d[s]).date)) / max(1, len(rsi_bounce(d[s]))), 2) for s in SYMBOLS},
                 fear_sources={k: [str(v.index[0]), str(v.index[-1]), int(len(v))] for k, v in fear.items()},
                 fear_drift_check={k: drift_check(d["SPY"], v, dev_end) for k, v in vix_trades.items() if len(v) > 10},
                 fear_days_also_rsi={k: round(len({x for x in v.date} & {days[days.index(x) + 1] for x in rsi_bounce(d["SPY"]).date if days.index(x) + 1 < len(days)}) / max(1, len(v)), 2) for k, v in vix_trades.items()},

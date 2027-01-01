@@ -500,6 +500,25 @@ and VIXY is reported beside it.
 |---|---|---|---|---|
 | V8 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high | 1 bp | VIX index from Cboe: develop +30.0 bps a trade (t 1.35, 71 trades), validate +52.9 (t 1.37, 25). 78% and 80% winners; 2018 -103.6. Worst trade -6.1%. Above the market's usual rise: +12.5 (t 0.54) and +19.4 (t 0.47). VIXY stand-in beside it: +52.5 (t 1.51, 48) and +41.1 (t 0.93, 17) | Fail rule 12 (develop t 1.35, and 71 trades against 100). Positive in both periods, but most of it is the market's own rise over the days held. 31% of its entries fall the day after an RSI bounce entry, so it is largely the same trade with fewer signals. Useful by-product: Cboe publishes daily VIX closes back to 1990 free, so the index is now in our data for daily rules |
 
+### Added to the twenty-second batch, declared before running: internal bar strength (a reel Mark sent)
+
+Rule as shown (italian_founder, citing "151 Trading Strategies"): at the close, where is price in the day's range, 0 at the
+low and 1 at the high? Below the level, buy; sell at the first later close above 0.5. No stop, no target. Levels as
+published: 0.10 for the Nasdaq 100 fund, 0.20 for the Dow and S&P funds. The different level for one fund looks chosen
+after the fact, so it is run as published and not adjusted. The same family as the RSI bounce (buy a weak close, sell
+the recovery). Reason, as for the bounce: whoever buys a close near the low is paid for taking the other side of
+late selling. Daily bars from January 2016, 1 bp, lock-box not downloaded.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| I9 | Internal bar strength below 0.10, out above 0.5, QQQ | 1 bp | PENDING | PENDING |
+| I10 | Below 0.20, out above 0.5, DIA | 1 bp | PENDING | PENDING |
+| I11 | Below 0.20, out above 0.5, SPY | 1 bp | PENDING | PENDING |
+
+Not tested, no attempt used: the same reel's 12-month momentum on the Nasdaq 100 (hold only if last month closed above
+the close 12 months earlier). One decision a month and about ten changes of position in ten years, against the 100
+trades rule 6 needs. It is a slow market-timing rule, like "the day gives back the night".
+
 **Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
 A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
 before the unseen year was used (`lockbox22.py`, `results/lockbox.json`).
@@ -569,4 +588,4 @@ version under rule 18, not a change to the running elves. Base case 1 cent of sl
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 292. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
+Attempts to date: 295. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).

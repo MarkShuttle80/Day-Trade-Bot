@@ -71,6 +71,15 @@ def main():
     assert list(b.vix_spike(dd, pd.Series(v2, index=days[:n])).date)[:1] == [days[31]]
     assert len(b.vix_spike(dd, pd.Series([15.0] * n, index=days[:n]))) == 0
 
+    # I. Internal bar strength: close at the low buys; first later close in the upper half sells.
+    hi = [11.0, 11.0, 11.0, 11.0, 11.0, 11.0]
+    lo = [10.0, 10.0, 10.0, 10.0, 10.0, 10.0]
+    cl = [10.6, 10.05, 10.3, 10.5, 10.8, 10.9]           # day 1 is 0.05; day 3 is exactly 0.5 (not above); day 4 sells
+    ib = b.ibs_bounce(pd.DataFrame(dict(open=cl, high=hi, low=lo, close=cl), index=days[:6]), 0.10)
+    assert list(ib.date) == [days[1]] and ib.held.iloc[0] == 3 and abs(ib.ret.iloc[0] - (10.8 / 10.05 - 1)) < 1e-12
+    flat = b.ibs_bounce(pd.DataFrame(dict(open=[10.0] * 5, high=[10.0] * 5, low=[10.0] * 5, close=[10.0] * 5), index=days[:5]), 0.2)
+    assert len(flat) == 0, "a day with no range is not a signal"
+
     # daily(): the day's high is the highest of its half-hour highs.
     tbl = {k: pd.DataFrame(np.tile(np.arange(13.0) + v, (2, 1)), index=days[:2]) for k, v in (("open", 1), ("close", 2), ("high", 3))}
     dd = b.daily(tbl)
