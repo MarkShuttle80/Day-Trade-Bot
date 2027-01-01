@@ -498,7 +498,7 @@ function render(d){
   const g=d.go_live_sessions,team=elves.filter(b=>b.status==='paper'),best=Math.max(0,...team.map(b=>b.sessions||0));
   document.getElementById('gate-line').textContent=team.length?`Furthest elf: ${best} of ${g} sessions`:'No elf on the team yet';
   const luck=Object.fromEntries(((d.luck||{}).results||[]).map(x=>[x.bot,x]));
-  document.getElementById('gate').innerHTML=`<p>No real money until one elf has made a profit on paper after costs, passed the luck check, and Mark has said yes. Each elf gets an early review at 20 sessions and a full one at ${g}.</p>`+
+  document.getElementById('gate').innerHTML=`<p>No real money until one elf has made a profit on paper after costs, passed the luck check, and Mark has said yes. Each elf gets an early review at 20 sessions and a full one at ${g}. An elf whose rule also held up on 2016 to 2021 can be put forward for a first £3,000 pilot at 30 sessions, if its trades match the back-test, its fills are cheap and its audits are clean.</p>`+
     team.map(b=>{const n=b.sessions||0,l=luck[b.id];return `<p style="margin:10px 0 4px"><b>${esc(b.elf)}</b> ${n} of ${g} sessions, ${usd(b.net_usd,1)} so far${l?`, luck check ${l.passed} of ${l.checks}${l.ok?' (cleared)':' (not cleared yet)'}`:''}</p><div class="bar"><i style="width:${Math.min(100,n/g*100)}%"></i></div>`}).join('')+
     `<p>The workshop has opened on ${sessions} day${sessions===1?'':'s'}. <b>${d.research.passed}</b> of ${d.research.attempts} ideas passed the back-tests and have a desk here. ${d.research.trials||0} near misses are on trial, and the options elves are practice runs. None of those count towards a pilot.</p>`;
   // takings line: all elves together, day by day
@@ -541,7 +541,7 @@ async function load(){
 document.getElementById('shut').addEventListener('click',closeSheet);document.getElementById('veil').addEventListener('click',closeSheet);
 addEventListener('keydown',e=>{if(e.key==='Escape'&&document.getElementById('sheet').classList.contains('on'))closeSheet()});
 // A phone keeps an old copy of this page. Check for a newer one and reload when it changes.
-const BUILD='202701010055';
+const BUILD='202701011055';
 async function fresh(){try{const r=await fetch('version.txt?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const v=(await r.text()).trim();
   if(v&&v!==BUILD&&new URLSearchParams(location.search).get('v')!==v&&!document.getElementById('sheet').classList.contains('on')){const q=new URLSearchParams(location.search);q.set('v',v);location.replace(location.pathname+'?'+q)}}catch(e){}}
 load();fresh();setInterval(load,30000);setInterval(fresh,60000);setInterval(tick,1000);

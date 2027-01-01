@@ -46,5 +46,7 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
 - Every idea needs an economic reason. Develop, validate, then one lock-box opening. After 100 attempts
   rule 12 applies: t above 2.5 in develop, positive validate, positive lock-box and combined t above 3.
 - A near miss may run as a clearly labelled trial (rule 14). A trial is not a pass.
+- Rule 19: a first GBP 3,000 pilot may be proposed at 30 paper sessions, only for an elf that passed the older-years
+  check, with matching trades, fills within 2 bps over 40 fills, 15 clean audits in a row and no more than 5% down.
 - Never tune a failed strategy's rules until it passes. Never set a status of live.
 - Report fails plainly. A fail is the expected result.

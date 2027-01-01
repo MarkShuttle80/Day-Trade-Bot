@@ -65,3 +65,15 @@ These rules bind every bot and every person changing this repo.
     means no real money and no larger pot. "Faded" at two monthly readings in a row means the research bot
     recommends retirement and Mark decides.
     (c) No filter is added to an elf because it would have avoided past losses. It is a new idea and is tested as one.
+19. **Fast track to a first pilot** (Mark's decision, 1 January 2027). Paper trading cannot prove an edge in 30 or in
+    60 sessions; the back-test, the unseen year, the luck check and the older years do that. Paper trading proves the
+    machinery. So an elf may be put to Mark for a first pilot of GBP 3,000 after 30 paper sessions, not 60, if all
+    of these hold:
+    (a) it has passed rule 12, the luck check and the older-years check in rule 17 (an elf on the 120-session route
+        is not eligible);
+    (b) every paper trade matches what its back-test rule would have done on that day;
+    (c) its fills cost no more than 2 basis points a round trip, measured over at least 40 fills;
+    (d) its last 15 sessions in a row have a clean audit;
+    (e) it is not down more than 5% of its pot.
+    The step up to GBP 10,000 still waits for 60 sessions and rule 8. The elf is chosen on its test evidence, never
+    because it happened to do best on paper. Going live remains Mark's written decision alone.

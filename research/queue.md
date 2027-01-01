@@ -93,6 +93,11 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   full-market bar the next day (part of the drift check in item A) before trusting the average.
 - **J. Run data jobs one at a time.** Two at once share the data allowance: the download took 25 minutes, not 7.
 
+- **K. Fast-track scorecard (rule 19).** Build `fast_track.py`: for each paper elf report sessions, whether every
+  trade matches its back-test rule on the day (replay), round-trip fill cost over its fills, clean audits in a
+  row and drawdown, and write `results/fast_track.md` after each close. Show it on the "Road to real money" card.
+  Nimble is the only eligible elf today.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if
