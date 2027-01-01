@@ -1,0 +1,50 @@
+name: News or no news (P4)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/news-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: news
+  cancel-in-progress: false
+
+jobs:
+  news:
+    runs-on: ubuntu-latest
+    timeout-minutes: 240
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up prices and headlines
+        run: python tests/test_news_moves.py
+      - name: Download prices and headline times, then run the test
+        run: |
+          set -o pipefail
+          python -u news_moves.py --out results 2>&1 | tee /tmp/news.log
+      - name: Keep the end of the run's output (no keys are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 60 /tmp/news.log > results/news_moves_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/news_moves_log.txt
+          [ -f results/news_moves.json ] && git add results/news_moves.json
+          git diff --cached --quiet || git commit -m "News or no news results $(date -u +%F)"
+          git pull --rebase
+          git push

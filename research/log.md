@@ -207,4 +207,18 @@ t above 2.5 in develop, at least 100 trades, positive validate. Reasons and sour
 Placebo, reported and not counted: the pinning rule on Mondays to Thursdays. P4 (news or no news) needs a news
 download and is declared separately when that is built.
 
-Attempts to date: 243. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## P4, news or no news, 1 January 2027 (declared before running)
+
+Rule and reasons in `news_moves.py`; checked by `tests/test_news_moves.py`. About 120 large US shares, 15-minute bars
+from January 2016, lock-box never downloaded. A share that has moved 2% or more by 10:00 is traded from the 10:00 open
+to the 15:45 open. Headlines count only if first published after the prior close and by 09:30. Results-worded
+headlines put the share out of the test (earnings were the eighth batch). 6 bp a round trip; each day's trades share
+the pot. Known bias: today's list of large companies.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| P4a | Fade the move when no headline names the share | PENDING | PENDING |
+| P4b | Follow the move when a headline names it (three shares or fewer in the headline) | PENDING | PENDING |
+| P4c | Both together | PENDING | PENDING |
+
+Attempts to date: 246. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).

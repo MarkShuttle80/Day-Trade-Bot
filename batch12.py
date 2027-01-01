@@ -153,7 +153,7 @@ def stats(r):
 def report(name, df, cost, dev_end, note=""):
     net = after_costs(df, cost)
     dev, val = net[net.date < dev_end], net[net.date >= dev_end]
-    years = {int(y): round(float(g["ret"].mean()) * 1e4, 1) for y, g in net.groupby([x.year for x in net["date"]])}
+    years = {int(y): round(float(g["ret"].mean()) * 1e4, 1) for y, g in net.groupby(net["date"].map(lambda x: x.year).astype(int))}
     return dict(strategy=name, cost_bps=round(cost * 1e4, 1), dev=stats(dev["ret"]), val=stats(val["ret"]),
                 gross_bps=round(float(df["ret"].mean()) * 1e4, 2) if len(df) else 0.0, by_year=years, note=note)
 

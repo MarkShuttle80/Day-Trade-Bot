@@ -102,6 +102,12 @@ def main():
     o = dict(_days(q))[d]["open"].values
     assert abs(float(w[w.date == d].ret.iloc[0]) + (o[FLAT] / o[1] - 1)) < 1e-12
 
+    # the report itself runs end to end (it once failed on a year grouping)
+    rep = b.report("check", every, 0.0001, every.date.iloc[60])
+    assert rep["dev"]["n"] == 60 and rep["val"]["n"] == len(every) - 60 and sum(1 for _ in rep["by_year"]) >= 1
+    import json as _json
+    _json.dumps(rep)
+
     # costs come off once per day traded
     net = b.after_costs(every, 0.0001)
     assert abs(float((every.ret - net.ret).mean()) - 0.0001) < 1e-12
