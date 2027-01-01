@@ -454,7 +454,10 @@ after costs with t above 1.65, as for the other elves. It cannot make a rule 12 
 above 2.5; it can strengthen or end the case for the trials. Known beforehand: Bell and Dash, the same rule on SPY and
 QQQ, did not hold up in these years (t 0.22 and 0.80).
 
-Result: PENDING-OLDER
+Result, 1 January 2027 (`results/older_years.md`, 1,506 sessions): **neither holds up.** Acorn +1.0 bps a trade at 1 bp
+(t 0.62, 1,208 trades), nil at 2 bp; 2021 was its only strong year (+8.4). Echo -2.5 (t -1.08, 690 trades), -12.6 in 2020.
+With Bell and Dash this makes four readings of the opening range rule before 2022, all flat or worse: the rule's edge
+begins in 2022. The trials starting 4 January stand as trials (rule 14), and this reading goes on their record.
 
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
