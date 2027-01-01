@@ -77,3 +77,13 @@ These rules bind every bot and every person changing this repo.
     (e) it is not down more than 5% of its pot.
     The step up to GBP 10,000 still waits for 60 sessions and rule 8. The elf is chosen on its test evidence, never
     because it happened to do best on paper. Going live remains Mark's written decision alone.
+20. **Holding overnight** (Mark's decision, 1 January 2027). Research may test rules that hold for days. A rule that has
+    passed rule 12 as a multi-day rule may run as a paper elf and keep its shares between sessions, on these terms:
+    (a) paper only, shares only, buying only, never more than its own pot and never borrowed;
+    (b) the session's close-out step closes everything in the account EXCEPT the shares this elf's state file records,
+        and the audit checks that what is left open matches that record exactly. Any difference is a failed audit;
+    (c) every other elf stays a day elf and is closed out as before;
+    (d) rule 11's "trades on 30% of sessions" test does not apply to it; it is read at 20 closed trades instead;
+    (e) a position held overnight can open well past any stop. Its worst ten-year trade and worst night are shown on
+        its card, and it is sized on that figure, not on its average;
+    (f) no pilot with real money holds overnight without a separate written decision from Mark.
