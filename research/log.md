@@ -404,8 +404,31 @@ Settings are fixed here and will not be changed after the result.
 - 19 in its true form needs every trade marked buy or sell. Ten years of that for SPY is beyond the free data
   allowance, so B1 to B3 are the bar version and a fail there does not settle the tick version.
 
+## Twentieth batch, declared 1 January 2027 before running: European close, mega-cap breadth, VIX against price
+
+From five further ideas Mark sent. Today's share-basket tests found real effects of under 2 bps that a 4 bp basket cost
+swallowed, so these three each trade ONE fund at 1 bp. Rules in `batch20.py`, checked by `tests/test_batch20.py`.
+30-minute bars from January 2016, lock-box not downloaded. Settings are fixed here and will not be changed afterwards.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| E1 | European close reversal, SPY: at 11:30 New York, if the move from the open is at least its 20-session usual size, trade against it from 11:30 to 12:30 | 1 bp | PENDING | PENDING |
+| E2 | The same on QQQ | 1 bp | PENDING | PENDING |
+| M3 | Hollow move, QQQ: first bar closing 10:30 to 14:30 at a new high for the day with four or more of NVDA, AAPL, MSFT, AMZN, META, GOOGL down on the day: short to 15:30. Mirror at a new low | 1 bp | PENDING | PENDING |
+| M4 | In-step move, QQQ: the same bar with five or more of the six up on the day: buy to 15:30. Mirror at a new low | 1 bp | PENDING | PENDING |
+| V5 | VIX against price, SPY: first bar closing 10:30 to 14:30 at a new low for the day while VIXY falls over that bar: buy to 15:30. New high while VIXY rises: short | 1 bp | PENDING | PENDING |
+
+Reported beside E1 and E2, not counted: the same rule read at 13:00 and held to 14:00, when nobody's market is closing.
+VIXY holds VIX futures, so V5 is a stand-in for the index, which is not in our data.
+
+**The other two of the five, not tested, no attempt used:**
+
+- Gamma pin and flip: needs today's open option contracts by strike. Recording began today (queue item 10); a rule can be
+  declared after 60 sessions. Friday pinning on shares failed in the twelfth batch.
+- QQQ against SPY pairs: tested in the eleventh batch (-0.3 develop, -1.9 validate). Fail.
+
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 272. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+Attempts to date: 277. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).

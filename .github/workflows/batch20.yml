@@ -1,0 +1,51 @@
+name: Batch 20 (European close, mega-cap breadth, VIX against price)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/batch20-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch20
+  cancel-in-progress: false
+
+jobs:
+  batch20:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+      SEC_CONTACT: ${{ secrets.SEC_CONTACT }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up data
+        run: python tests/test_batch20.py
+      - name: Twentieth batch
+        run: |
+          set -o pipefail
+          python -u batch20.py --out results 2>&1 | tee /tmp/b20.log
+      - name: Keep the end of the run's output (no keys or addresses are printed)
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 40 /tmp/b20.log > results/batch20_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/batch20_log.txt
+          [ -f results/batch20.json ] && git add results/batch20.json
+          git diff --cached --quiet || git commit -m "Batch 20 results $(date -u +%F)"
+          git pull --rebase
+          git push
