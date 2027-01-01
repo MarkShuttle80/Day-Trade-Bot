@@ -329,116 +329,6 @@
    "2026": 5.15
   }
  },
- "Dusk": {
-  "symbol": "QQQ",
-  "first": "2016-01-06",
-  "last": "2026-12-31",
-  "lockbox_open": true,
-  "health": {
-   "verdict": "Faded",
-   "recent": {
-    "n": 250,
-    "bps": -2.64,
-    "t": -0.95
-   },
-   "earlier": {
-    "n": 680,
-    "bps": 3.57,
-    "t": 1.54
-   },
-   "gap_t": -1.71
-  },
-  "eras": {
-   "2016 to 2021": {
-    "gross": {
-     "n": 425,
-     "bps": 0.01,
-     "t": 0.0
-    },
-    "net": {
-     "n": 425,
-     "bps": -0.99,
-     "t": -0.33
-    }
-   },
-   "since": {
-    "gross": {
-     "n": 505,
-     "bps": 5.34,
-     "t": 2.36
-    },
-    "net": {
-     "n": 505,
-     "bps": 4.34,
-     "t": 1.92
-    }
-   }
-  },
-  "calm_cut_pct": 1.09,
-  "wild_cut_pct": 1.61,
-  "volatility": {
-   "2016 to 2021": {
-    "calm": {
-     "n": 106,
-     "bps": -0.6,
-     "t": -0.17
-    },
-    "middle": {
-     "n": 123,
-     "bps": 2.75,
-     "t": 0.69
-    },
-    "wild": {
-     "n": 186,
-     "bps": -3.9,
-     "t": -0.64
-    }
-   },
-   "since": {
-    "calm": {
-     "n": 51,
-     "bps": -7.48,
-     "t": -1.25
-    },
-    "middle": {
-     "n": 167,
-     "bps": 1.77,
-     "t": 0.61
-    },
-    "wild": {
-     "n": 287,
-     "bps": 7.94,
-     "t": 2.31
-    }
-   }
-  },
-  "expiry": {
-   "yes": {
-    "n": 266,
-    "bps": 3.41,
-    "t": 0.73
-   },
-   "no": {
-    "n": 178,
-    "bps": 1.52,
-    "t": 0.38
-   },
-   "gap_t": 0.3
-  },
-  "years": {
-   "2016": -4.53,
-   "2017": 3.3,
-   "2018": 13.06,
-   "2019": -4.52,
-   "2020": -3.79,
-   "2021": -7.8,
-   "2022": 13.36,
-   "2023": 12.23,
-   "2024": -8.82,
-   "2025": 1.87,
-   "2026": -2.95
-  }
- },
  "Volt": {
   "symbol": "TSLA",
   "first": "2016-01-25",
@@ -822,6 +712,62 @@
    "2023": 3.08,
    "2024": 7.45,
    "2025": 10.86
+  }
+ },
+ "_book": {
+  "since": "2021-12-27",
+  "members": {
+   "Nimble": {
+    "bps": 5.05,
+    "t": 3.09,
+    "sharpe": 1.39,
+    "days": 1254,
+    "deepest_fall_pct": -8.83
+   },
+   "Bell": {
+    "bps": 3.77,
+    "t": 3.23,
+    "sharpe": 1.45,
+    "days": 1254,
+    "deepest_fall_pct": -9.82
+   },
+   "Dash": {
+    "bps": 5.21,
+    "t": 3.2,
+    "sharpe": 1.43,
+    "days": 1254,
+    "deepest_fall_pct": -7.36
+   }
+  },
+  "pairs": {
+   "Nimble and Bell": 0.44,
+   "Nimble and Dash": 0.53,
+   "Nimble and Volt": 0.3,
+   "Nimble and Chip": 0.63,
+   "Nimble and Acorn": 0.28,
+   "Nimble and Echo": 0.33,
+   "Bell and Dash": 0.63,
+   "Bell and Volt": 0.13,
+   "Bell and Chip": 0.33,
+   "Bell and Acorn": 0.45,
+   "Bell and Echo": 0.61,
+   "Dash and Volt": 0.18,
+   "Dash and Chip": 0.41,
+   "Dash and Acorn": 0.37,
+   "Dash and Echo": 0.41,
+   "Volt and Chip": 0.22,
+   "Volt and Acorn": 0.12,
+   "Volt and Echo": 0.14,
+   "Chip and Acorn": 0.2,
+   "Chip and Echo": 0.23,
+   "Acorn and Echo": 0.73
+  },
+  "book": {
+   "bps": 4.68,
+   "t": 3.81,
+   "sharpe": 1.71,
+   "days": 1254,
+   "deepest_fall_pct": -6.55
   }
  }
 }

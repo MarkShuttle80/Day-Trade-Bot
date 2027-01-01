@@ -9,7 +9,6 @@ Average basis points a day after costs, with the t-statistic and number of days.
 | Nimble | Steady | +4.5 (t 1.4, 250) | +3.8 (t 3.4, 2478) | 0.21 | 2026-12-31 |
 | Bell | Steady | +4.4 (t 1.8, 250) | +2.2 (t 2.1, 1780) | 0.82 | 2026-12-30 |
 | Dash | Steady | +4.3 (t 1.2, 250) | +3.5 (t 2.7, 1973) | 0.21 | 2026-12-31 |
-| Dusk | Faded | -2.6 (t -0.9, 250) | +3.6 (t 1.5, 680) | -1.71 | 2026-12-31 |
 | Volt | Steady | +3.2 (t 0.5, 250) | +10.0 (t 3.5, 2483) | -0.98 | 2026-12-31 |
 | Chip | Steady | +4.8 (t 0.8, 250) | +4.5 (t 3.1, 2221) | 0.04 | 2025-12-26 |
 | Acorn | Steady | +7.2 (t 1.6, 250) | +1.8 (t 1.3, 1721) | 1.18 | 2025-12-26 |
@@ -22,7 +21,6 @@ Average basis points a day after costs, with the t-statistic and number of days.
 | Nimble | +3.6 (t 2.7, 1475) | +2.8 (t 2.0, 1475) | +5.9 (t 3.6, 1253) | +5.0 (t 3.1, 1253) |
 | Bell | +1.3 (t 1.1, 1112) | +0.3 (t 0.2, 1112) | +6.2 (t 3.9, 918) | +5.2 (t 3.2, 918) |
 | Dash | +2.2 (t 1.4, 1194) | +1.2 (t 0.8, 1194) | +7.3 (t 3.7, 1029) | +6.3 (t 3.2, 1029) |
-| Dusk | +0.0 (t 0.0, 425) | -1.0 (t -0.3, 425) | +5.3 (t 2.4, 505) | +4.3 (t 1.9, 505) |
 | Volt | +10.3 (t 2.9, 1474) | +8.6 (t 2.4, 1474) | +12.0 (t 3.1, 1259) | +10.3 (t 2.7, 1259) |
 | Chip | +4.5 (t 2.8, 1475) | +3.7 (t 2.3, 1475) | +6.7 (t 2.5, 996) | +5.8 (t 2.1, 996) |
 | Acorn | +2.0 (t 1.2, 1208) | +1.0 (t 0.6, 1208) | +5.8 (t 2.4, 763) | +4.8 (t 2.0, 763) |
@@ -38,8 +36,6 @@ Average basis points a day after costs, with the t-statistic and number of days.
 | Bell | since | +1.7 (t 0.8, 191) | +3.0 (t 1.5, 343) | +8.8 (t 2.8, 384) |
 | Dash | 2016 to 2021 | +1.1 (t 0.8, 549) | +1.3 (t 0.5, 341) | +2.1 (t 0.5, 289) |
 | Dash | since | +2.7 (t 1.0, 194) | +4.8 (t 1.8, 384) | +9.3 (t 2.5, 451) |
-| Dusk | 2016 to 2021 | -0.6 (t -0.2, 106) | +2.8 (t 0.7, 123) | -3.9 (t -0.6, 186) |
-| Dusk | since | -7.5 (t -1.2, 51) | +1.8 (t 0.6, 167) | +7.9 (t 2.3, 287) |
 | Volt | 2016 to 2021 | +10.1 (t 2.5, 691) | +6.0 (t 0.9, 381) | +9.8 (t 1.1, 396) |
 | Volt | since | +3.8 (t 0.6, 218) | +9.4 (t 1.7, 528) | +14.0 (t 2.0, 513) |
 | Chip | 2016 to 2021 | +3.0 (t 1.7, 776) | +2.6 (t 0.9, 417) | +7.2 (t 1.3, 276) |
@@ -56,15 +52,52 @@ Average basis points a day after costs, with the t-statistic and number of days.
 | Nimble | +4.8 (t 2.0, 669) | +2.2 (t 0.8, 463) | 0.7 |
 | Bell | +3.4 (t 1.6, 491) | +0.6 (t 0.2, 339) | 0.78 |
 | Dash | +4.2 (t 1.5, 540) | +0.3 (t 0.1, 372) | 0.86 |
-| Dusk | +3.4 (t 0.7, 266) | +1.5 (t 0.4, 178) | 0.3 |
 
 ## By year
 
 - Nimble: 2016 0.64, 2017 1.25, 2018 11.16, 2019 0.87, 2020 -0.05, 2021 2.94, 2022 7.27, 2023 6.09, 2024 3.53, 2025 3.89, 2026 4.3
 - Bell: 2016 -2.86, 2017 0.92, 2018 0.71, 2019 0.02, 2020 -0.61, 2021 3.36, 2022 12.32, 2023 3.72, 2024 1.04, 2025 3.14, 2026 5.37
 - Dash: 2016 -1.53, 2017 -0.95, 2018 5.26, 2019 1.59, 2020 -3.14, 2021 5.39, 2022 9.98, 2023 5.87, 2024 5.56, 2025 5.56, 2026 5.15
-- Dusk: 2016 -4.53, 2017 3.3, 2018 13.06, 2019 -4.52, 2020 -3.79, 2021 -7.8, 2022 13.36, 2023 12.23, 2024 -8.82, 2025 1.87, 2026 -2.95
 - Volt: 2016 -10.32, 2017 13.98, 2018 2.84, 2019 15.79, 2020 15.69, 2021 12.36, 2022 34.56, 2023 8.3, 2024 1.14, 2025 3.71, 2026 3.79
 - Chip: 2016 6.21, 2017 2.53, 2018 5.14, 2019 -2.03, 2020 -2.94, 2021 13.7, 2022 9.98, 2023 3.94, 2024 4.72, 2025 4.32
 - Acorn: 2016 1.37, 2017 0.93, 2018 0.52, 2019 0.05, 2020 -4.54, 2021 7.66, 2022 1.48, 2023 4.31, 2024 7.76, 2025 6.64
 - Echo: 2016 -1.16, 2017 0.78, 2018 -1.27, 2019 -2.61, 2020 -12.65, 2021 1.28, 2022 8.9, 2023 3.08, 2024 7.45, 2025 10.86
+
+## The desk as one book
+
+The elves that passed rule 12, each with a third of the pot, since 2021-12-27. A day with no trade counts as nil. Back-test figures, which flatter: they include the years each rule was chosen on.
+
+| | Average bps a day | t | Yearly Sharpe | Deepest fall | Days |
+|---|---|---|---|---|---|
+| Nimble alone | +5.05 | 3.09 | 1.39 | -8.83% | 1254 |
+| Bell alone | +3.77 | 3.23 | 1.45 | -9.82% | 1254 |
+| Dash alone | +5.21 | 3.2 | 1.43 | -7.36% | 1254 |
+| One book | +4.68 | 3.81 | 1.71 | -6.55% | 1254 |
+
+## Which elves are the same trade?
+
+How closely each pair's daily results move together: 1 is the same trade, 0 is unrelated. Two elves above about 0.6 add little to each other.
+
+| Pair | Link |
+|---|---|
+| Acorn and Echo | 0.73 |
+| Nimble and Chip | 0.63 |
+| Bell and Dash | 0.63 |
+| Bell and Echo | 0.61 |
+| Nimble and Dash | 0.53 |
+| Bell and Acorn | 0.45 |
+| Nimble and Bell | 0.44 |
+| Dash and Chip | 0.41 |
+| Dash and Echo | 0.41 |
+| Dash and Acorn | 0.37 |
+| Nimble and Echo | 0.33 |
+| Bell and Chip | 0.33 |
+| Nimble and Volt | 0.3 |
+| Nimble and Acorn | 0.28 |
+| Chip and Echo | 0.23 |
+| Volt and Chip | 0.22 |
+| Chip and Acorn | 0.2 |
+| Dash and Volt | 0.18 |
+| Volt and Echo | 0.14 |
+| Bell and Volt | 0.13 |
+| Volt and Acorn | 0.12 |
