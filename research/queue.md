@@ -4,6 +4,53 @@ Ideas waiting to be tested, in order. The research bot takes from the top. Durin
 research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
+**Mark's priority, 1 January 2027: five ideas from outside all earlier thinking. Run these first, in this order.**
+None uses price momentum on an index fund, which is where every pass so far has come from. Each is declared here;
+copy the variants into the log before running. Rule 12 and the single lock-box opening apply as always.
+
+P1. **Gold by day (GLD, and GDX as a second reading).** Reason: physical buyers in Asia bid gold up while New York
+    sleeps, and New York futures hours give it back. A peer-reviewed study finds overnight returns significantly
+    positive and day returns significantly negative in gold futures, the London fix, gold miners and gold funds
+    (Blose, Gondhalekar and Kort, Journal of Economics and Finance 2018). Declare: (1) short GLD 09:35 to 15:55
+    every day; (2) the same on GDX; (3) short GLD only on days it opened above the prior close. Cost 1 bp GLD,
+    2 bp GDX. Few settings and a daily trade, so declare on 2016 onwards. Gold rose strongly in 2024 to 2026, so
+    expect the recent years to be the hard test. GLD is already downloaded.
+P2. **Sector leaders and laggards (the 11 sector funds: XLK XLF XLE XLV XLI XLY XLP XLU XLB XLRE XLC).** Reason: news
+    reaches some industries before others and funds rebalance across them during the day, so the morning's ranking
+    persists. Market-neutral: it does not care which way the index goes. Published work finds the first half-hour
+    return predicts the last half-hour in the cross-section as well as for the index (Gao, Han, Li and Zhou, JFE
+    2018; a Southampton thesis extends it across shares). Declare: at 10:00 rank by return since the prior close;
+    (1) long the top two, short the bottom two, equal weight, to 15:55; (2) the same held only 15:30 to 15:55.
+    Cost 1.5 bp a fund. XLC starts June 2018 and XLRE October 2015: use the funds that exist on each day.
+P3. **Friday pinning (the ten busy shares already downloaded).** Reason: on option expiry days market makers who are
+    long options hedge by selling rises and buying dips around the nearest strike, pulling the share towards it
+    (Ni, Pearson and Poteshman, JFE 2005). Evidence on weekly expiries is mixed: one study finds clustering only
+    where option volume is high, which is why this uses the busiest names only. Declare, Fridays only: at 14:30,
+    if the share is between 0.3% and 1.0% from the nearest strike (USD 5 steps above USD 100, USD 2.50 from 25 to
+    100), trade towards the strike; exit at the strike or 15:55; stop at 1.5% from the strike. (1) all Fridays;
+    (2) third Fridays only. Other weekdays run as a placebo, reported and not counted. Cost 2 bp.
+P4. **News or no news (S&P 500 shares; needs Alpaca's news history, 2015 onwards, same keys).** Reason: a move on real
+    information continues because investors take time to absorb it; a move on no news is someone needing to
+    trade, and it is given back. Two studies find exactly this split: reversals after big moves with no news
+    and continuation after identified news (Boudoukh, Feldman, Kogan and Richardson, NBER 18725; Jiang, Li and
+    Wang, "News Momentum"). Declare: at 10:00 take shares that have moved 2% or more since the prior close,
+    earnings days excluded (tested in the eighth batch). (1) No headline since the prior close: fade to 15:55.
+    (2) One or more headlines: follow to 15:55. (3) Both together. Cost 6 bp. Build `news.py` and a `news-request`
+    workflow that saves headline times by symbol to `results/`; no article text is needed. Check on a sample
+    first that headlines are stamped when published, not when edited, or the test looks ahead.
+P5. **Bitcoin's weekend and Monday's open (QQQ, IWM; COIN and MSTR as a second reading).** Reason: bitcoin trades all
+    weekend and shares do not, so weekend selling shows where risk appetite is before shares can react. A 2025
+    study finds the effect one-sided: a negative crypto weekend predicts lower shares on Monday, a positive one
+    predicts nothing, and it strengthened after May 2022 (Mourey, Shahrour and Soiman, Finance Research Letters
+    2025). Declare: bitcoin's return from Friday 16:00 to Monday 09:25 New York, from Alpaca's crypto bars.
+    (1) Below minus 3%: short QQQ 09:35 to 15:55. (2) The same on IWM. (3) The same on COIN and MSTR at 6 bp.
+    About 50 Mondays a year and a threshold, so few trades: report the count first and say plainly if it is too
+    small to judge. One opposing source found shorting technology on this signal lost money on Monday mornings.
+    Not a rule for weekends: shares only, so the elves still rest on Saturday and Sunday.
+
+In reserve, same family: each share's return in a given half hour tends to repeat in the same half hour on later
+days (Heston, Korajczyk and Sadka, 2010). Very high turnover, so cost will probably decide it. Test after P1 to P5.
+
 1. **Treasury auction days (TLT).** Reason: dealers must absorb each new issue, so they sell beforehand and buy back
    after. New York Fed work finds yields rise into the 13:00 result and fall afterwards by 0.7 to 1.2 bps over six
    hours, which is very roughly 10 to 15 bps on TLT, though it says the pressure has shrunk lately. Declare: on 10,
