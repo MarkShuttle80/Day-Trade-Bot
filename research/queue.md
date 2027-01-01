@@ -56,6 +56,14 @@ reversal, turn of the month, noise band with a VWAP exit, intraday pairs, large 
 volatility breakout, 0.5R opening range, pre-market range break and fade, overnight lean, a second options entry, a
 second options breakout. Rejected untested: Fed decision days (32 days in our data; rule 6 needs 100 trades).
 
+11. **Sell options only when they are dear (Penny on SPY, Feather on QQQ).** From a concepts sheet Mark sent on
+    1 January 2027 (gamma against theta). Reason: an option seller is paid only when the move the option prices
+    in is larger than the move that happens. Our same-day spreads lose on average, and they sell every day
+    regardless. Declare before running: sell only on days when the morning's implied move (from the at-the-money
+    straddle at 10:00 New York) is above the average realised daily move of the last 20 days by (1) any amount,
+    (2) 20%. Baseline is every day. Use the option replay data since February 2024. This is a new version under
+    rule 18, not a change to the running elves.
+
 ## Engineering queue (not research attempts)
 
 A. **Daily audit step** (`audit.py`, runs in the close job, writes `state/audit.md`). Live: (1) every order at
@@ -97,6 +105,17 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   trade matches its back-test rule on the day (replay), round-trip fill cost over its fills, clean audits in a
   row and drawdown, and write `results/fast_track.md` after each close. Show it on the "Road to real money" card.
   Nimble is the only eligible elf today.
+
+- **L. Which elves are the same trade?** Add to `elf_watch.py` a table of how closely each pair of share elves' daily
+  results move together (correlation over the back-test days), and the combined result of the team as one
+  portfolio. Three elves were short QQQ together on 31 December. A pilot should not count three copies of one
+  trade as three strategies. Diagnostic only.
+- **M. Sizing study before any pilot.** Report for each passed elf the growth-optimal fraction (Kelly) from its
+  back-test mean and spread, then a quarter of it, against the size it trades now, and its worst 1% of days
+  (expected shortfall). For Mark's information only: no risk limit changes without his decision.
+- **E (addition). The overfitting yardstick.** Report in `results/luck.md` the Sharpe ratio the best of N no-skill
+  ideas would show by luck, about the square root of (2 ln N / years), beside each elf's own figure. At 233
+  attempts that is about 1.0 over 11 years and about 1.65 over 4.
 
 ## Parked by Mark (do not run until he asks)
 
