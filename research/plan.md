@@ -1,6 +1,6 @@
 # Rolling plan
 
-Updated 1 January 2027, 22:40 UK, after attempt 300. One screen. Research, not financial advice.
+Updated 1 January 2027, 22:15 UK, after attempt 300. One screen. Research, not financial advice.
 
 ## Where the evidence points
 - **The strongest result is now a swing rule.** Bar strength on QQQ passed rule 12 (t 4.88) and is the first to clear all six luck checks.

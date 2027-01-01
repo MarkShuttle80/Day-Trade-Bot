@@ -4,7 +4,7 @@ Ideas waiting to be tested, in order. The research bot takes from the top. Durin
 research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
-**State at 22:40 UK, 1 January 2027.** Batches 12 to 23 are all run and logged; nothing is pending. Tested tonight and removed: pinning on
+**State at 22:15 UK, 1 January 2027.** Batches 12 to 23 are all run and logged; nothing is pending. Tested tonight and removed: pinning on
 same-day volume (fails on SPY and QQQ), bar strength on IWM (near miss), weak closes in country funds (passes weakly). Removed
 earlier today: gold by day, sector ranking, Friday pinning, news or no news, bitcoin's weekend, same time tomorrow, dear options.
 Next run: start at item 14. Run data jobs one at a time.
