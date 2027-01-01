@@ -61,11 +61,26 @@ def three_falls(d, falls=3, longest=5):
             j = i + 1
             while j < len(c) - 1 and j - i < longest and c[j] <= c[j - 1]:
                 j += 1
-            rows.append((days[i], c[j] / c[i] - 1, 1))
+            rows.append((days[i], c[j] / c[i] - 1, 1, j - i))
             i = j + 1 if c[j] > c[j - 1] else j                # never two positions at once
         else:
             i += 1
-    return pd.DataFrame(rows, columns=["date", "ret", "trades"])
+    return pd.DataFrame(rows, columns=["date", "ret", "trades", "held"])
+
+
+def drift_check(d, trades, dev_end):
+    """Not a test: how much of the bounce is just the market's usual rise over the same number of sessions.
+    Each trade's result less (sessions held x the average close-to-close move of all days in its period)."""
+    cc = d["close"].pct_change().dropna()
+    out = {}
+    for name, keep in (("develop", lambda x: x < dev_end), ("validate", lambda x: x >= dev_end)):
+        base = float(cc[[keep(x) for x in cc.index]].mean())
+        t = trades[[keep(x) for x in trades.date]]
+        extra = t.ret - 0.0001 - t.held * base
+        out[name] = dict(usual_bps_a_session=round(base * 1e4, 2), average_sessions_held=round(float(t.held.mean()), 2),
+                         above_usual_bps=round(float(extra.mean() * 1e4), 1),
+                         t=round(float(extra.mean() / extra.std(ddof=1) * np.sqrt(len(extra))), 2), trades=int(len(t)))
+    return out
 
 
 def main():
@@ -87,7 +102,8 @@ def main():
         r = report(name, df, 0.0001, dev_end)
         r["worst_trade_pct"] = round(float(df["ret"].min() * 100), 2) if len(df) else 0.0
         out.append(r)
-    meta = dict(first=str(days[0]), last=str(days[-1]), days=len(days), develop_to=str(dev_end))
+    meta = dict(first=str(days[0]), last=str(days[-1]), days=len(days), develop_to=str(dev_end),
+                drift_check={s: drift_check(d[s], three_falls(d[s]), dev_end) for s in SYMBOLS})
     Path(a.out).mkdir(exist_ok=True)
     (Path(a.out) / "batch22.json").write_text(json.dumps(dict(meta=meta, results=out), indent=1, default=float))
     print(json.dumps(meta))
