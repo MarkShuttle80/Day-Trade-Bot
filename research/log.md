@@ -436,8 +436,8 @@ or more; trade QQQ against the gap. Settings fixed here.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| X1 | Against the gap, out one bar later | 1 bp | PENDING | PENDING |
-| X2 | Against the gap, out at 15:30 | 1 bp | PENDING | PENDING |
+| X1 | Against the gap, out one bar later | 1 bp | Develop -2.1 bps a trade (t -1.63, 879 trades), validate -0.3 (t -0.13, 321). Before costs -0.6 | Fail. A typical gap is 5 bps and none of it comes back in the next half hour |
+| X2 | Against the gap, out at 15:30 | 1 bp | Develop -4.3 (t -1.34, 879), validate -0.5 (t -0.11, 321). Before costs -2.3 | Fail. At 30-minute bars QQQ is already in line with its shares; the note itself says any real gap lasts seconds, which we cannot trade or test on our data |
 
 Not tested, no attempt used: the note's 0 to 100 score with five weights, three learned classes and a trade selector.
 Every weight and class boundary is a setting fitted to the past, and four of the five inputs failed on their own today

@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T16:11:23Z",
+ "updated": "2027-01-01T16:42:52Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -584,7 +584,7 @@
   }
  ],
  "research": {
-  "attempts": 272,
+  "attempts": 279,
   "passed": 3,
   "trials": 4,
   "candidates": 0,
@@ -597,7 +597,7 @@
    "New for 2027: does the new overnight session change the open? Reason: news that used to la",
    "Dusk 2",
    "Sell options only when they are dear (Penny on SPY, Feather on QQQ)",
-   "The day gives back the night (SPY, QQQ)",
+   "The day gives back the night (SPY, QQQ): rejected untested on 1 January 2027, no attempt u",
    "Treasury dates, watched forward with no orders (TLT)"
   ],
   "log": [
