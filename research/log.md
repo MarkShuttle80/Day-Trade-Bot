@@ -217,9 +217,9 @@ the pot. Known bias: today's list of large companies.
 
 | # | Variant | Result | Decision |
 |---|---|---|---|
-| P4a | Fade the move when no headline names the share | PENDING | PENDING |
-| P4b | Follow the move when a headline names it (three shares or fewer in the headline) | PENDING | PENDING |
-| P4c | Both together | PENDING | PENDING |
+| P4a | Fade the move when no headline names the share | Not tested as declared. The headline feed on our plan keeps nothing before 29 April 2026 (checked with `news_probe.py`), so every move was labelled "no news". What ran was a fade of every 2% move by 10:00: develop -15.7 bps a day (t -2.97, 1,876 days), validate -0.3 (t -0.05, 628) | Void. The unlabelled fade loses, which is the ordinary drift after a big move and says nothing about headlines |
+| P4b | Follow the move when a headline names it (three shares or fewer in the headline) | Not run: no headlines before 29 April 2026, all of it inside the lock-box year | Void. Blocked on data, not failed |
+| P4c | Both together | Not run, as P4b | Void |
 
 ## Declared before running, 1 January 2027 (thirteenth batch)
 

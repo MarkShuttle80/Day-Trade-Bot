@@ -169,6 +169,12 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   negative. No trial elf is to be built for either. Do not re-test with changed dates, hours or instruments
   unless there is a new reason that does not come from these results.
 
+- **Blocked on data, 1 January 2027: anything that needs old headlines** (news or no news, analyst upgrades and
+  downgrades before the open). Our feed keeps headlines from 29 April 2026 only, all inside the lock-box year.
+  Two ways on: (a) record each morning's headlines from now, as the open-interest recorder does, and test forward;
+  (b) use SEC filing times, which go back years and are free, for the events they cover (results, deals, director
+  dealings). The three P4 attempts stay counted.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if
