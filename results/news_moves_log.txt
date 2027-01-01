@@ -1,0 +1,60 @@
+82/110 UBER: 1668 days, 429 candidates
+83/110 MU: 2511 days, 762 candidates
+84/110 AMAT: 2511 days, 566 candidates
+85/110 LRCX: 2511 days, 567 candidates
+86/110 NOW: 2511 days, 438 candidates
+87/110 SQ: 2275 days, 725 candidates
+88/110 SHOP: 2511 days, 750 candidates
+89/110 COIN: 1183 days, 602 candidates
+90/110 PLTR: 1317 days, 557 candidates
+91/110 SNAP: 2219 days, 718 candidates
+92/110 ROKU: 2073 days, 759 candidates
+93/110 ZM: 1683 days, 479 candidates
+94/110 DKNG: 1561 days, 547 candidates
+95/110 MRNA: 1773 days, 737 candidates
+96/110 BABA: 2511 days, 682 candidates
+97/110 NIO: 1900 days, 1000 candidates
+98/110 RIVN: 1036 days, 498 candidates
+99/110 SOFI: 1275 days, 514 candidates
+100/110 MARA: 2051 days, 1139 candidates
+101/110 AAL: 2511 days, 673 candidates
+102/110 UAL: 2511 days, 623 candidates
+103/110 CCL: 2511 days, 648 candidates
+104/110 DAL: 2511 days, 520 candidates
+105/110 FCX: 2511 days, 873 candidates
+106/110 OXY: 2511 days, 518 candidates
+107/110 SLB: 2511 days, 477 candidates
+108/110 DVN: 2511 days, 680 candidates
+109/110 X: 2378 days, 806 candidates
+110/110 CLF: 2511 days, 931 candidates
+news 0/2618 2016-01-05
+news 100/2618 2016-05-25
+news 200/2618 2016-10-18
+news 300/2618 2017-03-16
+news 400/2618 2017-08-09
+news 500/2618 2017-12-28
+news 600/2618 2018-05-22
+news 700/2618 2018-10-01
+news 800/2618 2019-02-01
+news 900/2618 2019-06-12
+news 1000/2618 2019-10-24
+news 1100/2618 2020-03-05
+news 1200/2618 2020-07-10
+news 1300/2618 2020-11-30
+news 1400/2618 2021-04-21
+news 1500/2618 2021-09-13
+news 1600/2618 2022-02-01
+news 1700/2618 2022-06-23
+news 1800/2618 2022-11-11
+news 1900/2618 2023-04-06
+news 2000/2618 2023-08-28
+news 2100/2618 2024-01-19
+news 2200/2618 2024-06-07
+news 2300/2618 2024-10-22
+news 2400/2618 2025-03-11
+news 2500/2618 2025-07-24
+news 2600/2618 2025-12-03
+{"shares": 110, "first": "2016-01-04", "last": "2025-12-26", "develop_to": "2023-06-28", "candidates": 38493, "labelled": {"news": 0, "none": 38493, "unclear": 0, "results": 0}, "labels_by_year": {"2016": {"none": 2358}, "2017": {"none": 1336}, "2018": {"none": 2645}, "2019": {"none": 2735}, "2020": {"none": 7060}, "2021": {"none": 4176}, "2022": {"none": 6788}, "2023": {"none": 3536}, "2024": {"none": 3592}, "2025": {"none": 4267}}, "news_calls_failed": 0, "sample_stamps": []}
+P4 fade no news dev {'n': 1876, 'mean_bps': np.float64(-15.72), 'win': 0.454, 't': np.float64(-2.97), 'total_pct': np.float64(-294.9)} val {'n': 628, 'mean_bps': np.float64(-0.28), 'win': 0.463, 't': np.float64(-0.05), 'total_pct': np.float64(-1.7)}
+P4 follow news dev {'n': 0, 'mean_bps': 0.0, 'win': 0.0, 't': 0.0, 'total_pct': 0.0} val {'n': 0, 'mean_bps': 0.0, 'win': 0.0, 't': 0.0, 'total_pct': 0.0}
+P4 both dev {'n': 1876, 'mean_bps': np.float64(-15.72), 'win': 0.454, 't': np.float64(-2.97), 'total_pct': np.float64(-294.9)} val {'n': 628, 'mean_bps': np.float64(-0.28), 'win': 0.463, 't': np.float64(-0.05), 'total_pct': np.float64(-1.7)}
