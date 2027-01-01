@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:53:20Z",
+ "updated": "2027-01-01T13:53:15Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -584,7 +584,7 @@
   }
  ],
  "research": {
-  "attempts": 258,
+  "attempts": 266,
   "passed": 3,
   "trials": 4,
   "candidates": 0,
@@ -601,20 +601,6 @@
    "Treasury dates, watched forward with no orders (TLT)"
   ],
   "log": [
-   {
-    "date": "31 Dec 2026",
-    "idea": "Older years, fresh data: noise band with a VWAP exit (QQQ) and month-end rebalancing (SPY against TLT)",
-    "variants": "2",
-    "result": "VWAP exit +3.1 bps a day (t 2.37, 1,475 days; +2.3 at 2 bp). Month-end +4.6 (t 1.31, 202 days)",
-    "decision": "VWAP exit holds up, so its lock-box may be opened. Month-end does not reach the t of 1.65 set beforehand, though it is positive in all three periods"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Older years, diagnostic on running elves (no attempt, no rule change)",
-    "variants": "0",
-    "result": "Nimble +2.8 bps a day (t 2.05, 1,475 days). Bell +0.3 (t 0.22, 1,112 days). Dash +1.2 (t 0.80, 1,194 days). At 2 bp: +1.9, -0.7, +0.2",
-    "decision": "Nimble holds up at about half its later size. BELL AND DASH DO NOT: in these six years their rule made nothing that can be told from chance. Their passes rest on data since December 2021"
-   },
    {
     "date": "31 Dec 2026",
     "idea": "Independent check of the VWAP-exit and month-end rules by a separate agent",
@@ -656,6 +642,20 @@
     "variants": "2",
     "result": "QQQ +0.5 (t 0.13, 2,063 trades), validate -7.7 (665). SPY +0.9 (t 0.33, 2,107), validate +0.2 (644)",
     "decision": "Fail. The reel's rule, as we had to guess it, shows no edge"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Seventeenth batch: compression clock, SPY, QQQ, IWM",
+    "variants": "3",
+    "result": "Develop: SPY +0.8 (t 0.75, 795 trades), QQQ +3.0 (t 1.95, 816), IWM -2.6 (t -1.75, 890). Validate: -1.2 (356), -2.7 (349), -0.8 (405)",
+    "decision": "Fail. All three lost in validate. Breaks of any 30-minute range did about as well, so quietness adds nothing"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Seventeenth batch: failed move on loud volume, SPY, QQQ, IWM",
+    "variants": "3",
+    "result": "Develop: -0.5 (t -0.32, 431 trades), +1.2 (t 0.64, 532), -2.4 (t -1.24, 506). Validate: -0.4 (180), -2.3 (226), -0.3 (228)",
+    "decision": "Fail. A sixth fade family to fail. Loud failures did not reverse more than ordinary ones in any consistent way"
    }
   ]
  },

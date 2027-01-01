@@ -333,4 +333,20 @@ each: t above 2.5, at least 100 trades, positive validate. The lock-box is not r
 Controls, not attempts: the same break of any 30-minute range, and failed breakouts on ordinary volume. If a control does as
 well as its rule, the stated reason is wrong and a pass does not count.
 
+**Result, 1 January 2027: all six failed** (`results/batch17.md`, average bps a trade after costs).
+
+| Date | Idea | Variants | Data | Result | Decision |
+|---|---|---|---|---|---|
+| 1 Jan 2027 | Seventeenth batch: compression clock, SPY, QQQ, IWM | 3 | Jan 2016 to Dec 2025, 1 bp | Develop: SPY +0.8 (t 0.75, 795 trades), QQQ +3.0 (t 1.95, 816), IWM -2.6 (t -1.75, 890). Validate: -1.2 (356), -2.7 (349), -0.8 (405) | Fail. All three lost in validate. Breaks of any 30-minute range did about as well, so quietness adds nothing |
+| 1 Jan 2027 | Seventeenth batch: failed move on loud volume, SPY, QQQ, IWM | 3 | Same | Develop: -0.5 (t -0.32, 431 trades), +1.2 (t 0.64, 532), -2.4 (t -1.24, 506). Validate: -0.4 (180), -2.3 (226), -0.3 (228) | Fail. A sixth fade family to fail. Loud failures did not reverse more than ordinary ones in any consistent way |
+
+**Looked at and not tested, 1 January 2027, no attempt used** (ideas 11 to 15 of the same list, and a reel):
+
+- Price rejection memory: a close cousin of the sweep and fade rules, which have all failed.
+- Market reaction delay: already tested as SPY leading IWM (tenth batch; Echo is the trial) and as earnings spillover.
+- Failed prediction, and behaviour fingerprint: no payer named, so rule 3 stops them. Both search for patterns first and look
+  for a reason afterwards, with many settings to choose between.
+- Liquidity vacuum: needs the depth of the order book, which we do not have.
+- VWAP with the 9 EMA (reel, "USD 29,000 in one day"): tested this morning in the thirteenth batch. Failed on QQQ and SPY.
+
 Attempts to date: 266. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
