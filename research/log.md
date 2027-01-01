@@ -378,13 +378,15 @@ From Mark's list of ten further ideas (numbers 16 to 25). Two have a payer we ca
 Rules in `batch19.py`, checked by `tests/test_batch19.py`. 30-minute bars from January 2016, lock-box not downloaded.
 Settings are fixed here and will not be changed after the result.
 
+**Result, 1 January 2027: all five failed** (`results/batch19.json`, average bps a trade after costs, develop to 3 July 2023).
+
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| A1 | Bond shock: first half-hour bar (closing 10:00 to 14:30) in which TLT moves 3 times its 20-session average. TLT up: long XLU and XLRE, short SPY, half the pot a side; TLT down: the reverse. In at the next bar's open, out at 15:30 | 2 bp | PENDING | PENDING |
-| A2 | The same signal: long GLD when TLT jumps, short GLD when it drops | 1 bp | PENDING | PENDING |
-| B1 | Absorption, bar version, SPY: day has moved at least its usual amount from the open, then a bar (closing 10:30 to 14:30) with 1.5 times its usual volume that moves no more than a third of its usual amount. Trade against the day's move to 15:30 | 1 bp | PENDING | PENDING |
-| B2 | The same on QQQ | 1 bp | PENDING | PENDING |
-| B3 | The same on IWM | 1 bp | PENDING | PENDING |
+| A1 | Bond shock: first half-hour bar (closing 10:00 to 14:30) in which TLT moves 3 times its 20-session average. TLT up: long XLU and XLRE, short SPY, half the pot a side; TLT down: the reverse. In at the next bar's open, out at 15:30 | 2 bp | Develop -0.7 bps a trade (t -0.64, 589 trades), validate -0.2 (t -0.10, 220). Before costs +1.5 | Fail. The sectors do move with bonds in the same half hour (link 0.14), but nothing is left for the half hours after |
+| A2 | The same signal: long GLD when TLT jumps, short GLD when it drops | 1 bp | Develop -1.4 (t -0.75, 632 trades), validate -2.7 (t -0.88, 223). Before costs -0.7 | Fail. Gold moves with bonds at once (link 0.29) and does not lag |
+| B1 | Absorption, bar version, SPY: day has moved at least its usual amount from the open, then a bar (closing 10:30 to 14:30) with 1.5 times its usual volume that moves no more than a third of its usual amount. Trade against the day's move to 15:30 | 1 bp | Develop -10.4 (t -1.62, 112 trades), validate +4.6 (t 0.43, 38). Before costs -5.6 | Fail |
+| B2 | The same on QQQ | 1 bp | Develop -0.4 (t -0.05, 139 trades), validate -12.2 (t -1.76, 47). Before costs -2.4 | Fail |
+| B3 | The same on IWM | 1 bp | Develop -10.2 (t -1.55, 140 trades), validate +1.9 (t 0.19, 45). Before costs -6.2 | Fail. On all three funds the day's move tended to carry on after a loud, still bar. That is the trend Nimble already trades, and a seventh fade family to fail. Not to be turned round and re-run: that would be choosing the side after seeing the result |
 
 **The other eight of the ten, looked at and not tested, no attempt used:**
 
