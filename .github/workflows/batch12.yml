@@ -1,0 +1,46 @@
+name: Batch 12 (outside earlier thinking)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/batch12-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch12
+  cancel-in-progress: false
+
+jobs:
+  batch12:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up prices
+        run: python tests/test_batch12.py
+      - name: Download 5-minute bars since 2016
+        run: python fetch_history.py --months 133 --symbols GLD,GDX,QQQ,IWM,MSTR,XLK,XLF,XLE,XLV,XLI,XLY,XLP,XLU,XLB,XLRE,XLC,AMD,NFLX,INTC,BA,DIS,BAC,F,BABA,MU,COIN
+      - name: Download hourly bitcoin bars
+        run: python fetch_crypto.py --start 2016-01-01 || echo "bitcoin bars unavailable, the weekend test will be skipped"
+      - name: Twelfth batch
+        run: python batch12.py --data data --out results
+      - name: Save the results
+        if: success()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/batch12.json results/batch12.md
+          git diff --cached --quiet || git commit -m "Batch 12 results $(date -u +%F)"
+          git pull --rebase
+          git push

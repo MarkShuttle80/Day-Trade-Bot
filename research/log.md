@@ -184,4 +184,27 @@ Result, 1 January 2027 (`results/dusk2.md`, average bps per day traded, after co
 
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
-Attempts to date: 233. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Twelfth batch, 1 January 2027: outside earlier thinking (declared before running)
+
+Mark asked for ideas from outside everything tried so far and a full research day. Rules in `batch12.py`, checked on
+made-up prices by `tests/test_batch12.py` (no rule reads a price from after its decision time). Data: 5-minute bars
+from January 2016, lock-box removed; develop is the first 75% of days, validate the rest. Rule 12 applies to all ten:
+t above 2.5 in develop, at least 100 trades, positive validate. Reasons and sources are in the queue entry P1 to P5.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| P1a | Gold by day: short GLD 09:35 to 15:50, every day | 1 bp | PENDING | PENDING |
+| P1b | Short GLD only on days that open above the prior close | 1 bp | PENDING | PENDING |
+| P1c | Short GDX 09:35 to 15:50, every day | 2 bp | PENDING | PENDING |
+| P2a | Sector leaders and laggards: at 10:00 long the top two of 11 sector funds, short the bottom two, to 15:50 | 1.5 bp | PENDING | PENDING |
+| P2b | The same, held 15:30 to 15:50 only | 1.5 bp | PENDING | PENDING |
+| P3a | Friday pinning on ten busy shares: at 14:30, 0.3% to 1.0% from the nearest strike, trade towards it | 2 bp | PENDING | PENDING |
+| P3b | The same on third Fridays only | 2 bp | PENDING | PENDING |
+| P5a | Bitcoin down 3% or more from Friday 16:00 to Monday 09:00 New York: short QQQ for the day | 1 bp | PENDING | PENDING |
+| P5b | The same, short IWM | 1 bp | PENDING | PENDING |
+| P5c | The same, short COIN and MSTR equally | 6 bp | PENDING | PENDING |
+
+Placebo, reported and not counted: the pinning rule on Mondays to Thursdays. P4 (news or no news) needs a news
+download and is declared separately when that is built.
+
+Attempts to date: 243. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
