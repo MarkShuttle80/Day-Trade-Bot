@@ -10,9 +10,9 @@ Updated 1 January 2027, midday UK, after attempt 258 (two tests still running in
   +1.2, which is chance. Costs do not explain it. Same-day option hedging fits, but is not proven; luck is possible.
 - **Dusk is retired** (Mark, 1 January 2027). A successor on leveraged-fund flows in Tesla, NVIDIA and semiconductors failed.
   Volt has thinned since 2024.
-- **Treasury dates are two near misses, not a pass.** Auction days: +8.0 bps develop (t 1.99), +6.7 validate. Month-end:
-  +8.5 (t 2.49), +4.2. Both beat ordinary days, which lost money, so the reasons look right. But the gains are mostly from
-  before 2022, and TLT's one-cent spread now costs more than we assumed.
+- **Treasury dates are closed.** Auction days and month-end, joined as one rule, cleared develop (t 3.18) and then lost
+  10.6 bps a day in the unseen year (t -2.23), both parts negative. No trial. The lesson: a pass made by joining the
+  best results of a batch is arithmetic, and only unseen data can judge it.
 - **Dusk's way back:** a forced-flow idea that passes takes Dusk's desk as version 2.0. Next in line is option hedging (queue
   item 10), the one late-day force the research says is not shrinking. We now save the data it needs each weekday.
 - **Ideas from outside index momentum have all failed so far:** gold by day, sector ranking, Friday pinning, bitcoin and

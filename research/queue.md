@@ -164,6 +164,11 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   ideas would show by luck, about the square root of (2 ln N / years), beside each elf's own figure. At 233
   attempts that is about 1.0 over 11 years and about 1.65 over 4.
 
+- **Closed, 1 January 2027: Treasury auction days and month-end bond buying on TLT.** Joined as one rule at Mark's
+  request, they cleared develop (t 3.18) and then lost 10.6 bps a day in the unseen year (t -2.23), both parts
+  negative. No trial elf is to be built for either. Do not re-test with changed dates, hours or instruments
+  unless there is a new reason that does not come from these results.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if

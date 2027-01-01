@@ -360,8 +360,16 @@ check after it. Rule in `batch18.py`; checked by `tests/test_batch18.py`.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| T1 | TLT: the auction trade on 10, 20 and 30-year auction days, otherwise long 09:35 to 15:50 on the last three sessions of the month | 1 bp a trade | Develop +8.3 bps a day (t 3.18, 449 days), validate +5.5 (t 1.41, 211 days); both periods t 3.41. At 2 bp a trade: +6.8 (t 2.62) and +4.0. By year: 2016 +21.2, 2017 +8.9, 2018 +2.4, 2019 +24.2, 2020 -6.5, 2021 +13.6, 2022 -2.6, 2023 +14.5, 2024 -2.3, 2025 +4.1 | Clears the develop bar, as it was bound to: it joins the two best of five. Not a pass. Lock-box opening requested once (`lockbox18.py`), after a second, separately written version of the rule is checked against the first. Verdict follows below |
+| T1 | TLT: the auction trade on 10, 20 and 30-year auction days, otherwise long 09:35 to 15:50 on the last three sessions of the month | 1 bp a trade | Develop +8.3 bps a day (t 3.18, 449 days), validate +5.5 (t 1.41, 211 days); both periods t 3.41. At 2 bp a trade: +6.8 (t 2.62) and +4.0. By year: 2016 +21.2, 2017 +8.9, 2018 +2.4, 2019 +24.2, 2020 -6.5, 2021 +13.6, 2022 -2.6, 2023 +14.5, 2024 -2.3, 2025 +4.1 | Clears the develop bar, as it was bound to: it joins the two best of five. Not a pass. Lock-box opened once: failed, see below |
 
 Reported beside it, not a separate attempt: the same at 2 bp a trade.
 
-Attempts to date: 267. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+**Lock-box opened once for the Treasury calendar, 1 January 2027: FAILED.** The second, separately written version
+agreed with the first on all 660 days. On the unseen year (29 December 2025 to 31 December 2026) the rule lost
+10.6 bps a day (t -2.23, 68 days): auction days -9.0 (30 days), month-end days -11.8 (38 days). At 2 bp a trade,
+-12.0. Across all three periods t 2.83, below the 3 needed. Both parts lost, so neither is carried forward as a
+trial: a rule that loses in its unseen year is not a near miss (rule 14). What this shows: joining the two best
+results of a batch produced a develop t of 3.18 exactly as arithmetic said it would, and the only data nobody had
+seen said no. The Treasury-dates lead is closed unless a new reason appears.
+
+Attempts to date: 267. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
