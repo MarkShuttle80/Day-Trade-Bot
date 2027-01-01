@@ -246,4 +246,20 @@ rebalancing test, so item 2 is not a fully fresh look.
 the top and bottom tenth of shares. Two legs at 6 bps leave 3 bps before any decay. A study of 97 published effects finds
 them 58% smaller after publication, which would leave about 6 bps against 12 bps of cost.
 
-Attempts to date: 251. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Fourteenth batch, 1 January 2027: earnings spillover and a seven-day bitcoin desk (declared before running)
+
+Rules and reasons in `spillover.py` and `crypto_desk.py`; checked by `tests/test_spillover.py` and
+`tests/test_crypto_desk.py`. Lock-box never downloaded (spillover) or dropped before any rule (bitcoin).
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| S1 | Earnings spillover: a company opens 3% or more away after results; trade its quiet rivals the same way, 09:35 to 15:55. Eleven fixed industry groups, 2016 onwards | 6 bp | PENDING | PENDING |
+| S2 | The same, only the first event of each group in each calendar quarter | 6 bp | PENDING | PENDING |
+| C1 | Bitcoin day trend, long only: up 1% by 08:00 UTC, buy, sell at 23:00 UTC | 50 bp | PENDING | PENDING |
+| C2 | Bitcoin, New York hours: up 1.5% by 14:00 UTC, buy, sell at 21:00 UTC | 50 bp | PENDING | PENDING |
+| C3 | C1 on Saturdays and Sundays only | 50 bp | PENDING | PENDING |
+
+Bitcoin cannot be sold short at this broker, so C1 to C3 are long only. Results at the 30 bp maker fee are reported
+beside the 50 bp figure but the test is judged at 50.
+
+Attempts to date: 256. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
