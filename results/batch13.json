@@ -1,7 +1,7 @@
 {
  "meta": {
   "lockbox_from": "2025-12-29",
-  "auctions": 310,
+  "auctions": 308,
   "report_days": 443,
   "data": {
    "TLT": [
@@ -29,12 +29,12 @@
  "rules": {
   "1. Treasury auction days, TLT": {
    "develop": {
-    "n": 201,
-    "mean_bps": 9.79,
-    "win": 0.577,
-    "t": 2.54,
-    "total_pct": 19.7,
-    "trades": 402
+    "n": 200,
+    "mean_bps": 8.04,
+    "win": 0.57,
+    "t": 1.99,
+    "total_pct": 16.1,
+    "trades": 400
    },
    "validate": {
     "n": 108,
@@ -44,16 +44,16 @@
     "total_pct": 7.3,
     "trades": 216
    },
-   "gross_bps": 10.72,
-   "clears": true,
+   "gross_bps": 9.58,
+   "clears": false,
    "attempt": true,
    "by_year": {
     "2016": 16.6,
     "2017": 1.5,
     "2018": 3.4,
-    "2019": 36.0,
-    "2020": 1.3,
-    "2021": 16.5,
+    "2019": 35.9,
+    "2020": -6.0,
+    "2021": 14.5,
     "2022": -2.8,
     "2023": 17.6,
     "2024": 3.5,
@@ -62,12 +62,12 @@
   },
   "control: every other day [1]": {
    "develop": {
-    "n": 1542,
-    "mean_bps": -4.98,
-    "win": 0.457,
-    "t": -3.6,
-    "total_pct": -76.7,
-    "trades": 3084
+    "n": 1549,
+    "mean_bps": -4.68,
+    "win": 0.459,
+    "t": -3.35,
+    "total_pct": -72.5,
+    "trades": 3098
    },
    "validate": {
     "n": 633,
@@ -77,30 +77,96 @@
     "total_pct": -14.3,
     "trades": 1266
    },
-   "gross_bps": -2.19,
+   "gross_bps": -1.98,
    "clears": false,
    "attempt": false,
    "by_year": {
-    "2016": -6.8,
+    "2016": -6.5,
     "2017": -3.3,
     "2018": -1.1,
-    "2019": -6.0,
-    "2020": -10.0,
-    "2021": -5.6,
+    "2019": -5.7,
+    "2020": -8.8,
+    "2021": -5.2,
     "2022": -2.1,
     "2023": -0.2,
     "2024": -1.4,
     "2025": -5.3
    }
   },
-  "part: short before the auction [2]": {
+  "1 at 1.5 bp a trade [2]": {
    "develop": {
-    "n": 201,
-    "mean_bps": 6.42,
-    "win": 0.532,
+    "n": 200,
+    "mean_bps": 7.04,
+    "win": 0.56,
+    "t": 1.74,
+    "total_pct": 14.1,
+    "trades": 400
+   },
+   "validate": {
+    "n": 108,
+    "mean_bps": 5.74,
+    "win": 0.463,
+    "t": 1.05,
+    "total_pct": 6.2,
+    "trades": 216
+   },
+   "gross_bps": 9.58,
+   "clears": false,
+   "attempt": false,
+   "by_year": {
+    "2016": 15.6,
+    "2017": 0.5,
+    "2018": 2.4,
+    "2019": 34.9,
+    "2020": -7.0,
+    "2021": 13.5,
+    "2022": -3.8,
+    "2023": 16.6,
+    "2024": 2.5,
+    "2025": -1.9
+   }
+  },
+  "1 at 2 bp a trade [3]": {
+   "develop": {
+    "n": 200,
+    "mean_bps": 6.04,
+    "win": 0.56,
+    "t": 1.5,
+    "total_pct": 12.1,
+    "trades": 400
+   },
+   "validate": {
+    "n": 108,
+    "mean_bps": 4.74,
+    "win": 0.463,
+    "t": 0.86,
+    "total_pct": 5.1,
+    "trades": 216
+   },
+   "gross_bps": 9.58,
+   "clears": false,
+   "attempt": false,
+   "by_year": {
+    "2016": 14.6,
+    "2017": -0.5,
+    "2018": 1.4,
+    "2019": 33.9,
+    "2020": -8.0,
+    "2021": 12.5,
+    "2022": -4.8,
+    "2023": 15.6,
+    "2024": 1.5,
+    "2025": -2.9
+   }
+  },
+  "part: short before the auction [4]": {
+   "develop": {
+    "n": 200,
+    "mean_bps": 6.47,
+    "win": 0.53,
     "t": 1.92,
     "total_pct": 12.9,
-    "trades": 201
+    "trades": 200
    },
    "validate": {
     "n": 108,
@@ -110,7 +176,7 @@
     "total_pct": 2.8,
     "trades": 108
    },
-   "gross_bps": 6.08,
+   "gross_bps": 6.11,
    "clears": false,
    "attempt": false,
    "by_year": {
@@ -118,22 +184,22 @@
     "2017": -1.5,
     "2018": 1.0,
     "2019": 31.0,
-    "2020": -0.7,
-    "2021": 8.1,
+    "2020": 2.6,
+    "2021": 6.3,
     "2022": -2.3,
     "2023": 8.7,
     "2024": -0.2,
     "2025": -0.6
    }
   },
-  "part: long after the auction [3]": {
+  "part: long after the auction [5]": {
    "develop": {
-    "n": 201,
-    "mean_bps": 3.37,
-    "win": 0.542,
-    "t": 1.27,
-    "total_pct": 6.8,
-    "trades": 201
+    "n": 200,
+    "mean_bps": 1.57,
+    "win": 0.535,
+    "t": 0.5,
+    "total_pct": 3.1,
+    "trades": 200
    },
    "validate": {
     "n": 108,
@@ -143,16 +209,16 @@
     "total_pct": 4.5,
     "trades": 108
    },
-   "gross_bps": 4.63,
+   "gross_bps": 3.47,
    "clears": false,
    "attempt": false,
    "by_year": {
     "2016": 2.6,
     "2017": 3.0,
     "2018": 2.4,
-    "2019": 5.1,
-    "2020": 2.0,
-    "2021": 8.4,
+    "2019": 4.9,
+    "2020": -8.6,
+    "2021": 8.2,
     "2022": -0.4,
     "2023": 8.9,
     "2024": 3.8,
@@ -192,7 +258,7 @@
     "2025": 9.7
    }
   },
-  "control: every other day [5]": {
+  "control: every other day [7]": {
    "develop": {
     "n": 1494,
     "mean_bps": -2.22,
@@ -258,7 +324,7 @@
     "2025": 26.4
    }
   },
-  "control: same rule, days with no report [7]": {
+  "control: same rule, days with no report [9]": {
    "develop": {
     "n": 200,
     "mean_bps": -8.75,
