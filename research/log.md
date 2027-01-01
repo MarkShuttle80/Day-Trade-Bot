@@ -522,6 +522,19 @@ What to hold against it, stated before anyone is pleased:
 Still to do before it counts for anything beyond paper: the luck check (rule 17). The older-years check is already
 inside its develop period, which starts in 2016.
 
+**Luck check on the RSI(2) bounce, 1 January 2027** (`results/luck.md`, 288 attempts, data from 2016):
+QQQ **luck unlikely, 5 of 6**; SPY **luck not ruled out, 4 of 6**. Both pass the placebo (none of 300 coin-toss
+markets matched them), neighbours (RSI levels 10, 20, 25 and 30 all make money: a plateau, not a spike), spread and
+bootstrap. Both fail "unseen year on its own" (about 20 trades, chance if no edge 0.09 and 0.07). SPY's t of 3.53 sits
+just under the 3.56 that the best of 288 no-skill ideas reaches one time in twenty; QQQ's 4.28 is over it. The check's
+by-year line counts only years with 20 trades, so it read two years: treat that item as weak for this rule.
+
+**The bounce in the book** (`results/elf_watch.md`, since December 2021, marked daily): its daily results move with the
+trend elves at 0.05 to 0.12, so it is a separate strategy; SPY and QQQ bounce move together at 0.85, so they are one.
+On its own it is rougher than the trend elves (Sharpe 0.66 SPY and 1.10 QQQ, deepest falls 13.1% and 16.0%, both in
+2022). Nimble, Bell, Dash and the two bounce funds at a fifth each: Sharpe 1.74 against 1.71 for the three, and a
+deepest fall of 3.8% against 6.6%. Back-test figures, which flatter.
+
 ## Sizing study, declared 1 January 2027 before running (engineering item M, and one attempt)
 
 In `elf_watch.py` (`sizing`). For information: Kelly size, a quarter of it and the worst 1% of days for Nimble, Bell and

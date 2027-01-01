@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T18:48:47Z",
+ "updated": "2027-01-01T19:21:39Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -326,6 +326,18 @@
     "passed": 4,
     "checks": 6,
     "ok": false
+   },
+   {
+    "bot": "bounce-spy",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
+   },
+   {
+    "bot": "bounce-qqq",
+    "passed": 5,
+    "checks": 6,
+    "ok": true
    }
   ]
  },
@@ -616,7 +628,7 @@
   }
  ],
  "research": {
-  "attempts": 287,
+  "attempts": 288,
   "passed": 5,
   "trials": 6,
   "candidates": 0,
