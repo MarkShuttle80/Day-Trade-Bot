@@ -115,15 +115,16 @@ BOOK = ("Nimble", "Bell", "Dash")       # the elves that passed rule 12
 SWING = ("Bounce SPY", "Bounce QQQ")    # passed rule 12 on 1 January 2027; holds for days, not yet an elf
 
 
-def bounce_days(bars):
-    """Daily results after costs of the RSI(2) bounce, marked to each close while a trade is held."""
+def bounce_days(bars, ibs=None):
+    """Daily results after costs of the RSI(2) bounce (or, with `ibs` set to a level, the internal bar strength
+    rule), marked to each close while a trade is held."""
     import batch22
     from luck_check import to_daily
     d = to_daily(bars)
     days, c = list(d.index), d["close"].values
     pos = {x: i for i, x in enumerate(days)}
     net = np.zeros(len(days))
-    for r in batch22.rsi_bounce(d).itertuples():
+    for r in (batch22.rsi_bounce(d) if ibs is None else batch22.ibs_bounce(d, ibs)).itertuples():
         i = pos[r.date]
         for k in range(i + 1, i + r.held + 1):
             net[k] += c[k] / c[k - 1] - 1
@@ -240,6 +241,7 @@ def main():
             L.append(f"| {e} | {f(x['expiry']['yes'])} | {f(x['expiry']['no'])} | {x['expiry']['gap_t']} |")
     L += ["\n## By year\n"] + [f"- {e}: " + ", ".join(f"{y} {v}" for y, v in x["years"].items()) for e, x in out.items()]
     rs["Bounce SPY"], rs["Bounce QQQ"] = bounce_days(data["SPY"]), bounce_days(data["QQQ"])
+    rs["Bar strength QQQ"] = bounce_days(data["QQQ"], ibs=0.10)      # for the overlap table only
     book = one_book(rs)
     wide = one_book(rs, members=BOOK + SWING)
     g = lambda x: "n/a" if not x else f"{x['bps']:+.2f} | {x['t']} | {x['sharpe']} | {x['deepest_fall_pct']}% | {x['days']}"

@@ -47,13 +47,21 @@ CANDIDATES.update({
     "bounce-qqq": dict(elf="(unnamed) RSI bounce QQQ", symbol="QQQ", cost=0.0001, kind="bounce", setting=15,
                        neighbours=(10, 20, 25, 30)),
 })
+# Added 1 January 2027 after their lock-box was opened (QQQ passed, DIA passed narrowly). The setting is the level.
+CANDIDATES.update({
+    "ibs-qqq": dict(elf="(unnamed) bar strength QQQ", symbol="QQQ", cost=0.0001, kind="ibs", setting=0.10,
+                    neighbours=(0.05, 0.15, 0.20, 0.25)),
+    "ibs-dia": dict(elf="(unnamed) bar strength DIA", symbol="DIA", cost=0.0001, kind="ibs", setting=0.20,
+                    neighbours=(0.10, 0.15, 0.25, 0.30)),
+})
+DAILY_KINDS = ("bounce", "ibs")
 COSTS = (0.0001, 0.0002, 0.0003)
 
 
 def to_daily(bars):
     """Daily open, high and close from 5-minute bars, for rules that hold for days."""
     g = bars.groupby(bars.index.date)
-    return pd.DataFrame(dict(open=g["open"].first(), high=g["high"].max(), close=g["close"].last()))
+    return pd.DataFrame(dict(open=g["open"].first(), high=g["high"].max(), low=g["low"].min(), close=g["close"].last()))
 
 
 def shuffled_daily(d, rng):
@@ -62,13 +70,18 @@ def shuffled_daily(d, rng):
     step = np.diff(np.log(d["close"].values))
     close = d["close"].iloc[0] * np.exp(np.concatenate([[0.0], np.cumsum(step * rng.choice([-1.0, 1.0], size=len(step)))]))
     k = close / d["close"].values
-    return pd.DataFrame(dict(open=d["open"].values * k, high=d["high"].values * k, close=close), index=d.index)
+    return pd.DataFrame(dict(open=d["open"].values * k, high=d["high"].values * k, low=d["low"].values * k, close=close),
+                        index=d.index)
 
 
 def run(bars, kind, setting, cost):
     if kind == "bounce":   # one row per trade, dated by entry; `bars` is the daily frame from to_daily
         import batch22
         df = batch22.rsi_bounce(bars, below=setting)
+        return df.assign(ret=df["ret"].astype(float) - cost)
+    if kind == "ibs":
+        import batch22
+        df = batch22.ibs_bounce(bars, setting)
         return df.assign(ret=df["ret"].astype(float) - cost)
     if kind == "orb":   # one row per day traded; the setting is the volume multiple
         import batch9
@@ -108,7 +121,7 @@ def shuffled(bars, rng):
 def check(name, c, bars, attempts, placebo_runs, seed=11):
     rng = np.random.default_rng(seed)
     mix = shuffled
-    if c["kind"] == "bounce":
+    if c["kind"] in DAILY_KINDS:
         bars, mix = to_daily(bars), shuffled_daily
     df = run(bars, c["kind"], c["setting"], c["cost"])
     r = df["ret"].values
@@ -221,7 +234,7 @@ def main():
             bars = synthetic_bars(days=400, seed=3)
         else:
             f = Path(a.data) / f"{c['symbol']}.csv"
-            if c["kind"] == "bounce" and (Path(a.long) / f"{c['symbol']}.csv").exists():
+            if c["kind"] in DAILY_KINDS and (Path(a.long) / f"{c['symbol']}.csv").exists():
                 f = Path(a.long) / f"{c['symbol']}.csv"       # this rule was tested from 2016
             if not f.exists():
                 print(f"no data for {c['symbol']}, skipped")
