@@ -73,6 +73,9 @@ The elves that passed rule 12, each with a third of the pot, since 2021-12-27. A
 | Bell alone | +3.77 | 3.23 | 1.45 | -9.82% | 1254 |
 | Dash alone | +5.21 | 3.2 | 1.43 | -7.36% | 1254 |
 | One book | +4.68 | 3.81 | 1.71 | -6.55% | 1254 |
+| Bounce SPY alone | +2.82 | 1.47 | 0.66 | -13.06% | 1259 |
+| Bounce QQQ alone | +6.27 | 2.46 | 1.1 | -15.97% | 1259 |
+| One book with the bounce rule, a fifth each | +4.61 | 3.88 | 1.74 | -3.82% | 1259 |
 
 ## Which elves are the same trade?
 
@@ -80,6 +83,7 @@ How closely each pair's daily results move together: 1 is the same trade, 0 is u
 
 | Pair | Link |
 |---|---|
+| Bounce SPY and Bounce QQQ | 0.85 |
 | Acorn and Echo | 0.73 |
 | Nimble and Chip | 0.63 |
 | Bell and Dash | 0.63 |
@@ -100,7 +104,21 @@ How closely each pair's daily results move together: 1 is the same trade, 0 is u
 | Dash and Volt | 0.18 |
 | Volt and Echo | 0.14 |
 | Bell and Volt | 0.13 |
+| Nimble and Bounce SPY | 0.12 |
+| Nimble and Bounce QQQ | 0.12 |
 | Volt and Acorn | 0.12 |
+| Echo and Bounce QQQ | 0.11 |
+| Chip and Bounce SPY | 0.1 |
+| Bell and Bounce QQQ | 0.09 |
+| Chip and Bounce QQQ | 0.08 |
+| Acorn and Bounce SPY | 0.08 |
+| Acorn and Bounce QQQ | 0.08 |
+| Echo and Bounce SPY | 0.08 |
+| Bell and Bounce SPY | 0.07 |
+| Dash and Bounce QQQ | 0.07 |
+| Dash and Bounce SPY | 0.05 |
+| Volt and Bounce SPY | 0.01 |
+| Volt and Bounce QQQ | -0.01 |
 
 ## Sizing (for information, no limit changed)
 
