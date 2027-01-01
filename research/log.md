@@ -275,4 +275,22 @@ Rules and reasons in `spillover.py` and `crypto_desk.py`; checked by `tests/test
 Bitcoin cannot be sold short at this broker, so C1 to C3 are long only. Results at the 30 bp maker fee are reported
 beside the 50 bp figure but the test is judged at 50.
 
-Attempts to date: 256. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Fifteenth batch, 1 January 2027: how large orders are allowed or scheduled to trade (declared before running)
+
+Rules and reasons in `batch15.py`; checked by `tests/test_batch15.py`. 30-minute bars from January 2016; lock-box never
+downloaded.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| B1 | Buyback windows: 25 large repurchasers, held 10:00 to 15:30 against SPY on days outside each company's results blackout (35 days before results to the session after) | 3 bp | PENDING | PENDING |
+| B2 | Same time tomorrow: about 120 large shares ranked on their average last-half-hour return over 20 sessions; top tenth against bottom tenth, 15:30 to the close | 4 bp | PENDING | PENDING |
+
+Placebo for B1, reported and not counted: the same trade on blackout days.
+
+Considered today and NOT tested, because published work already answers them (no attempt counted):
+- The overnight drift (buying share futures around the European open after a closing sell-off). The New York Fed
+  authors who found it reported in July 2026 that it has averaged close to zero since 2021.
+- Trading ahead of the end-of-day rebalancing of leveraged volatility funds. A 2020 study found it is not
+  profitable after transaction costs.
+
+Attempts to date: 258. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
