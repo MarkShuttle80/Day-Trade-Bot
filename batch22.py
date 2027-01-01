@@ -31,7 +31,35 @@ SYMBOLS = ("SPY", "QQQ")
 
 
 def daily(t):
-    return pd.DataFrame(dict(open=t["open"][0], close=t["close"][LAST]))
+    d = pd.DataFrame(dict(open=t["open"][0], close=t["close"][LAST]))
+    if "high" in t:
+        d["high"] = t["high"].max(axis=1)
+    return d
+
+
+def rsi(close, n=2):
+    """Wilder's RSI, the standard form."""
+    ch = close.diff()
+    up = ch.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
+    down = (-ch.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
+    return 100 - 100 / (1 + up / down.replace(0, np.nan))
+
+
+def rsi_bounce(d, below=15, n=2):
+    """As published by QuantifiedStrategies (sent by Mark): when RSI(2) closes below 15, buy that close; sell at
+    the first close above the previous day's high. No stop and no time limit in the published rule."""
+    r, c, h, days = rsi(d["close"], n).values, d["close"].values, d["high"].values, list(d.index)
+    rows, i = [], 10
+    while i < len(c) - 1:
+        if np.isfinite(r[i]) and r[i] < below:
+            j = i + 1
+            while j < len(c) - 1 and c[j] <= h[j - 1]:
+                j += 1
+            rows.append((days[i], c[j] / c[i] - 1, 1, j - i))
+            i = j + 1
+        else:
+            i += 1
+    return pd.DataFrame(rows, columns=["date", "ret", "trades", "held"])
 
 
 def night(d):
@@ -96,14 +124,19 @@ def main():
     dev_end = days[int(len(days) * 0.75)]
     tests = [("N1 night premium: SPY", night(d["SPY"])), ("N2 night premium: QQQ", night(d["QQQ"])),
              ("T3 turn of the month, held through: SPY", turn_of_month(d["SPY"])),
-             ("R4 three falls and a bounce: SPY", three_falls(d["SPY"])), ("R5 three falls and a bounce: QQQ", three_falls(d["QQQ"]))]
+             ("R4 three falls and a bounce: SPY", three_falls(d["SPY"])), ("R5 three falls and a bounce: QQQ", three_falls(d["QQQ"])),
+             ("Q6 RSI(2) below 15, out above yesterday's high: SPY", rsi_bounce(d["SPY"])),
+             ("Q7 RSI(2) below 15, out above yesterday's high: QQQ", rsi_bounce(d["QQQ"]))]
     out = []
     for name, df in tests:
         r = report(name, df, 0.0001, dev_end)
         r["worst_trade_pct"] = round(float(df["ret"].min() * 100), 2) if len(df) else 0.0
         out.append(r)
     meta = dict(first=str(days[0]), last=str(days[-1]), days=len(days), develop_to=str(dev_end),
-                drift_check={s: drift_check(d[s], three_falls(d[s]), dev_end) for s in SYMBOLS})
+                drift_check={s: drift_check(d[s], three_falls(d[s]), dev_end) for s in SYMBOLS},
+                drift_check_rsi={s: drift_check(d[s], rsi_bounce(d[s]), dev_end) for s in SYMBOLS},
+                rsi_longest_hold={s: int(rsi_bounce(d[s]).held.max()) for s in SYMBOLS},
+                same_days={s: round(len(set(three_falls(d[s]).date) & set(rsi_bounce(d[s]).date)) / max(1, len(three_falls(d[s]))), 2) for s in SYMBOLS})
     Path(a.out).mkdir(exist_ok=True)
     (Path(a.out) / "batch22.json").write_text(json.dumps(dict(meta=meta, results=out), indent=1, default=float))
     print(json.dumps(meta))

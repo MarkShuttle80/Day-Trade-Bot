@@ -469,11 +469,22 @@ Daily opens and closes from January 2016, 1 bp a round trip, lock-box not downlo
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| N1 | Night premium, SPY: buy every close, sell the next open | 1 bp | PENDING | PENDING |
-| N2 | The same on QQQ | 1 bp | PENDING | PENDING |
-| T3 | Turn of the month held through, SPY: in at the close of the second-to-last session, out at the close of the third session of the new month | 1 bp | PENDING | PENDING |
-| R4 | Three falls and a bounce, SPY: after three lower closes buy the close; sell at the first higher close or the fifth session's close | 1 bp | PENDING | PENDING |
-| R5 | The same on QQQ | 1 bp | PENDING | PENDING |
+| N1 | Night premium, SPY: buy every close, sell the next open | 1 bp | Develop +2.0 bps a night (t 1.13, 1,883 nights), validate +5.5 (t 2.32, 627). Before costs +3.9. 2022 -6.5. Worst night -11.0% | Fail (develop t below 2.5). Positive in both periods, and unhedged: one night in March 2020 cost 11% |
+| N2 | The same on QQQ | 1 bp | Develop +2.9 (t 1.43, 1,882), validate +7.7 (t 2.47, 627). Before costs +5.1. 2022 -9.9. Worst night -10.2% | Fail, as N1. The premium is there and is paid for carrying gap risk, which a day-only desk never takes |
+| T3 | Turn of the month held through, SPY: in at the close of the second-to-last session, out at the close of the third session of the new month | 1 bp | Develop +32.0 bps a trade (t 1.54, 89 trades), validate -4.5 (t -0.14, 30) | Fail. 2020 alone made +123.5; validate negative |
+| R4 | Three falls and a bounce, SPY: after three lower closes buy the close; sell at the first higher close or the fifth session's close | 1 bp | Develop +32.4 bps a trade (t 1.74, 88 trades), validate +60.7 (t 2.36, 31). 74% and 77% winners. Worst trade -8.2%. Above the market's usual rise over the same sessions: +22.6 (t 1.18) and +47.9 (t 1.85) | Fail rule 12 (develop t, and 88 trades against 100). Positive in both periods |
+| R5 | The same on QQQ | 1 bp | Develop +58.7 bps a trade (t 3.11, 90 trades), validate +53.1 (t 2.14, 25). 74% and 80% winners, positive every year since 2017. Worst trade -4.9%. Average hold 1.6 sessions. Above the market's usual rise: +46.3 (t 2.39) and +38.1 (t 1.47) | **Near miss, the strongest yet outside trend following.** Clears develop t (3.11 against 2.5) and validate, and misses rule 12 only on count: 90 develop trades against 100. The lock-box stays shut. About a fifth of the result is the market's ordinary rise in these years. Not a day trade: it holds overnight, so a trial needs Mark's decision on the close-out step |
+
+### Added to the twenty-second batch, declared before running: the published RSI(2) rule
+
+Mark sent a QuantifiedStrategies post: buy SPY at the close when RSI(2) is below 15, sell at the first close above the
+previous day's high. It is the same trade as R4 and R5 (buy a short fall, sell the bounce) defined another way, so it
+is a second reading of one idea and not independent evidence. Run exactly as published, no stop and no time limit.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| Q6 | RSI(2) below 15 at the close, out at the first close above yesterday's high, SPY | 1 bp | PENDING | PENDING |
+| Q7 | The same on QQQ | 1 bp | PENDING | PENDING |
 
 ## Sizing study, declared 1 January 2027 before running (engineering item M, and one attempt)
 
@@ -484,10 +495,14 @@ whole pot, known before the open. Reason: the same rule risks more money on a wi
 book's Sharpe and deepest fall in develop and validate against the book as it trades now. It is a new version under
 rule 18, not a change to a running elf, and no risk limit moves without Mark.
 
-S1 result: PENDING-S1
+S1 result, 1 January 2027 (`results/elf_watch.md`): **no gain, not adopted.** Book as now: Sharpe 1.76 develop, 1.55 validate,
+deepest fall 6.6%. Sized by calm: 1.86 and 1.54, deepest fall 5.3%, but a fifth less money made (3.7 bps a day against 4.7)
+because size only ever goes down. Validate shows no improvement. Kelly for information: Nimble 15x the pot, Bell 22x,
+Dash 16x; a quarter of that is about 4x to 5x. These come from back-test figures that flatter, so they say the elves
+are not over-sized at 1x, not that borrowing is wise. Worst day: Nimble -2.1%, Bell -1.6%, Dash -2.4%.
 
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 285. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+Attempts to date: 287. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).

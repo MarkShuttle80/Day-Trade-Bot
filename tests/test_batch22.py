@@ -44,6 +44,19 @@ def main():
     c2 = c[:14] + [1.0]
     r2 = b.three_falls(pd.DataFrame(dict(open=c2, close=c2), index=days[:len(c2)]))
     assert list(r2.ret) == list(r.ret)
+    # Q. RSI(2): two straight falls from a flat start take it to 0; exit needs a close above the prior day's HIGH.
+    c = [10.0] * 12 + [9.5, 9.0, 9.2, 9.4, 9.9, 10.0]
+    h = [x + 0.3 for x in c]
+    q = b.rsi_bounce(pd.DataFrame(dict(open=c, close=c, high=h), index=days[:len(c)]))
+    assert b.rsi(pd.Series(c)).iloc[13] < 1
+    assert list(q.date) == [days[12]] and q.held.iloc[0] == 4, (list(q.date), list(q.held))   # 9.9 > 9.4 + 0.3
+    assert abs(q.ret.iloc[0] - (9.9 / 9.5 - 1)) < 1e-12
+    up = pd.Series(np.linspace(10, 20, 30))
+    assert b.rsi(up).iloc[-1] > 99 or np.isnan(b.rsi(up).iloc[-1])
+    # daily(): the day's high is the highest of its half-hour highs.
+    tbl = {k: pd.DataFrame(np.tile(np.arange(13.0) + v, (2, 1)), index=days[:2]) for k, v in (("open", 1), ("close", 2), ("high", 3))}
+    dd = b.daily(tbl)
+    assert dd.high.iloc[0] == 15 and dd.open.iloc[0] == 1 and dd.close.iloc[0] == 14
     print("batch 22 checks passed")
 
 

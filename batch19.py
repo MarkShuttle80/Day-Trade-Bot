@@ -42,7 +42,7 @@ def table(bars):
     """{'open','close','volume': DataFrame of date by bar 0..12} for full 13-bar sessions."""
     keep = [(d, g) for d, g in bars.groupby(bars.index.date) if len(g) == 13]
     return {c: pd.DataFrame([g[c].values for _, g in keep], index=[d for d, _ in keep], dtype=float)
-            for c in ("open", "close", "volume")}
+            for c in ("open", "high", "low", "close", "volume") if c in bars.columns}
 
 
 def usual(frame, look=LOOK):
@@ -121,7 +121,7 @@ def fetch(symbols=SYMBOLS):
                                                             start=first, end=last, feed=DataFeed.SIP, adjustment=Adjustment.ALL)).df
                 df = df.droplevel(0)
                 df.index = df.index.tz_convert(NY)
-                df = df[["open", "close", "volume"]].astype(float).between_time("09:30", "15:30")
+                df = df[["open", "high", "low", "close", "volume"]].astype(float).between_time("09:30", "15:30")
                 data[sym] = table(df[~df.index.duplicated()])
                 print(f"bars {sym} {len(data[sym]['open'])} days", flush=True)
                 break
