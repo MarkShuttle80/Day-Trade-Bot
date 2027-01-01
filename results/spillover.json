@@ -1,0 +1,104 @@
+{
+ "meta": {
+  "companies": 55,
+  "filings": 2248,
+  "events": 893,
+  "event_days": 653,
+  "filing_clock": "utc",
+  "first": "2016-01-15",
+  "last": "2025-12-18",
+  "develop_to": "2023-06-28"
+ },
+ "results": [
+  {
+   "strategy": "Earnings spillover: every event",
+   "cost_bps": 5.999999999999999,
+   "dev": {
+    "n": 453,
+    "mean_bps": -3.6,
+    "win": 0.475,
+    "t": -0.5,
+    "total_pct": -16.3
+   },
+   "val": {
+    "n": 198,
+    "mean_bps": -4.62,
+    "win": 0.5,
+    "t": -0.38,
+    "total_pct": -9.1
+   },
+   "trades": 3462,
+   "gross_bps": 7.2,
+   "by_year": {
+    "2016": -7.4,
+    "2017": -7.9,
+    "2018": -46.8,
+    "2019": -6.5,
+    "2020": 22.6,
+    "2021": 13.9,
+    "2022": 9.5,
+    "2023": -18.3,
+    "2024": 7.3,
+    "2025": -7.6
+   },
+   "by_group": {
+    "adverts": 17.7,
+    "airlines": -67.4,
+    "banks": -12.9,
+    "cars": 13.5,
+    "chips": 17.5,
+    "drugs": -7.0,
+    "oil": 55.2,
+    "payments": 9.6,
+    "retail": -3.2,
+    "screens": -41.1,
+    "software and cloud": 4.4
+   }
+  },
+  {
+   "strategy": "Earnings spillover: first event of each group in each quarter",
+   "cost_bps": 5.999999999999999,
+   "dev": {
+    "n": 207,
+    "mean_bps": -9.98,
+    "win": 0.483,
+    "t": -0.9,
+    "total_pct": -20.7
+   },
+   "val": {
+    "n": 76,
+    "mean_bps": 22.13,
+    "win": 0.539,
+    "t": 1.01,
+    "total_pct": 16.8
+   },
+   "trades": 1024,
+   "gross_bps": 0.44,
+   "by_year": {
+    "2016": -2.7,
+    "2017": -7.6,
+    "2018": -53.4,
+    "2019": -3.6,
+    "2020": -2.1,
+    "2021": -13.3,
+    "2022": 22.9,
+    "2023": -14.1,
+    "2024": 15.7,
+    "2025": 38.5
+   },
+   "by_group": {
+    "adverts": 26.3,
+    "airlines": -55.0,
+    "banks": 29.8,
+    "cars": -15.4,
+    "chips": -6.6,
+    "drugs": 5.7,
+    "oil": 60.5,
+    "payments": 2.2,
+    "retail": 8.7,
+    "screens": -18.4,
+    "software and cloud": 6.0
+   }
+  }
+ ]
+}

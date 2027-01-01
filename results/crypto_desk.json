@@ -1,0 +1,149 @@
+{
+ "meta": {
+  "first": "2021-01-01",
+  "last": "2025-12-28",
+  "days": 1823,
+  "full_days": 1818,
+  "develop_to": "2024-09-29"
+ },
+ "results": [
+  {
+   "strategy": "Bitcoin day trend: up 1% by 08:00 UTC, hold to 23:00",
+   "gross_bps": 29.9,
+   "days": 305,
+   "taker": {
+    "cost_bps": 50.0,
+    "dev": {
+     "n": 238,
+     "mean_bps": -11.65,
+     "win": 0.45,
+     "t": -0.56,
+     "total_pct": -27.7
+    },
+    "val": {
+     "n": 67,
+     "mean_bps": -50.12,
+     "win": 0.418,
+     "t": -1.73,
+     "total_pct": -33.6
+    }
+   },
+   "maker": {
+    "cost_bps": 30.0,
+    "dev": {
+     "n": 238,
+     "mean_bps": 8.35,
+     "win": 0.479,
+     "t": 0.4,
+     "total_pct": 19.9
+    },
+    "val": {
+     "n": 67,
+     "mean_bps": -30.12,
+     "win": 0.433,
+     "t": -1.04,
+     "total_pct": -20.2
+    }
+   },
+   "by_year_taker_bps": {
+    "2021": -27.6,
+    "2022": -50.7,
+    "2023": 49.0,
+    "2024": 7.9,
+    "2025": -50.8
+   }
+  },
+  {
+   "strategy": "Bitcoin day trend, New York hours: up 1.5% by 14:00 UTC, hold to 21:00",
+   "gross_bps": -13.69,
+   "days": 317,
+   "taker": {
+    "cost_bps": 50.0,
+    "dev": {
+     "n": 253,
+     "mean_bps": -72.34,
+     "win": 0.324,
+     "t": -5.1,
+     "total_pct": -183.0
+    },
+    "val": {
+     "n": 64,
+     "mean_bps": -29.49,
+     "win": 0.438,
+     "t": -1.06,
+     "total_pct": -18.9
+    }
+   },
+   "maker": {
+    "cost_bps": 30.0,
+    "dev": {
+     "n": 253,
+     "mean_bps": -52.34,
+     "win": 0.364,
+     "t": -3.69,
+     "total_pct": -132.4
+    },
+    "val": {
+     "n": 64,
+     "mean_bps": -9.49,
+     "win": 0.484,
+     "t": -0.34,
+     "total_pct": -6.1
+    }
+   },
+   "by_year_taker_bps": {
+    "2021": -89.2,
+    "2022": -115.5,
+    "2023": -32.1,
+    "2024": 2.6,
+    "2025": -45.4
+   }
+  },
+  {
+   "strategy": "Bitcoin day trend at weekends only",
+   "gross_bps": -55.49,
+   "days": 48,
+   "taker": {
+    "cost_bps": 50.0,
+    "dev": {
+     "n": 41,
+     "mean_bps": -121.42,
+     "win": 0.268,
+     "t": -2.85,
+     "total_pct": -49.8
+    },
+    "val": {
+     "n": 7,
+     "mean_bps": -12.18,
+     "win": 0.571,
+     "t": -0.18,
+     "total_pct": -0.9
+    }
+   },
+   "maker": {
+    "cost_bps": 30.0,
+    "dev": {
+     "n": 41,
+     "mean_bps": -101.42,
+     "win": 0.293,
+     "t": -2.38,
+     "total_pct": -41.6
+    },
+    "val": {
+     "n": 7,
+     "mean_bps": 7.82,
+     "win": 0.571,
+     "t": 0.12,
+     "total_pct": 0.5
+    }
+   },
+   "by_year_taker_bps": {
+    "2021": -156.2,
+    "2022": -108.6,
+    "2023": 125.9,
+    "2024": -43.9,
+    "2025": -3.0
+   }
+  }
+ ]
+}
