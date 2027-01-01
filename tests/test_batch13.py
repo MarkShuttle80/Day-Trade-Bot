@@ -56,10 +56,14 @@ def main():
     r = b.report_days(date(2024, 1, 1), date(2024, 12, 31))
     assert date(2024, 1, 10) in r and date(2024, 1, 17) not in r and date(2024, 6, 19) not in r and date(2024, 7, 3) in r
     assert date(2024, 11, 27) in r and date(2024, 12, 25) not in r and all(d.weekday() == 2 for d in r)
-    row = dict(original_security_term="10-Year", inflation_index_security="No", floating_rate="No", closing_time_comp="01:00 PM", auction_date="2024-02-07")
+    row = dict(security_term="9-Year 11-Month", original_security_term="10-Year", inflation_index_security="No", floating_rate="No",
+               closing_time_comp="01:00 PM", auction_date="2024-02-07", offering_amt="42000000000")
     assert b.parse_auctions([row]) == {date(2024, 2, 7)}
-    for k, v in dict(original_security_term="7-Year", inflation_index_security="Yes", closing_time_comp="11:30 AM").items():
-        assert not b.parse_auctions([dict(row, **{k: v})])
+    # a 3-year issue relabelled as a 10-year after its result, a test auction, and three ordinary exclusions
+    for k, v in (("security_term", "3-Year"), ("offering_amt", "25000000"), ("security_term", "7-Year"),
+                 ("inflation_index_security", "Yes"), ("closing_time_comp", "11:30 AM")):
+        assert not b.parse_auctions([dict(row, **{k: v})]), (k, v)
+    assert [b.years_offered(x) for x in ("10-Year", "19-Year 10-Month", "29-Year 11-Month", "7-Year", "2-Year", "")] == [10, 20, 30, None, None, None]
 
     bars = fine_walk_bars(days=700, seed=12)
     dates = sorted(set(bars.index.date))
@@ -80,6 +84,9 @@ def main():
     for x in b.oil_report(bars, set(dates), 0.001).head(30).itertuples():
         move = bars.loc[pd.Timestamp(f"{x.date} 10:30", tz=b.TZ), "close"] / px(x.date, "10:30") - 1
         assert abs(move) >= 0.001 and abs(x.ret + np.sign(move) * (px(x.date, "11:00") / px(x.date, "10:35") - 1)) < 1e-12
+    halted = bars.drop(bars.loc[f"{d} 09:35":f"{d} 09:45"].index)       # a halt moves the fill to the next bar
+    y = b.auction_day(halted, {d}).iloc[0]
+    assert abs(y.ret - (1 - px(d, "12:55") / px(d, "09:50") + px(d, "15:50") / px(d, "13:05") - 1)) < 1e-12
     m = b.month_end(bars)
     assert m.groupby([pd.Timestamp(d).to_period("M") for d in m.date]).size().max() == 3
     assert len(m) + len(b.month_end(bars, others=True)) == len(b.sessions(bars))

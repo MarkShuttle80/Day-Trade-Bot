@@ -246,6 +246,19 @@ rebalancing test, so item 2 is not a fully fresh look.
 the top and bottom tenth of shares. Two legs at 6 bps leave 3 bps before any decay. A study of 97 published effects finds
 them 58% smaller after publication, which would leave about 6 bps against 12 bps of cost.
 
+**First run and a fault, 1 January 2027.** On the first run item 1 made +9.8 bps a day in develop (t 2.54, 201 days) and +6.7 in
+validate (t 1.23, 108 days). An independent check then found a fault in the day list, so that result is withdrawn and the
+lock-box stays shut. Three corrections, fixed here before seeing what any of them does to the result:
+
+- Use the length each issue was OFFERED at. The first list used the "original" length, which the Treasury can change after
+  the result: 5 November 2019 was a 3-year auction relabelled as a 10-year. That is look-ahead.
+- Leave out the Treasury's small test auctions (under USD 1bn). 2 December 2021 looks like one.
+- Count auction days with a market halt. The first run dropped one, probably 12 March 2020, and a live trade could not have.
+
+No rule, time, cost or fund is changed. This is a correction, not a new attempt. Item 1 needs t above 2.5 in develop again on
+the corrected days. If it falls short it has failed, and it is not adjusted further. The result is also shown at 1.5 and 2 bp
+a trade, because one cent on TLT is now about 1.15 bp.
+
 ## Fourteenth batch, 1 January 2027: earnings spillover and a seven-day bitcoin desk (declared before running)
 
 Rules and reasons in `spillover.py` and `crypto_desk.py`; checked by `tests/test_spillover.py` and

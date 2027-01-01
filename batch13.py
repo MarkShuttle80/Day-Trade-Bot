@@ -5,6 +5,7 @@ the lock-box as it is read, before any rule sees it.
     python batch13.py --dates                     # auction days from the US Treasury, into data/auctions.json
     python batch13.py --minutes                   # 1-minute bars for QQQ and SPY
     python batch13.py --data data --out results
+    python batch13.py --dates --lockbox && python batch13.py --lockbox      # the single opening, auction rule only
 
 Common rules: full sessions only and never a scheduled early close, a signal is read at a bar's close and filled at
 the next bar's open, out by 15:50. Each function returns one row per day traded: date, ret (before costs), trades.
@@ -13,6 +14,7 @@ Bar k opens at 09:30 plus 5k minutes, so bar 1 is 09:35, 12 is 10:30, 41 is 12:5
 import argparse
 import json
 import os
+import re
 import urllib.parse
 import urllib.request
 from datetime import date, timedelta
@@ -54,21 +56,30 @@ def report_days(start, end):
             if not off & {d.date() - timedelta(days=k) for k in range(3)}}
 
 
+def years_offered(term):
+    """10, 20 or 30 for an issue OFFERED at that length, reopenings included ("9-Year 11-Month"), else None."""
+    m = re.fullmatch(r"(\d+)-Year(?:\s+(\d+)-Month)?", (term or "").strip(), re.I)
+    months = int(m[1]) * 12 + int(m[2] or 0) if m else 0
+    return next((y for y in (10, 20, 30) if 12 * y - 6 <= months <= 12 * y), None)
+
+
 def parse_auctions(rows):
-    """Days with a 10, 20 or 30-year auction that closed at 13:00. No inflation-linked or floating-rate issues."""
+    """Days with a 10, 20 or 30-year auction that closed at 13:00. No inflation-linked or floating-rate issues.
+    Corrected on 1 January 2027: uses the term as offered, not the "original" term, which the Treasury can change after
+    the result (5 November 2019). Leaves out the Treasury's small test auctions, under USD 1bn, which hedge nothing."""
     out = set()
     for r in rows:
-        term = (r.get("original_security_term") or "").strip().lower()
-        if (term in ("10-year", "20-year", "30-year") and r["inflation_index_security"] == "No"
-                and r["floating_rate"] == "No" and r["closing_time_comp"].strip().upper() in ("01:00 PM", "1:00 PM", "13:00")):
+        if (years_offered(r["security_term"]) and r["inflation_index_security"] == "No" and r["floating_rate"] == "No"
+                and float(r["offering_amt"]) >= 1e9
+                and r["closing_time_comp"].strip().upper() in ("01:00 PM", "1:00 PM", "13:00")):
             out.add(date.fromisoformat(r["auction_date"]))
     return out
 
 
-def fetch_auctions(folder):
+def fetch_auctions(folder, until=LOCKBOX_START):
     q = {"fields": "auction_date,security_type,security_term,original_security_term,inflation_index_security,"
-                   "floating_rate,closing_time_comp",
-         "filter": f"auction_date:gte:2016-01-01,auction_date:lt:{LOCKBOX_START},security_type:in:(Note,Bond)",
+                   "floating_rate,closing_time_comp,offering_amt",
+         "filter": f"auction_date:gte:2016-01-01,auction_date:lt:{until},security_type:in:(Note,Bond)",
          "page[size]": "5000"}
     with urllib.request.urlopen(f"{TREASURY}?{urllib.parse.urlencode(q)}", timeout=60) as r:
         got = json.load(r)
@@ -76,9 +87,14 @@ def fetch_auctions(folder):
     print(f"{len(got['data'])} note and bond auctions, {len(days)} days kept; sample {got['data'][:2]}")
     by_year = pd.Series([d.year for d in days]).value_counts().sort_index().to_dict()
     print(by_year)
+    for r in got["data"]:
+        if r["auction_date"] in ("2019-11-05", "2021-12-02") or (date.fromisoformat(r["auction_date"]) in days) != (
+                r["original_security_term"] in ("10-Year", "20-Year", "30-Year") and r["inflation_index_security"] == "No"):
+            print("check:", r)
+    assert not {date(2019, 11, 5), date(2021, 12, 2)} & set(days), "a day the review threw out is still in the list"
     # 24 a year before the 20-year bond returned in May 2020, about 36 after. Two can share a day.
     assert got["meta"]["total-count"] == len(got["data"]), "the list came back in more than one page"
-    assert set(by_year) == set(range(2016, 2026)) and all(18 <= n <= 37 for n in by_year.values()), by_year
+    assert set(by_year) == set(range(2016, 2026 if until == LOCKBOX_START else until.year + (until > date(until.year, 1, 15)))) and all(18 <= n <= 36 for n in by_year.values()), by_year
     Path(folder).mkdir(exist_ok=True)
     (Path(folder) / "auctions.json").write_text(json.dumps([str(d) for d in days]))
 
@@ -88,11 +104,17 @@ def fetch_auctions(folder):
 def auction_day(bars, days, leg="both"):
     """Short 09:35 to 12:55, then long 13:05 to 15:50, on the days given."""
     rows = []
-    for d, g in sessions(bars):
-        if d in days:
-            o = g["open"].values
-            before, after = -(o[41] / o[1] - 1), o[FLAT] / o[43] - 1
-            rows.append((d, dict(both=before + after, before=before, after=after)[leg], 2 if leg == "both" else 1))
+    for d, g in bars.groupby(bars.index.date):
+        if d not in days or early_close(d):
+            continue
+        # A halted day still counts: a live trade could not have avoided it. The fill is the next bar that traded.
+        at = [g["open"][g.index >= pd.Timestamp(f"{d} {t}", tz=TZ)] for t in ("09:35", "12:55", "13:05", "15:50")]
+        if any(x.empty for x in at):
+            print(f"auction day {d} has no price for one of its four fills")
+            continue
+        a, b, c, e = (x.iloc[0] for x in at)
+        before, after = 1 - b / a, e / c - 1
+        rows.append((d, dict(both=before + after, before=before, after=after)[leg], 2 if leg == "both" else 1))
     return _frame(rows)
 
 
@@ -202,15 +224,46 @@ def load_minutes(path):
     return df[~df.index.duplicated()]
 
 
+def open_lockbox(folder, out):
+    """The single opening for the auction rule (rules 4 and 12). Runs once; the result stands."""
+    name, path = "Treasury auction days TLT", Path(out) / "lockbox.json"
+    done = json.loads(path.read_text()) if path.exists() else {}
+    if name in done:
+        raise SystemExit(f"The lock-box has already been opened for '{name}'. The result stands.")
+    days = {date.fromisoformat(x) for x in json.loads((Path(folder) / "auctions.json").read_text())}
+    earlier = {date.fromisoformat(x) for x in json.loads((Path(out) / "auction_days.json").read_text())}
+    assert {d for d in days if d < LOCKBOX_START} == earlier, "the auction list has changed since the test"
+    tested = json.loads((Path(out) / "batch13.json").read_text())["rules"]["1. Treasury auction days, TLT"]
+    raw = auction_day(load_bars(Path(folder) / "TLT.csv"), days)
+    at = {c: after_costs(raw, c / 1e4) for c in (1, 1.5, 2)}
+    r = at[1]
+    before, box = r[r.date < LOCKBOX_START], r[r.date >= LOCKBOX_START]
+    assert len(before) == tested["develop"]["n"] + tested["validate"]["n"], "the earlier days do not reproduce"
+    st, all_ = stats(box["ret"].astype(float)), stats(r["ret"].astype(float))
+    missed = sorted(str(d) for d in days if d >= LOCKBOX_START and d not in set(box.date))
+    st.update(first_day=str(box.date.min()), last_day=str(box.date.max()), combined_t=all_["t"], combined_days=all_["n"],
+              days_missed=missed, before_t=stats(before["ret"].astype(float))["t"],
+              at_other_costs={f"{c} bp a trade": dict(year=stats(x[x.date >= LOCKBOX_START]["ret"].astype(float))["mean_bps"],
+                                                      combined_t=stats(x["ret"].astype(float))["t"]) for c, x in at.items()},
+              without_best_five_t=stats(r["ret"].astype(float).sort_values().iloc[:-5])["t"],
+              passed=bool(st["mean_bps"] > 0 and all_["t"] > 3))
+    done[name] = st
+    path.write_text(json.dumps(done, indent=1))
+    print(json.dumps(st))
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="results")
     p.add_argument("--dates", action="store_true")
     p.add_argument("--minutes", action="store_true")
+    p.add_argument("--lockbox", action="store_true")
     a = p.parse_args()
     if a.dates:
-        return fetch_auctions(a.data)
+        return fetch_auctions(a.data, date.today()) if a.lockbox else fetch_auctions(a.data)
+    if a.lockbox:
+        return open_lockbox(a.data, a.out)
     if a.minutes:
         return fetch_minutes(a.data)
     cut = lambda b: b[b.index.date < LOCKBOX_START]
@@ -224,6 +277,8 @@ def main():
     tests = [  # name, daily results, round-trip cost, split, counts as an attempt
         ("1. Treasury auction days, TLT", auction_day(tlt, auctions), 0.0001, LONG, True),
         ("   control: every other day", auction_day(tlt, weekdays), 0.0001, LONG, False),
+        ("   1 at 1.5 bp a trade", auction_day(tlt, auctions), 0.00015, LONG, False),
+        ("   1 at 2 bp a trade", auction_day(tlt, auctions), 0.0002, LONG, False),
         ("   part: short before the auction", auction_day(tlt, auctions, "before"), 0.0001, LONG, False),
         ("   part: long after the auction", auction_day(tlt, auctions, "after"), 0.0001, LONG, False),
         ("2. Month-end duration buying, TLT", month_end(tlt), 0.0001, LONG, True),
