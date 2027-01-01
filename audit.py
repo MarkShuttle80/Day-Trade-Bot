@@ -50,8 +50,33 @@ def flatten_orders(orders):
     return sorted(out, key=lambda r: (r["submitted"], r["symbol"]))
 
 
-def reconcile(orders, trades):
-    """Compare filled quantity by underlying with what the logged trades imply (entry plus exit)."""
+SWING_PREFIX = "bounce-"          # rule 20 elves: their trades span days, so their orders are counted one by one
+
+
+def swing_orders(day, path="logs/swing_orders.csv"):
+    """{symbol: shares ordered today} by the elves that hold overnight."""
+    out = defaultdict(float)
+    if Path(path).exists():
+        for r in csv.DictReader(open(path)):
+            if r["date"] == str(day):
+                out[r["symbol"]] += abs(float(r["qty"]))
+    return dict(out)
+
+
+def positions_verdict(positions, keep):
+    """positions: {symbol: signed quantity open now}. keep: what rule 20 allows ({symbol: shares}) or None if the
+    swing records cannot be read. Returns a list of problems; empty means the account is as it should be."""
+    if keep is None:
+        return ["the swing elves' records cannot be read, so nothing should be open"] + \
+               [f"{s}: {q:g} open" for s, q in positions.items()]
+    bad = [f"{s}: {q:g} open, rule 20 record says {keep.get(s, 0):g}" for s, q in positions.items() if abs(q - keep.get(s, 0)) > 1e-6]
+    bad += [f"{s}: nothing open, rule 20 record says {q:g}" for s, q in keep.items() if s not in positions and q]
+    return bad
+
+
+def reconcile(orders, trades, swing=None):
+    """Compare filled quantity by underlying with what the logged trades imply (entry plus exit). `swing` is
+    {symbol: shares} ordered today by the overnight elves, whose own trade rows are left out of `trades`."""
     filled = defaultdict(float)
     for o in orders:
         if o["filled"] > 0:
@@ -60,6 +85,8 @@ def reconcile(orders, trades):
     for t in trades:
         legs = 4 if t["side"] == "condor" else 2 if "spread" in t["side"] else 1
         logged[t["symbol"]] += 2 * legs * float(t["contracts"])     # in and out
+    for sym, q in (swing or {}).items():
+        logged[sym] += q
     notes = []
     for sym in sorted(set(filled) | set(logged)):
         f, l = filled.get(sym, 0.0), logged.get(sym, 0.0)
@@ -126,9 +153,13 @@ def main():
             if Path("logs/paper_trades.csv").exists() else []
         positions = tc.get_all_positions()
         acct = tc.get_account()
-        rec = reconcile(orders, trades)
+        import paper_bot
+        keep = paper_bot.swing_holdings()
+        now_open = {x.symbol: (-1 if "short" in str(x.side).lower() else 1) * abs(float(x.qty)) for x in positions}
+        wrong = positions_verdict(now_open, keep)
+        rec = reconcile(orders, [t for t in trades if not t.get("bot", "").startswith(SWING_PREFIX)], swing_orders(day))
         bad = [r for r in rec if r[3] != "matches"]
-        problem = bool(bad) or bool(positions)
+        problem = bool(bad) or bool(wrong)
         L += [f"**Result: {'all fills match the log' if not bad else str(len(bad)) + ' item(s) to look at'}.** "
               f"{len(raw)} orders, {sum(o['filled'] > 0 for o in orders)} filled legs, {len(trades)} logged trades. "
               f"Open positions now: {len(positions)}. Account equity USD {float(acct.equity):,.2f}.", "",
@@ -139,6 +170,9 @@ def main():
               f"{'' if o['price'] is None else o['price']} | {o['status']} | {o['kind']} |" for o in orders]
         if positions:
             L += ["", "## Open positions", ""] + [f"- {x.symbol}: {x.qty} at {x.avg_entry_price}" for x in positions]
+            L += ["", f"Held overnight under rule 20, by the elves' own records: {keep}."]
+        if wrong:
+            L += ["", "## Open positions that do not match the rule 20 record", ""] + [f"- {w}" for w in wrong]
         L += fill_quality(day)
     except Exception:
         L += ["**Audit could not run.**", "", "```", traceback.format_exc()[-1500:], "```"]

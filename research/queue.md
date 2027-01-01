@@ -185,6 +185,13 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   figures with Bell's and Dash's on the same days. Paper limit fills are simulated and can flatter. If cheaper by
   1 bp or more a round trip, propose version 1.1 under rule 18 and re-cost the cost-bound near misses.
 
+- **Bounce elves BUILT on 1 January 2027 (evening), ahead of the Saturday reminder.** `swing_bot.py`, Spring (`bounce-spy`)
+  and Pogo (`bounce-qqq`), Swing desk, rule 20 exemption in `paper_bot.flatten` and `audit.py`, `tests/test_swing.py`,
+  step in the close job. Luck check and book reading done. STILL TO DO: (a) show a position held overnight on the
+  workshop page (the close job deletes `state/open_*.json`, so the card shows nothing between sessions); (b) a second,
+  independent read of `close_all_except` and the audit change, since they are safety steps; (c) on Monday 4 January
+  check the first 15:55 decision in the session log and that the audit is clean; (d) a catastrophe stop as a
+  version 1.1 idea, tested as one, with Mark.
 - **NEXT, 1 January 2027: the RSI(2) bounce passed rule 12 on SPY and QQQ.** (1) Run the luck check on both (rule 17).
   (2) Measure how its daily results move with Nimble, Bell and Dash and add it to the one-book table. (3) Build the
   paper elf (`swing_bot.py`): one order at the close, positions carried between sessions, its own state file. It

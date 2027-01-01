@@ -129,6 +129,18 @@ jobs:
           fail=0
           for p in $pids; do wait "$p" || fail=1; done
           exit $fail
+      - name: Bounce elves decide at 15:55 (rule 20, the only elves that hold overnight)
+        run: |
+          mkdir -p logs/sessions
+          LOG="logs/sessions/$(date -u +%F).log"
+          pids=""
+          for b in bounce-spy bounce-qqq; do
+            ( set -o pipefail; python -u swing_bot.py --bot "$b" 2>&1 | tee -a "$LOG" ) &
+            pids="$pids $!"
+          done
+          fail=0
+          for p in $pids; do wait "$p" || fail=1; done
+          exit $fail
       - name: Close anything still open
         if: always()
         run: python paper_bot.py --flatten

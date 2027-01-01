@@ -60,6 +60,28 @@
       "note": "On trial beside Dash from 4 January 2027 (rule 18), at Mark's request. The same signals, stop and targets as Dash. Only the orders differ: the entry is a limit order at the last price for up to 20 seconds and a target exit is a limit order at the target for up to 10 seconds; anything unfilled goes at market, so the same trades are made. The test is whether its fills cost less than Dash's on the same days. It is not a new strategy and not a pass. Paper limit fills are simulated and can flatter, so a saving must also show in the audit's fill figures. Read at 40 fills."
     },
     {
+      "id": "bounce-spy",
+      "name": "RSI(2) bounce on SPY shares, held for days",
+      "status": "paper",
+      "department": "swing",
+      "elf": "Spring",
+      "version": "1.0",
+      "evidence": "research/log.md (twenty-second batch, 1 January 2027), results/lockbox.json, results/luck.md",
+      "gender": "she",
+      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 4 of 6, luck not ruled out. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions."
+    },
+    {
+      "id": "bounce-qqq",
+      "name": "RSI(2) bounce on QQQ shares, held for days",
+      "status": "paper",
+      "department": "swing",
+      "elf": "Pogo",
+      "version": "1.0",
+      "evidence": "research/log.md (twenty-second batch, 1 January 2027), results/lockbox.json, results/luck.md",
+      "gender": "he",
+      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 5 of 6, luck unlikely. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions."
+    },
+    {
       "id": "late-qqq",
       "name": "Late-day momentum on QQQ shares",
       "status": "retired",
@@ -165,6 +187,10 @@
     "options": {
       "name": "Options desk",
       "what": "Buys and sells same-day options. Nothing here has passed yet."
+    },
+    "swing": {
+      "name": "Swing desk",
+      "what": "Buys short falls and sells the bounce a few days later. The only desk that holds shares overnight."
     },
     "lab": {
       "name": "Research lab",

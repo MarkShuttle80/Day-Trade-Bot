@@ -1,11 +1,13 @@
 {
- "checked": "2027-01-01 18:04 UTC",
+ "checked": "2027-01-01 19:34 UTC",
  "allowed": [
   "noise-qqq",
   "range-spy",
   "range-qqq",
   "range-spy-limit",
   "range-qqq-limit",
+  "bounce-spy",
+  "bounce-qqq",
   "noise-tsla",
   "noise-smh",
   "range-iwm",
@@ -71,6 +73,32 @@
   {
    "id": "range-qqq-limit",
    "status": "trial",
+   "sessions": 0,
+   "trades": 0,
+   "pot_usd": 3900.0,
+   "net_usd": 0.0,
+   "drawdown": 0.0,
+   "losing_streak": 0,
+   "allowed": true,
+   "reason": "cleared to trade on paper",
+   "pause": false
+  },
+  {
+   "id": "bounce-spy",
+   "status": "paper",
+   "sessions": 0,
+   "trades": 0,
+   "pot_usd": 3900.0,
+   "net_usd": 0.0,
+   "drawdown": 0.0,
+   "losing_streak": 0,
+   "allowed": true,
+   "reason": "cleared to trade on paper",
+   "pause": false
+  },
+  {
+   "id": "bounce-qqq",
+   "status": "paper",
    "sessions": 0,
    "trades": 0,
    "pot_usd": 3900.0,

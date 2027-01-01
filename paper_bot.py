@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import argparse
 import csv
+import json
 import math
 import os
 import re
@@ -30,6 +31,28 @@ NY = ZoneInfo("America/New_York")
 TRADES = Path("logs/paper_trades.csv")
 DAILY = Path("logs/daily.csv")
 STOP_FILE = Path("STOP")
+# Rule 20 (Mark, 1 January 2027): the only elves that may hold shares overnight, and the fund each may hold.
+SWING = {"bounce-spy": "SPY", "bounce-qqq": "QQQ"}
+SWING_ORDERS = Path("logs/swing_orders.csv")
+SWING_FIELDS = ["date", "time", "bot", "symbol", "qty", "price", "kind"]
+
+
+def swing_holdings(folder="state"):
+    """{symbol: shares} that rule 20 lets stay open overnight, from the swing elves' own state files.
+    Returns None if any file cannot be read or makes no sense. The caller must then close everything."""
+    keep = {}
+    for f in sorted(Path(folder).glob("swing_*.json")):
+        try:
+            st = json.loads(f.read_text())
+            bot, shares = f.stem[len("swing_"):], st.get("shares", 0)
+            if bot not in SWING or st.get("symbol") != SWING[bot] or isinstance(shares, bool) \
+                    or not isinstance(shares, int) or shares < 0:
+                return None
+            if shares:
+                keep[SWING[bot]] = keep.get(SWING[bot], 0) + shares
+        except Exception:
+            return None
+    return keep
 BOT_ID = os.environ.get("BOT_ID", "orb-0dte")
 TRADE_FIELDS = ["bot", "date", "symbol", "side", "strike", "contracts", "entry_time", "exit_time",
                 "underlying_entry", "underlying_exit", "option_entry", "option_exit",
@@ -226,6 +249,49 @@ class AlpacaBroker:
 
     def close_all(self):
         self.trading.close_all_positions(cancel_orders=True)
+
+    def close_all_except(self, keep: dict) -> dict:
+        """Rule 20: cancel every working order, close every option and every share position EXCEPT `keep`
+        ({symbol: shares held long overnight}). Anything above the kept amount is sold; a short is always closed.
+        Returns what was left open."""
+        self.trading.cancel_orders()
+        left = {}
+        for pos in self.trading.get_all_positions():
+            q = abs(float(pos.qty))
+            held = -q if "short" in str(pos.side).lower() else q
+            want = 0 if parse_occ(pos.symbol) else int(keep.get(pos.symbol, 0))
+            if want <= 0 or held < 0:
+                self.trading.close_position(pos.symbol)
+                continue
+            if held > want:
+                self._market(pos.symbol, -int(round(held - want)))
+            left[pos.symbol] = min(held, want)
+        return left
+
+    def held(self, sym: str) -> float:
+        return self._held(sym)
+
+    def daily_history(self, sym: str, days: int = 120) -> pd.DataFrame:
+        """Completed daily bars before today (close and high, adjusted for dividends and splits), oldest first."""
+        from alpaca.data.enums import Adjustment, DataFeed
+        from alpaca.data.requests import StockBarsRequest
+        from alpaca.data.timeframe import TimeFrame
+        t = self.now()
+        df = None
+        for feed in (DataFeed.SIP, DataFeed.IEX):
+            try:
+                df = self.stocks.get_stock_bars(StockBarsRequest(
+                    symbol_or_symbols=sym, timeframe=TimeFrame.Day, start=t - timedelta(days=days),
+                    end=t - timedelta(minutes=16), feed=feed, adjustment=Adjustment.ALL)).df
+                if df is not None and len(df):
+                    break
+            except Exception as e:
+                print(f"daily bars for {sym} on {feed}: {str(e)[:100]}", flush=True)
+        if df is None or df.empty:
+            return pd.DataFrame(columns=["close", "high"])
+        df = df.droplevel(0)[["close", "high"]].astype(float)
+        df.index = [x.date() for x in df.index.tz_convert("America/New_York")]
+        return df[[d < t.date() for d in df.index]]
 
     def close_options(self):
         """Close option positions only, leaving any share position alone."""
@@ -699,7 +765,15 @@ def flatten(broker, options_only: bool = False):
     if options_only:
         broker.close_options()
     else:
-        broker.close_all()
+        keep = swing_holdings()
+        if keep:
+            # Rule 20: everything is closed except the shares the swing elves' own records show.
+            left = broker.close_all_except(keep)
+            print(f"FLATTEN: closed everything except rule 20 holdings. Recorded {keep}, left open {left}.", flush=True)
+        else:
+            if keep is None:
+                print("FLATTEN: a swing state file could not be read, so NOTHING is kept. Closing everything.", flush=True)
+            broker.close_all()
     for f in Path("state").glob("open_*.json"):
         if not (options_only and f.name.startswith(("open_noise-", "open_late-", "open_range-"))):
             f.unlink()
