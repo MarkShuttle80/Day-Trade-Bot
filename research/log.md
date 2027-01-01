@@ -360,7 +360,7 @@ check after it. Rule in `batch18.py`; checked by `tests/test_batch18.py`.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| T1 | TLT: the auction trade on 10, 20 and 30-year auction days, otherwise long 09:35 to 15:50 on the last three sessions of the month | 1 bp a trade | PENDING | PENDING |
+| T1 | TLT: the auction trade on 10, 20 and 30-year auction days, otherwise long 09:35 to 15:50 on the last three sessions of the month | 1 bp a trade | Develop +8.3 bps a day (t 3.18, 449 days), validate +5.5 (t 1.41, 211 days); both periods t 3.41. At 2 bp a trade: +6.8 (t 2.62) and +4.0. By year: 2016 +21.2, 2017 +8.9, 2018 +2.4, 2019 +24.2, 2020 -6.5, 2021 +13.6, 2022 -2.6, 2023 +14.5, 2024 -2.3, 2025 +4.1 | Clears the develop bar, as it was bound to: it joins the two best of five. Not a pass. Lock-box opening requested once (`lockbox18.py`), after a second, separately written version of the rule is checked against the first. Verdict follows below |
 
 Reported beside it, not a separate attempt: the same at 2 bp a trade.
 
