@@ -4,6 +4,12 @@ Ideas waiting to be tested, in order. The research bot takes from the top. Durin
 research runs every weekday evening after the US close, not weekly. There is no cap on new ideas in
 the testing phase (rule 5); every one is still declared, logged and held to rule 12.
 
+**For tonight's 21:37 run, 1 January 2027 (written 11:55 UK). Already tested today, do not repeat:** P1, P2, P3 and P5 (batch 12),
+Treasury auctions, month-end bonds, oil report, EMA and VWAP cross (batch 13), earnings spillover and bitcoin desk
+(batch 14). All failed; results are in log.md. P4 (news) and batch 15 (buybacks, same time tomorrow) were declared and
+running: if log.md still says PENDING, read their files in `results/` and log them before starting anything new. Then start
+at item 11. Run data jobs one at a time.
+
 **Mark's priority, 1 January 2027: five ideas from outside all earlier thinking. Run these first, in this order.**
 None uses price momentum on an index fund, which is where every pass so far has come from. Each is declared here;
 copy the variants into the log before running. Rule 12 and the single lock-box opening apply as always.
