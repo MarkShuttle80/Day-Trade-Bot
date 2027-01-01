@@ -112,6 +112,23 @@ def causes(r, state, sym):
 
 
 BOOK = ("Nimble", "Bell", "Dash")       # the elves that passed rule 12
+SWING = ("Bounce SPY", "Bounce QQQ")    # passed rule 12 on 1 January 2027; holds for days, not yet an elf
+
+
+def bounce_days(bars):
+    """Daily results after costs of the RSI(2) bounce, marked to each close while a trade is held."""
+    import batch22
+    from luck_check import to_daily
+    d = to_daily(bars)
+    days, c = list(d.index), d["close"].values
+    pos = {x: i for i, x in enumerate(days)}
+    net = np.zeros(len(days))
+    for r in batch22.rsi_bounce(d).itertuples():
+        i = pos[r.date]
+        for k in range(i + 1, i + r.held + 1):
+            net[k] += c[k] / c[k - 1] - 1
+        net[i + r.held] -= 0.0001
+    return pd.DataFrame(dict(date=days, gross=net, net=net))
 
 
 def one_book(rs, since=ERA, members=BOOK):
@@ -222,12 +239,17 @@ def main():
         if "expiry" in x:
             L.append(f"| {e} | {f(x['expiry']['yes'])} | {f(x['expiry']['no'])} | {x['expiry']['gap_t']} |")
     L += ["\n## By year\n"] + [f"- {e}: " + ", ".join(f"{y} {v}" for y, v in x["years"].items()) for e, x in out.items()]
+    rs["Bounce SPY"], rs["Bounce QQQ"] = bounce_days(data["SPY"]), bounce_days(data["QQQ"])
     book = one_book(rs)
+    wide = one_book(rs, members=BOOK + SWING)
     g = lambda x: "n/a" if not x else f"{x['bps']:+.2f} | {x['t']} | {x['sharpe']} | {x['deepest_fall_pct']}% | {x['days']}"
     L += ["\n## The desk as one book\n", f"The elves that passed rule 12, each with a third of the pot, since {book['since']}. "
           "A day with no trade counts as nil. Back-test figures, which flatter: they include the years each rule was chosen on.\n",
           "| | Average bps a day | t | Yearly Sharpe | Deepest fall | Days |", "|---|---|---|---|---|---|"]
     L += [f"| {e} alone | {g(x)} |" for e, x in book["members"].items()] + [f"| One book | {g(book.get('book'))} |"]
+    L += [f"| {e} alone | {g(x)} |" for e, x in wide["members"].items() if e in SWING]
+    L += [f"| One book with the bounce rule, a fifth each | {g(wide.get('book'))} |"]
+    out["_book_with_bounce"] = wide
     L += ["\n## Which elves are the same trade?\n", "How closely each pair's daily results move together: 1 is the same trade, "
           "0 is unrelated. Two elves above about 0.6 add little to each other.\n", "| Pair | Link |", "|---|---|"]
     L += [f"| {k} | {v} |" for k, v in sorted(book["pairs"].items(), key=lambda kv: -kv[1])]

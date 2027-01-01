@@ -42,7 +42,8 @@ def rsi(close, n=2):
     ch = close.diff()
     up = ch.clip(lower=0).ewm(alpha=1 / n, adjust=False).mean()
     down = (-ch.clip(upper=0)).ewm(alpha=1 / n, adjust=False).mean()
-    return 100 - 100 / (1 + up / down.replace(0, np.nan))
+    out = 100 - 100 / (1 + up / down.replace(0, np.nan))
+    return out.where(~((down == 0) & (up > 0)), 100.0)      # nothing but rises: 100 by definition
 
 
 def rsi_bounce(d, below=15, n=2):
@@ -96,6 +97,38 @@ def three_falls(d, falls=3, longest=5):
     return pd.DataFrame(rows, columns=["date", "ret", "trades", "held"])
 
 
+def vix_history():
+    """Daily VIX closes from Cboe's own published file: {date: close}."""
+    import csv
+    import io
+    import urllib.request
+    req = urllib.request.Request("https://cdn.cboe.com/api/global/us_indices/daily_prices/VIX_History.csv",
+                                 headers={"User-Agent": "Mozilla/5.0 (research; day-trade-bot)"})
+    with urllib.request.urlopen(req, timeout=60) as r:
+        rows = list(csv.DictReader(io.StringIO(r.read().decode())))
+    return {datetime.strptime(x["DATE"], "%m/%d/%Y").date(): float(x["CLOSE"]) for x in rows}
+
+
+def vix_spike(d, vix, look=20, n=5, above=70):
+    """As published by QuantifiedStrategies (sent by Mark): the fear gauge closes at a new 20-day high with its
+    5-day RSI above 70. The index's close is set 15 minutes after shares close, so the buy is at the NEXT open, not
+    that close. Sell at the first close above the previous day's high. `vix` is a Series of closes by date."""
+    v = vix.reindex(d.index).ffill()
+    sig = (v >= v.rolling(look).max()) & (rsi(v, n) > above)
+    o, c, h, days, s = d["open"].values, d["close"].values, d["high"].values, list(d.index), sig.values
+    rows, i = [], look
+    while i < len(c) - 2:
+        if s[i]:
+            j = i + 1
+            while j < len(c) - 1 and c[j] <= h[j - 1]:
+                j += 1
+            rows.append((days[i + 1], c[j] / o[i + 1] - 1, 1, j - i))
+            i = j + 1
+        else:
+            i += 1
+    return pd.DataFrame(rows, columns=["date", "ret", "trades", "held"])
+
+
 def drift_check(d, trades, dev_end):
     """Not a test: how much of the bounce is just the market's usual rise over the same number of sessions.
     Each trade's result less (sessions held x the average close-to-close move of all days in its period)."""
@@ -127,6 +160,19 @@ def main():
              ("R4 three falls and a bounce: SPY", three_falls(d["SPY"])), ("R5 three falls and a bounce: QQQ", three_falls(d["QQQ"])),
              ("Q6 RSI(2) below 15, out above yesterday's high: SPY", rsi_bounce(d["SPY"])),
              ("Q7 RSI(2) below 15, out above yesterday's high: QQQ", rsi_bounce(d["QQQ"]))]
+    fear = {}
+    try:
+        vx = pd.Series(vix_history()).sort_index()
+        vx = vx[[x < datetime(2025, 12, 29).date() for x in vx.index]]
+        fear["VIX index (Cboe)"] = vx
+    except Exception as e:
+        print(f"Cboe VIX file not reached: {type(e).__name__} {str(e)[:100]}", flush=True)
+    try:
+        fear["VIXY stand-in"] = daily(fetch(("VIXY",))["VIXY"])["close"]
+    except Exception as e:
+        print(f"VIXY not reached: {type(e).__name__}", flush=True)
+    vix_trades = {k: vix_spike(d["SPY"], v) for k, v in fear.items()}
+    tests += [(f"V8 fear spike, buy SPY next open ({k})", v) for k, v in vix_trades.items()]
     out = []
     for name, df in tests:
         r = report(name, df, 0.0001, dev_end)
@@ -136,6 +182,9 @@ def main():
                 drift_check={s: drift_check(d[s], three_falls(d[s]), dev_end) for s in SYMBOLS},
                 drift_check_rsi={s: drift_check(d[s], rsi_bounce(d[s]), dev_end) for s in SYMBOLS},
                 rsi_longest_hold={s: int(rsi_bounce(d[s]).held.max()) for s in SYMBOLS},
+                fear_sources={k: [str(v.index[0]), str(v.index[-1]), int(len(v))] for k, v in fear.items()},
+                fear_drift_check={k: drift_check(d["SPY"], v, dev_end) for k, v in vix_trades.items() if len(v) > 10},
+                fear_days_also_rsi={k: round(len({x for x in v.date} & {days[days.index(x) + 1] for x in rsi_bounce(d["SPY"]).date if days.index(x) + 1 < len(days)}) / max(1, len(v)), 2) for k, v in vix_trades.items()},
                 same_days={s: round(len(set(three_falls(d[s]).date) & set(rsi_bounce(d[s]).date)) / max(1, len(three_falls(d[s]))), 2) for s in SYMBOLS})
     Path(a.out).mkdir(exist_ok=True)
     (Path(a.out) / "batch22.json").write_text(json.dumps(dict(meta=meta, results=out), indent=1, default=float))

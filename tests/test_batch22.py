@@ -53,6 +53,24 @@ def main():
     assert abs(q.ret.iloc[0] - (9.9 / 9.5 - 1)) < 1e-12
     up = pd.Series(np.linspace(10, 20, 30))
     assert b.rsi(up).iloc[-1] > 99 or np.isnan(b.rsi(up).iloc[-1])
+    # V. Fear gauge at a 20-day high with RSI(5) above 70 on day i: buy the NEXT open, sell above yesterday's high.
+    n = 40
+    c = [100.0] * n
+    o = [100.0] * n
+    h = [100.5] * n
+    v = [15.0] * n
+    v[30], v[31] = 18.0, 25.0                      # a two-day spike: signal on 30 and 31; only the first is taken
+    o[31], c[31], h[31] = 97.0, 98.0, 98.5
+    c[32], h[32] = 99.5, 99.8                      # closes above day 31's high of 98.5: out
+    dd = pd.DataFrame(dict(open=o, close=c, high=h), index=days[:n])
+    vt = b.vix_spike(dd, pd.Series(v, index=days[:n]))
+    assert list(vt.date) == [days[31]], list(vt.date)
+    assert abs(vt.ret.iloc[0] - (99.5 / 97.0 - 1)) < 1e-12 and vt.held.iloc[0] == 2
+    v2 = list(v)
+    v2[32] = 99.0                                   # a later reading changes nothing already decided
+    assert list(b.vix_spike(dd, pd.Series(v2, index=days[:n])).date)[:1] == [days[31]]
+    assert len(b.vix_spike(dd, pd.Series([15.0] * n, index=days[:n]))) == 0
+
     # daily(): the day's high is the highest of its half-hour highs.
     tbl = {k: pd.DataFrame(np.tile(np.arange(13.0) + v, (2, 1)), index=days[:2]) for k, v in (("open", 1), ("close", 2), ("high", 3))}
     dd = b.daily(tbl)

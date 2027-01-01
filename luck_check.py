@@ -40,10 +40,36 @@ CANDIDATES.update({
     "orb-vwap-qqq": dict(elf="(unnamed) opening range QQQ", symbol="QQQ", cost=0.0001, kind="orb", setting=1.25,
                          neighbours=(1.0, 1.1, 1.5, 2.0)),
 })
+# Added 1 January 2027 after both had their lock-box opened (and passed) that evening. The setting is the RSI level.
+CANDIDATES.update({
+    "bounce-spy": dict(elf="(unnamed) RSI bounce SPY", symbol="SPY", cost=0.0001, kind="bounce", setting=15,
+                       neighbours=(10, 20, 25, 30)),
+    "bounce-qqq": dict(elf="(unnamed) RSI bounce QQQ", symbol="QQQ", cost=0.0001, kind="bounce", setting=15,
+                       neighbours=(10, 20, 25, 30)),
+})
 COSTS = (0.0001, 0.0002, 0.0003)
 
 
+def to_daily(bars):
+    """Daily open, high and close from 5-minute bars, for rules that hold for days."""
+    g = bars.groupby(bars.index.date)
+    return pd.DataFrame(dict(open=g["open"].first(), high=g["high"].max(), close=g["close"].last()))
+
+
+def shuffled_daily(d, rng):
+    """Placebo for a rule that holds for days: every close-to-close move keeps its size, direction a coin toss. No
+    drift, no bounce after a fall. Each day's open and high keep their distance from that day's close."""
+    step = np.diff(np.log(d["close"].values))
+    close = d["close"].iloc[0] * np.exp(np.concatenate([[0.0], np.cumsum(step * rng.choice([-1.0, 1.0], size=len(step)))]))
+    k = close / d["close"].values
+    return pd.DataFrame(dict(open=d["open"].values * k, high=d["high"].values * k, close=close), index=d.index)
+
+
 def run(bars, kind, setting, cost):
+    if kind == "bounce":   # one row per trade, dated by entry; `bars` is the daily frame from to_daily
+        import batch22
+        df = batch22.rsi_bounce(bars, below=setting)
+        return df.assign(ret=df["ret"].astype(float) - cost)
     if kind == "orb":   # one row per day traded; the setting is the volume multiple
         import batch9
         from batch7 import after_costs
@@ -81,6 +107,9 @@ def shuffled(bars, rng):
 
 def check(name, c, bars, attempts, placebo_runs, seed=11):
     rng = np.random.default_rng(seed)
+    mix = shuffled
+    if c["kind"] == "bounce":
+        bars, mix = to_daily(bars), shuffled_daily
     df = run(bars, c["kind"], c["setting"], c["cost"])
     r = df["ret"].values
     out = dict(bot=name, elf=c["elf"], symbol=c["symbol"], days=int(len(r)), mean_bps=round(float(r.mean()) * 1e4, 2),
@@ -96,7 +125,7 @@ def check(name, c, bars, attempts, placebo_runs, seed=11):
     out["unseen"] = dict(days=int(len(lb)), mean_bps=round(float(lb.mean()) * 1e4, 2) if len(lb) else 0.0,
                          t=round(t_lb, 2), chance_if_no_edge=round(p_lb, 3), ok=bool(p_lb < 0.05))
 
-    fake = np.array([run(shuffled(bars, rng), c["kind"], c["setting"], c["cost"])["ret"].mean()
+    fake = np.array([run(mix(bars, rng), c["kind"], c["setting"], c["cost"])["ret"].mean()
                      for _ in range(placebo_runs)])
     beat = float((fake >= r.mean()).mean())
     out["placebo"] = dict(runs=placebo_runs, placebo_mean_bps=round(fake.mean() * 1e4, 2),
@@ -180,6 +209,7 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--data", default="data")
     p.add_argument("--out", default="results")
+    p.add_argument("--long", default="data_long", help="folder of bars since 2016, for rules tested on that span")
     p.add_argument("--attempts", type=int, default=0)
     p.add_argument("--placebo", type=int, default=300)
     p.add_argument("--synthetic", action="store_true", help="code test on random data; results mean nothing")
@@ -191,10 +221,12 @@ def main():
             bars = synthetic_bars(days=400, seed=3)
         else:
             f = Path(a.data) / f"{c['symbol']}.csv"
+            if c["kind"] == "bounce" and (Path(a.long) / f"{c['symbol']}.csv").exists():
+                f = Path(a.long) / f"{c['symbol']}.csv"       # this rule was tested from 2016
             if not f.exists():
                 print(f"no data for {c['symbol']}, skipped")
                 continue
-            bars = cache.setdefault(c["symbol"], load_bars(f))
+            bars = cache.setdefault(str(f), load_bars(f))
         results.append(check(name, c, bars, attempts, a.placebo))
         print(f"{name}: {results[-1]['verdict']} ({results[-1]['passed']} of 6)")
     if a.synthetic:

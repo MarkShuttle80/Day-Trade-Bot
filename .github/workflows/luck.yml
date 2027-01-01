@@ -27,6 +27,8 @@ jobs:
         run: python tests/test_luck.py
       - name: Download five years of 5-minute bars
         run: python fetch_history.py --months 60 --symbols SPY,QQQ,TSLA
+      - name: Download bars since 2016 for the rules tested on that span
+        run: python fetch_history.py --months 133 --symbols SPY,QQQ --out data_long
       - name: Run the luck check on every bot that came out of research
         run: python luck_check.py --data data --out results
       - name: Save the results

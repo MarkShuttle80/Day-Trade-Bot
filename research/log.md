@@ -486,6 +486,20 @@ is a second reading of one idea and not independent evidence. Run exactly as pub
 | Q6 | RSI(2) below 15 at the close, out at the first close above yesterday's high, SPY | 1 bp | Develop +58.6 bps a trade (t 3.04, 113 trades), validate +39.2 (t 1.58, 38). 75% and 74% winners. Worst trade -7.3%, longest hold 15 sessions, average 3.4. Above the market's usual rise over the same sessions: +40.2 (t 2.01) develop, +7.9 (t 0.29) validate | Clears rule 12 in develop and validate. Caution: in validate most of the result is the market's own rise. Independent re-check, then one lock-box opening (`lockbox22.py`). Verdict below |
 | Q7 | The same on QQQ | 1 bp | Develop +77.5 (t 3.45, 109 trades), validate +75.3 (t 2.19, 39). 73% and 80% winners, one losing year (2018). Worst trade -8.8%, longest hold 15 sessions. Above the market's usual rise: +49.6 (t 2.10) and +40.6 (t 1.08) | Clears rule 12 in develop and validate. Independent re-check, then one lock-box opening. Verdict below. Shares 41% of its entry days with R5, so the two are one idea |
 
+### Added to the twenty-second batch, declared before running: the published VIX spike rule
+
+Mark sent a second QuantifiedStrategies post: when the VIX closes at a new 20-day high with its 5-day RSI above 70, buy
+SPY; sell at the first close above the previous day's high. Reason: the price of protection spikes when sellers are
+forced, and whoever buys then is paid for it. The same family as the RSI bounce (buy fear, sell the bounce, same exit).
+One change from the post, made for honesty and declared here: the VIX closes 15 minutes after shares do, so the buy is
+at the NEXT open, not that day's close. VIX closes come from Cboe's published history. If that file cannot be reached,
+VIXY (a fund of VIX futures) stands in and the row says so. One attempt either way; if both run, the index is the test
+and VIXY is reported beside it.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| V8 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high | 1 bp | PENDING | PENDING |
+
 **Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
 A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
 before the unseen year was used (`lockbox22.py`, `results/lockbox.json`).
@@ -527,4 +541,4 @@ are not over-sized at 1x, not that borrowing is wise. Worst day: Nimble -2.1%, B
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 287. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
+Attempts to date: 288. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
