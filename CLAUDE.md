@@ -19,7 +19,7 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
   (noise band and late-day momentum on shares), `range_bot.py` (opening range with VWAP and volume on shares). The master bot clears them daily.
 - Market data is not reachable from a Claude workspace. Run data jobs on GitHub by writing a timestamp to
   a request file and pushing: `.github/research-request`, `replay-request`, `noise-options-request`,
-  `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`. Then `git pull`
+  `sip-request`, `fall-request`, `lockbox-request`, `luck-request`, `audit-request` (holds a date), `autopilot-request`, `session-request`, `batch13-request`, `oi-request`. Then `git pull`
   until the results appear under `results/`.
 - The session is started by `.github/workflows/waker.yml`, because GitHub delivered timed runs about seven
   hours late on 30 and 31 December 2026. If there is no `logs/sessions/<date>.log` by 09:40 New York time,

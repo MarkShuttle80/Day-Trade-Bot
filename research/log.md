@@ -259,6 +259,19 @@ No rule, time, cost or fund is changed. This is a correction, not a new attempt.
 the corrected days. If it falls short it has failed, and it is not adjusted further. The result is also shown at 1.5 and 2 bp
 a trade, because one cent on TLT is now about 1.15 bp.
 
+**Result, 1 January 2027: all five failed** (`results/batch13.md`, average bps per day traded, after costs).
+
+| Date | Idea | Variants | Data | Result | Decision |
+|---|---|---|---|---|---|
+| 1 Jan 2027 | Thirteenth batch: Treasury auction days, TLT | 1 | Jan 2016 to Dec 2025, corrected day list, 2 trades a day at 1 bp each | Develop +8.0 (t 1.99, 200 days), validate +6.7 (t 1.23, 108 days). At 1.5 bp a trade, nearer today's spread: +7.0 and +5.7. Other days lost 4.7 and 2.3 | Fail, needs t 2.5. Near miss. The first run's t of 2.54 rested on two wrong days and a dropped one. 2019 supplies over half of the develop gain; 2020, 2022 and 2025 lost |
+| 1 Jan 2027 | Thirteenth batch: month-end duration buying, TLT | 1 | Same, 1 bp | Develop +8.5 (t 2.49, 249 days), validate +4.2 (t 0.75, 103 days). Other days lost 2.2 and 0.8 | Fail, by 0.01, and the bar does not move. Near miss. 2022 to 2025 averages about +2.6, against +10.3 from 2016 to 2021 |
+| 1 Jan 2027 | Thirteenth batch: oil inventory report fade, USO | 1 | Same, 2 bp | Develop +9.1 (t 1.32, 171 trades), validate -3.4 (46 trades). Days with no report: -8.8 and -16.9 | Fail. A fifth fade family to fail |
+| 1 Jan 2027 | Thirteenth batch: EMA and VWAP cross, 3-minute bars, QQQ and SPY | 2 | Dec 2021 to Dec 2025, 1 bp | QQQ +0.5 (t 0.13, 2,063 trades), validate -7.7 (665). SPY +0.9 (t 0.33, 2,107), validate +0.2 (644) | Fail. The reel's rule, as we had to guess it, shows no edge |
+
+The Treasury's own record confirms both excluded days: 5 November 2019 was offered as a 3-year, and 2 December 2021 was a USD 25m
+test auction. The corrected list has 24 days a year to 2019, 32 in 2020 and 36 a year since, as the calendar says it should.
+No lock-box was opened. The code written to open it has been removed.
+
 ## Fourteenth batch, 1 January 2027: earnings spillover and a seven-day bitcoin desk (declared before running; all five failed)
 
 Rules and reasons in `spillover.py` and `crypto_desk.py`; checked by `tests/test_spillover.py` and

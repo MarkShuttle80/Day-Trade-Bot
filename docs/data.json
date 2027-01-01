@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T23:29:50Z",
+ "updated": "2027-01-01T11:50:53Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -584,53 +584,23 @@
   }
  ],
  "research": {
-  "attempts": 233,
+  "attempts": 258,
   "passed": 3,
   "trials": 4,
   "candidates": 0,
   "lockbox_days": 254,
   "tested_to": "2025-12-29",
   "queue": [
-   "Treasury auction days (TLT)",
-   "Month-end duration buying (TLT)",
-   "Oil inventory report (USO)",
-   "EMA and VWAP cross on 3-minute bars (QQQ, SPY)",
-   "Overnight favourites fade by day (S&P 500 shares)",
    "Opening range bot, version 1",
    "Longer-dated option selling",
    "New for 2027: Nimble's rule on single shares, expiry days only",
    "New for 2027: does the new overnight session change the open? Reason: news that used to la",
-   "Dusk 2"
+   "Dusk 2",
+   "Sell options only when they are dear (Penny on SPY, Feather on QQQ)",
+   "The day gives back the night (SPY, QQQ)",
+   "Treasury dates, watched forward with no orders (TLT)"
   ],
   "log": [
-   {
-    "date": "31 Dec 2026",
-    "idea": "Eleventh batch: overnight lean, QQQ and SPY",
-    "variants": "2",
-    "result": "Develop -1.0, +0.3 bps (385, 303 trades). Validate +3.2, +3.9 (107, 79)",
-    "decision": "Fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Eleventh batch: intraday pairs, SPY against QQQ, XLF against SPY",
-    "variants": "2",
-    "result": "Develop -0.3, +0.3 bps (171, 152 trades). Validate -1.9, +3.3 (51, 56)",
-    "decision": "Fail"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Options desk: a 12:00 New York sale for Penny and Feather, alone and with the 10:00 sale",
-    "variants": "4",
-    "result": "US dollars a contract a day, base slippage. Penny: 12:00 -6.68 develop (t -3.8, 162 days), -3.42 validate; both -12.10, -8.91. Feather: 12:00 -12.77 (t -6.9, 301 days), -17.01; both -22.84, -29.92. Baseline 10:00: Penny -8.32, Feather -12.08",
-    "decision": "Fail. A second sale doubles the losses, not the learning"
-   },
-   {
-    "date": "31 Dec 2026",
-    "idea": "Options desk: a second breakout for Rusty (IWM) and Zip (SPY, QQQ, IWM)",
-    "variants": "4",
-    "result": "US dollars a contract, base slippage. Rusty -11.17 develop (41 trades), -1.31 validate. Zip: SPY -0.91 (170), -5.95; QQQ -3.44 (142), +14.91; IWM +2.32 (t 0.4, 100), +12.45",
-    "decision": "Fail, all four. No develop t above 0.4"
-   },
    {
     "date": "31 Dec 2026",
     "idea": "Older years, fresh data: noise band with a VWAP exit (QQQ) and month-end rebalancing (SPY against TLT)",
@@ -658,6 +628,34 @@
     "variants": "0",
     "result": "+2.9 bps a day (t 0.91), +7.4%. Combined t 2.82 over 1,238 days. Nimble made +4.3 over the same year",
     "decision": "FAILED rule 12, which needs a combined t above 3. Retired. No trial: it is Nimble's entry on Nimble's fund and did worse, so a trial would teach nothing new"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Thirteenth batch: Treasury auction days, TLT",
+    "variants": "1",
+    "result": "Develop +8.0 (t 1.99, 200 days), validate +6.7 (t 1.23, 108 days). At 1.5 bp a trade, nearer today's spread: +7.0 and +5.7. Other days lost 4.7 and 2.3",
+    "decision": "Fail, needs t 2.5. Near miss. The first run's t of 2.54 rested on two wrong days and a dropped one. 2019 supplies over half of the develop gain; 2022 and 2025 lost"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Thirteenth batch: month-end duration buying, TLT",
+    "variants": "1",
+    "result": "Develop +8.5 (t 2.49, 249 days), validate +4.2 (t 0.75, 103 days). Other days lost 2.2 and 0.8",
+    "decision": "Fail, by 0.01, and the bar does not move. Near miss. 2022 to 2025 averages about +2.6, against +10.3 from 2016 to 2021"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Thirteenth batch: oil inventory report fade, USO",
+    "variants": "1",
+    "result": "Develop +9.1 (t 1.32, 171 trades), validate -3.4 (46 trades). Days with no report: -8.8 and -16.9",
+    "decision": "Fail. A fifth fade family to fail"
+   },
+   {
+    "date": "1 Jan 2027",
+    "idea": "Thirteenth batch: EMA and VWAP cross, 3-minute bars, QQQ and SPY",
+    "variants": "2",
+    "result": "QQQ +0.5 (t 0.13, 2,063 trades), validate -7.7 (665). SPY +0.9 (t 0.33, 2,107), validate +0.2 (644)",
+    "decision": "Fail. The reel's rule, as we had to guess it, shows no edge"
    }
   ]
  },

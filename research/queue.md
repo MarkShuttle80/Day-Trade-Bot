@@ -51,28 +51,6 @@ P5. **Bitcoin's weekend and Monday's open (QQQ, IWM; COIN and MSTR as a second r
 In reserve, same family: each share's return in a given half hour tends to repeat in the same half hour on later
 days (Heston, Korajczyk and Sadka, 2010). Very high turnover, so cost will probably decide it. Test after P1 to P5.
 
-1. **Treasury auction days (TLT).** Reason: dealers must absorb each new issue, so they sell beforehand and buy back
-   after. New York Fed work finds yields rise into the 13:00 result and fall afterwards by 0.7 to 1.2 bps over six
-   hours, which is very roughly 10 to 15 bps on TLT, though it says the pressure has shrunk lately. Declare: on 10,
-   20 and 30-year auction days, short TLT 09:35 to 12:55 and long 13:05 to 15:50, 1 bp cost on each. One variant.
-   Auction dates come from TreasuryDirect, fetched in the job. About 35 days a year, so use 2016 onwards.
-2. **Month-end duration buying (TLT).** Reason: bond index funds and insurers must buy longer bonds as the index
-   changes on the last day, whatever the price. Published: a 10-year note earned 0.25% over the last three days of
-   the month, 1990 to 2018, close to close. Declare: long TLT 09:35 to 15:50 on the last three sessions of the
-   month, 1 bp cost. One variant. Part of the published gain may be overnight, which we would miss.
-3. **Oil inventory report (USO).** Reason: hedgers trade at once when the 10:30 report lands and overshoot. Published
-   work finds the first move partly reverses, with effects lasting about 25 minutes. Declare: on report days, if the
-   10:30 to 10:35 bar moves 0.3% or more, take the other side from 10:35 to 11:00, 2 bp cost. One variant. Every
-   fade we have tested has failed, so expect a fail. Holiday weeks move the report to 11:00 or Thursday: skip them.
-4. **EMA and VWAP cross on 3-minute bars (QQQ, SPY).** From a reel Mark sent: one creator calling it the best
-   influencer rule he has tested. Rules not shown beyond the name. Ours: on 3-minute bars built from 1-minute
-   data, go long when the 9 EMA closes above session VWAP and short when it closes below, after 09:45; leave
-   on the opposite cross or at 15:50; 1 bp cost. One variant per fund. Needs 1-minute bars, so it runs as its
-   own job. Our MACD and VWAP breakout tests on 5-minute bars both failed, so expect a fail.
-5. **Overnight favourites fade by day (S&P 500 shares).** Reason: retail orders set the open and institutions trade
-   through the day, so shares bid up overnight tend to fall intraday. Published: the top against the bottom tenth
-   by last month's overnight return differ by 3.2% a month intraday, or about 15 bps a day, before costs. Two legs
-   at 6 bps leave about 3 bps, so check the cost first and drop it if the margin is not there.
 6. **Opening range bot, version 1.1.** Version 1.0 (Bell on SPY, Dash on QQQ) started on 31 December 2026.
    Still to do, as a new version with its own record: stop and targets as broker-side orders so fills sit at
    the level; compare the live-feed volume test with full-market volume on the same days (the drift check);
@@ -91,9 +69,10 @@ days (Heston, Korajczyk and Sadka, 2010). Very high turnover, so cost will proba
 10. **Dusk 2.0 candidate: option hedging into the close (SPY, QQQ).** Reason: when dealers have sold more options than they
    hold, they must buy as prices rise and sell as they fall, which pushes the last half hour. Published work finds
    this force lasting while the leveraged-fund one shrinks. The old rule could not tell which side dealers were on.
-   Blocker: it needs daily open interest by strike, and we have no history of it. First step, no attempt: check what
-   Alpaca's option data gives each day, and if it is enough, record it at 15:00 New York from January 2027. Declare a
-   rule only after 60 sessions of data.
+   **Recording since 1 January 2027, no attempt used:** Alpaca gives open contracts by strike, one trading day behind, and
+   `record_oi.py` saves SPY and QQQ for the next seven days' expiries each weekday into `results/oi/`. Limits: the count does
+   not say which side dealers are on, and same-day contracts opened that day are missing. Declare a rule only after
+   60 sessions of data (about the end of March 2027).
 
 Not queued: the SPY opening range breakout with the volume test. It was positive in both periods on 31 December but
 missed the bar, and changing its settings now would be tuning a failed strategy.
@@ -110,6 +89,21 @@ second options breakout. Rejected untested: Fed decision days (32 days in our da
     straddle at 10:00 New York) is above the average realised daily move of the last 20 days by (1) any amount,
     (2) 20%. Baseline is every day. Use the option replay data since February 2024. This is a new version under
     rule 18, not a change to the running elves.
+
+12. **The day gives back the night (SPY, QQQ).** Reason: small investors buy at the open and overnight, and institutions trade
+    against them by day, so a long run of strong overnight returns is followed by weak days. Published: past overnight
+    returns predict the market's return from the first half hour to the close, with a negative sign (Lou, Polk and Skouras,
+    July 2026, t -3.98 on quarterly data). Before declaring: take the smoothing rule from the paper, not from our data. Then
+    one variant a fund: short 10:00 to 15:50 when the smoothed overnight return is high, long when low, 1 bp. The signal
+    changes slowly, so ten years holds few separate readings. Expect a low t.
+13. **Treasury dates, watched forward with no orders (TLT).** The auction and month-end rules both made money in both periods
+    and both missed the bar on 1 January 2027. Re-tuning them is not allowed, but new days are fair evidence. Build: after
+    each month, work out what the two unchanged rules would have made from 4 January 2027 at 1.5 bp a trade, and add
+    it to a table. No attempt and no paper orders. About 70 days a year, so a first useful reading is a year away.
+    An auction or month-end day is rare, so a trial elf would break rule 11 (trade on 30% of sessions by session 20).
+
+Tested and removed on 1 January 2027 (thirteenth batch): Treasury auction days, month-end bond buying, oil report fade, EMA and
+VWAP cross. Rejected untested: overnight favourites fade by day (costs of 12 bps against a likely 6 bps).
 
 ## Engineering queue (not research attempts)
 
