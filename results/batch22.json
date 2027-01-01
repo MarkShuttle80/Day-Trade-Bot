@@ -3,7 +3,41 @@
   "first": "2016-01-04",
   "last": "2025-12-26",
   "days": 2511,
-  "develop_to": "2023-06-28"
+  "develop_to": "2023-06-28",
+  "drift_check": {
+   "SPY": {
+    "develop": {
+     "usual_bps_a_session": 5.49,
+     "average_sessions_held": 1.8,
+     "above_usual_bps": 22.6,
+     "t": 1.18,
+     "trades": 88
+    },
+    "validate": {
+     "usual_bps_a_session": 8.27,
+     "average_sessions_held": 1.55,
+     "above_usual_bps": 47.9,
+     "t": 1.85,
+     "trades": 31
+    }
+   },
+   "QQQ": {
+    "develop": {
+     "usual_bps_a_session": 7.78,
+     "average_sessions_held": 1.59,
+     "above_usual_bps": 46.3,
+     "t": 2.39,
+     "trades": 90
+    },
+    "validate": {
+     "usual_bps_a_session": 9.61,
+     "average_sessions_held": 1.56,
+     "above_usual_bps": 38.1,
+     "t": 1.47,
+     "trades": 25
+    }
+   }
+  }
  },
  "results": [
   {
