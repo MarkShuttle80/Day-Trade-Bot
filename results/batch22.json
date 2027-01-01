@@ -76,6 +76,56 @@
    "SPY": 15,
    "QQQ": 15
   },
+  "fear_sources": {
+   "VIX index (Cboe)": [
+    "1990-01-02",
+    "2025-12-26",
+    9088
+   ],
+   "VIXY stand-in": [
+    "2016-01-04",
+    "2025-12-26",
+    2494
+   ]
+  },
+  "fear_drift_check": {
+   "VIX index (Cboe)": {
+    "develop": {
+     "usual_bps_a_session": 5.49,
+     "average_sessions_held": 3.18,
+     "above_usual_bps": 12.5,
+     "t": 0.54,
+     "trades": 71
+    },
+    "validate": {
+     "usual_bps_a_session": 8.27,
+     "average_sessions_held": 4.04,
+     "above_usual_bps": 19.4,
+     "t": 0.47,
+     "trades": 25
+    }
+   },
+   "VIXY stand-in": {
+    "develop": {
+     "usual_bps_a_session": 5.49,
+     "average_sessions_held": 3.33,
+     "above_usual_bps": 34.2,
+     "t": 0.95,
+     "trades": 48
+    },
+    "validate": {
+     "usual_bps_a_session": 8.27,
+     "average_sessions_held": 4.41,
+     "above_usual_bps": 4.6,
+     "t": 0.1,
+     "trades": 17
+    }
+   }
+  },
+  "fear_days_also_rsi": {
+   "VIX index (Cboe)": 0.31,
+   "VIXY stand-in": 0.32
+  },
   "same_days": {
    "SPY": 0.34,
    "QQQ": 0.41
@@ -312,6 +362,72 @@
    },
    "note": "",
    "worst_trade_pct": -8.83
+  },
+  {
+   "strategy": "V8 fear spike, buy SPY next open (VIX index (Cboe))",
+   "cost_bps": 1.0,
+   "dev": {
+    "n": 71,
+    "mean_bps": 30.02,
+    "win": 0.775,
+    "t": 1.35,
+    "total_pct": 21.3
+   },
+   "val": {
+    "n": 25,
+    "mean_bps": 52.85,
+    "win": 0.8,
+    "t": 1.37,
+    "total_pct": 13.2
+   },
+   "gross_bps": 36.96,
+   "by_year": {
+    "2016": 42.4,
+    "2017": 39.1,
+    "2018": -103.6,
+    "2019": 58.0,
+    "2020": 18.1,
+    "2021": 122.4,
+    "2022": 11.9,
+    "2023": 41.2,
+    "2024": 85.6,
+    "2025": 30.7
+   },
+   "note": "",
+   "worst_trade_pct": -6.13
+  },
+  {
+   "strategy": "V8 fear spike, buy SPY next open (VIXY stand-in)",
+   "cost_bps": 1.0,
+   "dev": {
+    "n": 48,
+    "mean_bps": 52.46,
+    "win": 0.75,
+    "t": 1.51,
+    "total_pct": 25.2
+   },
+   "val": {
+    "n": 17,
+    "mean_bps": 41.08,
+    "win": 0.706,
+    "t": 0.93,
+    "total_pct": 7.0
+   },
+   "gross_bps": 50.48,
+   "by_year": {
+    "2016": 126.2,
+    "2017": 42.7,
+    "2018": -129.2,
+    "2019": 107.3,
+    "2020": -14.6,
+    "2021": 132.5,
+    "2022": 133.5,
+    "2023": 66.8,
+    "2024": 46.1,
+    "2025": 61.1
+   },
+   "note": "",
+   "worst_trade_pct": -6.13
   }
  ]
 }
