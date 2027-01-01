@@ -511,9 +511,9 @@ late selling. Daily bars from January 2016, 1 bp, lock-box not downloaded.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| I9 | Internal bar strength below 0.10, out above 0.5, QQQ | 1 bp | PENDING | PENDING |
-| I10 | Below 0.20, out above 0.5, DIA | 1 bp | PENDING | PENDING |
-| I11 | Below 0.20, out above 0.5, SPY | 1 bp | PENDING | PENDING |
+| I9 | Internal bar strength below 0.10, out above 0.5, QQQ | 1 bp | Develop +62.4 bps a trade (t 3.97, 164 trades), validate +47.4 (t 2.16, 49). 71% and 76% winners, every year positive. Worst trade -7.7%, longest hold 9 sessions, average 1.6. Above the market's usual rise: +50.0 (t 3.12) and +31.9 (t 1.41) | Clears rule 12 in develop and validate. Independent re-check, then one lock-box opening (`lockbox_ibs.py`). Verdict below |
+| I10 | Below 0.20, out above 0.5, DIA | 1 bp | Develop +25.4 (t 2.57, 253 trades), validate +16.5 (t 1.29, 86). Worst trade -8.9%, longest hold 11. Above the market's usual rise: +16.2 (t 1.61) and +3.8 (t 0.28) | Clears rule 12 in develop and validate, narrowly (2.57 against 2.5). Lock-box opened once. Verdict below |
+| I11 | Below 0.20, out above 0.5, SPY | 1 bp | Develop +31.3 (t 3.00, 259 trades), validate +22.9 (t 1.75, 80). Worst trade -7.8%, longest hold 9. Above the market's usual rise: +22.0 (t 2.07) and +8.4 (t 0.62) | Clears rule 12 in develop and validate. Lock-box opened once. Verdict below. About a third of the RSI bounce's entry days are also entry days here: related, not the same |
 
 Not tested, no attempt used: the same reel's 12-month momentum on the Nasdaq 100 (hold only if last month closed above
 the close 12 months earlier). One decision a month and about ten changes of position in ten years, against the 100
@@ -579,10 +579,10 @@ version under rule 18, not a change to the running elves. Base case 1 cent of sl
 
 | # | Variant | Result | Decision |
 |---|---|---|---|
-| D1 | Penny, only on days when implied is above realised | PENDING | PENDING |
-| D2 | Penny, only when implied is at least 20% above realised | PENDING | PENDING |
-| D3 | Feather, only when implied is above realised | PENDING | PENDING |
-| D4 | Feather, only when implied is at least 20% above | PENDING | PENDING |
+| D1 | Penny, only on days when implied is above realised | Base case: develop -8.79 USD a trade (t -3.94, 174 trades), validate -5.03 (38). Every day: -8.32 and -7.75 | Fail. Selling only on dear days loses as much as selling every day |
+| D2 | Penny, only when implied is at least 20% above realised | Develop -6.91 (t -2.27, 115), validate -1.12 (26) | Fail. Less bad, still a loss, and 2 cents of slippage a leg makes it -9.55 |
+| D3 | Feather, only when implied is above realised | Develop -13.96 (t -4.35, 227), validate -23.45 (66). Every day: -12.08 and -19.42 | Fail. Worse than every day |
+| D4 | Feather, only when implied is at least 20% above | Develop -16.90 (t -3.53, 129), validate -17.83 (46) | Fail. Options were 'dear' on 57% of days for SPY and 63% for QQQ (median implied 6% and 10% above realised), yet the spreads lose on those days too. The premium is smaller than four legs of costs on a USD 2-wide same-day spread. Closes the same-day spread designs: nine versions have now failed |
 
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
