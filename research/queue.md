@@ -185,6 +185,18 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   figures with Bell's and Dash's on the same days. Paper limit fills are simulated and can flatter. If cheaper by
   1 bp or more a round trip, propose version 1.1 under rule 18 and re-cost the cost-bound near misses.
 
+- **NEXT, 1 January 2027: the RSI(2) bounce passed rule 12 on SPY and QQQ.** (1) Run the luck check on both (rule 17).
+  (2) Measure how its daily results move with Nimble, Bell and Dash and add it to the one-book table. (3) Build the
+  paper elf (`swing_bot.py`): one order at the close, positions carried between sessions, its own state file. It
+  cannot start until Mark decides in writing that the session's close-out step may leave this elf's shares open
+  overnight; research does not edit that step. (4) Decide with Mark whether a catastrophe stop belongs in a version
+  1.1 (a new idea, tested as one). Do not change 15, the 2-day RSI or the exit: they are the published settings.
+- **Options history without paying (Mark, 1 January 2027).** Free sources give one row a day for the whole chain, not
+  strikes. Workaround with data we hold: Alpaca option bars since February 2024 carry volume by strike every five
+  minutes. For same-day options the positions that matter are opened that day, so morning volume by strike is a fair
+  stand-in for positioning. Declare one pinning rule on it (largest same-day volume strike at 12:00 within 1% of
+  price; trade towards it to 15:30) on SPY and QQQ. It still cannot say which side dealers are on.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if

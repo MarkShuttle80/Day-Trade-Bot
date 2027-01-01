@@ -486,6 +486,28 @@ is a second reading of one idea and not independent evidence. Run exactly as pub
 | Q6 | RSI(2) below 15 at the close, out at the first close above yesterday's high, SPY | 1 bp | Develop +58.6 bps a trade (t 3.04, 113 trades), validate +39.2 (t 1.58, 38). 75% and 74% winners. Worst trade -7.3%, longest hold 15 sessions, average 3.4. Above the market's usual rise over the same sessions: +40.2 (t 2.01) develop, +7.9 (t 0.29) validate | Clears rule 12 in develop and validate. Caution: in validate most of the result is the market's own rise. Independent re-check, then one lock-box opening (`lockbox22.py`). Verdict below |
 | Q7 | The same on QQQ | 1 bp | Develop +77.5 (t 3.45, 109 trades), validate +75.3 (t 2.19, 39). 73% and 80% winners, one losing year (2018). Worst trade -8.8%, longest hold 15 sessions. Above the market's usual rise: +49.6 (t 2.10) and +40.6 (t 1.08) | Clears rule 12 in develop and validate. Independent re-check, then one lock-box opening. Verdict below. Shares 41% of its entry days with R5, so the two are one idea |
 
+**Lock-box opened once each for the RSI(2) bounce on SPY and on QQQ, 1 January 2027: BOTH PASSED rule 12.**
+A second, separately written version of the rule gave identical trades on the data already seen (151 on SPY, 148 on QQQ)
+before the unseen year was used (`lockbox22.py`, `results/lockbox.json`).
+
+| Fund | Develop | Validate | Lock-box, 31 Dec 2025 to 31 Dec 2026 | All three periods |
+|---|---|---|---|---|
+| SPY | +58.6 bps a trade (t 3.04, 113) | +39.2 (t 1.58, 38) | +32.2 (t 1.44, 22 trades, 77% winners, worst -2.4%) | t 3.64, 173 trades |
+| QQQ | +77.5 (t 3.45, 109) | +75.3 (t 2.19, 39) | +68.2 (t 1.52, 21 trades, 62% winners, worst -3.3%) | t 4.37, 169 trades |
+
+What to hold against it, stated before anyone is pleased:
+- It is ONE idea on two funds that move together, not two strategies.
+- It is not a day trade. It holds 3.5 sessions on average and up to 15, with no stop in the published rule. The worst
+  trade in ten years was -8.8%. No running elf may hold overnight until Mark decides how the close-out step treats it.
+- It only buys, in a decade when shares rose. Over the market's own rise for the same sessions it made +22.7 bps a trade
+  on SPY and +55.2 on QQQ in the unseen year; on SPY in validate almost all of it was the market's rise.
+- The unseen year alone is 22 and 21 trades (t about 1.5). QQQ's leans on two trades of +4.8% and +5.5%.
+- The last trade of the year was still open and is counted at its loss on 31 December.
+- About 15 trades a year a fund. Rule 11 expects an elf to trade on 30% of sessions by session 20; this is in a trade on
+  roughly a fifth of sessions.
+Still to do before it counts for anything beyond paper: the luck check (rule 17). The older-years check is already
+inside its develop period, which starts in 2016.
+
 ## Sizing study, declared 1 January 2027 before running (engineering item M, and one attempt)
 
 In `elf_watch.py` (`sizing`). For information: Kelly size, a quarter of it and the worst 1% of days for Nimble, Bell and
@@ -505,4 +527,4 @@ are not over-sized at 1x, not that borrowing is wise. Worst day: Nimble -2.1%, B
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 287. Lock-box opened seven times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed).
+Attempts to date: 287. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
