@@ -1,0 +1,56 @@
+name: Batch 18 (Treasury calendar)
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/batch18-request"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: batch18
+  cancel-in-progress: false
+
+jobs:
+  batch18:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      ALPACA_API_KEY: ${{ secrets.ALPACA_API_KEY }}
+      ALPACA_SECRET_KEY: ${{ secrets.ALPACA_SECRET_KEY }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Code checks on made-up prices
+        run: |
+          python tests/test_batch13.py
+          python tests/test_batch18.py
+      - name: Auction days from the US Treasury
+        run: python batch13.py --dates
+      - name: Download 5-minute bars since 2016
+        run: python fetch_history.py --months 133 --symbols TLT
+      - name: Treasury calendar
+        run: |
+          set -o pipefail
+          python batch18.py --data data --out results 2>&1 | tee /tmp/b18.log
+      - name: Keep the end of the run's output
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 20 /tmp/b18.log > results/batch18_log.txt || true
+      - name: Save the results
+        if: always()
+        run: |
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/batch18_log.txt
+          [ -f results/batch18.json ] && git add results/batch18.json
+          git diff --cached --quiet || git commit -m "Batch 18 results $(date -u +%F)"
+          git pull --rebase
+          git push

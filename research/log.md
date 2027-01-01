@@ -349,4 +349,19 @@ well as its rule, the stated reason is wrong and a pass does not count.
 - Liquidity vacuum: needs the depth of the order book, which we do not have.
 - VWAP with the 9 EMA (reel, "USD 29,000 in one day"): tested this morning in the thirteenth batch. Failed on QQQ and SPY.
 
-Attempts to date: 266. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Eighteenth batch, 1 January 2027: the Treasury calendar (declared before running)
+
+Mark asked whether near misses can be combined or changed to help them pass. Settings are not changed: that is
+tuning. This joins the two TLT near misses of the thirteenth batch, each exactly as tested, into one rule with one
+reason (a price-insensitive flow in long Treasuries on known dates). It counts as a new attempt. **It was formed
+after both parts were seen, so its develop figure flatters it by construction** (the two best of five were chosen).
+The expected develop t is about 3.2 for that reason alone. The honest test is the lock-box, opened once, and the luck
+check after it. Rule in `batch18.py`; checked by `tests/test_batch18.py`.
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| T1 | TLT: the auction trade on 10, 20 and 30-year auction days, otherwise long 09:35 to 15:50 on the last three sessions of the month | 1 bp a trade | PENDING | PENDING |
+
+Reported beside it, not a separate attempt: the same at 2 bp a trade.
+
+Attempts to date: 267. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
