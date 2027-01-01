@@ -184,7 +184,7 @@ Result, 1 January 2027 (`results/dusk2.md`, average bps per day traded, after co
 
 Total 15 variants. Rule 12 applies to all: t above 2.5 in develop, at least 100 trades, positive validate.
 
-## Twelfth batch, 1 January 2027: outside earlier thinking (declared before running)
+## Twelfth batch, 1 January 2027: outside earlier thinking (declared before running; all ten failed)
 
 Mark asked for ideas from outside everything tried so far and a full research day. Rules in `batch12.py`, checked on
 made-up prices by `tests/test_batch12.py` (no rule reads a price from after its decision time). Data: 5-minute bars
@@ -193,16 +193,16 @@ t above 2.5 in develop, at least 100 trades, positive validate. Reasons and sour
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| P1a | Gold by day: short GLD 09:35 to 15:50, every day | 1 bp | PENDING | PENDING |
-| P1b | Short GLD only on days that open above the prior close | 1 bp | PENDING | PENDING |
-| P1c | Short GDX 09:35 to 15:50, every day | 2 bp | PENDING | PENDING |
-| P2a | Sector leaders and laggards: at 10:00 long the top two of 11 sector funds, short the bottom two, to 15:50 | 1.5 bp | PENDING | PENDING |
-| P2b | The same, held 15:30 to 15:50 only | 1.5 bp | PENDING | PENDING |
-| P3a | Friday pinning on ten busy shares: at 14:30, 0.3% to 1.0% from the nearest strike, trade towards it | 2 bp | PENDING | PENDING |
-| P3b | The same on third Fridays only | 2 bp | PENDING | PENDING |
-| P5a | Bitcoin down 3% or more from Friday 16:00 to Monday 09:00 New York: short QQQ for the day | 1 bp | PENDING | PENDING |
-| P5b | The same, short IWM | 1 bp | PENDING | PENDING |
-| P5c | The same, short COIN and MSTR equally | 6 bp | PENDING | PENDING |
+| P1a | Gold by day: short GLD 09:35 to 15:50, every day | 1 bp | Develop -1.0 bps a day (t -0.73, 1,864 days), validate -3.6 (t -1.57, 621) | Fail. Gold did not fall by day in these years |
+| P1b | Short GLD only on days that open above the prior close | 1 bp | Develop -1.8 (t -1.05, 1,005 days), validate -8.3 (t -2.74, 371) | Fail, and worse: after a higher open gold kept rising by day, most of all in 2022 to 2025 |
+| P1c | Short GDX 09:35 to 15:50, every day | 2 bp | Develop -1.9 (t -0.44, 1,864 days), validate -7.8 (t -1.38, 620) | Fail |
+| P2a | Sector leaders and laggards: at 10:00 long the top two of 11 sector funds, short the bottom two, to 15:50 | 1.5 bp | Develop -1.8 (t -2.10, 1,864 days), validate -1.5 (t -1.22, 620). Before costs -0.3 | Fail. Nothing there before costs in either direction |
+| P2b | The same, held 15:30 to 15:50 only | 1.5 bp | Develop -2.0 (t -12.27), validate -1.2 (t -4.43). Before costs -0.3 | Fail. The leaders give back a third of a basis point into the close, far less than the cost of trading it |
+| P3a | Friday pinning on ten busy shares: at 14:30, 0.3% to 1.0% from the nearest strike, trade towards it | 2 bp | Develop +0.2 (t 0.15, 353 Fridays), validate -1.6 (t -0.60, 121) | Fail. Placebo days: Monday +0.2, Tuesday -5.3 (t -3.2), Wednesday -4.5 (t -2.7), Thursday -0.8 in develop. Fridays lose less than midweek, so there is a trace of pinning, but no profit |
+| P3b | The same on third Fridays only | 2 bp | Develop -3.1 (t -1.00, 85 days), validate -6.8 (27 days) | Fail |
+| P5a | Bitcoin down 3% or more from Friday 16:00 to Monday 09:00 New York: short QQQ for the day | 1 bp | Develop +21.0 (t 0.75, 17 Mondays), validate -53.4 (t -1.19, 10). Bitcoin bars start January 2021: 261 Mondays, 28 with a fall of 3% or more | Fail: too few trades to judge, and the sign turned in validate |
+| P5b | The same, short IWM | 1 bp | Develop -16.4 (t -0.41, 17), validate -57.7 (t -1.62, 10) | Fail |
+| P5c | The same, short COIN and MSTR equally | 6 bp | Develop +6.9 (t 0.05, 14), validate -189.5 (t -0.86, 9) | Fail |
 
 Placebo, reported and not counted: the pinning rule on Mondays to Thursdays. P4 (news or no news) needs a news
 download and is declared separately when that is built.
