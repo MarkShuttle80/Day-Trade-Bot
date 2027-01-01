@@ -113,95 +113,95 @@
    }
   },
   "decide_at_1555": {
-   "sessions": 2490,
+   "sessions": 2511,
    "develop_to": "2023-06-28",
    "rules": {
     "RSI bounce SPY": {
      "at_close": {
-      "n": 146,
-      "mean_bps": 28.13,
-      "win": 0.733,
-      "t": 1.6,
-      "total_pct": 41.1
+      "n": 151,
+      "mean_bps": 53.73,
+      "win": 0.748,
+      "t": 3.42,
+      "total_pct": 81.1
      },
      "at_1555": {
-      "n": 150,
-      "mean_bps": 27.4,
-      "win": 0.753,
-      "t": 1.63,
-      "total_pct": 41.1
+      "n": 153,
+      "mean_bps": 48.03,
+      "win": 0.765,
+      "t": 3.38,
+      "total_pct": 73.5
      },
-     "worst_1555_pct": -15.13,
+     "worst_1555_pct": -7.48,
      "at_1555_develop": {
-      "n": 109,
-      "mean_bps": 18.35,
-      "win": 0.743,
-      "t": 0.86,
-      "total_pct": 20.0
+      "n": 112,
+      "mean_bps": 47.52,
+      "win": 0.759,
+      "t": 2.74,
+      "total_pct": 53.2
      },
      "at_1555_validate": {
       "n": 41,
-      "mean_bps": 51.46,
+      "mean_bps": 49.41,
       "win": 0.78,
-      "t": 2.15,
-      "total_pct": 21.1
+      "t": 2.07,
+      "total_pct": 20.3
      },
      "same_entry_days": 0.88
     },
     "RSI bounce QQQ": {
      "at_close": {
-      "n": 146,
-      "mean_bps": 63.25,
-      "win": 0.733,
-      "t": 3.47,
-      "total_pct": 92.3
+      "n": 148,
+      "mean_bps": 76.9,
+      "win": 0.743,
+      "t": 4.09,
+      "total_pct": 113.8
      },
      "at_1555": {
-      "n": 149,
-      "mean_bps": 70.51,
-      "win": 0.745,
-      "t": 3.9,
-      "total_pct": 105.1
+      "n": 153,
+      "mean_bps": 82.8,
+      "win": 0.758,
+      "t": 4.81,
+      "total_pct": 126.7
      },
-     "worst_1555_pct": -9.65,
+     "worst_1555_pct": -8.8,
      "at_1555_develop": {
-      "n": 108,
-      "mean_bps": 65.01,
-      "win": 0.731,
-      "t": 3.03,
-      "total_pct": 70.2
+      "n": 111,
+      "mean_bps": 83.41,
+      "win": 0.748,
+      "t": 4.12,
+      "total_pct": 92.6
      },
      "at_1555_validate": {
-      "n": 41,
-      "mean_bps": 84.99,
-      "win": 0.78,
-      "t": 2.51,
-      "total_pct": 34.8
+      "n": 42,
+      "mean_bps": 81.19,
+      "win": 0.786,
+      "t": 2.45,
+      "total_pct": 34.1
      },
-     "same_entry_days": 0.93
+     "same_entry_days": 0.95
     },
     "Bar strength QQQ": {
      "at_close": {
-      "n": 209,
-      "mean_bps": 51.4,
-      "win": 0.713,
-      "t": 4.21,
-      "total_pct": 107.4
+      "n": 213,
+      "mean_bps": 58.94,
+      "win": 0.718,
+      "t": 4.51,
+      "total_pct": 125.5
      },
      "at_1555": {
-      "n": 203,
-      "mean_bps": 58.11,
-      "win": 0.7,
-      "t": 4.57,
-      "total_pct": 118.0
+      "n": 206,
+      "mean_bps": 61.54,
+      "win": 0.704,
+      "t": 4.79,
+      "total_pct": 126.8
      },
      "worst_1555_pct": -8.11,
      "at_1555_develop": {
-      "n": 159,
-      "mean_bps": 58.76,
-      "win": 0.717,
-      "t": 4.13,
-      "total_pct": 93.4
+      "n": 162,
+      "mean_bps": 63.11,
+      "win": 0.722,
+      "t": 4.38,
+      "total_pct": 102.2
      },
      "at_1555_validate": {
       "n": 44,
@@ -210,7 +210,7 @@
       "t": 1.95,
       "total_pct": 24.5
      },
-     "same_entry_days": 0.67
+     "same_entry_days": 0.66
     }
    }
   },
@@ -304,29 +304,29 @@
    "strategy": "C3 IWM, weak close, out in the upper half",
    "cost_bps": 1.0,
    "dev": {
-    "n": 167,
-    "mean_bps": 28.08,
-    "win": 0.647,
-    "t": 1.89,
-    "total_pct": 46.9
+    "n": 169,
+    "mean_bps": 33.8,
+    "win": 0.651,
+    "t": 2.2,
+    "total_pct": 57.1
    },
    "val": {
     "n": 48,
-    "mean_bps": 45.71,
+    "mean_bps": 46.59,
     "win": 0.75,
-    "t": 1.88,
-    "total_pct": 21.9
+    "t": 1.91,
+    "total_pct": 22.4
    },
-   "gross_bps": 33.01,
+   "gross_bps": 37.63,
    "by_year": {
     "2016": 50.2,
     "2017": 29.0,
     "2018": 14.2,
     "2019": 33.1,
-    "2020": 43.9,
+    "2020": 86.4,
     "2021": 36.7,
     "2022": 16.6,
-    "2023": -7.9,
+    "2023": -6.2,
     "2024": 78.6,
     "2025": 54.0
    },
