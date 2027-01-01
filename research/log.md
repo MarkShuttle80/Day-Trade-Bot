@@ -550,8 +550,23 @@ because size only ever goes down. Validate shows no improvement. Kelly for infor
 Dash 16x; a quarter of that is about 4x to 5x. These come from back-test figures that flatter, so they say the elves
 are not over-sized at 1x, not that borrowing is wise. Worst day: Nimble -2.1%, Bell -1.6%, Dash -2.4%.
 
+## Options desk: sell only when options are dear, declared 1 January 2027 before running (queue item 11)
+
+Penny (put spread, SPY) and Feather (condor, QQQ) exactly as built, on real option prices from February 2024, lock-box
+not read (`replay_dear.py`, checked by `tests/test_dear.py`). Implied move: the at-the-money call plus put for that
+day's expiry at the entry, over the share price. Realised: the fund's average absolute move from 10:00 to the close
+over the prior 20 sessions. Reason: a seller is paid only when options price in more movement than arrives. A new
+version under rule 18, not a change to the running elves. Base case 1 cent of slippage a leg each way; stress 2 cents.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| D1 | Penny, only on days when implied is above realised | PENDING | PENDING |
+| D2 | Penny, only when implied is at least 20% above realised | PENDING | PENDING |
+| D3 | Feather, only when implied is above realised | PENDING | PENDING |
+| D4 | Feather, only when implied is at least 20% above | PENDING | PENDING |
+
 **Rejected without a test, 1 January 2027, no attempt used: the day gives back the night** (queue item 12). The published
 signal has a seven-year half-life and forecasts the next quarter. Ten years of our data holds one or two separate
 readings of it. Not a day trade.
 
-Attempts to date: 288. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
+Attempts to date: 292. Lock-box opened nine times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed).
