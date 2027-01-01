@@ -295,8 +295,8 @@ downloaded.
 
 | # | Variant | Cost | Result | Decision |
 |---|---|---|---|---|
-| B1 | Buyback windows: 25 large repurchasers, held 10:00 to 15:30 against SPY on days outside each company's results blackout (35 days before results to the session after) | 3 bp | PENDING | PENDING |
-| B2 | Same time tomorrow: about 120 large shares ranked on their average last-half-hour return over 20 sessions; top tenth against bottom tenth, 15:30 to the close | 4 bp | PENDING | PENDING |
+| B1 | Buyback windows: 25 large repurchasers, held 10:00 to 15:30 against SPY on days outside each company's results blackout (35 days before results to the session after) | 3 bp | Develop -3.6 bps a day (t -4.96, 1,881 days), validate -2.2 (t -1.51, 627). Before costs -0.3. Placebo, the same on blackout days: -4.2 and +0.4 | Fail. No sign that open buyback windows lift these shares against SPY inside the day; the placebo looks the same |
+| B2 | Same time tomorrow: about 120 large shares ranked on their average last-half-hour return over 20 sessions; top tenth against bottom tenth, 15:30 to the close | 4 bp | Develop -1.8 bps a day (t -5.49, 1,856 days), validate -3.3 (t -6.61, 622). Before costs +1.8 | Fail. The published pattern is there before costs (+1.8 bps a day) but a 4 bp round trip on about 24 shares takes more than all of it. Would need costs under 2 bp, which large-share spreads do not give at the close |
 
 Placebo for B1, reported and not counted: the same trade on blackout days.
 
