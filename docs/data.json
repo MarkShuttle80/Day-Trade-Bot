@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-01T11:50:53Z",
+ "updated": "2027-01-01T11:52:52Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -634,7 +634,7 @@
     "idea": "Thirteenth batch: Treasury auction days, TLT",
     "variants": "1",
     "result": "Develop +8.0 (t 1.99, 200 days), validate +6.7 (t 1.23, 108 days). At 1.5 bp a trade, nearer today's spread: +7.0 and +5.7. Other days lost 4.7 and 2.3",
-    "decision": "Fail, needs t 2.5. Near miss. The first run's t of 2.54 rested on two wrong days and a dropped one. 2019 supplies over half of the develop gain; 2022 and 2025 lost"
+    "decision": "Fail, needs t 2.5. Near miss. The first run's t of 2.54 rested on two wrong days and a dropped one. 2019 supplies over half of the develop gain; 2020, 2022 and 2025 lost"
    },
    {
     "date": "1 Jan 2027",
