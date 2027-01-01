@@ -306,4 +306,14 @@ Considered today and NOT tested, because published work already answers them (no
 - Trading ahead of the end-of-day rebalancing of leveraged volatility funds. A 2020 study found it is not
   profitable after transaction costs.
 
-Attempts to date: 258. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
+## Sixteenth batch, 1 January 2027: the end-of-day reversal in shares (declared before running)
+
+Rule and reason in `batch16.py`; checked by `tests/test_batch16.py`. About 120 large US shares, 30-minute bars from
+January 2016; lock-box never downloaded. Source: Baltussen, Da and Soebhag, "End-of-day reversal" (April 2025).
+
+| # | Variant | Cost | Result | Decision |
+|---|---|---|---|---|
+| R1 | At 15:30 buy the tenth of shares with the worst return since the prior close and short the best tenth; leave at the close | 4 bp | PENDING | PENDING |
+| R2 | The same, ranked on the return since today's open | 4 bp | PENDING | PENDING |
+
+Attempts to date: 260. Lock-box opened six times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed).
