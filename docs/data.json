@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:10:24Z",
+ "updated": "2027-01-02T11:19:33Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -692,7 +692,7 @@
   }
  ],
  "research": {
-  "attempts": 309,
+  "attempts": 315,
   "passed": 13,
   "trials": 6,
   "candidates": 0,

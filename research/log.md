@@ -797,11 +797,11 @@ the code before the data was seen, and the count is reported.
 
 | # | Variant | Result | Decision |
 |---|---|---|---|
-| L1 | RSI(2) bounce on ISF.L (FTSE 100 fund) | PENDING | PENDING |
-| L2 | Three falls and a bounce on ISF.L | PENDING | PENDING |
-| L3 | RSI(2) bounce on IUSA.L (S&P 500, London line, in pounds) | PENDING | PENDING |
-| L4 | Three falls and a bounce on IUSA.L | PENDING | PENDING |
-| L5 | RSI(2) bounce on EQQQ.L (Nasdaq 100, London line) | PENDING | PENDING |
-| L6 | Three falls and a bounce on EQQQ.L | PENDING | PENDING |
+| L1 | RSI(2) bounce on ISF.L (FTSE 100 fund) | Develop +38.8 bps a trade (t 2.21, 124 trades, 2009 to 2015), validate +10.6 (t 0.61, 162). Above the fund's own rise: +30.2 and +2.2. Worst trade -19.3% | Fail. Nothing left over the fund's own rise since 2016 |
+| L2 | Three falls and a bounce on ISF.L | Develop +2.3 (t 0.13, 104), validate -3.7 (t -0.35, 147) | Fail. No bounce in the FTSE 100 fund |
+| L3 | RSI(2) bounce on IUSA.L (S&P 500, London line, in pounds) | Develop +26.0 (t 1.52, 113), validate +27.1 (t 1.87, 152). Above the fund's own rise: +9.1 and +7.4 | Fail. Positive, but most of it is the fund's own rise |
+| L4 | Three falls and a bounce on IUSA.L | Develop -7.6 (t -0.41, 86), validate +42.2 (t 5.03, 137) | Fail: negative in develop and 86 trades. The two periods disagree, which is what a weak or absent effect looks like |
+| L5 | RSI(2) bounce on EQQQ.L (Nasdaq 100, London line) | Develop +115.5 (t 1.75, 99), validate +44.2 (t 3.00, 159). 416 days dropped as bad ticks | Fail, and the data for this line is too dirty to trust either way |
+| L6 | Three falls and a bounce on EQQQ.L | Develop +12.6 (t 0.55, 72), validate +58.1 (t 5.86, 131) | Fail: 72 develop trades and t 0.55. **All six fail.** Free London prices start in 2009, so develop is seven years, and the Nasdaq line lost a tenth of its days to bad ticks. On what there is: no bounce in UK shares, and a weaker, unsteady one in the London lines of US indices, whose 16:30 close falls in the middle of the US morning. The idea belongs to US funds at the US close. No Trading 212 adapter is to be built for it |
 
 Attempts to date: 315. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).

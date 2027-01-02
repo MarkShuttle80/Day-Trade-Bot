@@ -174,6 +174,15 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   real broker's refusal of an order that takes the account through zero, its wash-trade refusals and its rate limit are untested
   together; and two elves ordering in the same second (the rehearsal runs one at a time). If either shows, build the per-fund
   order lock (held back on purpose: a faulty lock would stop every elf). At pilot size a ranking rule is needed (one pot).
+- **An earlier start for UK hours (Mark, 2 January 2027).** Tested: the bounce on three London-listed funds, all six fail (batch 25).
+  What is open: Alpaca trades US funds nearly round the clock on the account we have (pre-market from 04:00 New York, 09:00 UK;
+  an overnight session before that), limit orders, thin books. So an earlier day means a rule for US funds in those hours, tested
+  on pre-market bars we can already download: (1) does the move from 04:00 to 09:00 New York carry on or reverse by 09:30 and by
+  10:30, on SPY and QQQ, at a cost that fits pre-market spreads (5 bp, not 1); (2) the night premium (N1, N2 of batch 22,
+  positive in both periods, t 1.1 to 2.5) split into its three legs: evening, overnight session and pre-market, to see where it
+  is earned; (3) do Spring's and Pogo's exits do better taken in the pre-market after a gap up than at 15:55. Pre-market range
+  and gap-follow rules failed on 30 and 31 December, so expect fails. Also cheap and worth doing whatever the tests say: mark the
+  swing elves' overnight holdings on the page from 09:00 UK using pre-market prices.
 - **After batch 24 (2 January 2027).** The bounce idea now has five more passes and needs no more definitions. Next rounds:
   (a) overlap: how many of the VIX-spike, three-falls and 200-day trades are days Spring or Pogo already trade, and the luck
   check on all five plus the country funds; (b) ONE bounce desk design: which definitions together, at what size each, judged
