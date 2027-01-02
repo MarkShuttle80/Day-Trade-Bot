@@ -27,19 +27,29 @@ def parse(body, day):
     return out
 
 
+WHY = {}                                          # reasons files could not be fetched, for the log
+
+
 def one_day(pair, day):
     url = f"https://datafeed.dukascopy.com/datafeed/{pair}/{day.year}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5"
+    why = "?"
     for n in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
             with urllib.request.urlopen(req, timeout=20) as r:
-                return parse(r.read(), day)
+                raw = r.read()
+            if not raw:
+                return []                         # a day the market was shut is an empty file, not a fault
+            return parse(raw, day)
         except urllib.error.HTTPError as e:
             if e.code == 404:
                 return []
-            time.sleep(2 + 3 * n)
-        except Exception:
-            time.sleep(2 + 3 * n)
+            why = f"HTTP {e.code}"
+            time.sleep(1 + 2 * n)
+        except Exception as e:
+            why = type(e).__name__
+            time.sleep(1 + 2 * n)
+    WHY[why] = WHY.get(why, 0) + 1
     return None                                   # could not be fetched: the caller counts these
 
 
@@ -61,7 +71,7 @@ def year_of_minutes(pair, year, first, last, threads, cache):
         res = list(ex.map(lambda x: one_day(pair, x), days))
     failed = sum(g is None for g in res)
     rows = [r for g in res if g for r in g]
-    print(f"{pair} {year}: {len(rows)} minutes from {len(days)} files in {time.time() - t0:.0f}s, {failed} not fetched", flush=True)
+    print(f"{pair} {year}: {len(rows)} minutes from {len(days)} files in {time.time() - t0:.0f}s, {failed} not fetched {dict(WHY) if failed else ''}", flush=True)
     if f and failed == 0:
         f.parent.mkdir(parents=True, exist_ok=True)
         f.write_bytes(pickle.dumps(dict(first=a, last=b, rows=rows)))
@@ -78,7 +88,7 @@ def minutes(pair, first, last, threads=16, cache="data_cache"):
     df = df[(df["high"] >= df[["open", "close"]].max(axis=1)) & (df["low"] <= df[["open", "close"]].min(axis=1)) & (df["low"] > 0)]
     df.index = df.index.tz_convert("Europe/London")
     print(f"{pair}: {len(df)} minutes on {len(set(df.index.date))} days, {first} to {last}; {failed} daily files could not be fetched", flush=True)
-    if failed > n_days * 0.02:
+    if failed > n_days * 5 / 7 * 0.02:            # 2% of the weekdays asked for
         raise SystemExit(f"{pair}: too many missing files ({failed}) to trust the history")
     return df.astype(float)
 
