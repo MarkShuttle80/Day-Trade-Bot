@@ -1,0 +1,9 @@
+ISF.L: 4286 days from 2009-01-02 to 2025-12-24, 4 dropped as bad ticks
+IUSA.L: 4241 days from 2009-01-02 to 2025-12-24, 49 dropped as bad ticks
+EQQQ.L: 3874 days from 2009-01-09 to 2025-12-24, 416 dropped as bad ticks
+R RSI(2) bounce, ISF.L | develop +38.78 bps (t 2.21, 124), worst -8.3%, deepest fall -10.2%, above market 30.2 (t 1.68) | validate +10.57 bps (t 0.61, 162), worst -19.3%, deepest fall -26.0%, above market 2.2 (t 0.12) | clears False
+F three falls and a bounce, ISF.L | develop +2.34 bps (t 0.13, 104), worst -8.8%, deepest fall -20.3%, above market -1.6 (t -0.09) | validate -3.74 bps (t -0.35, 147), worst -11.0%, deepest fall -19.4%, above market -7.3 (t -0.67) | clears False
+R RSI(2) bounce, IUSA.L | develop +26.02 bps (t 1.52, 113), worst -10.8%, deepest fall -14.5%, above market 9.1 (t 0.51) | validate +27.12 bps (t 1.87, 152), worst -9.9%, deepest fall -12.7%, above market 7.4 (t 0.48) | clears False
+F three falls and a bounce, IUSA.L | develop -7.63 bps (t -0.41, 86), worst -6.6%, deepest fall -21.9%, above market -17.9 (t -0.94) | validate +42.22 bps (t 5.03, 137), worst -3.7%, deepest fall -4.1%, above market 33.1 (t 3.84) | clears False
+R RSI(2) bounce, EQQQ.L | develop +115.45 bps (t 1.75, 99), worst -7.3%, deepest fall -7.9%, above market 78.2 (t 1.17) | validate +44.16 bps (t 3.0, 159), worst -10.9%, deepest fall -11.3%, above market 17.4 (t 1.12) | clears False
+F three falls and a bounce, EQQQ.L | develop +12.63 bps (t 0.55, 72), worst -9.9%, deepest fall -20.4%, above market -9.8 (t -0.4) | validate +58.06 bps (t 5.86, 131), worst -3.2%, deepest fall -3.3%, above market 45.5 (t 4.44) | clears False
