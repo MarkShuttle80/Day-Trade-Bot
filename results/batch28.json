@@ -1,0 +1,292 @@
+[
+ {
+  "name": "W breakout over weeks, SPY",
+  "develop": {
+   "n": 63,
+   "mean_bps": 118.92,
+   "win": 0.444,
+   "t": 1.43,
+   "total_pct": 74.9,
+   "worst_trade_pct": -9.3,
+   "deepest_fall_pct": -39.0,
+   "above_market_bps": -74.9,
+   "above_market_t": -1.14,
+   "first": "1993-05-26"
+  },
+  "validate": {
+   "n": 27,
+   "mean_bps": 268.08,
+   "win": 0.63,
+   "t": 2.34,
+   "total_pct": 72.4,
+   "worst_trade_pct": -7.7,
+   "deepest_fall_pct": -22.1,
+   "above_market_bps": -76.8,
+   "above_market_t": -0.99,
+   "first": "2016-03-16"
+  },
+  "clears": false,
+  "average_sessions_held": 49.8
+ },
+ {
+  "name": "Gd gap down, buy the open, SPY",
+  "develop": {
+   "n": 962,
+   "mean_bps": -6.24,
+   "win": 0.482,
+   "t": -1.5,
+   "total_pct": -60.0,
+   "worst_trade_pct": -7.6,
+   "deepest_fall_pct": -73.0,
+   "above_market_bps": -6.2,
+   "above_market_t": -1.5,
+   "first": "1993-03-09"
+  },
+  "validate": {
+   "n": 411,
+   "mean_bps": 2.81,
+   "win": 0.564,
+   "t": 0.56,
+   "total_pct": 11.6,
+   "worst_trade_pct": -3.5,
+   "deepest_fall_pct": -16.8,
+   "above_market_bps": 2.8,
+   "above_market_t": 0.56,
+   "first": "2016-01-04"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ },
+ {
+  "name": "Gu gap up, buy the open, SPY",
+  "develop": {
+   "n": 1363,
+   "mean_bps": -1.75,
+   "win": 0.513,
+   "t": -0.63,
+   "total_pct": -23.8,
+   "worst_trade_pct": -9.0,
+   "deepest_fall_pct": -63.5,
+   "above_market_bps": -1.7,
+   "above_market_t": -0.63,
+   "first": "1993-03-08"
+  },
+  "validate": {
+   "n": 582,
+   "mean_bps": 3.37,
+   "win": 0.57,
+   "t": 1.03,
+   "total_pct": 19.6,
+   "worst_trade_pct": -4.9,
+   "deepest_fall_pct": -21.5,
+   "above_market_bps": 3.4,
+   "above_market_t": 1.03,
+   "first": "2016-01-12"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ },
+ {
+  "name": "D turnaround Tuesday, SPY",
+  "develop": {
+   "n": 465,
+   "mean_bps": 11.92,
+   "win": 0.546,
+   "t": 1.81,
+   "total_pct": 55.4,
+   "worst_trade_pct": -4.5,
+   "deepest_fall_pct": -24.9,
+   "above_market_bps": 7.8,
+   "above_market_t": 1.19,
+   "first": "1993-03-01"
+  },
+  "validate": {
+   "n": 182,
+   "mean_bps": 22.89,
+   "win": 0.56,
+   "t": 2.38,
+   "total_pct": 41.7,
+   "worst_trade_pct": -3.0,
+   "deepest_fall_pct": -5.4,
+   "above_market_bps": 16.7,
+   "above_market_t": 1.74,
+   "first": "2016-01-25"
+  },
+  "clears": false,
+  "average_sessions_held": 1.0
+ },
+ {
+  "name": "N night premium, SPY",
+  "develop": {
+   "n": 5774,
+   "mean_bps": -0.94,
+   "win": 0.509,
+   "t": -1.11,
+   "total_pct": -54.1,
+   "worst_trade_pct": -8.3,
+   "deepest_fall_pct": -120.8,
+   "above_market_bps": -0.9,
+   "above_market_t": -1.11,
+   "first": "1993-01-29"
+  },
+  "validate": {
+   "n": 2510,
+   "mean_bps": 2.9,
+   "win": 0.557,
+   "t": 1.99,
+   "total_pct": 72.7,
+   "worst_trade_pct": -10.4,
+   "deepest_fall_pct": -33.2,
+   "above_market_bps": 2.9,
+   "above_market_t": 1.99,
+   "first": "2016-01-04"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ },
+ {
+  "name": "W breakout over weeks, QQQ",
+  "develop": {
+   "n": 46,
+   "mean_bps": 153.25,
+   "win": 0.435,
+   "t": 0.95,
+   "total_pct": 70.5,
+   "worst_trade_pct": -17.2,
+   "deepest_fall_pct": -45.2,
+   "above_market_bps": -18.4,
+   "above_market_t": -0.12,
+   "first": "1999-06-21"
+  },
+  "validate": {
+   "n": 26,
+   "mean_bps": 332.83,
+   "win": 0.538,
+   "t": 1.96,
+   "total_pct": 86.5,
+   "worst_trade_pct": -10.0,
+   "deepest_fall_pct": -28.0,
+   "above_market_bps": -125.2,
+   "above_market_t": -1.09,
+   "first": "2016-03-18"
+  },
+  "clears": false,
+  "average_sessions_held": 49.2
+ },
+ {
+  "name": "Gd gap down, buy the open, QQQ",
+  "develop": {
+   "n": 738,
+   "mean_bps": 2.55,
+   "win": 0.481,
+   "t": 0.35,
+   "total_pct": 18.8,
+   "worst_trade_pct": -6.6,
+   "deepest_fall_pct": -30.9,
+   "above_market_bps": 2.5,
+   "above_market_t": 0.35,
+   "first": "1999-04-12"
+  },
+  "validate": {
+   "n": 408,
+   "mean_bps": 5.65,
+   "win": 0.559,
+   "t": 0.86,
+   "total_pct": 23.0,
+   "worst_trade_pct": -3.8,
+   "deepest_fall_pct": -23.4,
+   "above_market_bps": 5.6,
+   "above_market_t": 0.86,
+   "first": "2016-01-04"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ },
+ {
+  "name": "Gu gap up, buy the open, QQQ",
+  "develop": {
+   "n": 982,
+   "mean_bps": -2.88,
+   "win": 0.514,
+   "t": -0.55,
+   "total_pct": -28.3,
+   "worst_trade_pct": -9.5,
+   "deepest_fall_pct": -88.1,
+   "above_market_bps": -2.9,
+   "above_market_t": -0.55,
+   "first": "1999-04-14"
+  },
+  "validate": {
+   "n": 589,
+   "mean_bps": -0.7,
+   "win": 0.535,
+   "t": -0.16,
+   "total_pct": -4.1,
+   "worst_trade_pct": -5.0,
+   "deepest_fall_pct": -41.7,
+   "above_market_bps": -0.7,
+   "above_market_t": -0.16,
+   "first": "2016-01-08"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ },
+ {
+  "name": "D turnaround Tuesday, QQQ",
+  "develop": {
+   "n": 343,
+   "mean_bps": 4.14,
+   "win": 0.507,
+   "t": 0.38,
+   "total_pct": 14.2,
+   "worst_trade_pct": -8.3,
+   "deepest_fall_pct": -30.5,
+   "above_market_bps": 0.3,
+   "above_market_t": 0.03,
+   "first": "1999-03-22"
+  },
+  "validate": {
+   "n": 169,
+   "mean_bps": 27.39,
+   "win": 0.58,
+   "t": 2.45,
+   "total_pct": 46.3,
+   "worst_trade_pct": -3.7,
+   "deepest_fall_pct": -8.2,
+   "above_market_bps": 19.3,
+   "above_market_t": 1.72,
+   "first": "2016-01-25"
+  },
+  "clears": false,
+  "average_sessions_held": 1.0
+ },
+ {
+  "name": "N night premium, QQQ",
+  "develop": {
+   "n": 4232,
+   "mean_bps": 0.86,
+   "win": 0.515,
+   "t": 0.6,
+   "total_pct": 36.3,
+   "worst_trade_pct": -8.4,
+   "deepest_fall_pct": -74.4,
+   "above_market_bps": 0.9,
+   "above_market_t": 0.6,
+   "first": "1999-03-10"
+  },
+  "validate": {
+   "n": 2510,
+   "mean_bps": 4.07,
+   "win": 0.559,
+   "t": 2.38,
+   "total_pct": 102.3,
+   "worst_trade_pct": -9.5,
+   "deepest_fall_pct": -32.0,
+   "above_market_bps": 4.1,
+   "above_market_t": 2.38,
+   "first": "2016-01-04"
+  },
+  "clears": false,
+  "average_sessions_held": 0.0
+ }
+]
