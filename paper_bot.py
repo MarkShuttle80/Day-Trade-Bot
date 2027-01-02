@@ -263,19 +263,26 @@ class AlpacaBroker:
     def close_all_except(self, keep: dict) -> dict:
         """Rule 20: cancel every working order, close every option and every share position EXCEPT `keep`
         ({symbol: shares held long overnight}). Anything above the kept amount is sold; a short is always closed.
-        Returns what was left open."""
+        Returns what was left open. One position the broker refuses does not stop the rest: every position is
+        tried, and the refusals are raised together at the end so the step fails and the alert goes out."""
         self.trading.cancel_orders()
-        left = {}
+        left, refused = {}, []
         for pos in self.trading.get_all_positions():
-            q = abs(float(pos.qty))
-            held = -q if "short" in str(pos.side).lower() else q
-            want = 0 if parse_occ(pos.symbol) else int(keep.get(pos.symbol, 0))
-            if want <= 0 or held < 0:
-                self.trading.close_position(pos.symbol)
-                continue
-            if held > want:
-                self._market(pos.symbol, -int(round(held - want)))
-            left[pos.symbol] = min(held, want)
+            try:
+                q = abs(float(pos.qty))
+                held = -q if "short" in str(pos.side).lower() else q
+                want = 0 if parse_occ(pos.symbol) else int(keep.get(pos.symbol, 0))
+                if want <= 0 or held < 0:
+                    self.trading.close_position(pos.symbol)
+                    continue
+                if held > want:
+                    self._market(pos.symbol, -int(round(held - want)))
+                left[pos.symbol] = min(held, want)
+            except Exception as e:
+                refused.append(f"{pos.symbol}: {str(e)[:120]}")
+                print(f"FLATTEN: could not close {pos.symbol} ({str(e)[:120]}); carrying on with the rest", flush=True)
+        if refused:
+            raise RuntimeError("close-out incomplete, still open: " + "; ".join(refused))
         return left
 
     def held(self, sym: str) -> float:

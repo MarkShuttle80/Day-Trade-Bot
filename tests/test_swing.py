@@ -291,6 +291,22 @@ def main():
     trading.get_all_positions = lambda: [pos("SPY", 4), pos("SPY", 7, "short")]
     assert br.close_all_except({"SPY": 7}) == {"SPY": 4} and ("close", "SPY") in log and ("market", "SPY", -5) not in log
 
+    # 5a. One position the broker refuses must not leave the others open: all are tried, then the fault is raised.
+    log.clear()
+
+    def stubborn(s):
+        if s == "QQQ":
+            raise RuntimeError("broker said no")
+        log.append(("close", s))
+    trading.close_position = stubborn
+    trading.get_all_positions = lambda: [pos("QQQ", 3), pos("SPY", 12), pos("IWM", 5, "short"), pos("TSLA", 2)]
+    try:
+        br.close_all_except({"SPY": 7})
+        raise AssertionError("a refused close must fail the step")
+    except RuntimeError as e:
+        assert "QQQ" in str(e) and "SPY" not in str(e).split("still open:")[1]
+    assert {("market", "SPY", -5), ("close", "IWM"), ("close", "TSLA")} <= set(log), "the rest must still be closed"
+
     # 5b. A failed call is not "nothing held", and an order whose fate is unknown is never sent twice.
     pb.time.sleep = lambda s: None
     def broken(msg):

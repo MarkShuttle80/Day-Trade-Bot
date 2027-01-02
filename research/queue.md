@@ -148,8 +148,8 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
 - **P. DONE, 2 January 2027: the first job could run out of time.** Agreed by Mark. The waker now starts the session at about 09:25 New
   York, not 09:15, so the 355-minute limit falls at about 15:20, after the 15:10 hand-over and the 15:15 option exit. Check on 4 January.
 - **N. Overnight close-out: two changes that need Mark** (independent read, 1 January 2027). Research does not edit this step.
-  (1) `close_all_except` stops at the first position the broker refuses to close, so the rest stay open overnight. Fix: try each one,
-  carry on, and fail at the end. The audit already raises the alert, so this is about the positions, not about finding out.
+  (1) DONE, 2 January 2027 (the session that built the function, under Mark's standing "go with all recommendations"): `close_all_except`
+  now tries every position, carries on past a refusal and fails at the end; tested in `tests/test_swing.py` (5a). Was: it stopped at the first position the broker refused. The audit already raises the alert, so this is about the positions, not about finding out.
   (2) If the morning job fails before the master bot clears anyone, the swing elves read "not cleared" and sell at 15:55, a sale the tested
   rule never makes. Choice: keep as built (cautious), or hold and alert when there is no clearance file for the day.
 - **O. Overnight order code, smaller items.** A day elf that crashes while short nets against a swing holding: close stranded day positions
