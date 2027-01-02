@@ -1,0 +1,22 @@
+%5EFTSE 1h: 6529 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
+%5EFTSE 30m: 1004 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.7 a day
+%5EFTSE 15m: 2008 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
+%5EFTMC 1h: 6529 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
+%5EFTMC 30m: 1004 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.7 a day
+%5EFTMC 15m: 2008 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
+GBPUSD%3DX 1h: 17233 bars over 820 days, 2024-03-18 to 2027-01-01, about 21.0 a day
+GBPUSD%3DX 30m: 2772 bars over 62 days, 2026-10-11 to 2027-01-01, about 44.7 a day
+GBPUSD%3DX 15m: 5538 bars over 62 days, 2026-10-11 to 2027-01-01, about 89.3 a day
+EURGBP%3DX 1h: 17254 bars over 820 days, 2024-03-18 to 2027-01-01, about 21.0 a day
+EURGBP%3DX 30m: 2771 bars over 62 days, 2026-10-11 to 2027-01-01, about 44.7 a day
+EURGBP%3DX 15m: 5535 bars over 62 days, 2026-10-11 to 2027-01-01, about 89.3 a day
+ISF.L 1h: 6532 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
+ISF.L 30m: 1006 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.8 a day
+ISF.L 15m: 2010 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
+MIDD.L 1h: 6525 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
+MIDD.L 30m: 995 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.6 a day
+MIDD.L 15m: 1910 bars over 60 days, 2026-10-07 to 2026-12-31, about 31.8 a day
+GBPUSD 2015-06-12 one-minute file: 11546 bytes
+GBPUSD 2024-06-12 one-minute file: 10818 bytes
+EURGBP 2020-03-10 one-minute file: 12655 bytes
+GBRIDXGBP 2024-06-12 one-minute file: 13136 bytes
