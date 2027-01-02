@@ -1,6 +1,6 @@
 # Luck check
 
-Six checks on each bot that came out of research, against 295 attempts to date. Diagnostic only: it reads the already-opened lock-box and may not be used to change any rule.
+Six checks on each bot that came out of research, against 300 attempts to date. Diagnostic only: it reads the already-opened lock-box and may not be used to change any rule.
 
 ## Nimble (noise-qqq, QQQ): Luck not ruled out, 4 of 6
 
@@ -8,7 +8,7 @@ All 1237 days: 4.89 bps a day, t 2.97, total 60.5%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.97 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 2.97 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 4.28 bps over 254 days, t 1.3; a no-edge rule does this well 10% of the time | Fail |
 | Placebo | coin-toss market averages -0.87 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -27,7 +27,7 @@ All 1243 days: 10.12 bps a day, t 2.63, total 125.7%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.63 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 2.63 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 3.43 bps over 254 days, t 0.54; a no-edge rule does this well 29% of the time | Fail |
 | Placebo | coin-toss market averages -1.19 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -46,7 +46,7 @@ All 504 days: 4.33 bps a day, t 1.91, total 21.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 1.91 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 1.91 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | -2.95 bps over 111 days, t -0.86; a no-edge rule does this well 81% of the time | Fail |
 | Placebo | coin-toss market averages -0.98 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -65,7 +65,7 @@ All 916 days: 5.18 bps a day, t 3.24, total 47.5%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.24 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 3.24 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 5.38 bps over 189 days, t 1.89; a no-edge rule does this well 3% of the time | Pass |
 | Placebo | coin-toss market averages 0.31 bps; 0.7% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -84,7 +84,7 @@ All 1026 days: 6.41 bps a day, t 3.23, total 65.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.23 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 3.23 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 5.16 bps over 203 days, t 1.32; a no-edge rule does this well 9% of the time | Fail |
 | Placebo | coin-toss market averages 0.95 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -103,7 +103,7 @@ All 177 days: 49.07 bps a day, t 3.53, total 86.9%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.53 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 3.53 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 30.59 bps over 22 days, t 1.33; a no-edge rule does this well 9% of the time | Fail |
 | Placebo | coin-toss market averages 1.12 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -122,7 +122,7 @@ All 169 days: 74.41 bps a day, t 4.28, total 125.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 4.28 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Pass |
+| Selection | t 4.28 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Pass |
 | Unseen year | 67.57 bps over 21 days, t 1.5; a no-edge rule does this well 7% of the time | Fail |
 | Placebo | coin-toss market averages 4.63 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -141,7 +141,7 @@ All 232 days: 60.08 bps a day, t 4.9, total 139.4%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 4.9 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Pass |
+| Selection | t 4.9 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Pass |
 | Unseen year | 70.03 bps over 18 days, t 2.47; a no-edge rule does this well 1% of the time | Pass |
 | Placebo | coin-toss market averages 2.15 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -160,7 +160,7 @@ All 383 days: 21.23 bps a day, t 2.86, total 81.3%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.86 against 3.56 needed to beat the best of 295 chance ideas (typical lucky best: 2.83) | Fail |
+| Selection | t 2.86 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
 | Unseen year | 17.58 bps over 40 days, t 0.98; a no-edge rule does this well 16% of the time | Fail |
 | Placebo | coin-toss market averages 0.79 bps; 1.7% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |

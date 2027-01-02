@@ -1,5 +1,5 @@
 {
- "attempts": 295,
+ "attempts": 300,
  "results": [
   {
    "bot": "noise-qqq",
@@ -10,9 +10,9 @@
    "t": 2.97,
    "total_pct": 60.5,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -178,9 +178,9 @@
    "t": 2.63,
    "total_pct": 125.7,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -346,9 +346,9 @@
    "t": 1.91,
    "total_pct": 21.8,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -514,9 +514,9 @@
    "t": 3.24,
    "total_pct": 47.5,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -682,9 +682,9 @@
    "t": 3.23,
    "total_pct": 65.8,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -850,9 +850,9 @@
    "t": 3.53,
    "total_pct": 86.9,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
@@ -1003,9 +1003,9 @@
    "t": 4.28,
    "total_pct": 125.8,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": true
    },
    "unseen": {
@@ -1156,9 +1156,9 @@
    "t": 4.9,
    "total_pct": 139.4,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": true
    },
    "unseen": {
@@ -1334,9 +1334,9 @@
    "t": 2.86,
    "total_pct": 81.3,
    "selection": {
-    "attempts": 295,
-    "luck_median_t": 2.83,
-    "luck_95_t": 3.56,
+    "attempts": 300,
+    "luck_median_t": 2.84,
+    "luck_95_t": 3.57,
     "ok": false
    },
    "unseen": {
