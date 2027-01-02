@@ -804,4 +804,19 @@ the code before the data was seen, and the count is reported.
 | L5 | RSI(2) bounce on EQQQ.L (Nasdaq 100, London line) | Develop +115.5 (t 1.75, 99), validate +44.2 (t 3.00, 159). 416 days dropped as bad ticks | Fail, and the data for this line is too dirty to trust either way |
 | L6 | Three falls and a bounce on EQQQ.L | Develop +12.6 (t 0.55, 72), validate +58.1 (t 5.86, 131) | Fail: 72 develop trades and t 0.55. **All six fail.** Free London prices start in 2009, so develop is seven years, and the Nasdaq line lost a tenth of its days to bad ticks. On what there is: no bounce in UK shares, and a weaker, unsteady one in the London lines of US indices, whose 16:30 close falls in the middle of the US morning. The idea belongs to US funds at the US close. No Trading 212 adapter is to be built for it |
 
-Attempts to date: 315. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
+## Twenty-sixth batch, declared 2 January 2027 before running: UK day trades from the London open
+
+Mark asked whether nothing at all can be tested for the UK. One idea failed there (the bounce); these are different.
+A London day trade, in at the 08:00 open and out at the 16:30 close, needs only daily opens and closes, which are
+free. Buying only, as a Stocks ISA must. Rules in `batch26.py`. "Usual gap" is the average absolute gap of the prior
+20 sessions. Develop before 2016 at 10 bp a round trip, validate 2016 to 28 December 2025 at 5 bp.
+Warning on the data, stated first: a free file's "open" is the first recorded trade, possibly minutes after 08:00.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| G1 | FTSE 100 fund (ISF.L) opens down by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
+| U2 | ISF.L opens up by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
+| G3 | FTSE 250 fund (MIDD.L) opens down by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
+| U4 | MIDD.L opens up by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
+
+Attempts to date: 319. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
