@@ -139,6 +139,11 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
             print(f"{when:%H:%M} EXIT {bot} {row['side']} pnl USD {pnl:+.2f} | pot USD {pot:,.0f}", flush=True)
             st.update(pos=0, shares=0)
             pb.publish(None, bot)
+        if new != 0 and pb.halted(f"{when:%Y-%m-%d}"):
+            if not st.get("halt_said"):
+                print(f"{when:%H:%M} NY | {bot}: signal, but the desk is halted for new trades (rule 21)", flush=True)
+                st["halt_said"] = True
+            new = 0
         if new != 0:
             shares = max(1, int(pot // px_hint))
             px = broker.trade_shares(sym, new * shares)

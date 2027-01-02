@@ -31,6 +31,25 @@ NY = ZoneInfo("America/New_York")
 TRADES = Path("logs/paper_trades.csv")
 DAILY = Path("logs/daily.csv")
 STOP_FILE = Path("STOP")
+# Rule 21 (Mark, 2 January 2027): a desk-wide halt on NEW trades for the rest of the day, written by the floor watch.
+HALT_FILE = Path("state/halt_new.json")
+
+
+def halted(today: str = None):
+    """The reason no elf may open a NEW trade today, or None. Managing and closing trades already open is never
+    blocked. The file carries its date, so a halt does not carry over to the next session. Unreadable means no halt."""
+    try:
+        h = json.loads(HALT_FILE.read_text())
+        return (h.get("reason") or "halted") if h.get("date") == (today or f"{datetime.now(NY):%Y-%m-%d}") else None
+    except Exception:
+        return None
+
+
+def halt_new(reason: str, today: str, when: str = ""):
+    HALT_FILE.parent.mkdir(exist_ok=True)
+    HALT_FILE.write_text(json.dumps(dict(date=today, time=when, reason=reason)))
+
+
 # Rule 20 (Mark, 1 January 2027): the only elves that may hold shares overnight, and the fund each may hold.
 SWING = {"bounce-spy": "SPY", "bounce-qqq": "QQQ", "bounce-ibs-qqq": "QQQ"}
 SWING_ORDERS = Path("logs/swing_orders.csv")
@@ -820,6 +839,9 @@ def run(broker, cfg: Config) -> str:
                 why = f"option USD {ask * 100:.0f} over budget USD {budget:.0f}"
             if contracts < 1:
                 notes.append(f"{sym} {why}")
+                continue
+            if halted(f"{broker.now():%Y-%m-%d}"):
+                notes.append(f"{sym} signal, but the desk is halted for new trades")
                 continue
             filled, entry_px = broker.buy(option, contracts, ask)
             if filled < 1:

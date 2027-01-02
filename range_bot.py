@@ -197,6 +197,10 @@ def run(broker, cfg: Config, bot: str, until: str = None, resume: bool = False) 
                 if "bars" in note or "history" in note:
                     st["notes"].append(f"{hhmm} {note}")
                 continue
+            if pb.halted(f"{broker.now():%Y-%m-%d}"):
+                st["notes"].append(f"{hhmm} signal, but the desk is halted for new trades (rule 21)")
+                st["phase"] = "done"
+                break
             px = broker.last_price(sym)
             if side * (px - stop) <= 0:
                 st["notes"].append(f"{hhmm} signal but price already through the stop")

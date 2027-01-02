@@ -196,6 +196,11 @@ def run(broker, cfg: Config, bot: str) -> str:
     if unjudged and action != "sell":
         raise RuntimeError(f"{bot}: no decision from the master bot on file for today; still holding {st['shares']} {sym}, "
                            f"{waiting}. Held, not sold (Mark, 2 January 2027). Not marked decided: a later run may act")
+    if action == "buy" and pb.halted(today):
+        action, note = None, "signal to buy, but the desk is halted for new trades (rule 21)"
+        save()
+        pb.heartbeat(bot, f"{DECIDE_AT} check: {sym} {last:.2f}. {note[0].upper() + note[1:]}.", sym, last)
+        return f"{bot}: {note}"
     if action == "buy":
         if broker.held(sym) < 0:                  # a day elf left a short behind: buying into it would hide both
             raise RuntimeError(f"{bot}: signal to buy, but the account is short {sym}; no order sent")

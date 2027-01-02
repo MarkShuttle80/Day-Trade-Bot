@@ -190,6 +190,9 @@ def run(broker, cfg: Config, bot: str) -> str:
             if contracts < 1:
                 notes.append(f"max loss USD {max_loss:.0f} over budget USD {cfg.risk_per_trade_pct * pot:.0f}")
                 continue
+            if pb.halted(f"{broker.now():%Y-%m-%d}"):
+                notes.append("the desk is halted for new trades (rule 21)")
+                continue
             filled, got = broker.open_spread(legs, contracts, credit)
             if filled < 1:
                 notes.append("entry not filled")

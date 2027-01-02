@@ -21,7 +21,8 @@ class Broker:
     def __init__(self, script):
         self.t = datetime(2027, 1, 4, 10, 0, tzinfo=NY)
         self.script, self.k = script, 0
-        self.trading = NS(get_all_positions=self.positions)
+        self.day = 0.0
+        self.trading = NS(get_all_positions=self.positions, get_account=lambda: NS(equity=str(100000 + self.day), last_equity="100000"))
 
     def now(self):
         return self.t
@@ -73,8 +74,9 @@ def main():
                 5: [lambda: b.acct.update(QQQ=2)], 9: [lambda: b.acct.update(QQQ=12)], 10: [lambda: b.acct.update(QQQ=0)]})
     b.acct = {"QQQ": 12, "SPY": -5}
     out = fw.watch(b, "11:00", say=said.append, alert=alerts.append)
-    assert len(alerts) == 2 and all("QQQ" in a for a in alerts), alerts
-    assert "holds 2 QQQ" in alerts[0] and "add up to 12" in alerts[0] and "holds 0 QQQ" in alerts[1]
+    assert len(alerts) == 3 and all("QQQ" in a for a in alerts), alerts
+    assert "holds 2 QQQ" in alerts[0] and "add up to 12" in alerts[0] and "holds 0 QQQ" in alerts[2]
+    assert "halted for new trades" in alerts[1] and "3 checks running" in alerts[1], "a third check running must halt new trades, once"
 
     # A swing record that cannot be read is said, and the watch keeps going. A broker fault does not stop it either.
     Path("state/swing_bounce-qqq.json").write_text("{oops")
@@ -91,6 +93,36 @@ def main():
     b.trading = NS(get_all_positions=flaky)
     out = fw.watch(b, "10:30", say=said.append, alert=alerts.append)
     assert out["checks"] == 5 and any("could not read a swing record" in x for x in said) and any("could not check" in x for x in said)
+    # Rule 21. Nothing above wrote a halt: two checks alert, three halt. The QQQ case above stood four checks.
+    import paper_bot as pb
+    assert pb.halted("2027-01-04") and "QQQ" in pb.halted("2027-01-04") and pb.halted("2027-01-05") is None
+    pb.HALT_FILE.unlink()
+    Path("state/swing_bounce-qqq.json").write_text(json.dumps(dict(symbol="QQQ", shares=6)))
+    Path("state/today.json").write_text(json.dumps(dict(checked="2027-01-04 13:20 UTC", allowed=["noise-qqq", "range-qqq", "range-spy", "bounce-qqq"])))
+    base = fw.money_at_work()
+    assert base > 10000
+    # Down 1.9% of the money at work: no halt. Down 2%: halt once, with one alert, and the elves' check sees it.
+    said, alerts = [], []
+    b = Broker({2: [lambda: setattr(b, "day", -0.019 * base)], 4: [lambda: setattr(b, "day", -0.0201 * base)]})
+    b.acct = {"QQQ": 12, "SPY": -5}
+    b.trading = NS(get_all_positions=b.positions, get_account=lambda: NS(equity=str(100000 + b.day), last_equity="100000"))
+    fw.watch(b, "10:15", say=said.append, alert=alerts.append)
+    assert not alerts and pb.halted("2027-01-04") is None
+    fw.watch(b, "11:00", say=said.append, alert=alerts.append)
+    assert len(alerts) == 1 and "2%" in alerts[0] and "Open trades run on" in alerts[0] and pb.halted("2027-01-04")
+    # A fault reading the account's result does not stop the position check or halt anything.
+    pb.HALT_FILE.unlink()
+    b = Broker({})
+    b.acct = {"QQQ": 12, "SPY": -5}
+    b.trading = NS(get_all_positions=b.positions, get_account=lambda: 1 / 0)
+    said, alerts = [], []
+    out = fw.watch(b, "10:30", say=said.append, alert=alerts.append)
+    assert out["checks"] == 6 and not alerts and pb.halted("2027-01-04") is None and any("matches" in x for x in said)
+    # An unreadable halt file is no halt; yesterday's halt is no halt.
+    pb.HALT_FILE.write_text("{oops")
+    assert pb.halted("2027-01-04") is None
+    pb.halt_new("test", "2027-01-03")
+    assert pb.halted("2027-01-04") is None and pb.halted("2027-01-03") == "test"
     os.chdir(home)
     print("floor watch checks passed")
 

@@ -87,3 +87,11 @@ These rules bind every bot and every person changing this repo.
     (e) a position held overnight can open well past any stop. Its worst ten-year trade and worst night are shown on
         its card, and it is sized on that figure, not on its average;
     (f) no pilot with real money holds overnight without a separate written decision from Mark.
+21. **The master's floor watch and the desk stop** (Mark's decisions, 2 January 2027). While a session runs, `floor_watch.py`
+    checks every five minutes that the account holds exactly what the elves' own records add up to, and alerts when a
+    difference stands for two checks. It may halt NEW trades for the rest of the day, and nothing else, when:
+    (a) all elves together are down more than 2% of the money at work that day (the pots of the elves the master cleared), or
+    (b) a difference between the account and the records has stood for three checks running (15 minutes).
+    Every elf reads the halt before it opens a trade. Trades already open are never touched by the halt: they run on and
+    close by their own rules. The halt carries its date and does not carry over. The 2% and the three checks are risk
+    limits and change only on Mark's decision. Going below them (more cautious) also needs his decision.
