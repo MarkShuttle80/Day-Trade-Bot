@@ -1,0 +1,2 @@
+GBRIDXGBP 2016: 378720 minutes from 363 files in 1681s, 100 not fetched
+GBRIDXGBP 2017: 354240 minutes from 365 files in 1968s, 119 not fetched
