@@ -165,7 +165,7 @@
       "version": "1.0",
       "evidence": "research/log.md (twenty-second batch, 1 January 2027), results/lockbox.json, results/luck.md",
       "gender": "she",
-      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 4 of 6, luck not ruled out. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions."
+      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 4 of 6, luck not ruled out. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions. Earlier decades (1993 to 2015, never seen): +53 bps a trade, t 4.99, 380 trades; worst trade -12.5%."
     },
     {
       "id": "bounce-qqq",
@@ -176,7 +176,7 @@
       "version": "1.0",
       "evidence": "research/log.md (twenty-second batch, 1 January 2027), results/lockbox.json, results/luck.md",
       "gender": "he",
-      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 5 of 6, luck unlikely. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions."
+      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run exactly as published. Luck check: 5 of 6, luck unlikely. Buys at 15:55 New York when the 2-day RSI is below 15 and sells at the first close above the previous day's high. No stop and no time limit. The only kind of elf that holds shares overnight (rule 20, Mark's decision): the close-out keeps only the shares its record shows. About 15 trades a year, held 3.5 sessions on average and up to 15. Worst trade in ten years -8.8%; on its own it fell 13% to 16% in 2022. It is one idea with the other bounce elf, and moves with the trend elves at about 0.1. Read at 20 closed trades, not 20 sessions. Earlier decades (1999 to 2015, never seen): +66 bps a trade, t 3.90, 278 trades; worst trade -18.1%."
     },
     {
       "id": "bounce-ibs-qqq",
@@ -192,7 +192,7 @@
       "version": "1.0",
       "evidence": "research/log.md (twenty-second and twenty-third batches, 1 January 2027), results/lockbox.json, results/luck.md",
       "gender": "she",
-      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run as published. Luck check: 6 of 6, luck unlikely, the first elf to clear every item. Buys at 15:55 New York when the price is in the bottom tenth of the day's range and sells at the first 15:55 in the upper half. Decided at 15:55 it keeps its edge (+61.5 bps a trade to December 2025). No stop and no time limit. Holds shares overnight under rule 20. About 20 trades a year, held 1.6 sessions on average and up to 9. Worst trade in ten years -8.1%. It moves with Pogo at about 0.5, so it is half a new idea, not a whole one. Waiting: she starts once Pogo has closed one real paper trade, which proves the overnight machinery. Read at 20 closed trades."
+      "note": "Passed develop, validate and the lock-box under rule 12 on 1 January 2027, run as published. Luck check: 6 of 6, luck unlikely, the first elf to clear every item. Buys at 15:55 New York when the price is in the bottom tenth of the day's range and sells at the first 15:55 in the upper half. Decided at 15:55 it keeps its edge (+61.5 bps a trade to December 2025). No stop and no time limit. Holds shares overnight under rule 20. About 20 trades a year, held 1.6 sessions on average and up to 9. Worst trade in ten years -8.1%. It moves with Pogo at about 0.5, so it is half a new idea, not a whole one. Waiting: she starts once Pogo has closed one real paper trade, which proves the overnight machinery. Read at 20 closed trades. Earlier decades (1999 to 2015, never seen): +55 bps a trade, t 4.37, 423 trades; worst trade -12.7%."
     }
   ],
   "departments": {

@@ -159,6 +159,12 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   the swing order's id before waiting on it, so the next run can settle an unknown one (two elves share QQQ, so one could sell the other's).
   Save the state straight after the 15:55 step. `close_spread` can send a second package after an unknown one: cancel first.
 
+- **Watch list, 2 January 2027 (Mark: "I don't want any strategies ruled out that will work").** Bar strength on the Dow (passed
+  narrowly) and on SPY (failed its 2026 lock-box) both hold up on 1993 to 2015 (t 4.35 and 5.00, `results/decades.md`). Neither
+  gets an elf yet: the swing desk grows only after Spring and Pogo have traded cleanly and the shared-fund order safeguard (item O)
+  is in. Until then keep a forward table of their signals with no orders, and re-read both at 60 sessions. Also: add the
+  country-funds rule to the luck check.
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if
