@@ -54,7 +54,20 @@ CANDIDATES.update({
     "ibs-dia": dict(elf="(unnamed) bar strength DIA", symbol="DIA", cost=0.0001, kind="ibs", setting=0.20,
                     neighbours=(0.10, 0.15, 0.25, 0.30)),
 })
-DAILY_KINDS = ("bounce", "ibs")
+# Added 2 January 2027 after all five had their lock-box opened (and passed) that morning. Settings: the number of
+# falls in a row; the RSI level; the RSI level of the fear gauge. On the overlap figures (results/overlap28.json) they
+# are mostly Spring's and Pogo's own trades, so this is a check on the bounce idea, not on five separate elves.
+CANDIDATES.update({
+    "falls-spy": dict(elf="(unnamed) three falls SPY", symbol="SPY", cost=0.0001, kind="falls", setting=3, neighbours=(2, 4, 5)),
+    "falls-qqq": dict(elf="(unnamed) three falls QQQ", symbol="QQQ", cost=0.0001, kind="falls", setting=3, neighbours=(2, 4, 5)),
+    "trend-spy": dict(elf="(unnamed) RSI bounce above the 200-day average SPY", symbol="SPY", cost=0.0001, kind="trend",
+                      setting=15, neighbours=(10, 20, 25, 30)),
+    "trend-qqq": dict(elf="(unnamed) RSI bounce above the 200-day average QQQ", symbol="QQQ", cost=0.0001, kind="trend",
+                      setting=15, neighbours=(10, 20, 25, 30)),
+    "vix-spy": dict(elf="(unnamed) VIX spike SPY", symbol="SPY", cost=0.0001, kind="vix", setting=70, neighbours=(60, 65, 75, 80)),
+})
+DAILY_KINDS = ("bounce", "ibs", "falls", "trend", "vix")
+VIX = {}                     # the fear gauge's closes, loaded once; in the placebo it is left as it was while prices are shuffled
 COSTS = (0.0001, 0.0002, 0.0003)
 
 
@@ -82,6 +95,20 @@ def run(bars, kind, setting, cost):
     if kind == "ibs":
         import batch22
         df = batch22.ibs_bounce(bars, setting)
+        return df.assign(ret=df["ret"].astype(float) - cost)
+    if kind == "falls":
+        import batch22
+        df = batch22.three_falls(bars, falls=setting)
+        return df.assign(ret=df["ret"].astype(float) - cost)
+    if kind == "trend":
+        import batch24
+        df = batch24.rsi_trend(bars, below=setting)
+        return df.assign(ret=df["ret"].astype(float) - cost)
+    if kind == "vix":
+        import batch22
+        if "v" not in VIX:
+            VIX["v"] = pd.Series(batch22.vix_history()).sort_index()
+        df = batch22.vix_spike(bars, VIX["v"], above=setting)
         return df.assign(ret=df["ret"].astype(float) - cost)
     if kind == "orb":   # one row per day traded; the setting is the volume multiple
         import batch9
@@ -232,6 +259,9 @@ def main():
     for name, c in CANDIDATES.items():
         if a.synthetic:
             bars = synthetic_bars(days=400, seed=3)
+            if c["kind"] == "vix":       # a made-up fear gauge that rises when prices fall
+                day = to_daily(bars)["close"]
+                VIX["v"] = 20 * np.exp(-8 * np.log(day / day.shift(5)).fillna(0))
         else:
             f = Path(a.data) / f"{c['symbol']}.csv"
             if c["kind"] in DAILY_KINDS and (Path(a.long) / f"{c['symbol']}.csv").exists():

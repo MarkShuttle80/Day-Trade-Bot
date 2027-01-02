@@ -884,4 +884,22 @@ What this says: on these two funds at daily frequency, the only thing found in 3
 weakness. A third idea has to come from somewhere else: another kind of market (the UK-morning tests in batch 27),
 another kind of instrument (the options desk), or a relation between markets rather than one fund's own prices.
 
+**Overlap of the five bounce rules that passed this morning with Spring and Pogo (not a test, no attempt; `overlap28.py`,
+whole history to 26 December 2025).** Share of each rule's trades that begin while Spring (SPY) or Pogo (QQQ) is entering
+or already holding; its daily results against theirs; and the trades that begin while they are flat.
+
+| Rule | Trades | Begin while Spring or Pogo is in | Sessions shared | Daily link | Trades beginning while they are flat |
+|---|---|---|---|---|---|
+| VIX spike, SPY | 309 | 77% | 83% | 0.75 | 72 (2.2 a year), +44.0 bps, t 2.34 |
+| Three falls, SPY | 428 | 77% | 84% | 0.59 | 98 (3.0 a year), +29.7 bps, t 2.98 |
+| Three falls, QQQ | 344 | 82% | 88% | 0.61 | 62 (2.3 a year), +23.3 bps, t 0.79 |
+| RSI bounce above the 200-day average, SPY | 370 | 100% | 100% | 0.63 | none |
+| RSI bounce above the 200-day average, QQQ | 281 | 100% | 100% | 0.59 | none |
+
+Reading: these are Spring's and Pogo's trades under other names. Running any of them as a separate elf would add two or
+three trades a year and otherwise double the same bet. None becomes an elf. They stay as evidence that the bounce is
+real, and the 200-day version stays a candidate version 1.1 for the bounce desk design (rule 18). The five were added to
+the luck check (`luck_check.py`, kinds falls, trend and vix). The country funds are not in it yet: that rule trades 13
+funds as one book and needs its own loader and placebo.
+
 Attempts to date: 335. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
