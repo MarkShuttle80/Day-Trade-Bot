@@ -202,6 +202,9 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   workflow), so each run carries on from the last. To carry on: write a timestamp to `.github/batch27-request`, push, and read
   `results/batch27_log.txt`; repeat, a few hours apart, until it says the history is complete and prints six results. Do not
   raise the thread count. The six rows in the log stay PENDING; the attempts are already counted.
+- **Direction agreed by Mark, 2 January 2027 ("go with all recommendations").** No more daily rules on SPY and QQQ: 33 years
+  gave only the bounce. Research moves to (1) the UK morning (batch 27, carry on the download), (2) the options desk, (3) relations
+  between two markets rather than one fund's own prices. Each idea still needs a reason and a declaration before it runs.
 - **After batch 28 (2 January 2027).** Ten fails: no third idea on SPY and QQQ daily prices. The five bounce passes of batch 24
   are Spring's and Pogo's trades (77% to 100% overlap), so none becomes an elf. Still open from this round: the country funds in
   the luck check (needs a 13-fund loader); US funds in the UK morning (pre-market); the swing elves' holdings on the page from
