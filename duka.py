@@ -55,6 +55,7 @@ def year_of_minutes(pair, year, first, last, threads, cache):
             print(f"{pair} {year}: from the cache, {len(got['rows'])} minutes", flush=True)
             return got["rows"], 0
     days = [a + timedelta(days=k) for k in range((b - a).days + 1)]
+    days = [x for x in days if x.weekday() < 5]            # the rules here use Monday to Friday, London daytime
     t0 = time.time()
     with ThreadPoolExecutor(threads) as ex:
         res = list(ex.map(lambda x: one_day(pair, x), days))
@@ -67,7 +68,7 @@ def year_of_minutes(pair, year, first, last, threads, cache):
     return rows, failed
 
 
-def minutes(pair, first, last, threads=6, cache="data_cache"):
+def minutes(pair, first, last, threads=16, cache="data_cache"):
     rows, failed, n_days = [], 0, (last - first).days + 1
     for year in range(first.year, last.year + 1):
         r, f = year_of_minutes(pair, year, first, last, threads, cache)
