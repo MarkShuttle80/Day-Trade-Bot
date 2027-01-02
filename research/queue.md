@@ -145,6 +145,9 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   step in the close job. Luck check and book reading done. DONE, 1 January (evening): a position held overnight shows on the workshop page; second independent read (item N). STILL TO DO: (c) on Monday 4 January
   check the first 15:55 decision in the session log and that the audit is clean; (d) a catastrophe stop as a
   version 1.1 idea, tested as one, with Mark.
+- **P. The first job can run out of time** (learning bot, 2 January 2027). Needs Mark. The waker starts the session at about 09:15 New York
+  and the job limit is 355 minutes, so it is cut off at about 15:10 to 15:12. The hand-over is at 15:10 and an option elf can hold to 15:15.
+  Fix: start at 09:25, by changing `555` to `565` in both places in `.github/workflows/waker.yml`. Details in `state/review.md`.
 - **N. Overnight close-out: two changes that need Mark** (independent read, 1 January 2027). Research does not edit this step.
   (1) `close_all_except` stops at the first position the broker refuses to close, so the rest stay open overnight. Fix: try each one,
   carry on, and fail at the end. The audit already raises the alert, so this is about the positions, not about finding out.
