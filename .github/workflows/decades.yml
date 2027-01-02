@@ -1,0 +1,40 @@
+name: Earlier decades for the daily rules
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/decades-request"
+
+permissions:
+  contents: write
+
+jobs:
+  decades:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Checks on made-up prices
+        run: python tests/test_batch22.py
+      - name: Run the daily rules on 1993 to 2015
+        run: |
+          set -o pipefail
+          python -u decades.py --out results 2>&1 | tee /tmp/decades.log
+      - name: Save the results
+        if: always()
+        run: |
+          mkdir -p results
+          tail -n 30 /tmp/decades.log > results/decades_log.txt || true
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/decades_log.txt
+          [ -f results/decades.json ] && git add results/decades.json results/decades.md
+          git diff --cached --quiet || git commit -m "Earlier decades $(date -u +%F)"
+          git pull --rebase
+          git push

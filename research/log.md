@@ -698,4 +698,20 @@ written off a real holding; a part-filled or unfilled swing order was recorded a
 status could not be read; a start hours early would have slept past the job's time limit and taken the close-out with it; another
 elf's fault skipped the 15:55 decision. Not fixed, because it is the close-out step and not research's to edit: see queue.md, item N.
 
+## Earlier decades for the daily rules, declared 2 January 2027 before running
+
+Mark asked what more can be tested on the elves the luck check has "not ruled out", so that nothing that works is
+dropped. "Not ruled out" drops nobody: every one of them trades on paper from 4 January. The honest extra test is more
+unseen data. Our own data starts in 2016, but free daily prices go back to 1993 (SPY), 1998 (DIA), 1999 (QQQ) and 2000
+(IWM). So the rules that hold for days are run unchanged on every year before 2016 (`decades.py`): Spring and Pogo's
+RSI(2) bounce, Coil's bar strength on QQQ, bar strength on the Dow (passed narrowly) and on SPY (failed its lock-box).
+One reading, not a new attempt, and it cannot change a rule 12 verdict. "Holds up": positive after costs, t above 1.65.
+Costs at 1 bp and at 10 bp, because spreads were far wider before 2001. Two further rows are a reading of the idea
+only (RSI bounce on the Dow and on small companies), not candidates for elves.
+
+Nimble and Dash cannot be read this way: they trade inside the day and free five-minute data does not exist before
+2016. Both have already been read on older years (rule 17) and on other funds; their remaining test is paper trading.
+
+Result: PENDING-DECADES
+
 Attempts to date: 300. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).
