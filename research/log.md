@@ -748,15 +748,15 @@ Said plainly: for V1, F2 and F3 the validate years are not blind, because the sa
 
 | # | Variant | Result | Decision |
 |---|---|---|---|
-| V1 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high (it failed on 1 January on trade count alone: 71 against 100) | PENDING | PENDING |
-| F2 | Three lower closes, buy the close, out at the first higher close or the fifth session: SPY | PENDING | PENDING |
-| F3 | The same on QQQ (near miss on 1 January: t 3.11 on 90 trades) | PENDING | PENDING |
-| T4 | Version of Spring's rule: RSI(2) below 15 only when the close is above the 200-day average, SPY | PENDING | PENDING |
-| T5 | The same version of Pogo's rule, QQQ | PENDING | PENDING |
-| S6 | Version of Spring's rule: add an exit at any close 5% or more below the entry, SPY | PENDING | PENDING |
-| S7 | The same version of Pogo's rule, QQQ | PENDING | PENDING |
-| M8 | Turn of the month held through (second-to-last session to the third of the next month), SPY | PENDING | PENDING |
-| H9 | The session before a US market holiday, close to close, SPY | PENDING | PENDING |
+| V1 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high (it failed on 1 January on trade count alone: 71 against 100) | Develop +52.0 bps a trade at 5 bp (t 3.34, 212 trades, 1993 to 2015), validate +34.3 at 1 bp (t 1.78, 97). Above the market's own rise: +36.8 (t 2.30) and +13.2 (t 0.65). Worst trade -10.9% | Clears develop and validate. One reading of 2026 (`lockbox24.py`). Verdict below |
+| F2 | Three lower closes, buy the close, out at the first higher close or the fifth session: SPY | Develop +32.1 (t 4.21, 306), validate +46.3 (t 3.19, 122). Above the market: +25.4 (t 3.27) and +36.0 (t 2.43). Worst -7.7%, deepest fall of the run 10.3% | Clears both, strongly. One reading of 2026. Verdict below |
+| F3 | The same on QQQ (near miss on 1 January: t 3.11 on 90 trades) | Develop +74.1 (t 4.09, 230, from 1999), validate +54.4 (t 3.27, 114). Above the market: +67.5 (t 3.70) and +41.4 (t 2.41). Worst -13.4%, deepest fall 18.7% | Clears both, strongly. One reading of 2026. Verdict below |
+| T4 | Version of Spring's rule: RSI(2) below 15 only when the close is above the 200-day average, SPY | Develop +51.9 (t 5.58, 254), validate +42.3 (t 2.83, 116). Worst -10.2%, deepest fall 12.3% and 7.3%. Spring's rule as it stands: +49.2 (t 4.63, 380) and +52.4 (t 3.38, 152), worst -12.5%, deepest fall 15.7% and 8.6% | Clears both. Against the rule as it stands: the same average on a third fewer trades, a smaller worst trade and a shallower deepest fall. A trade-off, not a plain improvement: it earns less in total. One reading of 2026. Verdict below |
+| T5 | The same version of Pogo's rule, QQQ | Develop +53.8 (t 3.75, 170), validate +54.2 (t 2.68, 111). Worst -8.8%, deepest fall 8.6% and 10.0%. Pogo's rule as it stands: +62.4 (t 3.68, 278) and +74.2 (t 3.98, 150), worst -18.1%, deepest fall 27.6% and 12.7% | Clears both. Against the rule as it stands: a lower average and fewer trades, but the worst trade halves and the deepest fall drops from 27.6% to 8.6%. One reading of 2026. Verdict below |
+| S6 | Version of Spring's rule: add an exit at any close 5% or more below the entry, SPY | Develop +38.8 (t 3.18, 394), validate +50.0 (t 2.87, 158). Worst -9.3%, deepest fall 26.0% and 13.0% | Clears on its own figures but is WORSE than the rule as it stands on every count: lower average, and a deeper fall (26.0% against 15.7%). Not carried forward, lock-box not opened |
+| S7 | The same version of Pogo's rule, QQQ | Develop +25.5 (t 1.23, 302), validate +70.4 (t 3.30, 157). Deepest fall 74.4% in develop, against 27.6% without the stop | Fail. **The stop does harm.** It sells the low the rule exists to buy and then re-enters: in 2000 to 2002 it turned a 27.6% fall into 74.4%. Settles item (d) of the swing queue: no catastrophe stop; control the risk by size, as rule 20(e) says |
+| M8 | Turn of the month held through (second-to-last session to the third of the next month), SPY | Develop +26.5 (t 1.99, 275), validate +22.4 (t 1.28, 119). Above the market's own rise: +10.0 (t 0.75) and -2.2 | Fail. Over four sessions it earns about what holding the fund earns |
+| H9 | The session before a US market holiday, close to close, SPY | Develop +2.2 (t 0.31, 202), validate +14.6 (t 1.77, 94) | Fail. Nothing there before 2016 |
 
 T and S are judged against the rule as it stands (shown beside them, not counted), on the average trade and the deepest
 fall of the run of trades. Reasons: V, F as before (forced selling pays whoever buys it). T: a fall in a rising market is
