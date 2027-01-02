@@ -41,7 +41,7 @@ elf and use the elf's name from `bots/registry.json`. Code, file names and ids k
 - Session logs are also kept in Supabase (`paper_trades`, `paper_daily`). If GitHub and Supabase disagree,
   Supabase has what the bots wrote at the time.
 - Tests that must pass before any push that touches a bot: `python tests/test_bot.py`,
-  `python tests/test_spreads.py`, `python tests/test_noise.py`, `python tests/test_range.py`, `python tests/test_swing.py`. For `luck_check.py`: `python tests/test_luck.py`.
+  `python tests/test_spreads.py`, `python tests/test_noise.py`, `python tests/test_range.py`, `python tests/test_swing.py`. Then the dress rehearsal, `python tests/rehearsal.py` (four minutes): every share elf in one made-up account with the floor watch, the close-out and the audit checks; it must end "Rehearsal clean". Also `python tests/test_floor_watch.py` after touching `floor_watch.py`. For `luck_check.py`: `python tests/test_luck.py`.
 - After changing logs, state or the registry, run `python dashboard.py` so the workshop page is current.
 
 ## Standards

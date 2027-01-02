@@ -165,14 +165,23 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   is in. Until then keep a forward table of their signals with no orders, and re-read both at 60 sessions. Also: add the
   country-funds rule to the luck check.
 
-- **Master elf in full control (Mark, 2 January 2027).** Built today: `floor_watch.py` (account against the elves' records every five
-  minutes, alert only). Proposed and waiting for Mark's numbers, because they are risk limits: (1) a whole-desk daily stop: if all
-  elves together are down more than a set share of the money at work, write STOP so nobody opens a new trade; (2) let the floor
-  watch write STOP when a difference stands for three checks. Also proposed: (3) one order at a time per fund (a lock round
-  `trade_shares`), so two elves cannot take the account through zero in the same second; (4) a dress rehearsal with every elf on
-  one clock and one made-up account, which needs the elves' loops driven in step and is a half-day build; (5) at pilot size the
-  pot funds one or two elves, so a ranking rule is needed then (not now: on paper every elf has its own pot and no trade is
-  turned away).
+- **Master elf in full control (Mark, 2 January 2027). DONE the same day:** `floor_watch.py` (account against the elves' records every
+  five minutes), rule 21 (halt on NEW trades when the desk is down 2% or a difference stands 15 minutes; every elf reads
+  `state/halt_new.json` before opening), and the dress rehearsal `tests/rehearsal.py` (11 share elves, one account, one clock:
+  25 sessions, 349 trades identical to each elf alone, 1,875 watch checks matched, three staged bad days handled). Run the
+  rehearsal (`python tests/rehearsal.py`, four minutes) after any change to an elf, the close-out or the watch.
+  NOT covered by the rehearsal, so watch for these on Monday 4 January: the made-up broker never refuses an order, so the
+  real broker's refusal of an order that takes the account through zero, its wash-trade refusals and its rate limit are untested
+  together; and two elves ordering in the same second (the rehearsal runs one at a time). If either shows, build the per-fund
+  order lock (held back on purpose: a faulty lock would stop every elf). At pilot size a ranking rule is needed (one pot).
+- **Research rounds, 2 and 3 January 2027 (Mark: "more strategies testing and ideas rest of today and tomorrow").** Daily prices
+  from 1993 are now free (`decades.py`), so daily rules can be developed on 1993 to 2015, validated on 2016 to 2025 and read once
+  on 2026. Candidates, each to be declared before running: (1) the VIX spike rule on the long history (it failed in 2016+ on
+  trade count only, 71 against 100; VIX closes are free from 1990); (2) the RSI bounce only when the fund is above its 200-day
+  average, as its authors publish it (a version 1.1 under rule 18, judged on the deepest fall as well as the average);
+  (3) a catastrophe stop for the swing elves as version 1.1 (does a stop help or hurt over 33 years?); (4) turn of the month held
+  through, on 1993+; (5) the days before US holidays; (6) three falls and a bounce on the long history (near miss, ten trades
+  short). Add the country funds rule to the luck check. Keep to two data jobs at a time.
 
 ## Parked by Mark (do not run until he asks)
 
