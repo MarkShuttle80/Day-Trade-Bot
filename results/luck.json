@@ -1,5 +1,5 @@
 {
- "attempts": 300,
+ "attempts": 335,
  "results": [
   {
    "bot": "noise-qqq",
@@ -10,9 +10,9 @@
    "t": 2.97,
    "total_pct": 60.5,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -178,9 +178,9 @@
    "t": 2.63,
    "total_pct": 125.7,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -346,9 +346,9 @@
    "t": 1.91,
    "total_pct": 21.8,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -514,9 +514,9 @@
    "t": 3.24,
    "total_pct": 47.5,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -682,9 +682,9 @@
    "t": 3.23,
    "total_pct": 65.8,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -850,9 +850,9 @@
    "t": 3.53,
    "total_pct": 86.9,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -1003,9 +1003,9 @@
    "t": 4.28,
    "total_pct": 125.8,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": true
    },
    "unseen": {
@@ -1156,9 +1156,9 @@
    "t": 4.9,
    "total_pct": 139.4,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": true
    },
    "unseen": {
@@ -1334,9 +1334,9 @@
    "t": 2.86,
    "total_pct": 81.3,
    "selection": {
-    "attempts": 300,
-    "luck_median_t": 2.84,
-    "luck_95_t": 3.57,
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
     "ok": false
    },
    "unseen": {
@@ -1522,6 +1522,692 @@
    },
    "passed": 4,
    "verdict": "Luck not ruled out"
+  },
+  {
+   "bot": "falls-spy",
+   "elf": "(unnamed) three falls SPY",
+   "symbol": "SPY",
+   "days": 140,
+   "mean_bps": 38.76,
+   "t": 2.84,
+   "total_pct": 54.3,
+   "selection": {
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
+    "ok": false
+   },
+   "unseen": {
+    "days": 20,
+    "mean_bps": 44.32,
+    "t": 1.94,
+    "chance_if_no_edge": 0.026,
+    "ok": true
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 0.81,
+    "share_beating_real": 0.0,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 2,
+      "cost_bps": 1,
+      "mean_bps": 22.62,
+      "t": 2.31
+     },
+     {
+      "setting": 2,
+      "cost_bps": 2,
+      "mean_bps": 21.62,
+      "t": 2.21
+     },
+     {
+      "setting": 2,
+      "cost_bps": 3,
+      "mean_bps": 20.62,
+      "t": 2.11
+     },
+     {
+      "setting": 3,
+      "cost_bps": 1,
+      "mean_bps": 38.76,
+      "t": 2.84
+     },
+     {
+      "setting": 3,
+      "cost_bps": 2,
+      "mean_bps": 37.76,
+      "t": 2.76
+     },
+     {
+      "setting": 3,
+      "cost_bps": 3,
+      "mean_bps": 36.76,
+      "t": 2.69
+     },
+     {
+      "setting": 4,
+      "cost_bps": 1,
+      "mean_bps": 48.13,
+      "t": 2.08
+     },
+     {
+      "setting": 4,
+      "cost_bps": 2,
+      "mean_bps": 47.13,
+      "t": 2.03
+     },
+     {
+      "setting": 4,
+      "cost_bps": 3,
+      "mean_bps": 46.13,
+      "t": 1.99
+     },
+     {
+      "setting": 5,
+      "cost_bps": 1,
+      "mean_bps": 42.39,
+      "t": 1.65
+     },
+     {
+      "setting": 5,
+      "cost_bps": 2,
+      "mean_bps": 41.39,
+      "t": 1.61
+     },
+     {
+      "setting": 5,
+      "cost_bps": 3,
+      "mean_bps": 40.39,
+      "t": 1.57
+     }
+    ],
+    "positive": 3.0,
+    "of": 3,
+    "ok": true
+   },
+   "spread": {
+    "years": [
+     {
+      "year": 2022,
+      "mean_bps": 46.79,
+      "days": 22
+     }
+    ],
+    "positive_years": 1,
+    "of": 1,
+    "best_days_removed": 1,
+    "mean_bps_without_best": 33.52,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 21.11,
+    "high_bps": 61.06,
+    "chance_average_not_positive": 0.001,
+    "chance_60_sessions_lose": 0.022,
+    "ok": true
+   },
+   "passed": 5,
+   "verdict": "Luck unlikely"
+  },
+  {
+   "bot": "falls-qqq",
+   "elf": "(unnamed) three falls QQQ",
+   "symbol": "QQQ",
+   "days": 130,
+   "mean_bps": 56.92,
+   "t": 3.98,
+   "total_pct": 74.0,
+   "selection": {
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
+    "ok": true
+   },
+   "unseen": {
+    "days": 15,
+    "mean_bps": 60.21,
+    "t": 1.85,
+    "chance_if_no_edge": 0.032,
+    "ok": true
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 2.51,
+    "share_beating_real": 0.0,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 2,
+      "cost_bps": 1,
+      "mean_bps": 38.9,
+      "t": 3.87
+     },
+     {
+      "setting": 2,
+      "cost_bps": 2,
+      "mean_bps": 37.9,
+      "t": 3.78
+     },
+     {
+      "setting": 2,
+      "cost_bps": 3,
+      "mean_bps": 36.9,
+      "t": 3.68
+     },
+     {
+      "setting": 3,
+      "cost_bps": 1,
+      "mean_bps": 56.92,
+      "t": 3.98
+     },
+     {
+      "setting": 3,
+      "cost_bps": 2,
+      "mean_bps": 55.92,
+      "t": 3.91
+     },
+     {
+      "setting": 3,
+      "cost_bps": 3,
+      "mean_bps": 54.92,
+      "t": 3.84
+     },
+     {
+      "setting": 4,
+      "cost_bps": 1,
+      "mean_bps": 37.08,
+      "t": 1.55
+     },
+     {
+      "setting": 4,
+      "cost_bps": 2,
+      "mean_bps": 36.08,
+      "t": 1.51
+     },
+     {
+      "setting": 4,
+      "cost_bps": 3,
+      "mean_bps": 35.08,
+      "t": 1.47
+     },
+     {
+      "setting": 5,
+      "cost_bps": 1,
+      "mean_bps": 68.17,
+      "t": 2.6
+     },
+     {
+      "setting": 5,
+      "cost_bps": 2,
+      "mean_bps": 67.17,
+      "t": 2.56
+     },
+     {
+      "setting": 5,
+      "cost_bps": 3,
+      "mean_bps": 66.17,
+      "t": 2.53
+     }
+    ],
+    "positive": 3.0,
+    "of": 3,
+    "ok": true
+   },
+   "spread": {
+    "years": [
+     {
+      "year": 2022,
+      "mean_bps": 72.75,
+      "days": 23
+     }
+    ],
+    "positive_years": 1,
+    "of": 1,
+    "best_days_removed": 1,
+    "mean_bps_without_best": 53.12,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 40.74,
+    "high_bps": 83.4,
+    "chance_average_not_positive": 0.0,
+    "chance_60_sessions_lose": 0.0,
+    "ok": true
+   },
+   "passed": 6,
+   "verdict": "Luck unlikely"
+  },
+  {
+   "bot": "trend-spy",
+   "elf": "(unnamed) RSI bounce above the 200-day average SPY",
+   "symbol": "SPY",
+   "days": 129,
+   "mean_bps": 36.85,
+   "t": 2.71,
+   "total_pct": 47.5,
+   "selection": {
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
+    "ok": false
+   },
+   "unseen": {
+    "days": 20,
+    "mean_bps": 44.39,
+    "t": 1.93,
+    "chance_if_no_edge": 0.027,
+    "ok": true
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": -0.29,
+    "share_beating_real": 0.04,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 10,
+      "cost_bps": 1,
+      "mean_bps": 48.2,
+      "t": 2.95
+     },
+     {
+      "setting": 10,
+      "cost_bps": 2,
+      "mean_bps": 47.2,
+      "t": 2.88
+     },
+     {
+      "setting": 10,
+      "cost_bps": 3,
+      "mean_bps": 46.2,
+      "t": 2.82
+     },
+     {
+      "setting": 15,
+      "cost_bps": 1,
+      "mean_bps": 36.85,
+      "t": 2.71
+     },
+     {
+      "setting": 15,
+      "cost_bps": 2,
+      "mean_bps": 35.85,
+      "t": 2.63
+     },
+     {
+      "setting": 15,
+      "cost_bps": 3,
+      "mean_bps": 34.85,
+      "t": 2.56
+     },
+     {
+      "setting": 20,
+      "cost_bps": 1,
+      "mean_bps": 33.99,
+      "t": 2.65
+     },
+     {
+      "setting": 20,
+      "cost_bps": 2,
+      "mean_bps": 32.99,
+      "t": 2.57
+     },
+     {
+      "setting": 20,
+      "cost_bps": 3,
+      "mean_bps": 31.99,
+      "t": 2.5
+     },
+     {
+      "setting": 25,
+      "cost_bps": 1,
+      "mean_bps": 33.9,
+      "t": 2.97
+     },
+     {
+      "setting": 25,
+      "cost_bps": 2,
+      "mean_bps": 32.9,
+      "t": 2.88
+     },
+     {
+      "setting": 25,
+      "cost_bps": 3,
+      "mean_bps": 31.9,
+      "t": 2.79
+     },
+     {
+      "setting": 30,
+      "cost_bps": 1,
+      "mean_bps": 34.31,
+      "t": 3.36
+     },
+     {
+      "setting": 30,
+      "cost_bps": 2,
+      "mean_bps": 33.31,
+      "t": 3.26
+     },
+     {
+      "setting": 30,
+      "cost_bps": 3,
+      "mean_bps": 32.31,
+      "t": 3.16
+     }
+    ],
+    "positive": 4.0,
+    "of": 4,
+    "ok": true
+   },
+   "spread": {
+    "years": [],
+    "positive_years": 0,
+    "of": 0,
+    "best_days_removed": 1,
+    "mean_bps_without_best": 33.67,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 19.29,
+    "high_bps": 57.54,
+    "chance_average_not_positive": 0.0,
+    "chance_60_sessions_lose": 0.013,
+    "ok": true
+   },
+   "passed": 5,
+   "verdict": "Luck unlikely"
+  },
+  {
+   "bot": "trend-qqq",
+   "elf": "(unnamed) RSI bounce above the 200-day average QQQ",
+   "symbol": "QQQ",
+   "days": 122,
+   "mean_bps": 54.94,
+   "t": 2.97,
+   "total_pct": 67.0,
+   "selection": {
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
+    "ok": false
+   },
+   "unseen": {
+    "days": 16,
+    "mean_bps": 35.89,
+    "t": 0.94,
+    "chance_if_no_edge": 0.174,
+    "ok": false
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 2.0,
+    "share_beating_real": 0.027,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 10,
+      "cost_bps": 1,
+      "mean_bps": 54.1,
+      "t": 2.4
+     },
+     {
+      "setting": 10,
+      "cost_bps": 2,
+      "mean_bps": 53.1,
+      "t": 2.35
+     },
+     {
+      "setting": 10,
+      "cost_bps": 3,
+      "mean_bps": 52.1,
+      "t": 2.31
+     },
+     {
+      "setting": 15,
+      "cost_bps": 1,
+      "mean_bps": 54.94,
+      "t": 2.97
+     },
+     {
+      "setting": 15,
+      "cost_bps": 2,
+      "mean_bps": 53.94,
+      "t": 2.92
+     },
+     {
+      "setting": 15,
+      "cost_bps": 3,
+      "mean_bps": 52.94,
+      "t": 2.86
+     },
+     {
+      "setting": 20,
+      "cost_bps": 1,
+      "mean_bps": 55.15,
+      "t": 3.43
+     },
+     {
+      "setting": 20,
+      "cost_bps": 2,
+      "mean_bps": 54.15,
+      "t": 3.37
+     },
+     {
+      "setting": 20,
+      "cost_bps": 3,
+      "mean_bps": 53.15,
+      "t": 3.31
+     },
+     {
+      "setting": 25,
+      "cost_bps": 1,
+      "mean_bps": 55.22,
+      "t": 3.7
+     },
+     {
+      "setting": 25,
+      "cost_bps": 2,
+      "mean_bps": 54.22,
+      "t": 3.63
+     },
+     {
+      "setting": 25,
+      "cost_bps": 3,
+      "mean_bps": 53.22,
+      "t": 3.56
+     },
+     {
+      "setting": 30,
+      "cost_bps": 1,
+      "mean_bps": 49.71,
+      "t": 3.6
+     },
+     {
+      "setting": 30,
+      "cost_bps": 2,
+      "mean_bps": 48.71,
+      "t": 3.53
+     },
+     {
+      "setting": 30,
+      "cost_bps": 3,
+      "mean_bps": 47.71,
+      "t": 3.46
+     }
+    ],
+    "positive": 4.0,
+    "of": 4,
+    "ok": true
+   },
+   "spread": {
+    "years": [],
+    "positive_years": 0,
+    "of": 0,
+    "best_days_removed": 1,
+    "mean_bps_without_best": 51.14,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 30.59,
+    "high_bps": 80.3,
+    "chance_average_not_positive": 0.0,
+    "chance_60_sessions_lose": 0.004,
+    "ok": true
+   },
+   "passed": 4,
+   "verdict": "Luck not ruled out"
+  },
+  {
+   "bot": "vix-spy",
+   "elf": "(unnamed) VIX spike SPY",
+   "symbol": "SPY",
+   "days": 108,
+   "mean_bps": 42.66,
+   "t": 2.43,
+   "total_pct": 46.1,
+   "selection": {
+    "attempts": 335,
+    "luck_median_t": 2.87,
+    "luck_95_t": 3.59,
+    "ok": false
+   },
+   "unseen": {
+    "days": 12,
+    "mean_bps": 112.79,
+    "t": 4.96,
+    "chance_if_no_edge": 0.0,
+    "ok": true
+   },
+   "placebo": {
+    "runs": 300,
+    "placebo_mean_bps": 1.77,
+    "share_beating_real": 0.033,
+    "ok": true
+   },
+   "neighbours": {
+    "grid": [
+     {
+      "setting": 60,
+      "cost_bps": 1,
+      "mean_bps": 37.52,
+      "t": 2.25
+     },
+     {
+      "setting": 60,
+      "cost_bps": 2,
+      "mean_bps": 36.52,
+      "t": 2.19
+     },
+     {
+      "setting": 60,
+      "cost_bps": 3,
+      "mean_bps": 35.52,
+      "t": 2.13
+     },
+     {
+      "setting": 65,
+      "cost_bps": 1,
+      "mean_bps": 37.93,
+      "t": 2.27
+     },
+     {
+      "setting": 65,
+      "cost_bps": 2,
+      "mean_bps": 36.93,
+      "t": 2.21
+     },
+     {
+      "setting": 65,
+      "cost_bps": 3,
+      "mean_bps": 35.93,
+      "t": 2.15
+     },
+     {
+      "setting": 70,
+      "cost_bps": 1,
+      "mean_bps": 42.66,
+      "t": 2.43
+     },
+     {
+      "setting": 70,
+      "cost_bps": 2,
+      "mean_bps": 41.66,
+      "t": 2.37
+     },
+     {
+      "setting": 70,
+      "cost_bps": 3,
+      "mean_bps": 40.66,
+      "t": 2.31
+     },
+     {
+      "setting": 75,
+      "cost_bps": 1,
+      "mean_bps": 50.7,
+      "t": 3.02
+     },
+     {
+      "setting": 75,
+      "cost_bps": 2,
+      "mean_bps": 49.7,
+      "t": 2.96
+     },
+     {
+      "setting": 75,
+      "cost_bps": 3,
+      "mean_bps": 48.7,
+      "t": 2.9
+     },
+     {
+      "setting": 80,
+      "cost_bps": 1,
+      "mean_bps": 47.55,
+      "t": 2.24
+     },
+     {
+      "setting": 80,
+      "cost_bps": 2,
+      "mean_bps": 46.55,
+      "t": 2.19
+     },
+     {
+      "setting": 80,
+      "cost_bps": 3,
+      "mean_bps": 45.55,
+      "t": 2.14
+     }
+    ],
+    "positive": 4.0,
+    "of": 4,
+    "ok": true
+   },
+   "spread": {
+    "years": [],
+    "positive_years": 0,
+    "of": 0,
+    "best_days_removed": 1,
+    "mean_bps_without_best": 38.61,
+    "ok": true
+   },
+   "bootstrap": {
+    "low_bps": 15.5,
+    "high_bps": 65.13,
+    "chance_average_not_positive": 0.005,
+    "chance_60_sessions_lose": 0.022,
+    "ok": true
+   },
+   "passed": 5,
+   "verdict": "Luck unlikely"
   }
  ]
 }

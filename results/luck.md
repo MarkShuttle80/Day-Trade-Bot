@@ -1,6 +1,6 @@
 # Luck check
 
-Six checks on each bot that came out of research, against 300 attempts to date. Diagnostic only: it reads the already-opened lock-box and may not be used to change any rule.
+Six checks on each bot that came out of research, against 335 attempts to date. Diagnostic only: it reads the already-opened lock-box and may not be used to change any rule.
 
 ## Nimble (noise-qqq, QQQ): Luck not ruled out, 4 of 6
 
@@ -8,7 +8,7 @@ All 1237 days: 4.89 bps a day, t 2.97, total 60.5%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.97 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 2.97 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 4.28 bps over 254 days, t 1.3; a no-edge rule does this well 10% of the time | Fail |
 | Placebo | coin-toss market averages -0.87 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -27,7 +27,7 @@ All 1243 days: 10.12 bps a day, t 2.63, total 125.7%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.63 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 2.63 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 3.43 bps over 254 days, t 0.54; a no-edge rule does this well 29% of the time | Fail |
 | Placebo | coin-toss market averages -1.19 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -46,7 +46,7 @@ All 504 days: 4.33 bps a day, t 1.91, total 21.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 1.91 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 1.91 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | -2.95 bps over 111 days, t -0.86; a no-edge rule does this well 81% of the time | Fail |
 | Placebo | coin-toss market averages -0.98 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -65,7 +65,7 @@ All 916 days: 5.18 bps a day, t 3.24, total 47.5%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.24 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 3.24 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 5.38 bps over 189 days, t 1.89; a no-edge rule does this well 3% of the time | Pass |
 | Placebo | coin-toss market averages 0.31 bps; 0.7% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -84,7 +84,7 @@ All 1026 days: 6.41 bps a day, t 3.23, total 65.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.23 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 3.23 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 5.16 bps over 203 days, t 1.32; a no-edge rule does this well 9% of the time | Fail |
 | Placebo | coin-toss market averages 0.95 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -103,7 +103,7 @@ All 177 days: 49.07 bps a day, t 3.53, total 86.9%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 3.53 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 3.53 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 30.59 bps over 22 days, t 1.33; a no-edge rule does this well 9% of the time | Fail |
 | Placebo | coin-toss market averages 1.12 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -122,7 +122,7 @@ All 169 days: 74.41 bps a day, t 4.28, total 125.8%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 4.28 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Pass |
+| Selection | t 4.28 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Pass |
 | Unseen year | 67.57 bps over 21 days, t 1.5; a no-edge rule does this well 7% of the time | Fail |
 | Placebo | coin-toss market averages 4.63 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -141,7 +141,7 @@ All 232 days: 60.08 bps a day, t 4.9, total 139.4%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 4.9 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Pass |
+| Selection | t 4.9 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Pass |
 | Unseen year | 70.03 bps over 18 days, t 2.47; a no-edge rule does this well 1% of the time | Pass |
 | Placebo | coin-toss market averages 2.15 bps; 0.0% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -160,7 +160,7 @@ All 383 days: 21.23 bps a day, t 2.86, total 81.3%.
 
 | Check | Result | Verdict |
 |---|---|---|
-| Selection | t 2.86 against 3.57 needed to beat the best of 300 chance ideas (typical lucky best: 2.84) | Fail |
+| Selection | t 2.86 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
 | Unseen year | 17.58 bps over 40 days, t 0.98; a no-edge rule does this well 16% of the time | Fail |
 | Placebo | coin-toss market averages 0.79 bps; 1.7% of 300 beat the real result | Pass |
 | Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
@@ -172,3 +172,98 @@ If the edge is as measured, a 60-session paper test still ends in loss 10% of th
 By year: 2016 33.26 bps, 2017 13.72 bps, 2018 -32.24 bps, 2019 15.5 bps, 2020 75.26 bps, 2021 13.38 bps, 2022 31.03 bps, 2023 14.5 bps, 2024 15.38 bps, 2025 12.06 bps, 2026 16.44 bps.
 
 Nearby settings (bps a day, t): 0.1 at 1 bp 27.19 (2.54); 0.1 at 2 bp 26.19 (2.45); 0.1 at 3 bp 25.19 (2.35); 0.15 at 1 bp 24.68 (2.67); 0.15 at 2 bp 23.68 (2.56); 0.15 at 3 bp 22.68 (2.45); 0.2 at 1 bp 21.23 (2.86); 0.2 at 2 bp 20.23 (2.73); 0.2 at 3 bp 19.23 (2.59); 0.25 at 1 bp 16.89 (2.35); 0.25 at 2 bp 15.89 (2.21); 0.25 at 3 bp 14.89 (2.07); 0.3 at 1 bp 15.16 (2.29); 0.3 at 2 bp 14.16 (2.14); 0.3 at 3 bp 13.16 (1.99).
+
+## (unnamed) three falls SPY (falls-spy, SPY): Luck unlikely, 5 of 6
+
+All 140 days: 38.76 bps a day, t 2.84, total 54.3%.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Selection | t 2.84 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
+| Unseen year | 44.32 bps over 20 days, t 1.94; a no-edge rule does this well 3% of the time | Pass |
+| Placebo | coin-toss market averages 0.81 bps; 0.0% of 300 beat the real result | Pass |
+| Neighbours | 3 of 3 nearby settings positive at the same cost | Pass |
+| Spread | 1 of 1 years positive; 33.52 bps with the best 1 days removed | Pass |
+| Bootstrap | true average likely between 21.11 and 61.06 bps; 0% chance it is not positive | Pass |
+
+If the edge is as measured, a 60-session paper test still ends in loss 2% of the time.
+
+By year: 2022 46.79 bps.
+
+Nearby settings (bps a day, t): 2 at 1 bp 22.62 (2.31); 2 at 2 bp 21.62 (2.21); 2 at 3 bp 20.62 (2.11); 3 at 1 bp 38.76 (2.84); 3 at 2 bp 37.76 (2.76); 3 at 3 bp 36.76 (2.69); 4 at 1 bp 48.13 (2.08); 4 at 2 bp 47.13 (2.03); 4 at 3 bp 46.13 (1.99); 5 at 1 bp 42.39 (1.65); 5 at 2 bp 41.39 (1.61); 5 at 3 bp 40.39 (1.57).
+
+## (unnamed) three falls QQQ (falls-qqq, QQQ): Luck unlikely, 6 of 6
+
+All 130 days: 56.92 bps a day, t 3.98, total 74.0%.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Selection | t 3.98 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Pass |
+| Unseen year | 60.21 bps over 15 days, t 1.85; a no-edge rule does this well 3% of the time | Pass |
+| Placebo | coin-toss market averages 2.51 bps; 0.0% of 300 beat the real result | Pass |
+| Neighbours | 3 of 3 nearby settings positive at the same cost | Pass |
+| Spread | 1 of 1 years positive; 53.12 bps with the best 1 days removed | Pass |
+| Bootstrap | true average likely between 40.74 and 83.4 bps; 0% chance it is not positive | Pass |
+
+If the edge is as measured, a 60-session paper test still ends in loss 0% of the time.
+
+By year: 2022 72.75 bps.
+
+Nearby settings (bps a day, t): 2 at 1 bp 38.9 (3.87); 2 at 2 bp 37.9 (3.78); 2 at 3 bp 36.9 (3.68); 3 at 1 bp 56.92 (3.98); 3 at 2 bp 55.92 (3.91); 3 at 3 bp 54.92 (3.84); 4 at 1 bp 37.08 (1.55); 4 at 2 bp 36.08 (1.51); 4 at 3 bp 35.08 (1.47); 5 at 1 bp 68.17 (2.6); 5 at 2 bp 67.17 (2.56); 5 at 3 bp 66.17 (2.53).
+
+## (unnamed) RSI bounce above the 200-day average SPY (trend-spy, SPY): Luck unlikely, 5 of 6
+
+All 129 days: 36.85 bps a day, t 2.71, total 47.5%.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Selection | t 2.71 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
+| Unseen year | 44.39 bps over 20 days, t 1.93; a no-edge rule does this well 3% of the time | Pass |
+| Placebo | coin-toss market averages -0.29 bps; 4.0% of 300 beat the real result | Pass |
+| Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
+| Spread | 0 of 0 years positive; 33.67 bps with the best 1 days removed | Pass |
+| Bootstrap | true average likely between 19.29 and 57.54 bps; 0% chance it is not positive | Pass |
+
+If the edge is as measured, a 60-session paper test still ends in loss 1% of the time.
+
+By year: .
+
+Nearby settings (bps a day, t): 10 at 1 bp 48.2 (2.95); 10 at 2 bp 47.2 (2.88); 10 at 3 bp 46.2 (2.82); 15 at 1 bp 36.85 (2.71); 15 at 2 bp 35.85 (2.63); 15 at 3 bp 34.85 (2.56); 20 at 1 bp 33.99 (2.65); 20 at 2 bp 32.99 (2.57); 20 at 3 bp 31.99 (2.5); 25 at 1 bp 33.9 (2.97); 25 at 2 bp 32.9 (2.88); 25 at 3 bp 31.9 (2.79); 30 at 1 bp 34.31 (3.36); 30 at 2 bp 33.31 (3.26); 30 at 3 bp 32.31 (3.16).
+
+## (unnamed) RSI bounce above the 200-day average QQQ (trend-qqq, QQQ): Luck not ruled out, 4 of 6
+
+All 122 days: 54.94 bps a day, t 2.97, total 67.0%.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Selection | t 2.97 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
+| Unseen year | 35.89 bps over 16 days, t 0.94; a no-edge rule does this well 17% of the time | Fail |
+| Placebo | coin-toss market averages 2.0 bps; 2.7% of 300 beat the real result | Pass |
+| Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
+| Spread | 0 of 0 years positive; 51.14 bps with the best 1 days removed | Pass |
+| Bootstrap | true average likely between 30.59 and 80.3 bps; 0% chance it is not positive | Pass |
+
+If the edge is as measured, a 60-session paper test still ends in loss 0% of the time.
+
+By year: .
+
+Nearby settings (bps a day, t): 10 at 1 bp 54.1 (2.4); 10 at 2 bp 53.1 (2.35); 10 at 3 bp 52.1 (2.31); 15 at 1 bp 54.94 (2.97); 15 at 2 bp 53.94 (2.92); 15 at 3 bp 52.94 (2.86); 20 at 1 bp 55.15 (3.43); 20 at 2 bp 54.15 (3.37); 20 at 3 bp 53.15 (3.31); 25 at 1 bp 55.22 (3.7); 25 at 2 bp 54.22 (3.63); 25 at 3 bp 53.22 (3.56); 30 at 1 bp 49.71 (3.6); 30 at 2 bp 48.71 (3.53); 30 at 3 bp 47.71 (3.46).
+
+## (unnamed) VIX spike SPY (vix-spy, SPY): Luck unlikely, 5 of 6
+
+All 108 days: 42.66 bps a day, t 2.43, total 46.1%.
+
+| Check | Result | Verdict |
+|---|---|---|
+| Selection | t 2.43 against 3.59 needed to beat the best of 335 chance ideas (typical lucky best: 2.87) | Fail |
+| Unseen year | 112.79 bps over 12 days, t 4.96; a no-edge rule does this well 0% of the time | Pass |
+| Placebo | coin-toss market averages 1.77 bps; 3.3% of 300 beat the real result | Pass |
+| Neighbours | 4 of 4 nearby settings positive at the same cost | Pass |
+| Spread | 0 of 0 years positive; 38.61 bps with the best 1 days removed | Pass |
+| Bootstrap | true average likely between 15.5 and 65.13 bps; 0% chance it is not positive | Pass |
+
+If the edge is as measured, a 60-session paper test still ends in loss 2% of the time.
+
+By year: .
+
+Nearby settings (bps a day, t): 60 at 1 bp 37.52 (2.25); 60 at 2 bp 36.52 (2.19); 60 at 3 bp 35.52 (2.13); 65 at 1 bp 37.93 (2.27); 65 at 2 bp 36.93 (2.21); 65 at 3 bp 35.93 (2.15); 70 at 1 bp 42.66 (2.43); 70 at 2 bp 41.66 (2.37); 70 at 3 bp 40.66 (2.31); 75 at 1 bp 50.7 (3.02); 75 at 2 bp 49.7 (2.96); 75 at 3 bp 48.7 (2.9); 80 at 1 bp 47.55 (2.24); 80 at 2 bp 46.55 (2.19); 80 at 3 bp 45.55 (2.14).
