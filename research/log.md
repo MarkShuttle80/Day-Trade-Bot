@@ -712,6 +712,30 @@ only (RSI bounce on the Dow and on small companies), not candidates for elves.
 Nimble and Dash cannot be read this way: they trade inside the day and free five-minute data does not exist before
 2016. Both have already been read on older years (rule 17) and on other funds; their remaining test is paper trading.
 
-Result: PENDING-DECADES
+Result, 2 January 2027 (`results/decades.md`): **every bounce rule holds up on 1993 to 2015, in every stretch including
+2000 to 2002 and 2008 to 2009, and still at 10 bp a trade.**
+
+| Rule | Years | Trades | At 1 bp | At 10 bp | Above the market's own rise | Worst trade |
+|---|---|---|---|---|---|---|
+| Spring, RSI(2) bounce, SPY | 1993 to 2015 | 380 | +53.0 bps (t 4.99) | +44.0 (t 4.14) | +37.3 (t 3.39) | -12.5% |
+| Pogo, RSI(2) bounce, QQQ | 1999 to 2015 | 278 | +66.1 (t 3.90) | +57.1 (t 3.37) | +51.2 (t 2.96) | -18.1% |
+| Coil, bar strength, QQQ | 1999 to 2015 | 423 | +55.0 (t 4.37) | +46.0 (t 3.65) | +48.1 (t 3.80) | -12.7% |
+| Bar strength, Dow | 1998 to 2015 | 666 | +26.2 (t 4.35) | +17.2 (t 2.86) | +20.4 (t 3.34) | -6.7% |
+| Bar strength, SPY (failed its lock-box) | 1993 to 2015 | 868 | +24.8 (t 5.00) | +15.8 (t 3.18) | +17.7 (t 3.52) | -6.5% |
+| Reading only: RSI bounce, Dow | 1998 to 2015 | 296 | +44.3 (t 3.22) | +35.3 | +31.3 (t 2.22) | -14.6% |
+| Reading only: RSI bounce, IWM | 2000 to 2015 | 255 | +39.8 (t 2.26) | +30.8 | +23.5 (t 1.29) | -16.2% |
+
+The free source agrees with our own data on 2016 to 2025 (Spring 152 trades at +52.4 against 151 at about +54).
+What it changes and what it does not:
+- Spring's "luck not ruled out" rested on a t of 3.53 against a bar of 3.57 and a thin unseen year. 380 more trades at
+  t 4.99 on data it had never seen settle that question as far as a back-test can. The same for Pogo and Coil.
+- Bar strength on the Dow passed rule 12 by 0.04; earlier decades say the effect is real there (t 4.35), if small.
+- Bar strength on SPY failed its lock-box and stays failed under rule 12. But 868 earlier trades at t 5.00 say 2026 was
+  a poor year for a live rule, not the end of a dead one. Kept on a watch list (queue), not an elf.
+- Held against it: the rule was published about 2008, so 1993 to 2007 is where its authors found it; 2008 to 2015 is
+  the fair part, and it is positive there too. These use the official close, and a real order goes minutes earlier.
+  The worst trades are far worse than in our ten years (-18% on QQQ): size the swing elves on that, per rule 20(e).
+- For rule 19(a), the swing elves' older-years check is this table.
+
 
 Attempts to date: 300. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).

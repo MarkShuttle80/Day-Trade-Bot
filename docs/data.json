@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T07:43:03Z",
+ "updated": "2027-01-02T10:21:11Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -713,60 +713,60 @@
   ],
   "log": [
    {
-    "date": "1 Jan 2027",
-    "idea": "Thirteenth batch: oil inventory report fade, USO",
-    "variants": "1",
-    "result": "Develop +9.1 (t 1.32, 171 trades), validate -3.4 (46 trades). Days with no report: -8.8 and -16.9",
-    "decision": "Fail. A fifth fade family to fail"
+    "date": "Rule",
+    "idea": "Years",
+    "variants": "Trades",
+    "result": "At 10 bp",
+    "decision": "Above the market's own rise"
    },
    {
-    "date": "1 Jan 2027",
-    "idea": "Thirteenth batch: EMA and VWAP cross, 3-minute bars, QQQ and SPY",
-    "variants": "2",
-    "result": "QQQ +0.5 (t 0.13, 2,063 trades), validate -7.7 (665). SPY +0.9 (t 0.33, 2,107), validate +0.2 (644)",
-    "decision": "Fail. The reel's rule, as we had to guess it, shows no edge"
+    "date": "Spring, RSI(2) bounce, SPY",
+    "idea": "1993 to 2015",
+    "variants": "380",
+    "result": "+44.0 (t 4.14)",
+    "decision": "+37.3 (t 3.39)"
    },
    {
-    "date": "1 Jan 2027",
-    "idea": "Seventeenth batch: compression clock, SPY, QQQ, IWM",
-    "variants": "3",
-    "result": "Develop: SPY +0.8 (t 0.75, 795 trades), QQQ +3.0 (t 1.95, 816), IWM -2.6 (t -1.75, 890). Validate: -1.2 (356), -2.7 (349), -0.8 (405)",
-    "decision": "Fail. All three lost in validate. Breaks of any 30-minute range did about as well, so quietness adds nothing"
+    "date": "Pogo, RSI(2) bounce, QQQ",
+    "idea": "1999 to 2015",
+    "variants": "278",
+    "result": "+57.1 (t 3.37)",
+    "decision": "+51.2 (t 2.96)"
    },
    {
-    "date": "1 Jan 2027",
-    "idea": "Seventeenth batch: failed move on loud volume, SPY, QQQ, IWM",
-    "variants": "3",
-    "result": "Develop: -0.5 (t -0.32, 431 trades), +1.2 (t 0.64, 532), -2.4 (t -1.24, 506). Validate: -0.4 (180), -2.3 (226), -0.3 (228)",
-    "decision": "Fail. A sixth fade family to fail. Loud failures did not reverse more than ordinary ones in any consistent way"
+    "date": "Coil, bar strength, QQQ",
+    "idea": "1999 to 2015",
+    "variants": "423",
+    "result": "+46.0 (t 3.65)",
+    "decision": "+48.1 (t 3.80)"
    },
    {
-    "date": "Fund",
-    "idea": "Develop",
-    "variants": "Validate",
-    "result": "All three periods",
-    "decision": "Verdict"
+    "date": "Bar strength, Dow",
+    "idea": "1998 to 2015",
+    "variants": "666",
+    "result": "+17.2 (t 2.86)",
+    "decision": "+20.4 (t 3.34)"
    },
    {
-    "date": "QQQ, below 0.10",
-    "idea": "+62.4 (t 3.97, 164)",
-    "variants": "+47.4 (t 2.16, 49)",
-    "result": "t 4.88, 231 trades",
-    "decision": "Pass"
+    "date": "Bar strength, SPY (failed its lock-box)",
+    "idea": "1993 to 2015",
+    "variants": "868",
+    "result": "+15.8 (t 3.18)",
+    "decision": "+17.7 (t 3.52)"
    },
    {
-    "date": "DIA, below 0.20",
-    "idea": "+25.4 (t 2.57, 253)",
-    "variants": "+16.5 (t 1.29, 86)",
-    "result": "t 3.04, 379 trades",
-    "decision": "Pass, by 0.04 on the combined t"
+    "date": "Reading only: RSI bounce, Dow",
+    "idea": "1998 to 2015",
+    "variants": "296",
+    "result": "+35.3",
+    "decision": "+31.3 (t 2.22)"
    },
    {
-    "date": "SPY, below 0.20",
-    "idea": "+31.3 (t 3.00, 259)",
-    "variants": "+22.9 (t 1.75, 80)",
-    "result": "t 3.32",
-    "decision": "Fail: lost in the unseen year"
+    "date": "Reading only: RSI bounce, IWM",
+    "idea": "2000 to 2015",
+    "variants": "255",
+    "result": "+30.8",
+    "decision": "+23.5 (t 1.29)"
    }
   ]
  },
