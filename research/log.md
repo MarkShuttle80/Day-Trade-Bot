@@ -738,4 +738,29 @@ What it changes and what it does not:
 - For rule 19(a), the swing elves' older-years check is this table.
 
 
-Attempts to date: 300. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).
+## Twenty-fourth batch, declared 2 January 2027 before running: daily rules on the long history
+
+Free daily prices from 1993 (SPY) and 1999 (QQQ), VIX closes from 1990. Develop on every year before 2016 at 5 bp a round
+trip (spreads were wider then), validate on January 2016 to 28 December 2025 at 1 bp, and only a rule that clears both
+gets one reading of 2026. Rules in `batch24.py`, checked by `tests/test_batch24.py`. Settings fixed here.
+Said plainly: for V1, F2 and F3 the validate years are not blind, because the same rules were run on them on 1 January
+(all three were positive). Their develop years and 2026 are blind. For the rest every period is new.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| V1 | VIX at a 20-day closing high with RSI(5) above 70: buy SPY at the next open, out at the first close above yesterday's high (it failed on 1 January on trade count alone: 71 against 100) | PENDING | PENDING |
+| F2 | Three lower closes, buy the close, out at the first higher close or the fifth session: SPY | PENDING | PENDING |
+| F3 | The same on QQQ (near miss on 1 January: t 3.11 on 90 trades) | PENDING | PENDING |
+| T4 | Version of Spring's rule: RSI(2) below 15 only when the close is above the 200-day average, SPY | PENDING | PENDING |
+| T5 | The same version of Pogo's rule, QQQ | PENDING | PENDING |
+| S6 | Version of Spring's rule: add an exit at any close 5% or more below the entry, SPY | PENDING | PENDING |
+| S7 | The same version of Pogo's rule, QQQ | PENDING | PENDING |
+| M8 | Turn of the month held through (second-to-last session to the third of the next month), SPY | PENDING | PENDING |
+| H9 | The session before a US market holiday, close to close, SPY | PENDING | PENDING |
+
+T and S are judged against the rule as it stands (shown beside them, not counted), on the average trade and the deepest
+fall of the run of trades. Reasons: V, F as before (forced selling pays whoever buys it). T: a fall in a rising market is
+more often a pause than a break. S: the worst trade in 33 years was -18%, and rule 20(e) sizes on it; a stop could allow a
+larger size, or could sell the very low the rule exists to buy. M: month-end money. H: sellers step back before a closure.
+
+Attempts to date: 309. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).
