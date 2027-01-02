@@ -150,9 +150,39 @@ def main():
             Path("state/swing_bounce-spy.json").write_text(json.dumps(dict(
                 symbol="SPY", shares=shares, entry_px=entry, entry_date=str(days[198]), entry_time="15:55:00", decided=str(days[199]))))
         return day
-    day = fresh(shares=5)                        # holding, but the master has not cleared it today: sell
+    day = fresh(shares=5)                        # holding, and the master ran today and sent it home: sell
+    clear(day, bots=("range-spy",))
     b = DayBroker(d, day, {"SPY": 5})
     assert "position closed" in sw.run(b, cfg, "bounce-spy") and b.orders == [("SPY", -5)] and pb.swing_holdings() == {}
+    day = fresh(shares=5)                        # holding, STOP file present: sell
+    clear(day)
+    Path("STOP").write_text("stop")
+    b = DayBroker(d, day, {"SPY": 5})
+    assert "position closed" in sw.run(b, cfg, "bounce-spy") and b.orders == [("SPY", -5)]
+    # Holding, and NO decision from the master on file for today (the morning job failed): hold and raise the alert,
+    # unless the elf's own rule says sell, in which case it sells. It never buys. Mark's decision, 2 January 2027.
+    hi = d["high"].shift(1)
+    stay = next(x for x in days[200:] if d.loc[x, "close"] <= hi[x])
+    go = next(x for x in days[200:] if d.loc[x, "close"] > hi[x])
+    for stale in (None, days[150]):
+        fresh(shares=5, day=stay)
+        if stale:
+            clear(stale)                         # yesterday's file is not today's decision
+        b = DayBroker(d, stay, {"SPY": 5})
+        try:
+            sw.run(b, cfg, "bounce-spy")
+            raise AssertionError("holding with no clearance must raise the alert")
+        except RuntimeError as e:
+            assert "no decision from the master" in str(e) and "Held" in str(e)
+        assert not b.orders and pb.swing_holdings() == {"SPY": 5}
+        assert json.loads(Path("state/swing_bounce-spy.json").read_text())["decided"] != str(stay)
+    fresh(shares=5, day=go)
+    b = DayBroker(d, go, {"SPY": 5})
+    assert "sold" in sw.run(b, cfg, "bounce-spy") and b.orders == [("SPY", -5)] and pb.swing_holdings() == {}
+    weak = next(x for x in days[200:] if sw.decide(d["close"][:x].values[:-1], d["high"][:x].values[:-1], d.loc[x, "close"], False) == "buy")
+    fresh(day=weak)                              # flat, a buy signal, no clearance on file: nothing
+    b = DayBroker(d, weak, {})
+    assert "not cleared" in sw.run(b, cfg, "bounce-spy") and not b.orders
     day = fresh(shares=5)                        # the account no longer has the shares: record it, send nothing
     clear(day)
     b = DayBroker(d, day, {})

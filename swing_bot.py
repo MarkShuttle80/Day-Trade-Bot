@@ -59,13 +59,20 @@ def decide_ibs(s: float, holding: bool):
     return "buy" if s < WEAK else None
 
 
-def cleared(bot: str, today: str) -> bool:
-    """The master bot's decision for today. No decision on file for today means not cleared."""
+def clearance(bot: str, today: str) -> str:
+    """The master bot's decision for today: "yes", "no" (it ran today and did not clear this elf) or "unknown"
+    (no decision on file for today, because the morning job failed or the file cannot be read)."""
     try:
         t = json.loads(Path("state/today.json").read_text())
-        return str(t.get("checked", ""))[:10] == today and bot in t.get("allowed", [])
+        if str(t.get("checked", ""))[:10] != today:
+            return "unknown"
+        return "yes" if bot in t.get("allowed", []) else "no"
     except Exception:
-        return False
+        return "unknown"
+
+
+def cleared(bot: str, today: str) -> bool:
+    return clearance(bot, today) == "yes"
 
 
 def run(broker, cfg: Config, bot: str) -> str:
@@ -90,7 +97,12 @@ def run(broker, cfg: Config, bot: str) -> str:
         return f"{bot}: started at {now:%H:%M}, too early to wait for {DECIDE_AT}; no decision, position unchanged"
     if now < when:
         broker.sleep((when - now).total_seconds())
-    may_trade = cleared(bot, today) and not pb.STOP_FILE.exists()
+    # Mark's decision, 2 January 2027: sent home by the master (or the STOP file) means sell. No decision on file
+    # for today is different: the morning job failed, nobody judged this elf, and selling would be a trade the
+    # tested rule never makes. Then it holds, may still make the sale its own rule calls for, never buys, and
+    # fails the step so the alert goes out.
+    verdict = "no" if pb.STOP_FILE.exists() else clearance(bot, today)
+    may_trade = verdict == "yes"
     last = broker.last_price(sym)
     note = ""
 
@@ -153,11 +165,12 @@ def run(broker, cfg: Config, bot: str) -> str:
         save()
         return f"{bot}: record said shares were held but the account has fewer; recorded as closed, no new trade today"
 
-    if st["shares"] and not may_trade:
+    if st["shares"] and verdict == "no":
         sell_all("not cleared to trade, position closed")
         return f"{bot}: not cleared today, position closed"
-    if not may_trade:
+    if not st["shares"] and not may_trade:
         return f"{bot}: not cleared to trade today"          # not marked decided: a later run may still act
+    unjudged = verdict == "unknown"                          # only reached while holding
 
     def no_data(what):
         """No decision. With shares held that could be a missed sale, so the step fails and the alert goes out."""
@@ -180,6 +193,9 @@ def run(broker, cfg: Config, bot: str) -> str:
         action = decide(hist["close"].values, hist["high"].values, last, st["shares"] > 0)
         why_in, why_out = f"RSI({PERIOD}) below {BELOW}", "closed above yesterday's high"
         waiting = f"not above yesterday's high of {hist['high'].values[-1]:.2f}"
+    if unjudged and action != "sell":
+        raise RuntimeError(f"{bot}: no decision from the master bot on file for today; still holding {st['shares']} {sym}, "
+                           f"{waiting}. Held, not sold (Mark, 2 January 2027). Not marked decided: a later run may act")
     if action == "buy":
         if broker.held(sym) < 0:                  # a day elf left a short behind: buying into it would hide both
             raise RuntimeError(f"{bot}: signal to buy, but the account is short {sym}; no order sent")
