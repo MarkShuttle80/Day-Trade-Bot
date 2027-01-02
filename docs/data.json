@@ -1,5 +1,5 @@
 {
- "updated": "2027-01-02T11:29:00Z",
+ "updated": "2027-01-02T14:29:33Z",
  "pot_start_usd": 3900.0,
  "pot_gbp": 3000.0,
  "risk": {
@@ -402,6 +402,36 @@
     "passed": 4,
     "checks": 6,
     "ok": false
+   },
+   {
+    "bot": "falls-spy",
+    "passed": 5,
+    "checks": 6,
+    "ok": true
+   },
+   {
+    "bot": "falls-qqq",
+    "passed": 6,
+    "checks": 6,
+    "ok": true
+   },
+   {
+    "bot": "trend-spy",
+    "passed": 5,
+    "checks": 6,
+    "ok": true
+   },
+   {
+    "bot": "trend-qqq",
+    "passed": 4,
+    "checks": 6,
+    "ok": false
+   },
+   {
+    "bot": "vix-spy",
+    "passed": 5,
+    "checks": 6,
+    "ok": true
    }
   ]
  },
@@ -692,7 +722,7 @@
   }
  ],
  "research": {
-  "attempts": 319,
+  "attempts": 335,
   "passed": 13,
   "trials": 6,
   "candidates": 0,
@@ -713,48 +743,6 @@
   ],
   "log": [
    {
-    "date": "Rule",
-    "idea": "Years",
-    "variants": "Trades",
-    "result": "At 10 bp",
-    "decision": "Above the market's own rise"
-   },
-   {
-    "date": "Spring, RSI(2) bounce, SPY",
-    "idea": "1993 to 2015",
-    "variants": "380",
-    "result": "+44.0 (t 4.14)",
-    "decision": "+37.3 (t 3.39)"
-   },
-   {
-    "date": "Pogo, RSI(2) bounce, QQQ",
-    "idea": "1999 to 2015",
-    "variants": "278",
-    "result": "+57.1 (t 3.37)",
-    "decision": "+51.2 (t 2.96)"
-   },
-   {
-    "date": "Coil, bar strength, QQQ",
-    "idea": "1999 to 2015",
-    "variants": "423",
-    "result": "+46.0 (t 3.65)",
-    "decision": "+48.1 (t 3.80)"
-   },
-   {
-    "date": "Bar strength, Dow",
-    "idea": "1998 to 2015",
-    "variants": "666",
-    "result": "+17.2 (t 2.86)",
-    "decision": "+20.4 (t 3.34)"
-   },
-   {
-    "date": "Bar strength, SPY (failed its lock-box)",
-    "idea": "1993 to 2015",
-    "variants": "868",
-    "result": "+15.8 (t 3.18)",
-    "decision": "+17.7 (t 3.52)"
-   },
-   {
     "date": "Reading only: RSI bounce, Dow",
     "idea": "1998 to 2015",
     "variants": "296",
@@ -767,6 +755,48 @@
     "variants": "255",
     "result": "+30.8",
     "decision": "+23.5 (t 1.29)"
+   },
+   {
+    "date": "Rule",
+    "idea": "Trades",
+    "variants": "Begin while Spring or Pogo is in",
+    "result": "Daily link",
+    "decision": "Trades beginning while they are flat"
+   },
+   {
+    "date": "VIX spike, SPY",
+    "idea": "309",
+    "variants": "77%",
+    "result": "0.75",
+    "decision": "72 (2.2 a year), +44.0 bps, t 2.34"
+   },
+   {
+    "date": "Three falls, SPY",
+    "idea": "428",
+    "variants": "77%",
+    "result": "0.59",
+    "decision": "98 (3.0 a year), +29.7 bps, t 2.98"
+   },
+   {
+    "date": "Three falls, QQQ",
+    "idea": "344",
+    "variants": "82%",
+    "result": "0.61",
+    "decision": "62 (2.3 a year), +23.3 bps, t 0.79"
+   },
+   {
+    "date": "RSI bounce above the 200-day average, SPY",
+    "idea": "370",
+    "variants": "100%",
+    "result": "0.63",
+    "decision": "none"
+   },
+   {
+    "date": "RSI bounce above the 200-day average, QQQ",
+    "idea": "281",
+    "variants": "100%",
+    "result": "0.59",
+    "decision": "none"
    }
   ]
  },

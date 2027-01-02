@@ -902,4 +902,9 @@ real, and the 200-day version stays a candidate version 1.1 for the bounce desk 
 the luck check (`luck_check.py`, kinds falls, trend and vix). The country funds are not in it yet: that rule trades 13
 funds as one book and needs its own loader and placebo.
 
+**Luck check on the five, 2 January 2027 at 335 attempts (2016 on, `results/luck.md`):** three falls QQQ 6 of 6; three
+falls SPY, RSI bounce above the 200-day average SPY and VIX spike SPY 5 of 6 (luck unlikely); RSI bounce above the 200-day
+average QQQ 4 of 6 (not ruled out). The nine rules read before are unchanged. Read with the overlap table above: this is
+one idea confirmed several ways, not several ideas.
+
 Attempts to date: 335. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
