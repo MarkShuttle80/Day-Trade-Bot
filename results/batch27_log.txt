@@ -1,2 +1,1 @@
-GBRIDXGBP 2016: 378720 minutes from 363 files in 1681s, 100 not fetched
-GBRIDXGBP 2017: 354240 minutes from 365 files in 1968s, 119 not fetched
+GBRIDXGBP 2016: 311040 minutes, 0 days from the cache, 260 asked for in 6546s, 44 still missing {'TimeoutError': 6, 'HTTP 503': 24, 'URLError': 14}
