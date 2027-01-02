@@ -763,4 +763,27 @@ fall of the run of trades. Reasons: V, F as before (forced selling pays whoever 
 more often a pause than a break. S: the worst trade in 33 years was -18%, and rule 20(e) sizes on it; a stop could allow a
 larger size, or could sell the very low the rule exists to buy. M: month-end money. H: sellers step back before a closure.
 
-Attempts to date: 309. Lock-box opened thirteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly).
+**Lock-box read once each for five rules of batch 24, 2 January 2027: ALL FIVE PASSED rule 12.** A second, separately
+written version of each gave identical trades on the years already seen (309, 428, 344, 370 and 281 trades) before 2026
+was used (`lockbox24.py`, `results/lockbox.json`).
+
+| Rule | Develop (to 2015, 5 bp) | Validate (2016 to 2025, 1 bp) | 2026 | All periods |
+|---|---|---|---|---|
+| VIX spike, SPY | +52.0 (t 3.34, 212) | +34.3 (t 1.78, 97) | +113.4 bps a trade (t 4.99, 12 trades, worst -0.2%) | t 4.15, 321 trades |
+| Three falls, SPY | +32.1 (t 4.21, 306) | +46.3 (t 3.19, 122) | +41.2 (t 1.76, 20 trades) | t 5.50, 448 |
+| Three falls, QQQ | +74.1 (t 4.09, 230) | +54.4 (t 3.27, 114) | +59.2 (t 1.90, 16 trades) | t 5.25, 360 |
+| RSI bounce above the 200-day average, SPY | +51.9 (t 5.58, 254) | +42.3 (t 2.83, 116) | +44.9 (t 1.93, 19 trades) | t 6.44, 389 |
+| RSI bounce above the 200-day average, QQQ | +53.8 (t 3.75, 170) | +54.2 (t 2.68, 111) | +28.8 (t 0.79, 16 trades) | t 4.66, 297 |
+
+How to read five passes in an afternoon, said before anyone counts them as five strategies:
+- They are ONE idea, the one Spring and Pogo already trade: buy a short, sharp fall in a broad US share fund, sell the
+  bounce a few days later. Three definitions of "a fall" (RSI, three lower closes, a VIX spike) and one filter.
+- What they add is confidence, not breadth. The idea now holds on 33 years, three definitions, two funds, and an unseen
+  year for each. It is the best-supported thing on the desk.
+- 2026 samples are 12 to 20 trades each. The VIX spike's +113 bps is 12 trades in a year that suited it.
+- The rule was in print by 2008. Every figure uses the official close; a real order goes a few minutes earlier.
+- Not day trades: all need rule 20.
+- Still to do before any of them gets an elf: how much their trades overlap with Spring's and Pogo's, and the luck check.
+  The swing desk does not grow until Spring and Pogo have traded cleanly (plan).
+
+Attempts to date: 309. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).

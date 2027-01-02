@@ -174,6 +174,13 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   real broker's refusal of an order that takes the account through zero, its wash-trade refusals and its rate limit are untested
   together; and two elves ordering in the same second (the rehearsal runs one at a time). If either shows, build the per-fund
   order lock (held back on purpose: a faulty lock would stop every elf). At pilot size a ranking rule is needed (one pot).
+- **After batch 24 (2 January 2027).** The bounce idea now has five more passes and needs no more definitions. Next rounds:
+  (a) overlap: how many of the VIX-spike, three-falls and 200-day trades are days Spring or Pogo already trade, and the luck
+  check on all five plus the country funds; (b) ONE bounce desk design: which definitions together, at what size each, judged
+  on the deepest fall over 33 years (2000 to 2002 and 2008 are in the data now); (c) a third INDEPENDENT idea on the long
+  daily history, which is what the desk actually lacks: trend following over weeks (for example a 50-day breakout, or holding
+  only above the 200-day average), the gap at the open, seasonal effects by weekday and month. Each needs a reason and a
+  declaration first. (d) No catastrophe stop on the swing elves: S6 and S7 showed it does harm.
 - **Research rounds, 2 and 3 January 2027 (Mark: "more strategies testing and ideas rest of today and tomorrow").** Daily prices
   from 1993 are now free (`decades.py`), so daily rules can be developed on 1993 to 2015, validated on 2016 to 2025 and read once
   on 2026. Candidates, each to be declared before running: (1) the VIX spike rule on the long history (it failed in 2016+ on
