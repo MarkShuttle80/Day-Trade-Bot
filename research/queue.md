@@ -165,6 +165,15 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   is in. Until then keep a forward table of their signals with no orders, and re-read both at 60 sessions. Also: add the
   country-funds rule to the luck check.
 
+- **Master elf in full control (Mark, 2 January 2027).** Built today: `floor_watch.py` (account against the elves' records every five
+  minutes, alert only). Proposed and waiting for Mark's numbers, because they are risk limits: (1) a whole-desk daily stop: if all
+  elves together are down more than a set share of the money at work, write STOP so nobody opens a new trade; (2) let the floor
+  watch write STOP when a difference stands for three checks. Also proposed: (3) one order at a time per fund (a lock round
+  `trade_shares`), so two elves cannot take the account through zero in the same second; (4) a dress rehearsal with every elf on
+  one clock and one made-up account, which needs the elves' loops driven in step and is a half-day build; (5) at pilot size the
+  pot funds one or two elves, so a ranking rule is needed then (not now: on paper every elf has its own pot and no trade is
+  turned away).
+
 ## Parked by Mark (do not run until he asks)
 
 - **ISA fit: long-only versions of the passes.** Mark wants a pilot to run inside his Stocks and Shares ISA if

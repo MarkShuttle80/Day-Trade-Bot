@@ -49,6 +49,9 @@ jobs:
             echo "$(TZ=America/New_York date +%H:%M) NY | too late to start a session today, nothing run" | tee -a "$LOG"
             exit 0
           fi
+          # Frost's floor watch: every five minutes, does the account hold what the elves' records add up to?
+          # It only watches and alerts. It is not waited for, and if it fails the session carries on.
+          ( python -u floor_watch.py --until 15:08 2>&1 | tee -a "$LOG" || true ) &
           pids=""
           for b in $(echo "${{ steps.master.outputs.allowed }}" | tr ',' ' '); do
             case "$b" in
@@ -113,6 +116,8 @@ jobs:
           # Side by side: each bot sleeps until 15:50, so one after another would make the later ones miss 15:30.
           mkdir -p logs/sessions
           LOG="logs/sessions/$(date -u +%F).log"
+          # Frost's floor watch carries on through the afternoon. It only watches and alerts.
+          ( python -u floor_watch.py --until 15:48 2>&1 | tee -a "$LOG" || true ) &
           pids=""
           for f in state/noise_*.json; do
             [ -f "$f" ] || continue
