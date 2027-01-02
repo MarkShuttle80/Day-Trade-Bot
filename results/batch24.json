@@ -1,0 +1,310 @@
+[
+ {
+  "name": "V1 VIX spike, SPY",
+  "develop": {
+   "n": 212,
+   "mean_bps": 51.98,
+   "win": 0.726,
+   "t": 3.34,
+   "total_pct": 110.2,
+   "worst_trade_pct": -10.9,
+   "deepest_fall_pct": -12.1,
+   "above_market_bps": 36.8,
+   "above_market_t": 2.3,
+   "first": "1993-03-09"
+  },
+  "validate": {
+   "n": 97,
+   "mean_bps": 34.3,
+   "win": 0.773,
+   "t": 1.78,
+   "total_pct": 33.3,
+   "worst_trade_pct": -6.1,
+   "deepest_fall_pct": -11.1,
+   "above_market_bps": 13.2,
+   "above_market_t": 0.65,
+   "first": "2016-01-08"
+  },
+  "clears": true
+ },
+ {
+  "name": "F2 three falls and a bounce, SPY",
+  "develop": {
+   "n": 306,
+   "mean_bps": 32.05,
+   "win": 0.729,
+   "t": 4.21,
+   "total_pct": 98.1,
+   "worst_trade_pct": -5.0,
+   "deepest_fall_pct": -10.3,
+   "above_market_bps": 25.4,
+   "above_market_t": 3.27,
+   "first": "1993-02-17"
+  },
+  "validate": {
+   "n": 122,
+   "mean_bps": 46.28,
+   "win": 0.754,
+   "t": 3.19,
+   "total_pct": 56.5,
+   "worst_trade_pct": -7.7,
+   "deepest_fall_pct": -9.5,
+   "above_market_bps": 36.0,
+   "above_market_t": 2.43,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ },
+ {
+  "name": "F3 three falls and a bounce, QQQ",
+  "develop": {
+   "n": 230,
+   "mean_bps": 74.06,
+   "win": 0.713,
+   "t": 4.09,
+   "total_pct": 170.3,
+   "worst_trade_pct": -13.4,
+   "deepest_fall_pct": -18.7,
+   "above_market_bps": 67.5,
+   "above_market_t": 3.7,
+   "first": "1999-03-23"
+  },
+  "validate": {
+   "n": 114,
+   "mean_bps": 54.43,
+   "win": 0.754,
+   "t": 3.27,
+   "total_pct": 62.0,
+   "worst_trade_pct": -4.9,
+   "deepest_fall_pct": -6.1,
+   "above_market_bps": 41.4,
+   "above_market_t": 2.41,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ },
+ {
+  "name": "T4 RSI bounce above the 200-day average, SPY",
+  "develop": {
+   "n": 254,
+   "mean_bps": 51.86,
+   "win": 0.764,
+   "t": 5.58,
+   "total_pct": 131.7,
+   "worst_trade_pct": -10.2,
+   "deepest_fall_pct": -12.3,
+   "above_market_bps": 36.6,
+   "above_market_t": 3.78,
+   "first": "1993-11-19"
+  },
+  "validate": {
+   "n": 116,
+   "mean_bps": 42.33,
+   "win": 0.776,
+   "t": 2.83,
+   "total_pct": 49.1,
+   "worst_trade_pct": -7.3,
+   "deepest_fall_pct": -7.3,
+   "above_market_bps": 20.7,
+   "above_market_t": 1.31,
+   "first": "2016-04-28"
+  },
+  "clears": true
+ },
+ {
+  "name": "T5 RSI bounce above the 200-day average, QQQ",
+  "develop": {
+   "n": 170,
+   "mean_bps": 53.78,
+   "win": 0.729,
+   "t": 3.75,
+   "total_pct": 91.4,
+   "worst_trade_pct": -8.6,
+   "deepest_fall_pct": -8.6,
+   "above_market_bps": 39.9,
+   "above_market_t": 2.7,
+   "first": "2000-01-05"
+  },
+  "validate": {
+   "n": 111,
+   "mean_bps": 54.21,
+   "win": 0.748,
+   "t": 2.68,
+   "total_pct": 60.2,
+   "worst_trade_pct": -8.8,
+   "deepest_fall_pct": -10.0,
+   "above_market_bps": 23.3,
+   "above_market_t": 1.08,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ },
+ {
+  "name": "S6 RSI bounce with a 5% stop, SPY",
+  "develop": {
+   "n": 394,
+   "mean_bps": 38.79,
+   "win": 0.721,
+   "t": 3.18,
+   "total_pct": 152.8,
+   "worst_trade_pct": -9.3,
+   "deepest_fall_pct": -26.0,
+   "above_market_bps": 24.1,
+   "above_market_t": 1.95,
+   "first": "1993-02-16"
+  },
+  "validate": {
+   "n": 158,
+   "mean_bps": 49.95,
+   "win": 0.766,
+   "t": 2.87,
+   "total_pct": 78.9,
+   "worst_trade_pct": -6.6,
+   "deepest_fall_pct": -13.0,
+   "above_market_bps": 30.1,
+   "above_market_t": 1.69,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ },
+ {
+  "name": "S7 RSI bounce with a 5% stop, QQQ",
+  "develop": {
+   "n": 302,
+   "mean_bps": 25.54,
+   "win": 0.675,
+   "t": 1.23,
+   "total_pct": 77.1,
+   "worst_trade_pct": -12.6,
+   "deepest_fall_pct": -74.4,
+   "above_market_bps": 12.7,
+   "above_market_t": 0.61,
+   "first": "1999-04-14"
+  },
+  "validate": {
+   "n": 157,
+   "mean_bps": 70.44,
+   "win": 0.745,
+   "t": 3.3,
+   "total_pct": 110.6,
+   "worst_trade_pct": -8.0,
+   "deepest_fall_pct": -15.3,
+   "above_market_bps": 43.2,
+   "above_market_t": 1.97,
+   "first": "2016-01-04"
+  },
+  "clears": false
+ },
+ {
+  "name": "M8 turn of the month held through, SPY",
+  "develop": {
+   "n": 275,
+   "mean_bps": 26.45,
+   "win": 0.553,
+   "t": 1.99,
+   "total_pct": 72.7,
+   "worst_trade_pct": -7.9,
+   "deepest_fall_pct": -18.2,
+   "above_market_bps": 10.0,
+   "above_market_t": 0.75,
+   "first": "1993-02-25"
+  },
+  "validate": {
+   "n": 119,
+   "mean_bps": 22.43,
+   "win": 0.605,
+   "t": 1.28,
+   "total_pct": 26.7,
+   "worst_trade_pct": -6.3,
+   "deepest_fall_pct": -8.6,
+   "above_market_bps": -2.2,
+   "above_market_t": -0.13,
+   "first": "2016-01-28"
+  },
+  "clears": false
+ },
+ {
+  "name": "H9 the session before a holiday, SPY",
+  "develop": {
+   "n": 202,
+   "mean_bps": 2.2,
+   "win": 0.52,
+   "t": 0.31,
+   "total_pct": 4.4,
+   "worst_trade_pct": -2.7,
+   "deepest_fall_pct": -9.0,
+   "above_market_bps": -1.9,
+   "above_market_t": -0.27,
+   "first": "1993-02-11"
+  },
+  "validate": {
+   "n": 94,
+   "mean_bps": 14.56,
+   "win": 0.638,
+   "t": 1.77,
+   "total_pct": 13.7,
+   "worst_trade_pct": -3.2,
+   "deepest_fall_pct": -6.2,
+   "above_market_bps": 8.4,
+   "above_market_t": 1.02,
+   "first": "2016-01-14"
+  },
+  "clears": false
+ },
+ {
+  "name": "as it stands, not counted: RSI bounce, SPY (Spring)",
+  "develop": {
+   "n": 380,
+   "mean_bps": 49.22,
+   "win": 0.732,
+   "t": 4.63,
+   "total_pct": 187.0,
+   "worst_trade_pct": -12.5,
+   "deepest_fall_pct": -15.7,
+   "above_market_bps": 33.5,
+   "above_market_t": 3.04,
+   "first": "1993-02-16"
+  },
+  "validate": {
+   "n": 152,
+   "mean_bps": 52.41,
+   "win": 0.77,
+   "t": 3.38,
+   "total_pct": 79.7,
+   "worst_trade_pct": -7.3,
+   "deepest_fall_pct": -8.6,
+   "above_market_bps": 31.3,
+   "above_market_t": 1.93,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ },
+ {
+  "name": "as it stands, not counted: RSI bounce, QQQ (Pogo)",
+  "develop": {
+   "n": 278,
+   "mean_bps": 62.42,
+   "win": 0.701,
+   "t": 3.68,
+   "total_pct": 173.5,
+   "worst_trade_pct": -18.1,
+   "deepest_fall_pct": -27.6,
+   "above_market_bps": 47.5,
+   "above_market_t": 2.74,
+   "first": "1999-04-14"
+  },
+  "validate": {
+   "n": 150,
+   "mean_bps": 74.23,
+   "win": 0.74,
+   "t": 3.98,
+   "total_pct": 111.4,
+   "worst_trade_pct": -8.8,
+   "deepest_fall_pct": -12.7,
+   "above_market_bps": 44.4,
+   "above_market_t": 2.25,
+   "first": "2016-01-04"
+  },
+  "clears": true
+ }
+]
