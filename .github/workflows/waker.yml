@@ -56,4 +56,6 @@ jobs:
             gh workflow run paper-bot.yml --ref main
             echo "$(ny %H:%M) New York: session started"
           fi
+          # Once a session day: save the day's London five-minute prices (a separate job; no elf reads them).
+          gh workflow run uk-record.yml --ref main || echo "London price recorder not started"
           sleep 6000; hand_on

@@ -814,9 +814,19 @@ Warning on the data, stated first: a free file's "open" is the first recorded tr
 
 | # | Variant | Result | Decision |
 |---|---|---|---|
-| G1 | FTSE 100 fund (ISF.L) opens down by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
-| U2 | ISF.L opens up by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
-| G3 | FTSE 250 fund (MIDD.L) opens down by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
-| U4 | MIDD.L opens up by at least its usual gap: buy the open, sell the close | PENDING | PENDING |
+| G1 | FTSE 100 fund (ISF.L) opens down by at least its usual gap: buy the open, sell the close | Develop -9.8 bps a day (t -1.55, 278 days), validate -0.8 (t -0.18, 460) | Fail |
+| U2 | ISF.L opens up by at least its usual gap: buy the open, sell the close | Develop -13.5 (t -2.86, 392), validate -0.3 (t -0.10, 552) | Fail |
+| G3 | FTSE 250 fund (MIDD.L) opens down by at least its usual gap: buy the open, sell the close | Develop +13.7 (t 2.15, 296), validate +6.5 (t 1.35, 456). 57% and 55% winners | Fail rule 12, and not a near miss once the price is checked (below) |
+| U4 | MIDD.L opens up by at least its usual gap: buy the open, sell the close | Develop -29.9 (t -6.30, 414), validate -16.6 (t -4.75, 587). 39% winners | Fail as a buy. The size of this loss is the clue: see below |
+
+**Why batch 26 cannot be trusted either way** (`uk_open_probe.py`, 60 days of five-minute London prices, 2 January 2027).
+The FTSE 250 fund seemed to give back its opening gap in both directions (G3 and U4). But the day's first print sits a
+median 20 bps from the price five minutes later for that fund (11 bps for the FTSE 100 fund), and the first five-minute bar
+spans 44 bps. The "effect" in G3 is 7 to 14 bps. So it is the width of the opening spread showing up in the first print, not
+money an order sent at 08:00 would have made, and the 5 bp cost assumed is far too low for the open. Measured from 08:05 on
+the 60 days we have, the signs do not even agree with the long history (7 days each way, so that says little).
+**Conclusion for UK markets:** daily files cannot test a UK day rule, and free five-minute London prices go back only 60
+days. `record_uk.py` now saves them every session day (`data_uk/`), started by the waker. At about 250 sessions a UK day
+rule can be developed honestly. Until then the UK desk is a data-gathering job, not a strategy.
 
 Attempts to date: 319. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).

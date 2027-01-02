@@ -174,6 +174,11 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   real broker's refusal of an order that takes the account through zero, its wash-trade refusals and its rate limit are untested
   together; and two elves ordering in the same second (the rehearsal runs one at a time). If either shows, build the per-fund
   order lock (held back on purpose: a faulty lock would stop every elf). At pilot size a ranking rule is needed (one pot).
+- **UK markets (Mark, 2 January 2027): recording, not trading.** Batches 25 and 26 failed or could not be trusted (the London
+  "open" in daily files is 10 to 20 bps from a tradable price). `record_uk.py` saves five-minute London prices for five funds
+  each session day into `data_uk/` (the waker starts it). Re-open when there are about 250 sessions (early 2028), or sooner if
+  Mark wants to pay for London intraday history. If a rule ever passes, the broker would be Trading 212's practice API (Invest
+  or Stocks ISA, buying only).
 - **An earlier start for UK hours (Mark, 2 January 2027).** Tested: the bounce on three London-listed funds, all six fail (batch 25).
   What is open: Alpaca trades US funds nearly round the clock on the account we have (pre-market from 04:00 New York, 09:00 UK;
   an overnight session before that), limit orders, thin books. So an earlier day means a rule for US funds in those hours, tested
