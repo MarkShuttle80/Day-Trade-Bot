@@ -854,4 +854,27 @@ Not tested from the note, no attempt used: the volume condition on the opening r
 not the market's); the FTSE 250 data-day pullback and the FTSE 100 against 250 pair (no intraday history found for the
 250 index); 07:00 company-news gap trades in single shares (no free intraday share history; 0.5% stamp duty on shares).
 
-Attempts to date: 325. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
+## Batch 28, 2 January 2027: a third idea on the long daily history (declared before running)
+
+The desk has two ideas: trend inside the day and the bounce over days. Four others, fixed here, on SPY from 1993 and QQQ
+from 1999 (`batch28.py`, checked by `tests/test_batch28.py`). Develop before 2016 at 5 bp a round trip, validate 2016 to
+28 December 2025 at 1 bp, nothing from 29 December 2025 on is kept. Bar: develop t above 2.5 on at least 100 trades and a
+positive validate. The breakout only ever holds the fund, so it is judged on what it makes ABOVE the fund's own rise over
+the same sessions; otherwise it would pass simply because shares went up.
+
+| # | Variant | Reason | Result | Decision |
+|---|---|---|---|---|
+| W1 | SPY: buy a close at a 50-day high, sell a close at a 25-day low | Large investors build positions slowly | PENDING | PENDING |
+| W2 | The same on QQQ | | PENDING | PENDING |
+| G1 | SPY opens below yesterday's close by at least its usual gap (20-day average): buy the open, sell the close | Overnight selling is overdone and bought back by day | PENDING | PENDING |
+| G2 | The same on QQQ | | PENDING | PENDING |
+| G3 | SPY opens above by at least its usual gap: buy the open, sell the close | Good news carries on through the day | PENDING | PENDING |
+| G4 | The same on QQQ | | PENDING | PENDING |
+| D1 | SPY: Monday closes below Friday; buy Monday's close, sell Tuesday's close | Weekend worry is sold on Monday and bought back | PENDING | PENDING |
+| D2 | The same on QQQ | | PENDING | PENDING |
+| N3 | SPY: buy every close, sell the next open, on the long history | Batch 22 found the night positive since 2016 but short of the bar | PENDING | PENDING |
+| N4 | The same on QQQ | | PENDING | PENDING |
+
+Month effects are not declared: turn of the month and the pre-holiday days already failed on this history (batch 24).
+
+Attempts to date: 335. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
