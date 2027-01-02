@@ -28,68 +28,76 @@ def parse(body, day):
 
 
 WHY = {}                                          # reasons files could not be fetched, for the log
+BLOCKED = {"run": 0}                              # refusals in a row; the feed answers 503 when asked too fast
 
 
 def one_day(pair, day):
+    """Rows for one day, [] for a day with no file, None if it could not be fetched this time."""
     url = f"https://datafeed.dukascopy.com/datafeed/{pair}/{day.year}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5"
     why = "?"
     for n in range(3):
+        if BLOCKED["run"] >= 40:
+            return None                           # the feed is refusing us: stop asking, keep what we have
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=20) as r:
+            with urllib.request.urlopen(req, timeout=30) as r:
                 raw = r.read()
-            if not raw:
-                return []                         # a day the market was shut is an empty file, not a fault
+            BLOCKED["run"] = 0
+            time.sleep(0.5)
             return parse(raw, day)
         except urllib.error.HTTPError as e:
             if e.code == 404:
+                BLOCKED["run"] = 0
                 return []
             why = f"HTTP {e.code}"
-            time.sleep(1 + 2 * n)
         except Exception as e:
             why = type(e).__name__
-            time.sleep(1 + 2 * n)
+        BLOCKED["run"] += 1
+        time.sleep(15 * (n + 1))                  # asked too fast: wait, do not hammer
     WHY[why] = WHY.get(why, 0) + 1
-    return None                                   # could not be fetched: the caller counts these
+    return None
 
 
 def year_of_minutes(pair, year, first, last, threads, cache):
-    """One calendar year of rows, from the cache folder if it is there, else fetched and saved."""
+    """One calendar year of rows. Every day fetched is kept in the cache folder, so a later run only asks for what is missing."""
     import pickle
     from pathlib import Path
     f = Path(cache) / f"{pair}_{year}.pkl" if cache else None
     a, b = max(first, date(year, 1, 1)), min(last, date(year, 12, 31))
+    got = {}
     if f and f.exists():
-        got = pickle.loads(f.read_bytes())
-        if got.get("first") == a and got.get("last") == b:
-            print(f"{pair} {year}: from the cache, {len(got['rows'])} minutes", flush=True)
-            return got["rows"], 0
+        old = pickle.loads(f.read_bytes())
+        got = old if isinstance(old, dict) and "rows" not in old else {}
     days = [a + timedelta(days=k) for k in range((b - a).days + 1)]
     days = [x for x in days if x.weekday() < 5]            # the rules here use Monday to Friday, London daytime
+    todo = [x for x in days if x not in got]
     t0 = time.time()
-    with ThreadPoolExecutor(threads) as ex:
-        res = list(ex.map(lambda x: one_day(pair, x), days))
-    failed = sum(g is None for g in res)
-    rows = [r for g in res if g for r in g]
-    print(f"{pair} {year}: {len(rows)} minutes from {len(days)} files in {time.time() - t0:.0f}s, {failed} not fetched {dict(WHY) if failed else ''}", flush=True)
-    if f and failed == 0:
-        f.parent.mkdir(parents=True, exist_ok=True)
-        f.write_bytes(pickle.dumps(dict(first=a, last=b, rows=rows)))
+    if todo:
+        with ThreadPoolExecutor(threads) as ex:
+            for x, g in zip(todo, ex.map(lambda x: one_day(pair, x), todo)):
+                if g is not None:
+                    got[x] = g
+        if f:
+            f.parent.mkdir(parents=True, exist_ok=True)
+            f.write_bytes(pickle.dumps(got))
+    failed = sum(x not in got for x in days)
+    rows = [r for x in days for r in got.get(x, [])]
+    print(f"{pair} {year}: {len(rows)} minutes, {len(days) - len(todo)} days from the cache, {len(todo)} asked for in {time.time() - t0:.0f}s, {failed} still missing {dict(WHY) if failed else ''}", flush=True)
     return rows, failed
 
 
-def minutes(pair, first, last, threads=16, cache="data_cache"):
+def minutes(pair, first, last, threads=2, cache="data_cache"):
     rows, failed, n_days = [], 0, (last - first).days + 1
     for year in range(first.year, last.year + 1):
         r, f = year_of_minutes(pair, year, first, last, threads, cache)
         rows += r
         failed += f
+    if failed > n_days * 5 / 7 * 0.02:            # 2% of the weekdays asked for
+        raise SystemExit(f"{pair}: {failed} daily files still missing; what was fetched is kept, run again to carry on")
     df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close"]).set_index("t").sort_index()
     df = df[(df["high"] >= df[["open", "close"]].max(axis=1)) & (df["low"] <= df[["open", "close"]].min(axis=1)) & (df["low"] > 0)]
     df.index = df.index.tz_convert("Europe/London")
-    print(f"{pair}: {len(df)} minutes on {len(set(df.index.date))} days, {first} to {last}; {failed} daily files could not be fetched", flush=True)
-    if failed > n_days * 5 / 7 * 0.02:            # 2% of the weekdays asked for
-        raise SystemExit(f"{pair}: too many missing files ({failed}) to trust the history")
+    print(f"{pair}: {len(df)} minutes on {len(set(df.index.date))} days, {first} to {last}; {failed} daily files missing", flush=True)
     return df.astype(float)
 
 

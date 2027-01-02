@@ -192,9 +192,15 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("--out", default="results")
     a = p.parse_args()
-    uk = minutes("GBRIDXGBP", FIRST, LAST)
-    gu = minutes("GBPUSD", FIRST, LAST)
-    eg = minutes("EURGBP", FIRST, LAST)
+    got, short = {}, []
+    for pair in ("GBRIDXGBP", "GBPUSD", "EURGBP"):          # fetch what can be fetched for all three before judging anything
+        try:
+            got[pair] = minutes(pair, FIRST, LAST)
+        except SystemExit as e:
+            short.append(str(e))
+    if short:
+        raise SystemExit("History not complete yet, nothing judged: " + " | ".join(short))
+    uk, gu, eg = got["GBRIDXGBP"], got["GBPUSD"], got["EURGBP"]
     assert max(uk.index.date) < date(2025, 12, 29), "lock-box data must not be loaded"
     uk5, gu5, gu15, eg15 = bars(uk, "5min"), bars(gu, "5min"), bars(gu, "15min"), bars(eg, "15min")
     uk5 = uk5[(uk5.index.time >= time(7, 0)) & (uk5.index.time < time(17, 0))]          # only the London day is used

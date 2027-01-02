@@ -196,6 +196,17 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   is earned; (3) do Spring's and Pogo's exits do better taken in the pre-market after a gap up than at 15:55. Pre-market range
   and gap-follow rules failed on 30 and 31 December, so expect fails. Also cheap and worth doing whatever the tests say: mark the
   swing elves' overnight holdings on the page from 09:00 UK using pre-market prices.
+- **Batch 27 (the UK morning) is NOT run yet, 2 January 15:20 UK.** The free one-minute feed refuses fast requests (HTTP 503 and
+  timeouts after three runs at 6 to 16 at once; `results/uk_data_probe_log.txt`). `duka.py` now asks two at a time, waits
+  when refused, stops after 40 refusals in a row and keeps every day it has in `data_cache` (kept between runs by the
+  workflow), so each run carries on from the last. To carry on: write a timestamp to `.github/batch27-request`, push, and read
+  `results/batch27_log.txt`; repeat, a few hours apart, until it says the history is complete and prints six results. Do not
+  raise the thread count. The six rows in the log stay PENDING; the attempts are already counted.
+- **After batch 28 (2 January 2027).** Ten fails: no third idea on SPY and QQQ daily prices. The five bounce passes of batch 24
+  are Spring's and Pogo's trades (77% to 100% overlap), so none becomes an elf. Still open from this round: the country funds in
+  the luck check (needs a 13-fund loader); US funds in the UK morning (pre-market); the swing elves' holdings on the page from
+  09:00 UK, which needs a first holding to show. Next research should look between markets or at the options desk, not at more
+  daily rules on these two funds.
 - **After batch 24 (2 January 2027).** The bounce idea now has five more passes and needs no more definitions. Next rounds:
   (a) overlap: how many of the VIX-spike, three-falls and 200-day trades are days Spring or Pogo already trade, and the luck
   check on all five plus the country funds; (b) ONE bounce desk design: which definitions together, at what size each, judged
