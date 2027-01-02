@@ -1,0 +1,37 @@
+name: UK data check
+
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - ".github/uk-data-request"
+
+permissions:
+  contents: write
+
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: What history exists
+        run: |
+          set -o pipefail
+          python -u uk_data_probe.py 2>&1 | tee /tmp/ukdata.log
+      - name: Save the output
+        if: always()
+        run: |
+          mkdir -p results
+          cp /tmp/ukdata.log results/uk_data_probe_log.txt || true
+          git config user.name "day-trade-bot"
+          git config user.email "actions@users.noreply.github.com"
+          git add results/uk_data_probe_log.txt
+          git diff --cached --quiet || git commit -m "UK data check $(date -u +%F)"
+          git pull --rebase
+          git push
