@@ -197,16 +197,20 @@ def main():
     eg = minutes("EURGBP", FIRST, LAST)
     assert max(uk.index.date) < date(2025, 12, 29), "lock-box data must not be loaded"
     uk5, gu5, gu15, eg15 = bars(uk, "5min"), bars(gu, "5min"), bars(gu, "15min"), bars(eg, "15min")
-    out = [judge("F1 UK 100 opening range breakout", range_break(uk5), 0.0002),
-           judge("F2 UK 100 mid-morning fade", morning_fade(uk5), 0.0002),
-           judge("F3 UK 100 against sterling when the index has not moved", sterling_filter(uk5, gu5), 0.0002),
-           judge("X1 GBP/USD London breakout", range_break(gu15, ("00:00", "07:00"), ("07:00", "09:00"), "12:00", "middle"), 0.00015),
-           judge("X2 GBP/USD sweep and fade", sweep_fade(gu15), 0.00015),
-           judge("X3 EUR/GBP band fade", band_fade(eg15), 0.0002)]
+    uk5 = uk5[(uk5.index.time >= time(7, 0)) & (uk5.index.time < time(17, 0))]          # only the London day is used
+    tests = [("F1 UK 100 opening range breakout", lambda: range_break(uk5), 0.0002),
+             ("F2 UK 100 mid-morning fade", lambda: morning_fade(uk5), 0.0002),
+             ("F3 UK 100 against sterling when the index has not moved", lambda: sterling_filter(uk5, gu5[(gu5.index.time >= time(6, 0)) & (gu5.index.time < time(10, 0))]), 0.0002),
+             ("X1 GBP/USD London breakout", lambda: range_break(gu15, ("00:00", "07:00"), ("07:00", "09:00"), "12:00", "middle"), 0.00015),
+             ("X2 GBP/USD sweep and fade", lambda: sweep_fade(gu15), 0.00015),
+             ("X3 EUR/GBP band fade", lambda: band_fade(eg15), 0.0002)]
+    out = []
     Path(a.out).mkdir(exist_ok=True)
-    (Path(a.out) / "batch27.json").write_text(json.dumps(out, indent=1, default=float))
-    for r in out:
+    for name, rule, cost in tests:
+        r = judge(name, rule(), cost)
+        out.append(r)
         print(f"{r['name']} | before costs {r['before_costs_bps']} | develop {r['develop']} | validate {r['validate']} | {r['by_year']} | clears {r['clears']}", flush=True)
+        (Path(a.out) / "batch27.json").write_text(json.dumps(out, indent=1, default=float))
 
 
 if __name__ == "__main__":

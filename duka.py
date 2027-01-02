@@ -29,10 +29,10 @@ def parse(body, day):
 
 def one_day(pair, day):
     url = f"https://datafeed.dukascopy.com/datafeed/{pair}/{day.year}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5"
-    for n in range(4):
+    for n in range(3):
         try:
             req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-            with urllib.request.urlopen(req, timeout=40) as r:
+            with urllib.request.urlopen(req, timeout=20) as r:
                 return parse(r.read(), day)
         except urllib.error.HTTPError as e:
             if e.code == 404:
@@ -43,17 +43,41 @@ def one_day(pair, day):
     return None                                   # could not be fetched: the caller counts these
 
 
-def minutes(pair, first, last, threads=12):
-    days = [first + timedelta(days=k) for k in range((last - first).days + 1)]
+def year_of_minutes(pair, year, first, last, threads, cache):
+    """One calendar year of rows, from the cache folder if it is there, else fetched and saved."""
+    import pickle
+    from pathlib import Path
+    f = Path(cache) / f"{pair}_{year}.pkl" if cache else None
+    a, b = max(first, date(year, 1, 1)), min(last, date(year, 12, 31))
+    if f and f.exists():
+        got = pickle.loads(f.read_bytes())
+        if got.get("first") == a and got.get("last") == b:
+            print(f"{pair} {year}: from the cache, {len(got['rows'])} minutes", flush=True)
+            return got["rows"], 0
+    days = [a + timedelta(days=k) for k in range((b - a).days + 1)]
+    t0 = time.time()
     with ThreadPoolExecutor(threads) as ex:
-        got = list(ex.map(lambda d: one_day(pair, d), days))
-    failed = sum(g is None for g in got)
-    rows = [r for g in got if g for r in g]
+        res = list(ex.map(lambda x: one_day(pair, x), days))
+    failed = sum(g is None for g in res)
+    rows = [r for g in res if g for r in g]
+    print(f"{pair} {year}: {len(rows)} minutes from {len(days)} files in {time.time() - t0:.0f}s, {failed} not fetched", flush=True)
+    if f and failed == 0:
+        f.parent.mkdir(parents=True, exist_ok=True)
+        f.write_bytes(pickle.dumps(dict(first=a, last=b, rows=rows)))
+    return rows, failed
+
+
+def minutes(pair, first, last, threads=6, cache="data_cache"):
+    rows, failed, n_days = [], 0, (last - first).days + 1
+    for year in range(first.year, last.year + 1):
+        r, f = year_of_minutes(pair, year, first, last, threads, cache)
+        rows += r
+        failed += f
     df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close"]).set_index("t").sort_index()
     df = df[(df["high"] >= df[["open", "close"]].max(axis=1)) & (df["low"] <= df[["open", "close"]].min(axis=1)) & (df["low"] > 0)]
     df.index = df.index.tz_convert("Europe/London")
     print(f"{pair}: {len(df)} minutes on {len(set(df.index.date))} days, {first} to {last}; {failed} daily files could not be fetched", flush=True)
-    if failed > len(days) * 0.02:
+    if failed > n_days * 0.02:
         raise SystemExit(f"{pair}: too many missing files ({failed}) to trust the history")
     return df.astype(float)
 
