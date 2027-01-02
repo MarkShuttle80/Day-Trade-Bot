@@ -829,4 +829,29 @@ the 60 days we have, the signs do not even agree with the long history (7 days e
 days. `record_uk.py` now saves them every session day (`data_uk/`), started by the waker. At about 250 sessions a UK day
 rule can be developed honestly. Until then the UK desk is a data-gathering job, not a strategy.
 
-Attempts to date: 319. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
+## Twenty-seventh batch, declared 2 January 2027 before running: the UK morning on one-minute history
+
+**A correction to what was said an hour earlier.** After batch 26 the log said UK day rules could not be tested for about
+a year. That was wrong for indices and currencies: `uk_data_probe.py` found that a Swiss bank's public data feed publishes
+one-minute prices for the UK 100 index, GBP/USD and EUR/GBP back many years, one small file a day (`duka.py`). It is still
+true for London-listed shares and funds, which is what `record_uk.py` is for.
+
+Mark sent four groups of UK ideas. Six are written here as fixed rules (`batch27.py`, checked by `tests/test_batch27.py`).
+Develop 2016 to 2022, validate 2023 to 26 December 2025, 2026 not downloaded. These markets are traded as spread bets or
+CFDs, both ways, with leverage; the prices are one firm's bid, so a spread is charged: 2 bp a round trip on the UK 100,
+1.5 bp on GBP/USD, 2 bp on EUR/GBP. London time throughout.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| F1 | UK 100 opening range (08:00 to 08:30), first 5-minute close beyond it by 10:30, stop on a close through the far side, out 16:25 | PENDING | PENDING |
+| F2 | UK 100 mid-morning fade: at 10:00 a move from the open of at least its usual size, traded against until 13:00 | PENDING | PENDING |
+| F3 | UK 100 against sterling: at 09:00 GBP/USD has moved its usual amount since 07:00 and the index less than half its usual; trade the index against sterling until 12:00 | PENDING | PENDING |
+| X1 | GBP/USD London breakout of the 00:00 to 07:00 range, first 15-minute close beyond it by 09:00, stop past the middle, out 12:00 | PENDING | PENDING |
+| X2 | GBP/USD sweep and fade: a 15-minute bar trades beyond that range and closes back inside, stop beyond its extreme, out 12:00 | PENDING | PENDING |
+| X3 | EUR/GBP band fade: a 15-minute close 2 standard deviations from its 20-bar average between 09:00 and 15:00, out across the average or at 16:00 | PENDING | PENDING |
+
+Not tested from the note, no attempt used: the volume condition on the opening range (this feed's volume is one firm's,
+not the market's); the FTSE 250 data-day pullback and the FTSE 100 against 250 pair (no intraday history found for the
+250 index); 07:00 company-news gap trades in single shares (no free intraday share history; 0.5% stamp duty on shares).
+
+Attempts to date: 325. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).

@@ -1,0 +1,64 @@
+"""One-minute prices for sterling and the UK 100 index from a Swiss bank's public data feed (Dukascopy): one small
+file a day, back many years, free. These are BID prices of its own market, so a spread is charged in the tests.
+
+    from duka import minutes
+    df = minutes("GBPUSD", date(2016, 1, 4), date(2025, 12, 26))     # index: London time; open, high, low, close
+"""
+import lzma
+import struct
+import time
+import urllib.request
+from concurrent.futures import ThreadPoolExecutor
+from datetime import date, datetime, timedelta, timezone
+
+import pandas as pd
+
+ROW = struct.Struct(">5if")          # seconds from midnight UTC, open, close, low, high, volume
+
+
+def parse(body, day):
+    """[(UTC timestamp, open, high, low, close)] from one day's file. Prices are integers in the feed's own points."""
+    if not body:
+        return []
+    raw = lzma.decompress(body)
+    out = []
+    for secs, o, c, lo, hi, vol in ROW.iter_unpack(raw[:len(raw) // ROW.size * ROW.size]):
+        out.append((datetime(day.year, day.month, day.day, tzinfo=timezone.utc) + timedelta(seconds=secs), o, hi, lo, c))
+    return out
+
+
+def one_day(pair, day):
+    url = f"https://datafeed.dukascopy.com/datafeed/{pair}/{day.year}/{day.month - 1:02d}/{day.day:02d}/BID_candles_min_1.bi5"
+    for n in range(4):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
+            with urllib.request.urlopen(req, timeout=40) as r:
+                return parse(r.read(), day)
+        except urllib.error.HTTPError as e:
+            if e.code == 404:
+                return []
+            time.sleep(2 + 3 * n)
+        except Exception:
+            time.sleep(2 + 3 * n)
+    return None                                   # could not be fetched: the caller counts these
+
+
+def minutes(pair, first, last, threads=12):
+    days = [first + timedelta(days=k) for k in range((last - first).days + 1)]
+    with ThreadPoolExecutor(threads) as ex:
+        got = list(ex.map(lambda d: one_day(pair, d), days))
+    failed = sum(g is None for g in got)
+    rows = [r for g in got if g for r in g]
+    df = pd.DataFrame(rows, columns=["t", "open", "high", "low", "close"]).set_index("t").sort_index()
+    df = df[(df["high"] >= df[["open", "close"]].max(axis=1)) & (df["low"] <= df[["open", "close"]].min(axis=1)) & (df["low"] > 0)]
+    df.index = df.index.tz_convert("Europe/London")
+    print(f"{pair}: {len(df)} minutes on {len(set(df.index.date))} days, {first} to {last}; {failed} daily files could not be fetched", flush=True)
+    if failed > len(days) * 0.02:
+        raise SystemExit(f"{pair}: too many missing files ({failed}) to trust the history")
+    return df.astype(float)
+
+
+def bars(df, rule):
+    """Resample minutes to `rule` bars (for example '5min'), labelled by their start, in London time."""
+    g = df.resample(rule, label="left", closed="left")
+    return pd.DataFrame(dict(open=g["open"].first(), high=g["high"].max(), low=g["low"].min(), close=g["close"].last())).dropna()
