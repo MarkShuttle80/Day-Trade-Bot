@@ -864,17 +864,24 @@ the same sessions; otherwise it would pass simply because shares went up.
 
 | # | Variant | Reason | Result | Decision |
 |---|---|---|---|---|
-| W1 | SPY: buy a close at a 50-day high, sell a close at a 25-day low | Large investors build positions slowly | PENDING | PENDING |
-| W2 | The same on QQQ | | PENDING | PENDING |
-| G1 | SPY opens below yesterday's close by at least its usual gap (20-day average): buy the open, sell the close | Overnight selling is overdone and bought back by day | PENDING | PENDING |
-| G2 | The same on QQQ | | PENDING | PENDING |
-| G3 | SPY opens above by at least its usual gap: buy the open, sell the close | Good news carries on through the day | PENDING | PENDING |
-| G4 | The same on QQQ | | PENDING | PENDING |
-| D1 | SPY: Monday closes below Friday; buy Monday's close, sell Tuesday's close | Weekend worry is sold on Monday and bought back | PENDING | PENDING |
-| D2 | The same on QQQ | | PENDING | PENDING |
-| N3 | SPY: buy every close, sell the next open, on the long history | Batch 22 found the night positive since 2016 but short of the bar | PENDING | PENDING |
-| N4 | The same on QQQ | | PENDING | PENDING |
+| W1 | SPY: buy a close at a 50-day high, sell a close at a 25-day low | Large investors build positions slowly | Develop +118.9 bps a trade (t 1.43, 63 trades), validate +268.1 (t 2.34, 27). Held 50 sessions on average. Against the fund's own rise over the same sessions: -74.9 (t -1.14) and -76.8 | Fail. It made less than simply holding SPY, and 63 trades in 23 years is too few |
+| W2 | The same on QQQ | | Develop +153.3 (t 0.95, 46), validate +332.8 (t 1.96, 26). Against the fund's own rise: -18.4 and -125.2. Worst trade -17.2% | Fail, for the same reason |
+| G1 | SPY opens below yesterday's close by at least its usual gap (20-day average): buy the open, sell the close | Overnight selling is overdone and bought back by day | Develop -6.2 bps (t -1.50, 962), validate +2.8 (t 0.56, 411) | Fail. Nothing there after costs |
+| G2 | The same on QQQ | | Develop +2.6 (t 0.35, 738), validate +5.7 (t 0.86, 408) | Fail |
+| G3 | SPY opens above by at least its usual gap: buy the open, sell the close | Good news carries on through the day | Develop -1.8 (t -0.63, 1,363), validate +3.4 (t 1.03, 582) | Fail |
+| G4 | The same on QQQ | | Develop -2.9 (t -0.55, 982), validate -0.7 (t -0.16, 589) | Fail |
+| D1 | SPY: Monday closes below Friday; buy Monday's close, sell Tuesday's close | Weekend worry is sold on Monday and bought back | Develop +11.9 (t 1.81, 465), validate +22.9 (t 2.38, 182), worst -4.5%. Above the market's usual day: +7.8 (t 1.19) and +16.7 (t 1.74) | Fail, the nearest of the ten: positive in both periods but short of the bar. It buys after a fall, so it is the bounce again, not a third idea |
+| D2 | The same on QQQ | | Develop +4.1 (t 0.38, 343), validate +27.4 (t 2.45, 169) | Fail |
+| N3 | SPY: buy every close, sell the next open, on the long history | Batch 22 found the night positive since 2016 but short of the bar | Develop -0.9 bps a night (t -1.11, 5,774), validate +2.9 (t 1.99, 2,510) | Fail. Before 2016 the 5 bp cost took all of it; since 2016 it is real but small, as batch 22 found |
+| N4 | The same on QQQ | | Develop +0.9 (t 0.60, 4,232), validate +4.1 (t 2.38, 2,510) | Fail, same |
 
 Month effects are not declared: turn of the month and the pre-holiday days already failed on this history (batch 24).
+
+**Batch 28 result, 2 January 2027: all ten fail.** No third idea on daily prices of SPY and QQQ. The breakout over weeks
+did worse than holding the fund. The opening gap carries nothing through the day in either direction. Turnaround Tuesday
+is positive in both periods and is the bounce under another name. The night is real since 2016 and too small to trade.
+What this says: on these two funds at daily frequency, the only thing found in 33 years that beats holding is buying
+weakness. A third idea has to come from somewhere else: another kind of market (the UK-morning tests in batch 27),
+another kind of instrument (the options desk), or a relation between markets rather than one fund's own prices.
 
 Attempts to date: 335. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
