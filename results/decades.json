@@ -1,0 +1,554 @@
+{
+ "Spring: RSI(2) bounce, SPY": {
+  "symbol": "SPY",
+  "at_1bp": {
+   "n": 380,
+   "mean_bps": 52.96,
+   "win": 0.734,
+   "t": 4.99,
+   "total_pct": 201.2,
+   "first": "1993-02-16",
+   "holds_up": true,
+   "worst_trade_pct": -12.5,
+   "longest_hold": 19,
+   "above_market_bps": 37.3,
+   "above_market_t": 3.39,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 113,
+     "mean_bps": 62.6
+    },
+    "2000 to 2002": {
+     "n": 58,
+     "mean_bps": 44.1
+    },
+    "2003 to 2007": {
+     "n": 73,
+     "mean_bps": 39.9
+    },
+    "2008 to 2009": {
+     "n": 36,
+     "mean_bps": 65.5
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 52.2
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 380,
+   "mean_bps": 43.96,
+   "win": 0.724,
+   "t": 4.14,
+   "total_pct": 167.0,
+   "first": "1993-02-16",
+   "holds_up": true,
+   "worst_trade_pct": -12.5,
+   "longest_hold": 19,
+   "above_market_bps": 28.3,
+   "above_market_t": 2.57,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 113,
+     "mean_bps": 53.6
+    },
+    "2000 to 2002": {
+     "n": 58,
+     "mean_bps": 35.1
+    },
+    "2003 to 2007": {
+     "n": 73,
+     "mean_bps": 30.9
+    },
+    "2008 to 2009": {
+     "n": 36,
+     "mean_bps": 56.5
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 43.2
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 152,
+   "mean_bps": 52.41,
+   "win": 0.77,
+   "t": 3.38,
+   "total_pct": 79.7
+  }
+ },
+ "Pogo: RSI(2) bounce, QQQ": {
+  "symbol": "QQQ",
+  "at_1bp": {
+   "n": 278,
+   "mean_bps": 66.09,
+   "win": 0.712,
+   "t": 3.9,
+   "total_pct": 183.7,
+   "first": "1999-04-14",
+   "holds_up": true,
+   "worst_trade_pct": -18.1,
+   "longest_hold": 13,
+   "above_market_bps": 51.2,
+   "above_market_t": 2.96,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 9,
+     "mean_bps": 170.1
+    },
+    "2000 to 2002": {
+     "n": 55,
+     "mean_bps": 39.1
+    },
+    "2003 to 2007": {
+     "n": 79,
+     "mean_bps": 68.3
+    },
+    "2008 to 2009": {
+     "n": 35,
+     "mean_bps": 110.3
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 54.4
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 278,
+   "mean_bps": 57.09,
+   "win": 0.687,
+   "t": 3.37,
+   "total_pct": 158.7,
+   "first": "1999-04-14",
+   "holds_up": true,
+   "worst_trade_pct": -18.1,
+   "longest_hold": 13,
+   "above_market_bps": 42.2,
+   "above_market_t": 2.44,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 9,
+     "mean_bps": 161.1
+    },
+    "2000 to 2002": {
+     "n": 55,
+     "mean_bps": 30.1
+    },
+    "2003 to 2007": {
+     "n": 79,
+     "mean_bps": 59.3
+    },
+    "2008 to 2009": {
+     "n": 35,
+     "mean_bps": 101.3
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 45.4
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 150,
+   "mean_bps": 74.23,
+   "win": 0.74,
+   "t": 3.98,
+   "total_pct": 111.4
+  }
+ },
+ "Coil: bar strength below 0.10, QQQ": {
+  "symbol": "QQQ",
+  "at_1bp": {
+   "n": 423,
+   "mean_bps": 54.99,
+   "win": 0.667,
+   "t": 4.37,
+   "total_pct": 232.6,
+   "first": "1999-03-19",
+   "holds_up": true,
+   "worst_trade_pct": -12.7,
+   "longest_hold": 8,
+   "above_market_bps": 48.1,
+   "above_market_t": 3.8,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 22,
+     "mean_bps": 60.8
+    },
+    "2000 to 2002": {
+     "n": 104,
+     "mean_bps": 75.7
+    },
+    "2003 to 2007": {
+     "n": 119,
+     "mean_bps": 24.2
+    },
+    "2008 to 2009": {
+     "n": 55,
+     "mean_bps": 124.0
+    },
+    "2010 to 2015": {
+     "n": 123,
+     "mean_bps": 35.4
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 423,
+   "mean_bps": 45.99,
+   "win": 0.648,
+   "t": 3.65,
+   "total_pct": 194.5,
+   "first": "1999-03-19",
+   "holds_up": true,
+   "worst_trade_pct": -12.7,
+   "longest_hold": 8,
+   "above_market_bps": 39.1,
+   "above_market_t": 3.08,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 22,
+     "mean_bps": 51.8
+    },
+    "2000 to 2002": {
+     "n": 104,
+     "mean_bps": 66.7
+    },
+    "2003 to 2007": {
+     "n": 119,
+     "mean_bps": 15.2
+    },
+    "2008 to 2009": {
+     "n": 55,
+     "mean_bps": 115.0
+    },
+    "2010 to 2015": {
+     "n": 123,
+     "mean_bps": 26.4
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 209,
+   "mean_bps": 57.18,
+   "win": 0.718,
+   "t": 4.43,
+   "total_pct": 119.5
+  }
+ },
+ "Bar strength below 0.20, Dow (DIA)": {
+  "symbol": "DIA",
+  "at_1bp": {
+   "n": 666,
+   "mean_bps": 26.2,
+   "win": 0.659,
+   "t": 4.35,
+   "total_pct": 174.5,
+   "first": "1998-02-19",
+   "holds_up": true,
+   "worst_trade_pct": -6.7,
+   "longest_hold": 10,
+   "above_market_bps": 20.4,
+   "above_market_t": 3.34,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 77,
+     "mean_bps": 21.5
+    },
+    "2000 to 2002": {
+     "n": 126,
+     "mean_bps": 4.1
+    },
+    "2003 to 2007": {
+     "n": 178,
+     "mean_bps": 26.5
+    },
+    "2008 to 2009": {
+     "n": 86,
+     "mean_bps": 75.4
+    },
+    "2010 to 2015": {
+     "n": 199,
+     "mean_bps": 20.5
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 666,
+   "mean_bps": 17.2,
+   "win": 0.628,
+   "t": 2.86,
+   "total_pct": 114.5,
+   "first": "1998-02-19",
+   "holds_up": true,
+   "worst_trade_pct": -6.7,
+   "longest_hold": 10,
+   "above_market_bps": 11.4,
+   "above_market_t": 1.86,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 77,
+     "mean_bps": 12.5
+    },
+    "2000 to 2002": {
+     "n": 126,
+     "mean_bps": -4.9
+    },
+    "2003 to 2007": {
+     "n": 178,
+     "mean_bps": 17.5
+    },
+    "2008 to 2009": {
+     "n": 86,
+     "mean_bps": 66.4
+    },
+    "2010 to 2015": {
+     "n": 199,
+     "mean_bps": 11.5
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 342,
+   "mean_bps": 20.95,
+   "win": 0.643,
+   "t": 2.63,
+   "total_pct": 71.6
+  }
+ },
+ "Bar strength below 0.20, SPY (failed its lock-box)": {
+  "symbol": "SPY",
+  "at_1bp": {
+   "n": 868,
+   "mean_bps": 24.76,
+   "win": 0.658,
+   "t": 5.0,
+   "total_pct": 214.9,
+   "first": "1993-02-12",
+   "holds_up": true,
+   "worst_trade_pct": -6.5,
+   "longest_hold": 10,
+   "above_market_bps": 17.7,
+   "above_market_t": 3.52,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 258,
+     "mean_bps": 16.3
+    },
+    "2000 to 2002": {
+     "n": 140,
+     "mean_bps": 11.6
+    },
+    "2003 to 2007": {
+     "n": 187,
+     "mean_bps": 29.3
+    },
+    "2008 to 2009": {
+     "n": 89,
+     "mean_bps": 62.5
+    },
+    "2010 to 2015": {
+     "n": 194,
+     "mean_bps": 23.9
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 868,
+   "mean_bps": 15.76,
+   "win": 0.626,
+   "t": 3.18,
+   "total_pct": 136.8,
+   "first": "1993-02-12",
+   "holds_up": true,
+   "worst_trade_pct": -6.5,
+   "longest_hold": 10,
+   "above_market_bps": 8.7,
+   "above_market_t": 1.72,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 258,
+     "mean_bps": 7.3
+    },
+    "2000 to 2002": {
+     "n": 140,
+     "mean_bps": 2.6
+    },
+    "2003 to 2007": {
+     "n": 187,
+     "mean_bps": 20.3
+    },
+    "2008 to 2009": {
+     "n": 89,
+     "mean_bps": 53.5
+    },
+    "2010 to 2015": {
+     "n": 194,
+     "mean_bps": 14.9
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 338,
+   "mean_bps": 30.74,
+   "win": 0.678,
+   "t": 3.56,
+   "total_pct": 103.9
+  }
+ },
+ "Reading only: RSI(2) bounce, Dow (DIA)": {
+  "symbol": "DIA",
+  "at_1bp": {
+   "n": 296,
+   "mean_bps": 44.34,
+   "win": 0.73,
+   "t": 3.22,
+   "total_pct": 131.2,
+   "first": "1998-03-05",
+   "holds_up": true,
+   "worst_trade_pct": -14.6,
+   "longest_hold": 19,
+   "above_market_bps": 31.3,
+   "above_market_t": 2.22,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 28,
+     "mean_bps": 57.8
+    },
+    "2000 to 2002": {
+     "n": 57,
+     "mean_bps": 34.5
+    },
+    "2003 to 2007": {
+     "n": 76,
+     "mean_bps": 26.4
+    },
+    "2008 to 2009": {
+     "n": 36,
+     "mean_bps": 95.1
+    },
+    "2010 to 2015": {
+     "n": 99,
+     "mean_bps": 41.5
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 296,
+   "mean_bps": 35.34,
+   "win": 0.72,
+   "t": 2.57,
+   "total_pct": 104.6,
+   "first": "1998-03-05",
+   "holds_up": true,
+   "worst_trade_pct": -14.6,
+   "longest_hold": 19,
+   "above_market_bps": 22.3,
+   "above_market_t": 1.58,
+   "by_period": {
+    "1993 to 1999": {
+     "n": 28,
+     "mean_bps": 48.8
+    },
+    "2000 to 2002": {
+     "n": 57,
+     "mean_bps": 25.5
+    },
+    "2003 to 2007": {
+     "n": 76,
+     "mean_bps": 17.4
+    },
+    "2008 to 2009": {
+     "n": 36,
+     "mean_bps": 86.1
+    },
+    "2010 to 2015": {
+     "n": 99,
+     "mean_bps": 32.5
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 151,
+   "mean_bps": 33.85,
+   "win": 0.709,
+   "t": 1.96,
+   "total_pct": 51.1
+  }
+ },
+ "Reading only: RSI(2) bounce, small companies (IWM)": {
+  "symbol": "IWM",
+  "at_1bp": {
+   "n": 255,
+   "mean_bps": 39.76,
+   "win": 0.682,
+   "t": 2.26,
+   "total_pct": 101.4,
+   "first": "2000-06-23",
+   "holds_up": true,
+   "worst_trade_pct": -16.2,
+   "longest_hold": 19,
+   "above_market_bps": 23.5,
+   "above_market_t": 1.29,
+   "by_period": {
+    "2000 to 2002": {
+     "n": 43,
+     "mean_bps": 18.6
+    },
+    "2003 to 2007": {
+     "n": 82,
+     "mean_bps": 54.3
+    },
+    "2008 to 2009": {
+     "n": 30,
+     "mean_bps": -0.6
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 49.1
+    }
+   }
+  },
+  "at_10bp": {
+   "n": 255,
+   "mean_bps": 30.76,
+   "win": 0.678,
+   "t": 1.75,
+   "total_pct": 78.4,
+   "first": "2000-06-23",
+   "holds_up": true,
+   "worst_trade_pct": -16.2,
+   "longest_hold": 19,
+   "above_market_bps": 14.5,
+   "above_market_t": 0.8,
+   "by_period": {
+    "2000 to 2002": {
+     "n": 43,
+     "mean_bps": 9.6
+    },
+    "2003 to 2007": {
+     "n": 82,
+     "mean_bps": 45.3
+    },
+    "2008 to 2009": {
+     "n": 30,
+     "mean_bps": -9.6
+    },
+    "2010 to 2015": {
+     "n": 100,
+     "mean_bps": 40.1
+    }
+   }
+  },
+  "same_source_2016_2025": {
+   "n": 159,
+   "mean_bps": 31.43,
+   "win": 0.73,
+   "t": 1.4,
+   "total_pct": 50.0
+  }
+ }
+}
