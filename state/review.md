@@ -86,13 +86,13 @@ No cases of no quote, entry not filled, no same-day contract or a daily loss lim
 | Timed starts came about seven hours late on 30 and 31 Dec | Replaced by the waker relay. It is running now. It has not yet started a real trading session |
 | 30 Dec: Nimble and Dusk closed 50 minutes early because the hand-over was not saved | Saving was rebuilt, and the 31 Dec hand-over worked |
 | 31 Dec: audit alert, 12 option legs missing from the log | Explained: an extra options session. Merged, and the audit re-run matches |
-| **Open: Monday's first job can run out of time** | **Needs Mark. See below** |
+| Monday's first job could run out of time | Fixed on 2 January with Mark's agreement. See below. Not yet proven in a live session |
 | `state/health.md` dates from 30 Dec and says 0 sessions | The weekly Autopilot has not run since. Next due Sunday 3 Jan, 06:11 UK, on a GitHub timer that has been unreliable |
 | Supabase has no row for the 30 Dec trades of Nimble and Dusk, or the 31 Dec daily results of Penny and Feather's extra session | The repository was rebuilt from the broker record and is the fuller copy. Supabase not edited |
 
 ### Monday's time limit
 
-The waker starts the session at about 14:15 UK. The first job is cut off after 355 minutes, which is between about 20:10 and 20:12 UK.
+Before the fix, the waker started the session at about 14:15 UK. The first job would have been cut off after 355 minutes, between about 20:10 and 20:12 UK.
 
 - The share elves hand over at 20:10 UK, so the save has between a few seconds and two minutes. On 31 December it took four seconds.
 - An option elf still in a trade holds to 20:15 UK. That is past the limit, so its exit would not be logged by the elf.
@@ -100,8 +100,8 @@ The waker starts the session at about 14:15 UK. The first job is cut off after 3
 - If the save is lost, the close-out shuts the day elves' trades early, as on 30 December.
 - Neither real session showed this: they began at 14:27 and 15:40 UK.
 
-**Suggested fix:** start at 14:25 UK. In `.github/workflows/waker.yml` change `555` to `565` in both places. That gives about ten more
-minutes, and no elf acts before 14:45 UK. It was not made here because this role may only fix faults in `paper_bot.py` and `spread_bot.py`.
+**Fixed, agreed by Mark on 2 January:** the waker now starts the session at about 14:25 UK (`555` changed to `565` in `.github/workflows/waker.yml`).
+The cut-off moves to about 20:20 UK, and no elf acts before 14:45 UK.
 
 No fault with a clear cause was found in those two files, so no bot code changed.
 

@@ -3,7 +3,7 @@ name: Waker
 # GitHub delivered this repository's timed runs about seven hours late on 30 and 31 December 2026, and on
 # 1 January 2027 it delivered one of this job's first 27 timed runs. So the session cannot rely on timers.
 # This job is now a relay: one copy is always asleep, and before it finishes it starts the next copy itself.
-# Whichever copy is awake near 09:15 New York time on a weekday starts the session once. The timers stay as
+# Whichever copy is awake near 09:25 New York time on a weekday starts the session once. The timers stay as
 # a second way in, and a push to .github/waker-request restarts the relay by hand.
 on:
   workflow_dispatch:
@@ -29,7 +29,7 @@ jobs:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - name: Sleep, start the session near 09:15 New York time, and hand on to the next copy
+      - name: Sleep, start the session near 09:25 New York time, and hand on to the next copy
         run: |
           ny() { TZ=America/New_York date "+$1"; }
           hand_on() { gh workflow run waker.yml --ref main && echo "$(ny '%a %H:%M') New York: handed on to the next copy"; }
@@ -38,8 +38,8 @@ jobs:
             echo "$(ny '%a %H:%M') New York: no session to start now, sleeping five hours"
             sleep 18000; hand_on; exit 0
           fi
-          if [ "$mins" -lt 555 ]; then
-            wait=$(( (555 - mins) * 60 ))
+          if [ "$mins" -lt 565 ]; then
+            wait=$(( (565 - mins) * 60 ))
             if [ "$wait" -gt 14400 ]; then
               echo "$(ny %H:%M) New York: more than four hours early, sleeping four hours"
               sleep 14400; hand_on; exit 0
