@@ -1,0 +1,6 @@
+ISF.L: 4286 days from 2009-01-02, 4 dropped; open equal to the prior close on 0.0% of days
+MIDD.L: 4268 days from 2009-01-02, 22 dropped; open equal to the prior close on 0.1% of days
+G gap down, buy the open, ISF.L | develop -9.79 bps (t -1.55, 278), win 44%, worst -3.1%, deepest fall -38.4% | validate -0.75 bps (t -0.18, 460), win 49%, worst -5.8%, deepest fall -29.0% | clears False
+U gap up, buy the open, ISF.L | develop -13.47 bps (t -2.86, 392), win 45%, worst -4.8%, deepest fall -55.3% | validate -0.33 bps (t -0.1, 552), win 49%, worst -3.4%, deepest fall -16.8% | clears False
+G gap down, buy the open, MIDD.L | develop +13.71 bps (t 2.15, 296), win 57%, worst -2.1%, deepest fall -8.1% | validate +6.48 bps (t 1.35, 456), win 55%, worst -7.3%, deepest fall -12.7% | clears False
+U gap up, buy the open, MIDD.L | develop -29.88 bps (t -6.3, 414), win 39%, worst -5.3%, deepest fall -125.1% | validate -16.61 bps (t -4.75, 587), win 39%, worst -5.0%, deepest fall -99.2% | clears False

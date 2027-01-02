@@ -1,0 +1,130 @@
+[
+ {
+  "name": "G gap down, buy the open, ISF.L",
+  "develop": {
+   "n": 278,
+   "mean_bps": -9.79,
+   "win": 0.435,
+   "t": -1.55,
+   "total_pct": -27.2,
+   "worst_trade_pct": -3.1,
+   "deepest_fall_pct": -38.4,
+   "above_market_bps": -9.8,
+   "above_market_t": -1.55,
+   "first": "2009-02-02"
+  },
+  "validate": {
+   "n": 460,
+   "mean_bps": -0.75,
+   "win": 0.491,
+   "t": -0.18,
+   "total_pct": -3.4,
+   "worst_trade_pct": -5.8,
+   "deepest_fall_pct": -29.0,
+   "above_market_bps": -0.7,
+   "above_market_t": -0.18,
+   "first": "2016-01-04"
+  },
+  "clears": false,
+  "fund": "ISF.L",
+  "first_day": "2009-01-02",
+  "dropped": 4,
+  "open_equals_prior_close": 0.0
+ },
+ {
+  "name": "U gap up, buy the open, ISF.L",
+  "develop": {
+   "n": 392,
+   "mean_bps": -13.47,
+   "win": 0.454,
+   "t": -2.86,
+   "total_pct": -52.8,
+   "worst_trade_pct": -4.8,
+   "deepest_fall_pct": -55.3,
+   "above_market_bps": -13.5,
+   "above_market_t": -2.86,
+   "first": "2009-02-13"
+  },
+  "validate": {
+   "n": 552,
+   "mean_bps": -0.33,
+   "win": 0.491,
+   "t": -0.1,
+   "total_pct": -1.8,
+   "worst_trade_pct": -3.4,
+   "deepest_fall_pct": -16.8,
+   "above_market_bps": -0.3,
+   "above_market_t": -0.1,
+   "first": "2016-01-05"
+  },
+  "clears": false,
+  "fund": "ISF.L",
+  "first_day": "2009-01-02",
+  "dropped": 4,
+  "open_equals_prior_close": 0.0
+ },
+ {
+  "name": "G gap down, buy the open, MIDD.L",
+  "develop": {
+   "n": 296,
+   "mean_bps": 13.71,
+   "win": 0.568,
+   "t": 2.15,
+   "total_pct": 40.6,
+   "worst_trade_pct": -2.1,
+   "deepest_fall_pct": -8.1,
+   "above_market_bps": 13.7,
+   "above_market_t": 2.15,
+   "first": "2009-02-24"
+  },
+  "validate": {
+   "n": 456,
+   "mean_bps": 6.48,
+   "win": 0.553,
+   "t": 1.35,
+   "total_pct": 29.5,
+   "worst_trade_pct": -7.3,
+   "deepest_fall_pct": -12.7,
+   "above_market_bps": 6.5,
+   "above_market_t": 1.35,
+   "first": "2016-01-06"
+  },
+  "clears": false,
+  "fund": "MIDD.L",
+  "first_day": "2009-01-02",
+  "dropped": 22,
+  "open_equals_prior_close": 0.001
+ },
+ {
+  "name": "U gap up, buy the open, MIDD.L",
+  "develop": {
+   "n": 414,
+   "mean_bps": -29.88,
+   "win": 0.386,
+   "t": -6.3,
+   "total_pct": -123.7,
+   "worst_trade_pct": -5.3,
+   "deepest_fall_pct": -125.1,
+   "above_market_bps": -29.9,
+   "above_market_t": -6.3,
+   "first": "2009-02-04"
+  },
+  "validate": {
+   "n": 587,
+   "mean_bps": -16.61,
+   "win": 0.392,
+   "t": -4.75,
+   "total_pct": -97.5,
+   "worst_trade_pct": -5.0,
+   "deepest_fall_pct": -99.2,
+   "above_market_bps": -16.6,
+   "above_market_t": -4.75,
+   "first": "2016-01-05"
+  },
+  "clears": false,
+  "fund": "MIDD.L",
+  "first_day": "2009-01-02",
+  "dropped": 22,
+  "open_equals_prior_close": 0.001
+ }
+]
