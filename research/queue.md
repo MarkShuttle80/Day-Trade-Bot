@@ -174,6 +174,14 @@ E. **Luck check upgrades.** (1) Deflated Sharpe ratio: the published form of the
   real broker's refusal of an order that takes the account through zero, its wash-trade refusals and its rate limit are untested
   together; and two elves ordering in the same second (the rehearsal runs one at a time). If either shows, build the per-fund
   order lock (held back on purpose: a faulty lock would stop every elf). At pilot size a ranking rule is needed (one pot).
+- **COLLECT FIRST in the next round: batch 27 (the UK morning), started 11:44 UK on 2 January and still running after an hour.**
+  Six rows in research/log.md say PENDING (F1 to F3, X1 to X3). Read `results/batch27_log.txt`. If the job timed out (90 minutes),
+  the cause is the 11,000 daily files in `duka.py`: download one instrument at a time with four threads, print progress by year,
+  keep the parsed minutes in the Actions cache keyed by instrument and year so a re-run does not fetch them again, then re-run.
+  If any rule clears develop and validate: a second, separately written version, then one reading of 2026, as `lockbox24.py` does.
+  Brokers, for Mark, only if something passes: Trading 212's API covers Invest and Stocks ISA only (no spread bets, CFDs or
+  currencies, buying only), so these six would need a spread-betting or currency broker with an API and a demo account; confirm
+  which by looking it up before naming one to Mark. Leverage applies to all of them: say so.
 - **UK markets (Mark, 2 January 2027): recording, not trading.** Batches 25 and 26 failed or could not be trusted (the London
   "open" in daily files is 10 to 20 bps from a tradable price). `record_uk.py` saves five-minute London prices for five funds
   each session day into `data_uk/` (the waker starts it). Re-open when there are about 250 sessions (early 2028), or sooner if
