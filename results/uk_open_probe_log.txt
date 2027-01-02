@@ -1,0 +1,6 @@
+MIDD.L: 53 days, first bar usually at 08:00; first bar's own range 44 bps (median); first print against 08:05: 20 bps apart (median)
+  opens down by its usual gap: 7 days; to the close from first -13 bps, from 08:05 -16 bps, from 08:15 -15 bps, from 08:30 -17 bps; in the first five minutes the price moved +4 bps
+  opens up by its usual gap: 7 days; to the close from first +13 bps, from 08:05 +14 bps, from 08:15 +15 bps, from 08:30 +14 bps; in the first five minutes the price moved -1 bps
+ISF.L: 57 days, first bar usually at 08:00; first bar's own range 23 bps (median); first print against 08:05: 11 bps apart (median)
+  opens down by its usual gap: 6 days; to the close from first -44 bps, from 08:05 -38 bps, from 08:15 -35 bps, from 08:30 -33 bps; in the first five minutes the price moved -6 bps
+  opens up by its usual gap: 10 days; to the close from first -3 bps, from 08:05 -4 bps, from 08:15 +1 bps, from 08:30 +0 bps; in the first five minutes the price moved +1 bps
