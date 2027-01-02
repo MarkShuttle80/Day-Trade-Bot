@@ -786,4 +786,22 @@ How to read five passes in an afternoon, said before anyone counts them as five 
 - Still to do before any of them gets an elf: how much their trades overlap with Spring's and Pogo's, and the luck check.
   The swing desk does not grow until Spring and Pogo have traded cleanly (plan).
 
-Attempts to date: 309. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
+## Twenty-fifth batch, declared 2 January 2027 before running: the bounce on funds listed in London
+
+Mark asked whether the desk can work UK markets so the day starts earlier. Alpaca lists US shares only. Trading 212's
+API covers Invest and Stocks ISA accounts with a practice mode, buying only, which is all the bounce rules do. First
+question: does the idea exist in London-listed funds on their own London closes? Rules unchanged (`batch25.py`).
+Free daily prices, develop on every year before 2016 at 10 bp a round trip, validate on 2016 to 28 December 2025 at
+5 bp (London spreads are wider; no stamp duty on these funds). Single-day bad ticks are dropped by a rule fixed in
+the code before the data was seen, and the count is reported.
+
+| # | Variant | Result | Decision |
+|---|---|---|---|
+| L1 | RSI(2) bounce on ISF.L (FTSE 100 fund) | PENDING | PENDING |
+| L2 | Three falls and a bounce on ISF.L | PENDING | PENDING |
+| L3 | RSI(2) bounce on IUSA.L (S&P 500, London line, in pounds) | PENDING | PENDING |
+| L4 | Three falls and a bounce on IUSA.L | PENDING | PENDING |
+| L5 | RSI(2) bounce on EQQQ.L (Nasdaq 100, London line) | PENDING | PENDING |
+| L6 | Three falls and a bounce on EQQQ.L | PENDING | PENDING |
+
+Attempts to date: 315. Lock-box opened eighteen times: QQQ noise band (passed), TSLA noise band (failed), QQQ late-day momentum (failed, read by the luck check), QQQ and SPY opening range with VWAP and volume (both passed), QQQ noise band with a VWAP exit (failed), Treasury calendar on TLT (failed), RSI(2) bounce on SPY and on QQQ (both passed), internal bar strength on QQQ (passed), DIA (passed narrowly) and SPY (failed), weak closes in 13 country funds (passed weakly), and on the long history the VIX spike on SPY, three falls on SPY and QQQ, and the RSI bounce above the 200-day average on SPY and QQQ (all five passed).
