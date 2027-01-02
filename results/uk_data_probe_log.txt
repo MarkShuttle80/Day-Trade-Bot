@@ -1,22 +1,123 @@
-%5EFTSE 1h: 6529 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
-%5EFTSE 30m: 1004 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.7 a day
-%5EFTSE 15m: 2008 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
-%5EFTMC 1h: 6529 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
-%5EFTMC 30m: 1004 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.7 a day
-%5EFTMC 15m: 2008 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
-GBPUSD%3DX 1h: 17233 bars over 820 days, 2024-03-18 to 2027-01-01, about 21.0 a day
-GBPUSD%3DX 30m: 2772 bars over 62 days, 2026-10-11 to 2027-01-01, about 44.7 a day
-GBPUSD%3DX 15m: 5538 bars over 62 days, 2026-10-11 to 2027-01-01, about 89.3 a day
-EURGBP%3DX 1h: 17254 bars over 820 days, 2024-03-18 to 2027-01-01, about 21.0 a day
-EURGBP%3DX 30m: 2771 bars over 62 days, 2026-10-11 to 2027-01-01, about 44.7 a day
-EURGBP%3DX 15m: 5535 bars over 62 days, 2026-10-11 to 2027-01-01, about 89.3 a day
-ISF.L 1h: 6532 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
-ISF.L 30m: 1006 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.8 a day
-ISF.L 15m: 2010 bars over 60 days, 2026-10-07 to 2026-12-31, about 33.5 a day
-MIDD.L 1h: 6525 bars over 730 days, 2024-02-13 to 2026-12-31, about 8.9 a day
-MIDD.L 30m: 995 bars over 60 days, 2026-10-07 to 2026-12-31, about 16.6 a day
-MIDD.L 15m: 1910 bars over 60 days, 2026-10-07 to 2026-12-31, about 31.8 a day
-GBPUSD 2015-06-12 one-minute file: 11546 bytes
-GBPUSD 2024-06-12 one-minute file: 10818 bytes
-EURGBP 2020-03-10 one-minute file: 12655 bytes
-GBRIDXGBP 2024-06-12 one-minute file: 13136 bytes
+--- GBRIDXGBP, one at a time
+2016-03-14 Mon HTTP 503 in 7.1s
+2016-03-15 Tue HTTP 503 in 1.6s
+2016-03-16 Wed HTTP 503 in 0.4s
+2016-03-17 Thu HTTP 503 in 0.3s
+2016-03-18 Fri HTTP 503 in 0.3s
+2016-03-19 Sat HTTP 503 in 0.3s
+2016-03-20 Sun HTTP 503 in 0.3s
+2016-03-21 Mon HTTP 503 in 0.3s
+2016-03-22 Tue HTTP 503 in 0.3s
+2016-03-23 Wed HTTP 503 in 0.4s
+2016-03-24 Thu HTTP 503 in 0.3s
+2016-03-25 Fri HTTP 503 in 0.3s
+2016-03-26 Sat HTTP 503 in 0.3s
+2016-03-27 Sun HTTP 503 in 0.3s
+2016-03-28 Mon HTTP 503 in 0.3s
+2016-03-29 Tue 200 10224 bytes in 11.9s
+2016-03-30 Wed TimeoutError The read operation timed out in 20.2s
+2016-03-31 Thu HTTP 503 in 0.3s
+2016-04-01 Fri TimeoutError The read operation timed out in 20.2s
+2016-04-02 Sat 200 1889 bytes in 14.4s
+2016-04-03 Sun URLError <urlopen error timed out> in 20.0s
+2016-04-04 Mon URLError <urlopen error timed out> in 20.0s
+2016-04-05 Tue URLError <urlopen error timed out> in 20.0s
+2016-04-06 Wed 200 10511 bytes in 22.6s
+2016-04-07 Thu 200 10719 bytes in 30.5s
+2016-04-08 Fri 200 11012 bytes in 23.9s
+2016-04-09 Sat 200 1889 bytes in 7.5s
+2016-04-10 Sun 200 1889 bytes in 32.4s
+2016-04-11 Mon 200 10789 bytes in 9.3s
+2016-04-12 Tue URLError <urlopen error _ssl.c:994: The handshake operation in 27.4s
+2016-04-13 Wed URLError <urlopen error [Errno 104] Connection reset by pee in 15.6s
+2016-04-14 Thu 200 10534 bytes in 11.1s
+2016-04-15 Fri 200 10155 bytes in 11.6s
+2016-04-16 Sat TimeoutError The read operation timed out in 20.2s
+2016-04-17 Sun 200 1888 bytes in 19.2s
+2016-04-18 Mon HTTP 503 in 4.7s
+2016-04-19 Tue HTTP 503 in 0.3s
+2016-04-20 Wed HTTP 503 in 0.3s
+2016-04-21 Thu HTTP 503 in 0.4s
+2016-04-22 Fri HTTP 503 in 0.4s
+--- GBRIDXGBP, 16 at once, 21s in all
+2016-03-14 Mon HTTP 503 in 0.4s
+2016-03-15 Tue HTTP 503 in 1.7s
+2016-03-16 Wed URLError <urlopen error [Errno 104] Connection reset by pee in 0.3s
+2016-03-17 Thu HTTP 503 in 0.4s
+2016-03-18 Fri HTTP 503 in 0.4s
+2016-03-19 Sat HTTP 503 in 0.4s
+2016-03-20 Sun URLError <urlopen error _ssl.c:994: The handshake operation in 20.2s
+2016-03-21 Mon HTTP 503 in 0.5s
+2016-03-22 Tue HTTP 503 in 0.4s
+2016-03-23 Wed HTTP 503 in 0.4s
+2016-03-24 Thu HTTP 503 in 0.4s
+2016-03-25 Fri HTTP 503 in 0.4s
+2016-03-26 Sat HTTP 503 in 0.4s
+2016-03-27 Sun HTTP 503 in 0.4s
+2016-03-28 Mon HTTP 503 in 1.6s
+2016-03-29 Tue HTTP 503 in 0.4s
+2016-03-30 Wed HTTP 503 in 0.3s
+2016-03-31 Thu HTTP 503 in 1.7s
+2016-04-01 Fri HTTP 503 in 0.4s
+2016-04-02 Sat HTTP 503 in 0.4s
+2016-04-03 Sun HTTP 503 in 0.4s
+2016-04-04 Mon URLError <urlopen error _ssl.c:994: The handshake operation in 20.2s
+2016-04-05 Tue HTTP 503 in 0.4s
+2016-04-06 Wed HTTP 503 in 0.4s
+2016-04-07 Thu HTTP 503 in 0.4s
+2016-04-08 Fri HTTP 503 in 0.4s
+2016-04-09 Sat HTTP 503 in 0.4s
+2016-04-10 Sun HTTP 503 in 0.4s
+2016-04-11 Mon HTTP 503 in 0.3s
+2016-04-12 Tue HTTP 503 in 0.3s
+2016-04-13 Wed HTTP 503 in 0.3s
+2016-04-14 Thu HTTP 503 in 0.3s
+2016-04-15 Fri HTTP 503 in 0.3s
+2016-04-16 Sat HTTP 503 in 0.3s
+2016-04-17 Sun HTTP 503 in 0.3s
+2016-04-18 Mon HTTP 503 in 0.3s
+2016-04-19 Tue HTTP 503 in 0.3s
+2016-04-20 Wed HTTP 503 in 0.3s
+2016-04-21 Thu HTTP 503 in 0.3s
+2016-04-22 Fri HTTP 503 in 0.3s
+--- GBPUSD, one at a time
+2016-03-14 Mon TimeoutError The read operation timed out in 20.2s
+2016-03-15 Tue HTTP 503 in 10.3s
+2016-03-16 Wed HTTP 503 in 3.7s
+2016-03-17 Thu HTTP 503 in 0.3s
+2016-03-18 Fri 200 11382 bytes in 17.4s
+2016-03-19 Sat HTTP 503 in 3.3s
+2016-03-20 Sun HTTP 503 in 1.6s
+2016-03-21 Mon HTTP 503 in 0.3s
+2016-03-22 Tue HTTP 503 in 0.3s
+2016-03-23 Wed HTTP 503 in 0.4s
+2016-03-24 Thu HTTP 503 in 0.3s
+2016-03-25 Fri HTTP 503 in 0.3s
+2016-03-26 Sat HTTP 503 in 0.4s
+2016-03-27 Sun HTTP 503 in 0.3s
+2016-03-28 Mon HTTP 503 in 0.3s
+2016-03-29 Tue HTTP 503 in 0.3s
+2016-03-30 Wed HTTP 503 in 0.4s
+2016-03-31 Thu 200 12591 bytes in 17.6s
+2016-04-01 Fri TimeoutError The read operation timed out in 20.3s
+2016-04-02 Sat 200 1888 bytes in 0.4s
+2016-04-03 Sun 200 3205 bytes in 0.4s
+2016-04-04 Mon 200 12375 bytes in 0.8s
+2016-04-05 Tue 200 12531 bytes in 0.7s
+2016-04-06 Wed 200 12609 bytes in 0.6s
+2016-04-07 Thu 200 12438 bytes in 0.6s
+2016-04-08 Fri 200 11350 bytes in 0.6s
+2016-04-09 Sat 200 1888 bytes in 0.6s
+2016-04-10 Sun 200 3231 bytes in 0.6s
+2016-04-11 Mon 200 12573 bytes in 1.4s
+2016-04-12 Tue 200 12543 bytes in 1.4s
+2016-04-13 Wed 200 12378 bytes in 0.9s
+2016-04-14 Thu 200 12470 bytes in 1.4s
+2016-04-15 Fri 200 11158 bytes in 1.1s
+2016-04-16 Sat 200 1888 bytes in 1.2s
+2016-04-17 Sun 200 3255 bytes in 1.4s
+2016-04-18 Mon 200 12095 bytes in 2.3s
+2016-04-19 Tue 200 12554 bytes in 3.2s
+2016-04-20 Wed 200 12346 bytes in 4.0s
+2016-04-21 Thu 200 12378 bytes in 12.2s
+2016-04-22 Fri URLError <urlopen error _ssl.c:994: The handshake operation in 22.2s
